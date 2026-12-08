@@ -14,6 +14,12 @@ jest.mock('@/providers/AuthProvider', () => ({
 jest.mock('@/components/monitoring/WebVitalsTracker', () => ({
   WebVitalsTracker: () => null,
 }));
+// The page's language file loads lazily (next/dynamic), which a synchronous
+// renderToStaticMarkup cannot wait for; this test is about the skip link.
+jest.mock('@/components/i18n/ClientDictionary', () => ({
+  __esModule: true,
+  default: ({ children }: { children: React.ReactNode }) => children,
+}));
 jest.mock('@/components/layouts/MobileTabBar', () => () => null);
 jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);

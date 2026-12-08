@@ -40,6 +40,7 @@ export default function LeadCard({
       <h2 className="mt-5 font-serif text-2xl leading-snug">
         <Link
           href={`/${locale}/leads/${lead.code}`}
+          prefetch={false}
           className="brand-focus hover:underline"
         >
           {leadSeoText(lead, loc).title}
@@ -87,6 +88,7 @@ export default function LeadCard({
         </p>
         <Link
           href={`/${locale}/leads/${lead.code}`}
+          prefetch={false}
           className="brand-focus inline-flex min-h-11 items-center gap-2 font-semibold hover:underline"
         >
           {t('leadCard.open')}{' '}

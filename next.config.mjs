@@ -16,6 +16,12 @@ const nextConfig = {
   // No "X-Powered-By: Next.js" header.
   poweredByHeader: false,
 
+  // ISR pages (home, mineral hubs, lead cards: revalidate = 300) are never
+  // served older than 5 minutes: no stale-while-revalidate past that, so a
+  // card withdrawn from the showcase drops out within 5 minutes even on a
+  // page nobody opened for hours (Next default: a year of stale).
+  expireTime: 300,
+
   // Metadata here only reads local translations. Keep it in the initial head
   // for every crawler/link preview, even on the dynamic holding home page.
   htmlLimitedBots: /.*/,

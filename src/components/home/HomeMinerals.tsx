@@ -49,7 +49,11 @@ export default function HomeMinerals({ locale }: { locale: Locale }) {
               key={item.key}
               className="shrink-0 basis-[62%] sm:basis-[40%] md:basis-auto snap-start"
             >
-              <Link href={item.href} className="group grid gap-3">
+              <Link
+                href={item.href}
+                prefetch={false}
+                className="group grid gap-3"
+              >
                 <span className="photo-tile block aspect-[3/4]">
                   <Image
                     src={item.src}

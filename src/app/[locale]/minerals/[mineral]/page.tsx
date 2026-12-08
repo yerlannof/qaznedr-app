@@ -121,6 +121,7 @@ export default async function MineralPage({ params }: Props) {
             <Link
               key={hub.slug}
               href={`/${locale}/minerals/${hub.slug}`}
+              prefetch={false}
               aria-current={hub.slug === mineral ? 'page' : undefined}
               className="brand-focus inline-flex min-h-11 items-center underline underline-offset-4 aria-[current=page]:font-semibold aria-[current=page]:no-underline"
             >

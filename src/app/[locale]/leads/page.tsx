@@ -291,6 +291,7 @@ export default async function LeadsCatalogPage({
                 key={hub.slug}
                 className="brand-focus inline-flex min-h-11 items-center underline underline-offset-4"
                 href={`/${locale}/minerals/${hub.slug}`}
+                prefetch={false}
               >
                 {hubMineralName(hub.slug, locale)}
               </Link>

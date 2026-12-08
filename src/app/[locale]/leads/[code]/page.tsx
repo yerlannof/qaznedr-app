@@ -27,14 +27,7 @@ import { isFreeStatus } from '@/lib/leads/types';
 import { getServerTranslation } from '@/lib/i18n/translations';
 import { GUIDE, insightHref } from '@/lib/insights/registry';
 
-// Cached like the hubs; next.config expireTime caps the age at 5 minutes, so
-// a card withdrawn from the showcase goes dark within that. No card is built
-// ahead: each is rendered on its first visit, then served from the cache
-// (without generateStaticParams Next 15 renders this route on every request).
-export const revalidate = 300;
-export async function generateStaticParams() {
-  return [];
-}
+export const dynamic = 'force-dynamic';
 const section = 'border-t border-brand-line py-8 lg:py-10';
 const heading = 'font-serif text-2xl lg:text-3xl leading-tight';
 const sourceLanguage = (s: string) => (/[А-Яа-яЁё]/.test(s) ? 'ru' : undefined);

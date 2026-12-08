@@ -1,4 +1,3 @@
-import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 /** @type {import('next').NextConfig} */
@@ -127,8 +126,11 @@ const nextConfig = {
     ];
   },
 
-  // Webpack configuration
-  webpack: (config, { isServer }) => {
+  // No custom splitChunks: the old hand-made groups (commons/shared, the
+  // Next 9-12 scheme) put everything two routes share (cabinet chat, zod,
+  // motion) into one file that every page loaded. Next 15 splits per route
+  // by itself (framework + lib + webpack defaults).
+  webpack: (config) => {
     // React 19.3 fix for replayed host components during hydration (#418 on
     // /leads), backported into the React canary bundled with Next 15.5.
     // See scripts/webpack/react-dom-replay-hydration-loader.cjs.
@@ -145,64 +147,6 @@ const nextConfig = {
     // version, so a cache from before the loader must not be reused.
     if (config.cache && typeof config.cache === 'object') {
       config.cache.version = `${config.cache.version}|react-dom-replay-hydration-1`;
-    }
-
-    // Optimization for client-side bundle
-    if (!isServer) {
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            default: false,
-            vendors: false,
-            framework: {
-              name: 'framework',
-              chunks: 'all',
-              test: /(?<!node_modules.*)[\\/]node_modules[\\/](react|react-dom|scheduler|prop-types|use-subscription)[\\/]/,
-              priority: 40,
-              enforce: true,
-            },
-            lib: {
-              test(module) {
-                return (
-                  module.size() > 160000 &&
-                  /node_modules[/\\]/.test(module.identifier())
-                );
-              },
-              name(module) {
-                const hash = crypto.createHash('sha1');
-                hash.update(module.identifier());
-                return hash.digest('hex').substring(0, 8);
-              },
-              priority: 30,
-              minChunks: 1,
-              reuseExistingChunk: true,
-            },
-            commons: {
-              name: 'commons',
-              chunks: 'all',
-              minChunks: 2,
-              priority: 20,
-            },
-            shared: {
-              name(module, chunks) {
-                return (
-                  crypto
-                    .createHash('sha1')
-                    .update(chunks.reduce((acc, chunk) => acc + chunk.name, ''))
-                    .digest('hex') + (isServer ? '-server' : '')
-                );
-              },
-              priority: 10,
-              minChunks: 2,
-              reuseExistingChunk: true,
-            },
-          },
-          maxAsyncRequests: 25,
-          maxInitialRequests: 25,
-        },
-      };
     }
 
     return config;

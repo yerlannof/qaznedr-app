@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Building2, Loader2 } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 
 type Company = {
   slug: string;

@@ -4,7 +4,7 @@ import { MessageCircle } from 'lucide-react';
 import Link from 'next/link';
 import { Suspense, useEffect, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import type { ServiceTopic } from '@/lib/services/topics';
 import {
   guideContactHref,

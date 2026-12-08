@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useMemo } from 'react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 
 export type { TranslationKeys } from '@/lib/i18n/translations';
 

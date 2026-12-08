@@ -6,7 +6,9 @@ import { ArrowLeft, Check, Loader2, ShieldCheck, X } from 'lucide-react';
 import Navigation from '@/components/layouts/Navigation';
 import CompanyModeration from '@/components/equipment/CompanyModeration';
 import { useTranslation } from '@/hooks/useTranslation';
-import { translate } from '@/lib/i18n/translations';
+// Moderation labels stay Russian on every locale: the full dictionary, not
+// the page's own (lib/i18n/translations-full is not swapped in the browser).
+import { translate } from '@/lib/i18n/translations-full';
 import { regionLabel } from '@/lib/data/filter-config';
 import type { EquipmentListing } from '@/lib/equipment-listings/domain';
 

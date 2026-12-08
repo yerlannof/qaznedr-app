@@ -11,7 +11,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { regionLabel } from '@/lib/data/filter-config';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { MINERAL_HUBS, hubMineralName, mineralHub } from '@/lib/leads/minerals';
 import type { LeadListFilters } from '@/lib/leads/public-queries';
 import type { LeadType } from '@/lib/leads/types';

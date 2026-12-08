@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { safeTrack } from '@/lib/analytics/events';
 import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import type { ServiceTopic } from '@/lib/services/topics';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import {
   prepareContactMessage,
   whatsappLink,

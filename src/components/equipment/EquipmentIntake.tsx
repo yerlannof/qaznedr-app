@@ -38,7 +38,7 @@ import {
 } from 'lucide-react';
 import { safeTrack } from '@/lib/analytics/events';
 import { whatsappLink } from '@/lib/config/contacts';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import {
   ownerDraftSchema,
   type EquipmentListing,

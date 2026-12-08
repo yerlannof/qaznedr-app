@@ -54,7 +54,7 @@ npm run test:coverage # Run tests with coverage report
 - **Database**: Supabase (Postgres) + Supabase Auth — system of record. NOTE: a legacy Prisma/SQLite client still exists in ~13 files (health, favorites, GDPR, audit-logger) and is being migrated out; do NOT add new Prisma usage. Listings/leads read paths are Supabase-only.
 - **Authentication**: NextAuth.js (sessions) — note Supabase RLS owner policies key on `auth.uid()` which is NOT populated by NextAuth, so owner/admin reads use the service-role client.
 - **Testing**: Jest with Testing Library (minimal coverage currently)
-- **State Management**: React Context (Favorites, Theme). i18n lives in `src/lib/i18n/translations.ts` (inline, 4 locales) via the `useTranslation` client hook / `getServerTranslation` for RSC — NOT `messages/*.json` (those are loaded by next-intl but unconsumed; do not delete without unwiring the plugin).
+- **State Management**: React Context (Favorites, Theme). i18n strings live in `src/lib/i18n/locales/{ru,kz,en,zh}.ts`, joined by `src/lib/i18n/translations.ts` (the browser loads only the page's locale: `components/i18n/ClientDictionary`) via the `useTranslation` client hook / `getServerTranslation` for RSC — NOT `messages/*.json` (those are loaded by next-intl but unconsumed; do not delete without unwiring the plugin).
 
 ### Project Structure
 
@@ -111,7 +111,7 @@ type ListingType =
 
 - **Regions**: 14 Kazakhstan regions (Мангистауская, Атырауская, etc.)
 - **Minerals**: Oil, Gas, Gold, Copper, Coal, Uranium, Iron
-- **Multilingual**: Supports Russian (default), Kazakh, English, Chinese via inline translations in `src/lib/i18n/translations.ts`
+- **Multilingual**: Supports Russian (default), Kazakh, English, Chinese via `src/lib/i18n/locales/<locale>.ts` (one file per language), joined in `src/lib/i18n/translations.ts`
 - **Currency**: Prices in Tenge (₸)
 - **Real Data**: Based on actual Kazakhstan mining sites (Kashagan, Tengiz, etc.)
 

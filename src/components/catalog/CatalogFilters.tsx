@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { SlidersHorizontal, X } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import {
   activeFilterCount,
   catalogQuery,

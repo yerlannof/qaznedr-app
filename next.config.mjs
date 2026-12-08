@@ -130,7 +130,20 @@ const nextConfig = {
   // Next 9-12 scheme) put everything two routes share (cabinet chat, zod,
   // motion) into one file that every page loaded. Next 15 splits per route
   // by itself (framework + lib + webpack defaults).
-  webpack: (config) => {
+  webpack: (config, { isServer, webpack }) => {
+    if (!isServer) {
+      // Browser bundle: '@/lib/i18n/translations' (all four languages) becomes
+      // lib/i18n/client, which reads the page's own language file
+      // (components/i18n/ClientDictionary). Server and SSR keep the full
+      // dictionary; the results are equal key by key
+      // (client-dictionary.test.ts).
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(
+          /^@\/lib\/i18n\/translations$/,
+          '@/lib/i18n/client'
+        )
+      );
+    }
     // React 19.3 fix for replayed host components during hydration (#418 on
     // /leads), backported into the React canary bundled with Next 15.5.
     // See scripts/webpack/react-dom-replay-hydration-loader.cjs.

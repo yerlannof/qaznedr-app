@@ -279,3 +279,13 @@ beforeAll(() => {
 afterAll(() => {
   console.error = originalError;
 });
+
+// Client components translate through lib/i18n/client, which the [locale]
+// layout fills with the page's strings; tests render them without it.
+{
+  const { translations } = require('./src/lib/i18n/translations');
+  const { registerDictionary } = require('./src/lib/i18n/client');
+  for (const locale of ['ru', 'kz', 'en', 'zh']) {
+    registerDictionary(locale, translations[locale]);
+  }
+}

@@ -67,7 +67,7 @@
 ## Технические ловушки (проверено)
 
 - Middleware — только `src/middleware.ts` (корневой игнорируется). Конфиг — `next.config.mjs`.
-- Переводы — только `src/lib/i18n/translations.ts`, все 4 языка; тесты `holding-keys` / `insights-keys` проверяют паритет. `messages/*.json` не используются.
+- Переводы — `src/lib/i18n/locales/{ru,kz,en,zh}.ts` (файл на язык, браузер берёт только язык страницы), собирает их `src/lib/i18n/translations.ts`; все 4 языка; тесты `holding-keys` / `insights-keys` проверяют паритет. `messages/*.json` не используются.
 - Метаданные страниц — `buildPageMetadata` / `buildTranslatedPageMetadata` (`src/lib/seo/metadata.ts`). Собственный `openGraph` страницы перекрывает файловый `opengraph-image` сегмента, поэтому своя карточка передаётся через `ogImagePath`.
 - Новая публичная страница: metadata, `PUBLIC_PAGES` в `src/lib/seo/pages.ts` (sitemap), JSON-LD, внутренние ссылки, `public/llms.txt`, IndexNow (секрета `INDEXNOW_TRIGGER_SECRET` нет — пингуй `api.indexnow.org` напрямую).
 - Скрытые маркетплейсные маршруты — `HIDDEN_ROUTE_REDIRECTS` (308; переносятся только UTM-метки).

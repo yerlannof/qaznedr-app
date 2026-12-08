@@ -11,7 +11,8 @@ import ConsentManager from '@/components/analytics/ConsentManager';
 import MobileTabBar from '@/components/layouts/MobileTabBar';
 import type { Metadata, Viewport } from 'next';
 import '../../styles/globals.css';
-import { getServerTranslation } from '@/lib/i18n/translations';
+import { getClientRuFill, getServerTranslation } from '@/lib/i18n/translations';
+import ClientDictionary from '@/components/i18n/ClientDictionary';
 import {
   HREFLANG,
   OG_LOCALE,
@@ -118,20 +119,24 @@ export default async function LocaleLayout({
         >
           {t('common.skipToContent')}
         </a>
-        <ThemeProvider>
-          <AuthProvider>
-            <WebVitalsTracker pageName={`/${locale}`} />
-            <AttributionCapture />
-            <ConsentManager locale={locale} />
-            <main id="main" tabIndex={-1} className="pb-24 md:pb-0">
-              {children}
-            </main>
-            <MobileTabBar />
-            <Toaster position="top-right" richColors />
-            <Analytics />
-            <SpeedInsights />
-          </AuthProvider>
-        </ThemeProvider>
+        {/* Client components get this locale's strings only: its own file
+            (one browser chunk) plus a few Russian ones (lib/i18n/client). */}
+        <ClientDictionary locale={locale} ruFill={getClientRuFill(locale)}>
+          <ThemeProvider>
+            <AuthProvider>
+              <WebVitalsTracker pageName={`/${locale}`} />
+              <AttributionCapture />
+              <ConsentManager locale={locale} />
+              <main id="main" tabIndex={-1} className="pb-24 md:pb-0">
+                {children}
+              </main>
+              <MobileTabBar />
+              <Toaster position="top-right" richColors />
+              <Analytics />
+              <SpeedInsights />
+            </AuthProvider>
+          </ThemeProvider>
+        </ClientDictionary>
       </body>
     </html>
   );

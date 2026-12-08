@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { Bell, Loader2 } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 
 /** "Сообщать о новых": e-mail digest for the filters on screen. */
 export default function SubscribeForm({

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { Loader2, LogIn, Mail } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 

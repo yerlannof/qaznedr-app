@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { safeTrack } from '@/lib/analytics/events';
 import { readAttribution } from '@/lib/analytics/attribution';
 import { CheckCircle2 } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { INQUIRY_CHANNELS, type InquiryChannel } from '@/lib/inquiries/schema';
 import type { ServiceTopic } from '@/lib/services/topics';
 import { getGuideSlug, guideSourcePath } from '@/lib/insights/contact-context';

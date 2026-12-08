@@ -23,6 +23,8 @@ def main() -> None:
         parser.error(f'source font does not exist: {source}')
 
     text = (ROOT / 'src/lib/i18n/translations.ts').read_text(encoding='utf-8')
+    for strings in sorted((ROOT / 'src/lib/i18n/locales').glob('*.ts')):
+        text += '\n' + strings.read_text(encoding='utf-8')
     for guide in sorted((ROOT / 'content/insights').glob('*/zh.md')):
         text += '\n' + guide.read_text(encoding='utf-8')
     text += ''.join(chr(codepoint) for codepoint in range(0x20, 0x7F))

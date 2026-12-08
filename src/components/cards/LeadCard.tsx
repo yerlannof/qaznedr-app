@@ -10,7 +10,7 @@ import {
 } from '@/lib/seo/lead-metadata';
 import { formatCheckDate } from '@/lib/leads/check-date';
 import { toLocale } from '@/lib/seo/site';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 
 /** Public teaser fields only; no private lead data reaches the browser. */
 export default function LeadCard({

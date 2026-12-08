@@ -119,6 +119,10 @@ describeLeak('holder names never reach public output', () => {
     for (const file of [
       'src/lib/prospecting/plots.v1.json',
       'src/lib/i18n/translations.ts',
+      'src/lib/i18n/locales/ru.ts',
+      'src/lib/i18n/locales/kz.ts',
+      'src/lib/i18n/locales/en.ts',
+      'src/lib/i18n/locales/zh.ts',
       'public/llms.txt',
     ]) {
       expect(readFileSync(path.join(process.cwd(), file), 'utf8')).not.toMatch(

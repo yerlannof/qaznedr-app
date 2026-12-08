@@ -5,7 +5,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import BrandIllustration from '@/components/features/BrandIllustration';
 import BrandContour from '@/components/features/BrandContour';
 import { safeTrack } from '@/lib/analytics/events';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { getContactConfig, primaryContactCta } from '@/lib/config/contacts';
 
 export default function PortalWelcomeHero({

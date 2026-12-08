@@ -16,7 +16,7 @@ import {
   Plus,
   ShieldCheck,
 } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { regionLabel } from '@/lib/data/filter-config';
 import { safeTrack } from '@/lib/analytics/events';
 import { whatsappLink } from '@/lib/config/contacts';

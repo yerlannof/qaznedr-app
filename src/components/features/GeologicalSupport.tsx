@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { getContactConfig, whatsappLink } from '@/lib/config/contacts';
 import { safeTrack } from '@/lib/analytics/events';
 import {

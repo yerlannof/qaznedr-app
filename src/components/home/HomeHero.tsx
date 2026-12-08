@@ -5,7 +5,7 @@ import { keepWords } from '@/lib/i18n/keep-words';
 import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { safeTrack } from '@/lib/analytics/events';
-import { translate } from '@/lib/i18n/translations';
+import { translate } from '@/lib/i18n/client';
 import { getContactConfig, primaryContactCta } from '@/lib/config/contacts';
 
 /**

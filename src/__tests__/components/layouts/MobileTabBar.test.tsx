@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import MobileTabBar from '@/components/layouts/MobileTabBar';
 import { GUIDE } from '@/lib/insights/registry';
@@ -130,5 +130,75 @@ describe('MobileTabBar', () => {
     setPath(path);
     const { container } = render(<MobileTabBar />);
     expect(container).toBeEmptyDOMElement();
+  });
+
+  describe('slides away while the reader scrolls down', () => {
+    const scrollTo = (y: number) =>
+      act(() => {
+        Object.defineProperty(window, 'scrollY', {
+          value: y,
+          configurable: true,
+        });
+        fireEvent.scroll(window);
+      });
+    const wrapper = () => screen.getByRole('link').parentElement!;
+
+    beforeEach(() => {
+      jest
+        .spyOn(window, 'requestAnimationFrame')
+        .mockImplementation((cb: FrameRequestCallback) => {
+          // Runs at once; returns 0 so the next scroll schedules a new frame.
+          cb(0);
+          return 0;
+        });
+      Object.defineProperty(document.documentElement, 'scrollHeight', {
+        value: 6000,
+        configurable: true,
+      });
+      Object.defineProperty(window, 'innerHeight', {
+        value: 844,
+        configurable: true,
+      });
+      setPath('/ru/leads');
+      render(<MobileTabBar />);
+    });
+    afterEach(() => {
+      jest.restoreAllMocks();
+      scrollTo(0);
+    });
+
+    it('stays visible near the top', () => {
+      scrollTo(100);
+      expect(wrapper()).not.toHaveAttribute('data-hidden');
+    });
+
+    it('hides on a downward scroll and keeps focus reachable', () => {
+      scrollTo(100);
+      scrollTo(900);
+      expect(wrapper()).toHaveAttribute('data-hidden', 'true');
+      expect(wrapper().className).toContain('translate-y-full');
+      expect(wrapper().className).toContain('focus-within:translate-y-0');
+    });
+
+    it('returns on an upward scroll', () => {
+      scrollTo(100);
+      scrollTo(900);
+      scrollTo(700);
+      expect(wrapper()).not.toHaveAttribute('data-hidden');
+    });
+
+    it('ignores jitter of a few pixels', () => {
+      scrollTo(100);
+      scrollTo(900);
+      scrollTo(896);
+      expect(wrapper()).toHaveAttribute('data-hidden', 'true');
+    });
+
+    it('returns near the end of the page', () => {
+      scrollTo(100);
+      scrollTo(900);
+      scrollTo(6000 - 844 - 100);
+      expect(wrapper()).not.toHaveAttribute('data-hidden');
+    });
   });
 });

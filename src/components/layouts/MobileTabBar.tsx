@@ -2,7 +2,7 @@
 
 import { MessageCircle } from 'lucide-react';
 import Link from 'next/link';
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { translate } from '@/lib/i18n/translations';
 import type { ServiceTopic } from '@/lib/services/topics';
@@ -12,10 +12,62 @@ import {
   getGuideSlug,
 } from '@/lib/insights/contact-context';
 
+// Past this many pixels from the top, scrolling down slides the button away.
+const HIDE_AFTER_PX = 120;
+// Ignore jitter smaller than this (iOS rubber-band, address-bar resize).
+const SCROLL_JITTER_PX = 8;
+// Near the page end the button returns: <main> keeps pb-24 free under it there.
+const SHOW_NEAR_END_PX = 160;
+
+/**
+ * The floating button sits over the right edge of the text on a phone. While the
+ * reader scrolls down it slides off-screen, so no line ends under it; it comes
+ * back on any upward scroll, near the top and near the end of the page.
+ */
+export function useHideOnScrollDown(): boolean {
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const nearEnd =
+        y + window.innerHeight >=
+        document.documentElement.scrollHeight - SHOW_NEAR_END_PX;
+      if (y <= HIDE_AFTER_PX || nearEnd) {
+        setHidden(false);
+      } else if (y - lastY > SCROLL_JITTER_PX) {
+        setHidden(true);
+      } else if (lastY - y > SCROLL_JITTER_PX) {
+        setHidden(false);
+      } else {
+        return;
+      }
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+  return hidden;
+}
+
 function ContactAction({ locale, href }: { locale: string; href: string }) {
+  const hidden = useHideOnScrollDown();
   return (
     <div
-      className="fixed bottom-0 right-0 z-40 p-5 md:hidden"
+      data-hidden={hidden ? 'true' : undefined}
+      className={`fixed bottom-0 right-0 z-40 p-5 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden ${
+        hidden
+          ? 'pointer-events-none translate-y-full opacity-0 focus-within:pointer-events-auto focus-within:translate-y-0 focus-within:opacity-100'
+          : ''
+      }`}
       style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}
     >
       <Link

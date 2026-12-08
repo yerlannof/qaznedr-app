@@ -88,6 +88,7 @@ export default function CatalogGridCard(p: GridCardProps) {
           className="font-serif text-[22px] leading-tight"
         >
           <Link
+            prefetch={false}
             href={p.href}
             className="brand-focus after:absolute after:inset-0 after:content-['']"
           >

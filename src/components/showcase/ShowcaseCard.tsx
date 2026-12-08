@@ -123,6 +123,7 @@ export default function ShowcaseCard({
             />
           ) : (
             <Link
+              prefetch={false}
               href={`${detailHref}#contact`}
               className="brand-button brand-focus w-full sm:w-auto"
             >
@@ -131,6 +132,7 @@ export default function ShowcaseCard({
             </Link>
           )}
           <Link
+            prefetch={false}
             href={detailHref}
             className="brand-focus inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
           >

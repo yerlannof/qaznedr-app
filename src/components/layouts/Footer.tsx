@@ -83,6 +83,7 @@ export default function Footer({
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <Link
+              prefetch={false}
               href={`/${locale}`}
               className="brand-focus inline-block"
               aria-label="QAZNEDR HOLDING"
@@ -102,6 +103,7 @@ export default function Footer({
               {platformLinks.map((link) => (
                 <li key={link.href}>
                   <Link
+                    prefetch={false}
                     href={link.href}
                     className="brand-focus flex min-h-11 items-center text-sm text-brand-ink hover:underline"
                   >
@@ -120,6 +122,7 @@ export default function Footer({
               {infoLinks.map((link) => (
                 <li key={link.href}>
                   <Link
+                    prefetch={false}
                     href={link.href}
                     className="brand-focus flex min-h-11 items-center text-sm text-brand-ink hover:underline"
                   >
@@ -138,6 +141,7 @@ export default function Footer({
               {languages.map(({ code, label }) => (
                 <li key={code}>
                   <Link
+                    prefetch={false}
                     href={switchLocalePath(code)}
                     scroll={!preserveHomeScroll}
                     hrefLang={code === 'kz' ? 'kk' : code}

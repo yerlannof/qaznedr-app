@@ -43,7 +43,13 @@ export default function ProspectingCard({
       id={code}
       className="grid gap-x-10 gap-y-4 border-b border-brand-line py-8 md:grid-cols-[300px_minmax(0,1fr)] lg:py-10"
     >
-      <Link href={href} className="brand-focus block" tabIndex={-1} aria-hidden>
+      <Link
+        prefetch={false}
+        href={href}
+        className="brand-focus block"
+        tabIndex={-1}
+        aria-hidden
+      >
         <PlotOutline plot={plot} locale={locale} compact />
       </Link>
       <div className="min-w-0">
@@ -57,7 +63,11 @@ export default function ProspectingCard({
           </span>
         </p>
         <h2 className="mt-3 text-xl font-semibold">
-          <Link href={href} className="brand-focus hover:underline">
+          <Link
+            prefetch={false}
+            href={href}
+            className="brand-focus hover:underline"
+          >
             {t('prospecting.cardTitle', {
               area: formatArea(plot.area_ha, locale),
             })}
@@ -95,6 +105,7 @@ export default function ProspectingCard({
               />
             ) : (
               <Link
+                prefetch={false}
                 href={`${href}#contact`}
                 className="brand-button brand-focus w-full sm:w-auto"
               >
@@ -103,6 +114,7 @@ export default function ProspectingCard({
               </Link>
             ))}
           <Link
+            prefetch={false}
             href={href}
             className="brand-focus inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
           >

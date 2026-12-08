@@ -127,6 +127,7 @@ export default function OfferCard({
             />
           ) : (
             <Link
+              prefetch={false}
               href={`${detailHref}#contact`}
               className="brand-button brand-focus w-full sm:w-auto"
             >
@@ -135,6 +136,7 @@ export default function OfferCard({
             </Link>
           )}
           <Link
+            prefetch={false}
             href={detailHref}
             className="brand-focus inline-flex min-h-11 items-center gap-2 underline underline-offset-4"
           >
@@ -145,6 +147,7 @@ export default function OfferCard({
       </div>
       {cover && (
         <Link
+          prefetch={false}
           href={detailHref}
           className="brand-focus relative block self-start overflow-hidden border border-brand-line md:order-none"
         >

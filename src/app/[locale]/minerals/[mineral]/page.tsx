@@ -14,19 +14,14 @@ import { listPublishedLeads } from '@/lib/leads/public-queries';
 import { getServerTranslation } from '@/lib/i18n/translations';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { breadcrumbJsonLd } from '@/lib/seo/article-jsonld';
-import { LOCALES, toLocale, localeUrl, HREFLANG } from '@/lib/seo/site';
+import { toLocale, localeUrl, HREFLANG } from '@/lib/seo/site';
 import { GUIDE, insightHref } from '@/lib/insights/registry';
 
-// Cards change only on import; the hub reads them through the cookieless
-// public client, so it is served from the ISR cache and regenerated at most
-// every 5 minutes (as the home page).
-export const revalidate = 300;
-
-export function generateStaticParams() {
-  return LOCALES.flatMap((locale) =>
-    MINERAL_HUBS.map(({ slug }) => ({ locale, mineral: slug }))
-  );
-}
+// A card taken off the showcase must leave the hub within 5 minutes. On
+// Vercel an ISR page is served stale to the first visitor after any idle gap
+// (08.12: 38–43 min), so the hub renders per request and only Vercel's CDN
+// keeps it, for at most 5 minutes and never stale (next.config.mjs headers).
+export const dynamic = 'force-dynamic';
 type Props = { params: Promise<{ locale: string; mineral: string }> };
 const GOLD_GUIDE_KEYS = [
   'geologicalMap',

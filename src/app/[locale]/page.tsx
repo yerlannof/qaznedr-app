@@ -1,5 +1,5 @@
 import { loadHomeSnapshot } from '@/lib/leads/home';
-import { LOCALES, toLocale } from '@/lib/seo/site';
+import { toLocale } from '@/lib/seo/site';
 import type { Metadata } from 'next';
 import HomePageContent from '@/components/features/HomePageContent';
 import { buildTranslatedPageMetadata } from '@/lib/seo/metadata';
@@ -15,12 +15,10 @@ export async function generateMetadata({
   });
 }
 
-// Lead counts change only on import; regenerate at most every 5 minutes.
-export const revalidate = 300;
-
-export function generateStaticParams() {
-  return LOCALES.map((locale) => ({ locale }));
-}
+// Lead counts and the two featured cards follow the showcase within 5 minutes:
+// rendered per request (loadHomeSnapshot keeps 1 min in memory), Vercel's CDN
+// keeps the page 4 more minutes and never serves it stale (next.config.mjs).
+export const dynamic = 'force-dynamic';
 
 export default async function Home({
   params,

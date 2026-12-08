@@ -94,6 +94,22 @@ const nextConfig = {
           },
         ],
       },
+      // Home page and mineral hubs render per request (force-dynamic), so a
+      // card taken off the showcase leaves them within 5 minutes. Only
+      // Vercel's CDN keeps the HTML: max-age without stale-while-revalidate,
+      // so an expired copy is never served (an ISR page was, 38–43 min).
+      // Next's own Cache-Control stays no-store for browsers; RSC requests
+      // (client navigation, prefetch) are not stored at all.
+      ...[
+        { source: '/:locale(ru|kz|en|zh)', maxAge: 240 },
+        { source: '/:locale(ru|kz|en|zh)/minerals/:mineral', maxAge: 300 },
+      ].map(({ source, maxAge }) => ({
+        source,
+        missing: [{ type: 'header', key: 'rsc' }],
+        headers: [
+          { key: 'Vercel-CDN-Cache-Control', value: `max-age=${maxAge}` },
+        ],
+      })),
       // Public files without a content hash in the name: a day in the
       // browser, then a background revalidation for a week. Not immutable,
       // because a replaced file keeps its URL. (/_next/static is hashed and

@@ -18,7 +18,7 @@ import {
 } from '@/components/catalog/GridCards';
 import ShowcaseCard from '@/components/showcase/ShowcaseCard';
 import ShowcaseDisclaimer from '@/components/showcase/ShowcaseDisclaimer';
-import ZoneMap from '@/components/showcase/ZoneMap';
+import ZoneMap, { KzRegionsSprite } from '@/components/showcase/ZoneMap';
 import { legacyLeads } from '@/components/showcase/ShowcaseList';
 import { REGIONS } from '@/lib/data/filter-config';
 import { getContactConfig } from '@/lib/config/contacts';
@@ -213,6 +213,7 @@ export default async function LeadsCatalogPage({
           showcase={card}
           locale={locale}
           contacts={contacts}
+          sharedRegions
         />
       ) : null;
     }
@@ -244,7 +245,12 @@ export default async function LeadsCatalogPage({
     if (item.kind === 'find') {
       const card = showcases.get(item.code);
       return card ? (
-        <ShowcaseGridCard key={item.code} card={card} locale={locale} />
+        <ShowcaseGridCard
+          key={item.code}
+          card={card}
+          locale={locale}
+          sharedRegions
+        />
       ) : null;
     }
     if (item.kind === 'asset') {
@@ -261,6 +267,7 @@ export default async function LeadsCatalogPage({
 
   return (
     <>
+      <KzRegionsSprite />
       <Navigation overlay />
       <PageHero
         locale={locale}
@@ -376,6 +383,7 @@ export default async function LeadsCatalogPage({
                 <figure className="m-0 border-b border-brand-line py-6">
                   <ZoneMap
                     zones={shownFinds.map((i) => showcases.get(i.code)!.zone)}
+                    regions="shared"
                     label={t('showcase.overviewLabel')}
                     className="mx-auto max-w-4xl"
                   />

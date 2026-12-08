@@ -144,10 +144,13 @@ export function ShowcaseGridCard({
   locale,
   headingLevel,
   photo = false,
+  sharedRegions = false,
 }: Common & {
   card: Showcase;
   /** Home page: a labelled specimen illustration instead of the zone map. */
   photo?: boolean;
+  /** The page renders <KzRegionsSprite> once; the map uses it. */
+  sharedRegions?: boolean;
 }) {
   const t = tr(locale);
   const oblast = pickText(card.oblast, locale);
@@ -185,6 +188,7 @@ export function ShowcaseGridCard({
             zones={[card.zone]}
             highlight={showcaseRegionId(card.oblast.ru)}
             view="region"
+            regions={sharedRegions ? 'shared' : 'inline'}
             label={t('showcase.cardMapLabel', { oblast: oblast.text })}
             className="h-full w-full"
           />

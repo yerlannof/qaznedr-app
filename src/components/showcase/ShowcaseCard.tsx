@@ -23,10 +23,13 @@ export default function ShowcaseCard({
   showcase: card,
   locale,
   contacts,
+  sharedRegions = false,
 }: {
   showcase: Showcase;
   locale: Locale;
   contacts: ContactConfig;
+  /** The page renders <KzRegionsSprite> once; the map uses it. */
+  sharedRegions?: boolean;
 }) {
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
@@ -141,6 +144,7 @@ export default function ShowcaseCard({
           zones={[card.zone]}
           highlight={showcaseRegionId(card.oblast.ru)}
           view="region"
+          regions={sharedRegions ? 'shared' : 'inline'}
           label={t('showcase.cardMapLabel', { oblast: oblast.text })}
           className="border border-brand-line bg-brand-bg"
         />

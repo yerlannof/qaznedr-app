@@ -1,6 +1,6 @@
 import ShowcaseCard from './ShowcaseCard';
 import ShowcaseDisclaimer from './ShowcaseDisclaimer';
-import ZoneMap from './ZoneMap';
+import ZoneMap, { KzRegionsSprite } from './ZoneMap';
 import { translate } from '@/lib/i18n/translations';
 import type { ContactConfig } from '@/lib/config/contacts';
 import {
@@ -38,10 +38,12 @@ export default function ShowcaseList({
   if (!cards.length) return null;
   return (
     <div>
+      <KzRegionsSprite />
       {overview && (
         <figure className="m-0 border-y border-brand-line py-6">
           <ZoneMap
             zones={cards.map((c) => c.zone)}
+            regions="shared"
             label={translate(locale, 'showcase.overviewLabel')}
             className="mx-auto max-w-4xl"
           />
@@ -60,6 +62,7 @@ export default function ShowcaseList({
             showcase={card}
             locale={locale}
             contacts={contacts}
+            sharedRegions
           />
         ))}
       </div>

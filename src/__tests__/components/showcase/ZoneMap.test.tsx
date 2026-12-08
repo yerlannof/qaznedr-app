@@ -1,5 +1,9 @@
 import { render } from '@testing-library/react';
+import fs from 'node:fs';
+import path from 'node:path';
 import ZoneMap, {
+  KZ_REGIONS_SPRITE_ID,
+  KzRegionsSprite,
   regionViewBox,
   zonePath,
 } from '@/components/showcase/ZoneMap';
@@ -90,4 +94,81 @@ it('keeps the circle radius true to kilometres', () => {
   expect(Math.abs((Math.max(...xs) + Math.min(...xs)) / 2 - cx)).toBeLessThan(
     0.5
   );
+});
+
+describe('shared outlines (lists of many cards)', () => {
+  it('references the sprite and draws only the highlight and the circle', () => {
+    const { container } = render(
+      <ZoneMap
+        zones={[zhambyl]}
+        highlight="zhambyl"
+        view="region"
+        regions="shared"
+        label="x"
+      />
+    );
+    const svg = container.querySelector('svg')!;
+    expect(svg.querySelector('use')).toHaveAttribute(
+      'href',
+      `#${KZ_REGIONS_SPRITE_ID}`
+    );
+    const regions = svg.querySelectorAll('[data-region]');
+    expect(regions).toHaveLength(1);
+    expect(regions[0]).toHaveAttribute('data-region', 'zhambyl');
+    expect(regions[0]).toHaveAttribute('data-highlight', 'true');
+    expect(svg.querySelectorAll('[data-zone]')).toHaveLength(1);
+    // Same viewBox as the inline map: the window does not move.
+    const inline = render(
+      <ZoneMap zones={[zhambyl]} highlight="zhambyl" view="region" label="x" />
+    ).container.querySelector('svg')!;
+    expect(svg.getAttribute('viewBox')).toBe(inline.getAttribute('viewBox'));
+    // Still only outlines and circles: no marker, label or coordinate.
+    const tags = new Set(
+      Array.from(svg.querySelectorAll('*')).map((el) =>
+        el.tagName.toLowerCase()
+      )
+    );
+    expect([...tags].sort()).toEqual(['g', 'path', 'use']);
+  });
+
+  it('the sprite holds every oblast outline once, hidden from readers', () => {
+    const { container } = render(<KzRegionsSprite />);
+    const svg = container.querySelector('svg')!;
+    expect(svg).toHaveAttribute('aria-hidden', 'true');
+    const group = svg.querySelector(`#${KZ_REGIONS_SPRITE_ID}`)!;
+    const ds = Array.from(group.querySelectorAll('path')).map((p) =>
+      p.getAttribute('d')
+    );
+    expect(ds).toEqual(KZ_REGION_SHAPES.map((s) => s.d));
+  });
+
+  it('every file that opts into shared outlines renders the sprite', () => {
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const f = path.join(dir, e.name);
+        if (e.isDirectory()) walk(f);
+        else if (f.endsWith('.tsx') && !f.includes('__tests__')) files.push(f);
+      }
+    };
+    walk(path.join(process.cwd(), 'src'));
+    // A JSX opt-in: `regions="shared"` or a bare `sharedRegions` prop line.
+    const consumers = files.filter(
+      (f) =>
+        !f.endsWith(path.join('showcase', 'ZoneMap.tsx')) &&
+        /regions="shared"|^\s*sharedRegions\s*$/m.test(
+          fs.readFileSync(f, 'utf8')
+        )
+    );
+    expect(consumers.map((f) => path.basename(f)).sort()).toEqual([
+      'ShowcaseList.tsx',
+      'page.tsx',
+    ]);
+    for (const f of consumers) {
+      expect([
+        f,
+        fs.readFileSync(f, 'utf8').includes('<KzRegionsSprite'),
+      ]).toEqual([f, true]);
+    }
+  });
 });

@@ -63,6 +63,39 @@ export function regionViewBox(regionId: string, zones: Zone[], pad = 14): Box {
   return [x0, y0, w, h];
 }
 
+/** Id of the shared oblast outlines drawn once per page by <KzRegionsSprite>. */
+export const KZ_REGIONS_SPRITE_ID = 'qn-kz-regions';
+
+const BASE_REGION_CLASS =
+  'fill-[var(--brand-surface)] stroke-[var(--brand-line)] [stroke-width:0.6] [stroke-linejoin:round]';
+const HIGHLIGHT_REGION_CLASS =
+  'fill-[color-mix(in_srgb,var(--brand-line)_22%,var(--brand-surface))] stroke-[var(--brand-line)] [stroke-width:0.8] [stroke-linejoin:round]';
+
+/**
+ * The oblast outlines once per page, for lists of many cards. Inline in every
+ * card they made /leads 2.8 MB (50 maps × 22 KB, twice with the RSC payload) and
+ * hydration there failed now and then (React #418 at a card map, 08.12).
+ */
+export function KzRegionsSprite() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      width="0"
+      height="0"
+      className="absolute h-0 w-0 overflow-hidden"
+    >
+      <defs>
+        <g id={KZ_REGIONS_SPRITE_ID}>
+          {KZ_REGION_SHAPES.map((s) => (
+            <path key={s.id} d={s.d} className={BASE_REGION_CLASS} />
+          ))}
+        </g>
+      </defs>
+    </svg>
+  );
+}
+
 function intersects(bbox: readonly number[], [x, y, w, h]: Box) {
   return bbox[0] <= x + w && bbox[2] >= x && bbox[1] <= y + h && bbox[3] >= y;
 }
@@ -77,12 +110,15 @@ export default function ZoneMap({
   label,
   highlight,
   view = 'country',
+  regions = 'inline',
   className = '',
 }: {
   zones: Zone[];
   label: string;
   highlight?: string;
   view?: 'country' | 'region';
+  /** shared: outlines from <KzRegionsSprite> on the same page, highlight drawn here. */
+  regions?: 'inline' | 'shared';
   className?: string;
 }) {
   const box: Box =
@@ -102,21 +138,36 @@ export default function ZoneMap({
       preserveAspectRatio="xMidYMid meet"
       className={`block h-auto w-full ${className}`}
     >
-      <g aria-hidden="true">
-        {shapes.map((s) => (
-          <path
-            key={s.id}
-            data-region={s.id}
-            data-highlight={s.id === highlight ? 'true' : undefined}
-            d={s.d}
-            className={
-              s.id === highlight
-                ? 'fill-[color-mix(in_srgb,var(--brand-line)_22%,var(--brand-surface))] stroke-[var(--brand-line)] [stroke-width:0.8] [stroke-linejoin:round]'
-                : 'fill-[var(--brand-surface)] stroke-[var(--brand-line)] [stroke-width:0.6] [stroke-linejoin:round]'
-            }
-          />
-        ))}
-      </g>
+      {regions === 'shared' ? (
+        <g aria-hidden="true">
+          <use href={`#${KZ_REGIONS_SPRITE_ID}`} />
+          {shapes
+            .filter((s) => s.id === highlight)
+            .map((s) => (
+              <path
+                key={s.id}
+                data-region={s.id}
+                data-highlight="true"
+                d={s.d}
+                className={HIGHLIGHT_REGION_CLASS}
+              />
+            ))}
+        </g>
+      ) : (
+        <g aria-hidden="true">
+          {shapes.map((s) => (
+            <path
+              key={s.id}
+              data-region={s.id}
+              data-highlight={s.id === highlight ? 'true' : undefined}
+              d={s.d}
+              className={
+                s.id === highlight ? HIGHLIGHT_REGION_CLASS : BASE_REGION_CLASS
+              }
+            />
+          ))}
+        </g>
+      )}
       <g aria-hidden="true">
         {zones.map((zone, i) => (
           <path

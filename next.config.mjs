@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { fileURLToPath } from 'url';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -128,6 +129,24 @@ const nextConfig = {
 
   // Webpack configuration
   webpack: (config, { isServer }) => {
+    // React 19.3 fix for replayed host components during hydration (#418 on
+    // /leads), backported into the React canary bundled with Next 15.5.
+    // See scripts/webpack/react-dom-replay-hydration-loader.cjs.
+    config.module.rules.push({
+      test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom[\\/]cjs[\\/]react-dom-client\.(production|development)\.js$/,
+      loader: fileURLToPath(
+        new URL(
+          './scripts/webpack/react-dom-replay-hydration-loader.cjs',
+          import.meta.url
+        )
+      ),
+    });
+    // Separate persistent cache: node_modules modules are cached by package
+    // version, so a cache from before the loader must not be reused.
+    if (config.cache && typeof config.cache === 'object') {
+      config.cache.version = `${config.cache.version}|react-dom-replay-hydration-1`;
+    }
+
     // Optimization for client-side bundle
     if (!isServer) {
       config.optimization = {

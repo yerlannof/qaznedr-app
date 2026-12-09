@@ -17,6 +17,8 @@ const valid = {
   locale: 'zh',
   leadCode: 'AU-508A4C',
   elapsedMs: 9000,
+  role: 'investor',
+  consent: true,
 };
 
 function req(body: unknown, ip: string) {

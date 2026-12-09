@@ -12,6 +12,8 @@ const valid = {
   locale: 'zh',
   leadCode: 'AU-508A4C',
   elapsedMs: 8000,
+  role: 'investor',
+  consent: true,
 };
 
 describe('inquirySchema', () => {

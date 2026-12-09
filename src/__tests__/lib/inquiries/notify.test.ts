@@ -1,5 +1,6 @@
 import { inquirySchema } from '@/lib/inquiries/schema';
 import {
+  storedMessage,
   formatInquiryMessage,
   notifyTelegram,
   replyPhoneDigits,
@@ -14,6 +15,8 @@ const input = inquirySchema.parse({
   leadCode: 'AU-508A4C',
   sourcePath: '/zh/leads/AU-508A4C',
   elapsedMs: 9000,
+  role: 'investor',
+  consent: true,
 });
 
 describe('formatInquiryMessage', () => {
@@ -35,6 +38,8 @@ const withContact = (channel: string, contact: string) =>
     contact,
     locale: 'ru',
     elapsedMs: 9000,
+    role: 'investor',
+    consent: true,
   });
 
 describe('replyPhoneDigits', () => {
@@ -117,6 +122,8 @@ describe('formatInquiryMessage reply shortcuts', () => {
       message: 'line1\nline2 <i>_y_</i>',
       locale: 'ru',
       elapsedMs: 9000,
+      role: 'investor',
+      consent: true,
     });
     const msg = formatInquiryMessage(tricky, 'uuid-5');
     // Single-line fields cannot forge an extra line of the notification.
@@ -171,5 +178,45 @@ describe('notifyTelegram', () => {
     await expect(
       notifyTelegram('hi', { token: 'T', chatId: '42' }, f)
     ).resolves.toBe(false);
+  });
+});
+
+describe('С3 fields', () => {
+  it('lead the stored message and the Telegram text', () => {
+    const nda = inquirySchema.parse({
+      name: 'A',
+      channel: 'whatsapp',
+      locale: 'ru',
+      leadCode: 'QN-201',
+      request: 'nda',
+      role: 'subsoil_user',
+      consent: true,
+      message: 'Интересует золото',
+      elapsedMs: 9000,
+    });
+    expect(storedMessage(nda)).toBe(
+      'Запрос: запрос NDA\nКто: недропользователь\nСогласие на обработку данных: да\n\nИнтересует золото'
+    );
+    const msg = formatInquiryMessage(nda, 'uuid-9');
+    expect(msg).toContain(
+      'Участок: QN-201\nЗапрос: запрос NDA\nКто: недропользователь'
+    );
+  });
+
+  it('rejects an inquiry without role or consent', () => {
+    const base = { name: 'A', channel: 'email', locale: 'en', elapsedMs: 9000 };
+    expect(inquirySchema.safeParse({ ...base, role: 'investor' }).success).toBe(
+      false
+    );
+    expect(inquirySchema.safeParse({ ...base, consent: true }).success).toBe(
+      false
+    );
+    expect(
+      inquirySchema.safeParse({ ...base, role: 'investor', consent: false })
+        .success
+    ).toBe(false);
+    expect(
+      inquirySchema.parse({ ...base, role: 'investor', consent: true }).request
+    ).toBe('info');
   });
 });

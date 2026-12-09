@@ -956,6 +956,19 @@ export const en = {
     channelEmail: 'Email',
     channelPhone: 'Phone',
     channelTelegram: 'Telegram',
+    requestLabel: 'What you need',
+    request_info: 'Request information',
+    request_nda: 'Request an NDA',
+    ndaHint:
+      'We will send a non-disclosure agreement; materials on the object follow once it is signed.',
+    roleLabel: 'Who you are',
+    role_investor: 'Investor',
+    role_subsoil_user: 'Subsoil user',
+    role_contractor: 'Contractor',
+    role_other: 'Other',
+    consentBefore:
+      'I agree to the processing of my data to answer this request under the ',
+    consentLink: 'privacy policy',
   },
   navigation: {
     insights: 'Guides',

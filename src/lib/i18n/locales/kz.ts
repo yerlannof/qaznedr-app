@@ -975,6 +975,18 @@ export const kz = {
     channelEmail: 'Email',
     channelPhone: 'Телефон',
     channelTelegram: 'Telegram',
+    requestLabel: 'Не керек',
+    request_info: 'Мәлімет сұрау',
+    request_nda: 'NDA сұрау',
+    ndaHint:
+      'Құпиялылық туралы келісімді жібереміз; қол қойылғаннан кейін — нысан бойынша материалдар.',
+    roleLabel: 'Сіз кімсіз',
+    role_investor: 'Инвестор',
+    role_subsoil_user: 'Жер қойнауын пайдаланушы',
+    role_contractor: 'Мердігер',
+    role_other: 'Басқа',
+    consentBefore: 'Сұрауға жауап беру үшін деректерімді өңдеуге келісемін: ',
+    consentLink: 'құпиялылық саясаты',
   },
   navigation: {
     insights: 'Нұсқаулықтар',

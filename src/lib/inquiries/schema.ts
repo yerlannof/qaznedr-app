@@ -16,6 +16,17 @@ export const INQUIRY_STATUSES = [
   'REJECTED',
 ] as const;
 export type InquiryChannel = (typeof INQUIRY_CHANNELS)[number];
+/** С3: what the visitor asks for — information about the object, or an NDA. */
+export const INQUIRY_REQUESTS = ['info', 'nda'] as const;
+export type InquiryRequest = (typeof INQUIRY_REQUESTS)[number];
+/** С3: «Кто вы». */
+export const INQUIRY_ROLES = [
+  'investor',
+  'subsoil_user',
+  'contractor',
+  'other',
+] as const;
+export type InquiryRole = (typeof INQUIRY_ROLES)[number];
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
 const text = (max: number) => z.string().trim().max(max);
@@ -31,6 +42,10 @@ export const inquirySchema = z.object({
     .default('')
     .refine((v) => v === '' || v.length >= 3),
   message: text(2000).default(''),
+  request: z.enum(INQUIRY_REQUESTS).default('info'),
+  role: z.enum(INQUIRY_ROLES),
+  // С3: the form cannot be sent without ticking consent to data processing.
+  consent: z.literal(true),
   leadCode: z
     .string()
     .trim()

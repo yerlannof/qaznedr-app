@@ -12,6 +12,12 @@ afterEach(() => {
   (track as jest.Mock).mockReset();
 });
 
+// С3: «Кто вы» and consent are required.
+function whoAndConsent(role = 'Investor', consent = /^I agree/) {
+  fireEvent.click(screen.getByLabelText(role));
+  fireEvent.click(screen.getByLabelText(consent));
+}
+
 function fill() {
   fireEvent.change(screen.getByLabelText(/^Name/), {
     target: { value: 'Li Wei' },
@@ -19,6 +25,7 @@ function fill() {
   fireEvent.change(screen.getByLabelText(/ID \/ number \/ email/), {
     target: { value: 'liwei_88' },
   });
+  whoAndConsent();
 }
 
 describe('InquiryForm', () => {
@@ -115,6 +122,8 @@ describe('InquiryForm', () => {
       locale: 'en',
       lead: '',
       channel: 'whatsapp',
+      request: 'info',
+      role: 'investor',
       topic: 'analytics',
     });
     expect(JSON.stringify((track as jest.Mock).mock.calls)).not.toContain(
@@ -149,6 +158,7 @@ describe('InquiryForm', () => {
     fireEvent.change(screen.getByLabelText('微信号 / 电话 / 邮箱 （选填）'), {
       target: { value: 'liwei_88' },
     });
+    whoAndConsent('投资者', /^我同意/);
     fireEvent.click(screen.getByRole('button', { name: '提交咨询' }));
     expect(await screen.findByText('咨询已提交')).toBeInTheDocument();
     expect(
@@ -213,4 +223,51 @@ it('matches the contact keyboard and autofill to the chosen channel without chan
   );
   expect(contact.getAttribute('placeholder')).toBe(placeholderBefore);
   expect(container.textContent).toBe(textBefore);
+});
+
+describe('InquiryForm С3: request, who you are, consent', () => {
+  const ok = () =>
+    (global.fetch = jest.fn().mockResolvedValue({
+      status: 200,
+      json: async () => ({ success: true }),
+    }) as unknown as typeof fetch);
+
+  it('sends an NDA request with the role and consent, and counts it', async () => {
+    ok();
+    render(<InquiryForm locale="ru" leadCode="QN-201" />);
+    fireEvent.change(screen.getByLabelText(/^Имя/), {
+      target: { value: 'Арман' },
+    });
+    fireEvent.click(screen.getByLabelText('Запросить NDA'));
+    expect(screen.getByText(/соглашение о неразглашении/)).toBeInTheDocument();
+    whoAndConsent('Подрядчик', /^Согласен\(на\)/);
+    fireEvent.click(screen.getByRole('button', { name: 'Отправить заявку' }));
+    await screen.findByText('Заявка отправлена');
+    expect(
+      JSON.parse((global.fetch as jest.Mock).mock.calls[0][1].body)
+    ).toMatchObject({
+      leadCode: 'QN-201',
+      request: 'nda',
+      role: 'contractor',
+      consent: true,
+    });
+    expect(track).toHaveBeenCalledWith(
+      'inquiry_submit',
+      expect.objectContaining({
+        lead: 'QN-201',
+        request: 'nda',
+        role: 'contractor',
+      })
+    );
+  });
+
+  it('offers no NDA without an object, and requires role and consent', () => {
+    render(<InquiryForm locale="en" />);
+    expect(screen.queryByLabelText('Request an NDA')).toBeNull();
+    expect(screen.getByLabelText('Investor')).toBeRequired();
+    expect(screen.getByLabelText(/^I agree/)).toBeRequired();
+    expect(
+      screen.getByRole('link', { name: 'privacy policy' })
+    ).toHaveAttribute('href', '/en/legal/privacy');
+  });
 });

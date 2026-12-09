@@ -16,6 +16,7 @@ import {
   SITE_NAME,
   SITE_URL,
   INSTAGRAM_URL,
+  ORG_ID,
   localeUrl,
   toLocale,
 } from '@/lib/seo/site';
@@ -45,9 +46,13 @@ export default async function ContactPage({ params, searchParams }: Props) {
   const guideSubject = guideSlug ? guideTitle(locale, guideSlug) : undefined;
   const subject = topic ? t(`holdingServices.${topic}.title`) : '';
   // From the block extension: only a code that parses as a grid block, never free text.
-  const blockParam = Array.isArray(query?.block) ? query?.block[0] : query?.block;
+  const blockParam = Array.isArray(query?.block)
+    ? query?.block[0]
+    : query?.block;
   const block = blockParam && isBlockCode(blockParam) ? blockParam : undefined;
-  const blockSubject = block ? `${BLOCK_ORDER[locale] ?? BLOCK_ORDER.ru} ${block}` : undefined;
+  const blockSubject = block
+    ? `${BLOCK_ORDER[locale] ?? BLOCK_ORDER.ru} ${block}`
+    : undefined;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -55,6 +60,7 @@ export default async function ContactPage({ params, searchParams }: Props) {
     url: localeUrl(locale, '/contact'),
     mainEntity: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: SITE_NAME,
       url: SITE_URL,
       sameAs: [INSTAGRAM_URL],

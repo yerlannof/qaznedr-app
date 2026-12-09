@@ -823,7 +823,7 @@ export const zh = {
     about: {
       title: '关于 QAZNEDR HOLDING',
       description:
-        '我们的地质师在研究地质资料的基础上筛选矿区，向投资者推介。我们的团队由哈萨克斯坦本地专家组成，其中包括从业50年的地质师。',
+        '关于 QAZNEDR HOLDING：我们的业务——经筛选的矿区、交易支持（为投资者办理许可证、转让、合资、earn-in）、地质与咨询——以及如何开始合作。',
     },
     contact: {
       title: '联系我们：微信和 WhatsApp',

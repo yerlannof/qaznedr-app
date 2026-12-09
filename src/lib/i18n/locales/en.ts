@@ -851,7 +851,7 @@ export const en = {
       title:
         'Mineral Areas and Assets for Sale in Kazakhstan: Metals, Quarries',
       description:
-        'Ore areas selected by our geologists, plus operating quarries and deposits offered for sale. Filter by commodity, region and stage; status and figures as of the check date on each card, details after an NDA.',
+        'Ore areas selected by our geologists, plus quarries and deposits for sale. Filter by commodity, region and stage; figures as of the check date on each card, details after an NDA.',
     },
     services: {
       title: 'Services: Licensing, Exploration, Due Diligence',
@@ -876,7 +876,7 @@ export const en = {
     about: {
       title: 'About QAZNEDR HOLDING',
       description:
-        'We present areas selected by our geologists based on their review of geological materials. Our team includes Kazakhstani specialists, including geologists with 50 years of experience.',
+        'About QAZNEDR HOLDING: what we do — prepared mineral areas, deal support (licence for the investor, transfer, joint venture, earn-in), geology and consulting — and how to start.',
     },
     contact: {
       title: 'Contact: WeChat and WhatsApp',

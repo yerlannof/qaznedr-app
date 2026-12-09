@@ -81,3 +81,24 @@ describe('every leads writer retires the cached showcase', () => {
     expect(writersWithoutReset([{ path: 'x.ts', text }]).writers).toEqual([]);
   });
 });
+
+// Writers outside src/ the scan cannot see, held by name (P5, 09.12):
+// scripts/import-showcase.mjs here; scripts/site_gold_import.py lives in the
+// geobase repository and is gated there (tests/test_site_gold_import_guards.py).
+describe('external leads writers reset the cache', () => {
+  const script = readFileSync(
+    join(ROOT, '../scripts/import-showcase.mjs'),
+    'utf8'
+  );
+  it('import-showcase refuses to write without the reset secret', () => {
+    expect(script).toMatch(/if \(!dryRun && !REVALIDATE_SECRET\)\s*throw/);
+  });
+  it('import-showcase resets after publish and after the import', () => {
+    const publish = script.indexOf('published ${changed.length}');
+    const exit = script.indexOf('process.exit(0)', publish);
+    expect(script.slice(publish, exit)).toContain('await resetSiteCache()');
+    expect(
+      script.trimEnd().endsWith('if (!dryRun) await resetSiteCache();')
+    ).toBe(true);
+  });
+});

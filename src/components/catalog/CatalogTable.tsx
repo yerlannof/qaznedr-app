@@ -72,7 +72,7 @@ export default function CatalogTable({
                 <Link
                   href={`/${locale}${item.path}`}
                   prefetch={false}
-                  className="brand-focus inline-flex min-h-11 items-center font-mono underline underline-offset-4"
+                  className="brand-focus inline-flex min-h-11 items-center whitespace-nowrap font-mono underline underline-offset-4"
                 >
                   {item.code}
                 </Link>

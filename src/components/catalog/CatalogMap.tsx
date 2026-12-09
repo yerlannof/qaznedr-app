@@ -124,7 +124,7 @@ export default function CatalogMap({
               key={i}
               data-zone=""
               d={zonePath(zone)}
-              className="fill-brand-ink [fill-opacity:0.35] stroke-[var(--brand-ink)] [stroke-width:0.8] [stroke-dasharray:3_2]"
+              className="fill-brand-ink [fill-opacity:0.14] stroke-[var(--brand-ink)] [stroke-width:0.7] [stroke-dasharray:3_2]"
             />
           ))}
         </g>

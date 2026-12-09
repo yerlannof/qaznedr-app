@@ -7,6 +7,7 @@ import { CheckCircle2 } from 'lucide-react';
 import { translate } from '@/lib/i18n/client';
 import {
   INQUIRY_CHANNELS,
+  INQUIRY_MESSAGE_MAX,
   INQUIRY_REQUESTS,
   INQUIRY_ROLES,
   type InquiryChannel,
@@ -292,7 +293,7 @@ export default function InquiryForm({
           name="message"
           defaultValue={initialMessage}
           rows={3}
-          maxLength={2000}
+          maxLength={INQUIRY_MESSAGE_MAX}
           placeholder={t('inquiry.messagePlaceholder')}
           className={`${input} resize-y`}
         />

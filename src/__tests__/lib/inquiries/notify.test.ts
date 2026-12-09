@@ -1,4 +1,4 @@
-import { inquirySchema } from '@/lib/inquiries/schema';
+import { INQUIRY_MESSAGE_MAX, inquirySchema } from '@/lib/inquiries/schema';
 import {
   storedMessage,
   formatInquiryMessage,
@@ -218,5 +218,34 @@ describe('С3 fields', () => {
     expect(
       inquirySchema.parse({ ...base, role: 'investor', consent: true }).request
     ).toBe('info');
+  });
+});
+
+describe('С3 stored message fits the table', () => {
+  it('the longest prefix plus the longest visitor text stays within inquiries.message (2000)', () => {
+    const input = inquirySchema.parse({
+      name: 'A',
+      channel: 'email',
+      locale: 'ru',
+      request: 'info',
+      role: 'subsoil_user',
+      consent: true,
+      elapsedMs: 9000,
+      message: 'я'.repeat(INQUIRY_MESSAGE_MAX),
+    });
+    expect(storedMessage(input).length).toBeLessThanOrEqual(2000);
+  });
+
+  it('a visitor text over the limit is refused by the schema', () => {
+    const r = inquirySchema.safeParse({
+      name: 'A',
+      channel: 'email',
+      locale: 'ru',
+      role: 'other',
+      consent: true,
+      elapsedMs: 9000,
+      message: 'я'.repeat(INQUIRY_MESSAGE_MAX + 1),
+    });
+    expect(r.success).toBe(false);
   });
 });

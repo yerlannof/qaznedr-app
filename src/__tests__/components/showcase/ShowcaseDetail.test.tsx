@@ -127,3 +127,13 @@ it('keeps the rights block when the card has rights text', () => {
   ).toBeInTheDocument();
   expect(screen.getByText(fakeShowcase.rights.status!.ru)).toBeInTheDocument();
 });
+
+it('С3: the contact block also carries the one inquiry form with the card code', () => {
+  const { container } = renderDetail();
+  const form = container.querySelector('#contact [data-inquiry-form]');
+  expect(form).not.toBeNull();
+  expect(screen.getByText('Запросить сведения')).toBeInTheDocument();
+  expect(screen.getByText('Запросить NDA')).toBeInTheDocument();
+  expect(screen.getByLabelText('Недропользователь')).toBeInTheDocument();
+  expect(screen.getByLabelText(/^Согласен\(на\) на обработку/)).toBeRequired();
+});

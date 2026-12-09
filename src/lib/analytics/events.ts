@@ -37,6 +37,9 @@ export function safeTrack(
     guide?: string;
     step?: string;
     reason?: string;
+    /** С3 inquiry: 'info' | 'nda' and «Кто вы» — no personal data. */
+    request?: string;
+    role?: string;
   }
 ): void {
   try {

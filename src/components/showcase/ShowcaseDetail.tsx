@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import ContactChannels from '@/components/features/ContactChannels';
+import InquiryForm from '@/components/features/InquiryForm';
 import HeadlineBlock from './HeadlineBlock';
 import ScanFigure from './ScanFigure';
 import ShowcaseDisclaimer from './ShowcaseDisclaimer';
@@ -172,6 +173,11 @@ export default function ShowcaseDetail({
               locale={locale}
               leadCode={code}
             />
+            {/* С3: one form — information or NDA, who you are, consent. */}
+            <h3 className="mt-6 mb-3 text-sm font-semibold">
+              {t('contact.orForm')}
+            </h3>
+            <InquiryForm locale={locale} leadCode={code} narrow />
           </section>
         </aside>
       </div>

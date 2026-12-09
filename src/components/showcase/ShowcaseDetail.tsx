@@ -28,15 +28,12 @@ export default function ShowcaseDetail({
   locale,
   contacts,
   others = [],
-  regionTotal,
 }: {
   showcase: Showcase;
   locale: Locale;
   contacts: ContactConfig;
   /** С2: other catalogue finds of the same oblast (catalogue order, self excluded). */
   others?: Showcase[];
-  /** С2: how many finds the catalogue holds in this oblast, this one included. */
-  regionTotal?: number;
 }) {
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
@@ -226,14 +223,12 @@ export default function ShowcaseDetail({
                   );
                 })}
               </ul>
-              {regionTotal !== undefined && regionTotal > others.length + 1 && (
-                <Link
-                  className="brand-focus mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
-                  href={regionHref}
-                >
-                  {t('showcase.othersAll', { count: regionTotal })}
-                </Link>
-              )}
+              <Link
+                className="brand-focus mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
+                href={regionHref}
+              >
+                {t('showcase.othersAll')}
+              </Link>
             </section>
           )}
         </div>

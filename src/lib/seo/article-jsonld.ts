@@ -1,8 +1,22 @@
 import { translate } from '@/lib/i18n/translations';
-import { HREFLANG, SITE_NAME, SITE_URL, localeUrl, type Locale } from './site';
+import {
+  HREFLANG,
+  ORG_ID,
+  ORG_LOGO,
+  SITE_NAME,
+  SITE_URL,
+  localeUrl,
+  type Locale,
+} from './site';
 import { ogImageUrl } from './og';
 
-const HOLDING = { '@type': 'Organization', name: SITE_NAME, url: SITE_URL };
+const HOLDING = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: ORG_LOGO,
+};
 
 export function breadcrumbJsonLd(items: { name: string; url: string }[]) {
   return {

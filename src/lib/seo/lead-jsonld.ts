@@ -22,7 +22,14 @@ export function leadJsonLd(
       name: title,
       description,
       url,
-      containedInPlace: { '@type': 'Country', name: 'Kazakhstan' },
+      ...(region && { identifier: lead.code }),
+      containedInPlace: region
+        ? {
+            '@type': 'AdministrativeArea',
+            name: region.name,
+            containedInPlace: { '@type': 'Country', name: 'Kazakhstan' },
+          }
+        : { '@type': 'Country', name: 'Kazakhstan' },
     },
     breadcrumb: {
       '@context': 'https://schema.org',

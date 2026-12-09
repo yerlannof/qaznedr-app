@@ -5,6 +5,10 @@ export const SITE_URL = 'https://qaznedr.kz';
 export const SITE_NAME = 'QAZNEDR HOLDING';
 // Confirmed by the owner on 2026-09-27.
 export const INSTAGRAM_URL = 'https://www.instagram.com/qaznedr.kz/';
+/** С4: one node id for the holding, so every page's JSON-LD names the same organisation. */
+export const ORG_ID = 'https://qaznedr.kz/#organization';
+/** Approved square brand mark (A3 master), the discovery logo. */
+export const ORG_LOGO = 'https://qaznedr.kz/brand/apple-touch-icon.png';
 
 export const LOCALES = ['ru', 'kz', 'en', 'zh'] as const;
 export type Locale = (typeof LOCALES)[number];

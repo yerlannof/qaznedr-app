@@ -93,6 +93,34 @@ export async function listPublishedLeads(
   };
 }
 
+/**
+ * Every published showcase card for the /leads catalogue, in the default
+ * showcase order. The catalogue filters, counts and orders in memory, so it
+ * needs the whole set; the public 50-row cap of listPublishedLeads protects
+ * /api/leads and must not silently truncate the page (09.12: 61 published,
+ * 50 shown). Pages by 1000 with a unique tiebreaker; any error throws rather
+ * than returning a partial catalogue.
+ */
+export async function listCatalogShowcaseLeads(): Promise<LeadTeaser[]> {
+  const supabase = createPublicClient();
+  const rows: LeadTeaser[] = [];
+  const pageSize = 1000;
+  for (let offset = 0; offset < 20000; offset += pageSize) {
+    const { data, error } = await (supabase as any)
+      .from('leads')
+      .select(TEASER_COLUMNS)
+      .eq('status', 'PUBLISHED')
+      .order('sort_order', { ascending: true, nullsFirst: false })
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .order('code', { ascending: true })
+      .range(offset, offset + pageSize - 1);
+    if (error) throw new Error('Unable to load areas');
+    rows.push(...((data ?? []) as LeadTeaser[]));
+    if (!data || data.length < pageSize) return rows;
+  }
+  throw new Error('Unable to load complete catalogue');
+}
+
 export async function getPublishedLeadByCode(
   code: string
 ): Promise<LeadTeaser | null> {

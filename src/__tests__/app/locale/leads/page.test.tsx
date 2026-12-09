@@ -5,10 +5,10 @@ import LeadsCatalogPage from '@/app/[locale]/leads/page';
 import { listPublicPlots } from '@/lib/prospecting/plots';
 import { listPublishedOffers } from '@/lib/offers';
 import { getServerTranslation } from '@/lib/i18n/translations';
-import { listPublishedLeads } from '@/lib/leads/public-queries';
+import { listCatalogShowcaseLeads } from '@/lib/leads/public-queries';
 
 jest.mock('@/lib/leads/public-queries', () => ({
-  listPublishedLeads: jest.fn(),
+  listCatalogShowcaseLeads: jest.fn(),
 }));
 jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
@@ -41,14 +41,7 @@ const schemaOf = (html: string) => {
   return JSON.parse(m![1]);
 };
 
-beforeEach(() =>
-  (listPublishedLeads as jest.Mock).mockResolvedValue({
-    leads: [],
-    total: 0,
-    page: 1,
-    totalPages: 0,
-  })
-);
+beforeEach(() => (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([]));
 
 it('lists the asset for sale with a localized CollectionPage schema', async () => {
   const html = await render('en');
@@ -88,12 +81,9 @@ it('lists artisanal-mining plots as their own kind', async () => {
 });
 
 it('never renders unrelated legacy rows next to filtered results', async () => {
-  (listPublishedLeads as jest.Mock).mockResolvedValue({
-    leads: [{ code: 'CU-42' }],
-    total: 1,
-    page: 1,
-    totalPages: 1,
-  });
+  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
+    { code: 'CU-42' },
+  ]);
   expect(await render('ru')).toContain('CU-42');
   expect(await render('ru', { kind: 'asset' })).not.toContain('CU-42');
 });
@@ -106,12 +96,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
   'legacy catalogue rows in %s, %s view',
   (locale, view) => {
     beforeEach(() => {
-      (listPublishedLeads as jest.Mock).mockResolvedValue({
-        leads: legacyRows,
-        total: legacyRows.length,
-        page: 1,
-        totalPages: 1,
-      });
+      (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(legacyRows);
     });
 
     it.each([{}, { kind: 'find' }, { sort: 'area_desc' }])(
@@ -193,12 +178,10 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
 );
 
 it('does not count or expose an invalid showcase as a legacy row', async () => {
-  (listPublishedLeads as jest.Mock).mockResolvedValue({
-    leads: [...legacyRows, { code: 'QN-99', showcase: {} }],
-    total: 3,
-    page: 1,
-    totalPages: 1,
-  });
+  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
+    ...legacyRows,
+    { code: 'QN-99', showcase: {} },
+  ]);
   const html = await render('ru');
   const list = schemaOf(html).mainEntity.itemListElement;
   expect(html).not.toContain('>QN-99</article>');
@@ -235,4 +218,11 @@ it('shows cards by default and the long list on ?view=list', async () => {
   const list = await render('ru', { kind: 'prospecting', view: 'list' });
   expect(list).not.toContain('Не верифицировано');
   expect(list).toContain('Работа на участке по договору с держателем лицензии');
+});
+
+it('renders every published card, not the public 50-row cap (09.12: 61)', async () => {
+  const rows = Array.from({ length: 61 }, (_, i) => ({ code: `CU-${i + 1}` }));
+  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(rows);
+  const html = await render('ru');
+  for (const { code } of rows) expect(html).toContain(`>${code}</article>`);
 });

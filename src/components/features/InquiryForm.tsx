@@ -5,7 +5,14 @@ import { safeTrack } from '@/lib/analytics/events';
 import { readAttribution } from '@/lib/analytics/attribution';
 import { CheckCircle2 } from 'lucide-react';
 import { translate } from '@/lib/i18n/client';
-import { INQUIRY_CHANNELS, type InquiryChannel } from '@/lib/inquiries/schema';
+import {
+  INQUIRY_CHANNELS,
+  INQUIRY_REQUESTS,
+  INQUIRY_ROLES,
+  type InquiryChannel,
+  type InquiryRequest,
+  type InquiryRole,
+} from '@/lib/inquiries/schema';
 import type { ServiceTopic } from '@/lib/services/topics';
 import { getGuideSlug, guideSourcePath } from '@/lib/insights/contact-context';
 import { toLocale } from '@/lib/seo/site';
@@ -16,6 +23,8 @@ interface InquiryFormProps {
   serviceTopic?: ServiceTopic;
   initialMessage?: string;
   guideSlug?: string;
+  /** One column whatever the screen (the object page's side column). */
+  narrow?: boolean;
 }
 
 type State = 'idle' | 'sending' | 'done' | 'error' | 'rate' | 'invalid';
@@ -54,6 +63,7 @@ export default function InquiryForm({
   serviceTopic,
   initialMessage = '',
   guideSlug,
+  narrow = false,
 }: InquiryFormProps) {
   const t = (key: string) => translate(locale, key);
   const startedAt = useRef(Date.now());
@@ -61,7 +71,12 @@ export default function InquiryForm({
   const [channel, setChannel] = useState<InquiryChannel>(
     locale === 'zh' ? 'wechat' : 'whatsapp'
   );
+  const [request, setRequest] = useState<InquiryRequest>('info');
+  const [role, setRole] = useState<InquiryRole | ''>('');
   const guide = getGuideSlug(guideSlug);
+  const pair = narrow
+    ? 'grid grid-cols-1 gap-3'
+    : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,6 +93,10 @@ export default function InquiryForm({
           channel,
           contact: form.get('contact'),
           message: form.get('message'),
+          // Without an object there is nothing to sign an NDA on.
+          request: leadCode ? request : 'info',
+          role,
+          consent: form.get('consent') === 'on',
           leadCode,
           locale,
           sourcePath: guide
@@ -98,6 +117,8 @@ export default function InquiryForm({
       safeTrack('inquiry_submit', {
         lead: leadCode ?? '',
         channel,
+        request: leadCode ? request : 'info',
+        role,
         locale,
         topic: serviceTopic,
         guide,
@@ -132,7 +153,61 @@ export default function InquiryForm({
           : null;
 
   return (
-    <form onSubmit={submit} className="space-y-3">
+    <form onSubmit={submit} className="space-y-3" data-inquiry-form="">
+      {leadCode && (
+        <fieldset>
+          <legend className={label}>{t('inquiry.requestLabel')}</legend>
+          <div className="grid grid-cols-2 border border-brand-line">
+            {INQUIRY_REQUESTS.map((r) => (
+              <label
+                key={r}
+                className={`flex min-h-11 cursor-pointer items-center justify-center px-2 text-center text-sm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 ${
+                  request === r
+                    ? 'bg-brand-ink text-brand-bg'
+                    : 'bg-brand-surface text-brand-ink'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="request"
+                  value={r}
+                  checked={request === r}
+                  onChange={() => setRequest(r)}
+                  className="sr-only"
+                />
+                {t(`inquiry.request_${r}`)}
+              </label>
+            ))}
+          </div>
+          {request === 'nda' && (
+            <p className="mt-1 text-xs text-brand-muted">
+              {t('inquiry.ndaHint')}
+            </p>
+          )}
+        </fieldset>
+      )}
+      <fieldset>
+        <legend className={label}>{t('inquiry.roleLabel')}</legend>
+        <div className="grid grid-cols-2 gap-x-3">
+          {INQUIRY_ROLES.map((r) => (
+            <label
+              key={r}
+              className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-brand-ink"
+            >
+              <input
+                type="radio"
+                name="role"
+                value={r}
+                required
+                checked={role === r}
+                onChange={() => setRole(r)}
+                className="size-[18px] shrink-0 accent-[#253740]"
+              />
+              {t(`inquiry.role_${r}`)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div>
         <label htmlFor="inq-name" className={label}>
           {t('inquiry.nameLabel')}
@@ -145,7 +220,7 @@ export default function InquiryForm({
           className={input}
         />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className={pair}>
         <div>
           <label htmlFor="inq-company" className={label}>
             {t('inquiry.companyLabel')} {t('inquiry.optional')}
@@ -169,7 +244,7 @@ export default function InquiryForm({
           />
         </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className={pair}>
         <div>
           <label htmlFor="inq-channel" className={label}>
             {t('inquiry.channelLabel')}
@@ -233,6 +308,25 @@ export default function InquiryForm({
           autoComplete="off"
         />
       </div>
+      <label className="flex cursor-pointer items-start gap-2 text-xs text-brand-muted">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 size-[18px] shrink-0 accent-[#253740]"
+        />
+        <span>
+          {t('inquiry.consentBefore')}
+          <a
+            href={`/${locale}/legal/privacy`}
+            target="_blank"
+            rel="noopener"
+            className="brand-focus underline underline-offset-2"
+          >
+            {t('inquiry.consentLink')}
+          </a>
+        </span>
+      </label>
       {errorText && (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {errorText}

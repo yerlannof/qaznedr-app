@@ -960,6 +960,19 @@ export const ru = {
     channelEmail: 'Email',
     channelPhone: 'Телефон',
     channelTelegram: 'Telegram',
+    requestLabel: 'Что нужно',
+    request_info: 'Запросить сведения',
+    request_nda: 'Запросить NDA',
+    ndaHint:
+      'Пришлём соглашение о неразглашении; после подписи — материалы по объекту.',
+    roleLabel: 'Кто вы',
+    role_investor: 'Инвестор',
+    role_subsoil_user: 'Недропользователь',
+    role_contractor: 'Подрядчик',
+    role_other: 'Другое',
+    consentBefore:
+      'Согласен(на) на обработку моих данных для ответа на запрос по ',
+    consentLink: 'политике конфиденциальности',
   },
   navigation: {
     insights: 'Гайды',

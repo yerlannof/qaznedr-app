@@ -1,4 +1,4 @@
-import type { InquiryInput } from './schema';
+import type { InquiryInput, InquiryRequest, InquiryRole } from './schema';
 
 export const ADMIN_INQUIRIES_URL = 'https://qaznedr.kz/ru/admin/inquiries';
 
@@ -39,10 +39,40 @@ function replyLine(input: InquiryInput): string | null {
 export const singleLine = (value: string) =>
   value.replace(/[\r\n\u2028\u2029]+/g, ' ').trim();
 
+/** Russian labels for our inbox and Telegram (С3). */
+export const REQUEST_LABEL: Record<InquiryRequest, string> = {
+  info: 'запрос сведений',
+  nda: 'запрос NDA',
+};
+export const ROLE_LABEL: Record<InquiryRole, string> = {
+  investor: 'инвестор',
+  subsoil_user: 'недропользователь',
+  contractor: 'подрядчик',
+  other: 'другое',
+};
+
+/**
+ * The inquiries table has no columns for the С3 fields yet (a migration
+ * needs a separate «да»), so they lead the stored message, one per line,
+ * and the inbox shows them as they are.
+ */
+export function storedMessage(input: InquiryInput): string {
+  return [
+    `Запрос: ${REQUEST_LABEL[input.request]}`,
+    `Кто: ${ROLE_LABEL[input.role]}`,
+    'Согласие на обработку данных: да',
+    input.message ? `\n${input.message}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
+}
+
 export function formatInquiryMessage(input: InquiryInput, id: string): string {
   const lines = [
     'Новая заявка с qaznedr.kz',
     input.leadCode ? `Участок: ${input.leadCode}` : null,
+    `Запрос: ${REQUEST_LABEL[input.request]}`,
+    `Кто: ${ROLE_LABEL[input.role]}`,
     `Имя: ${singleLine(input.name)}`,
     input.company ? `Компания: ${singleLine(input.company)}` : null,
     input.country ? `Страна: ${singleLine(input.country)}` : null,

@@ -6,6 +6,21 @@ import { LOCALES } from '@/lib/seo/site';
 jest.mock('@/lib/analytics/events', () => ({ safeTrack: jest.fn() }));
 
 describe('PostListingCta (С7б)', () => {
+  beforeEach(() => {
+    process.env.EQUIPMENT_MARKETPLACE_ENABLED = 'true';
+    process.env.EQUIPMENT_INTAKE_ENABLED = 'true';
+  });
+  afterEach(() => {
+    delete process.env.EQUIPMENT_MARKETPLACE_ENABLED;
+    delete process.env.EQUIPMENT_INTAKE_ENABLED;
+  });
+
+  it('renders nothing while the intake form is switched off', () => {
+    delete process.env.EQUIPMENT_INTAKE_ENABLED;
+    const { container } = render(<PostListingCta locale="ru" place="home" />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it('leads to the intake form and counts the click with its place', () => {
     render(
       <PostListingCta locale="ru" place="lead" whatsappNumber="77000000000" />

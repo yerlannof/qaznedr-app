@@ -35,18 +35,18 @@ describe('Navigation', () => {
       `/en/contact?guide=${GUIDE.geologicalMap}`
     );
   });
-  it('shows the equipment section by default; =false hides it (С7б)', () => {
+  it('shows the equipment section only after launch', () => {
     const { unmount } = render(<Navigation />);
     expect(
-      screen.getByRole('link', { name: 'Техника и подрядчики' })
-    ).toHaveAttribute('href', '/ru/equipment');
+      screen.queryByRole('link', { name: 'Техника и подрядчики' })
+    ).not.toBeInTheDocument();
     unmount();
-    process.env.NEXT_PUBLIC_EQUIPMENT_MENU = 'false';
+    process.env.NEXT_PUBLIC_EQUIPMENT_MENU = 'true';
     try {
       render(<Navigation />);
       expect(
-        screen.queryByRole('link', { name: 'Техника и подрядчики' })
-      ).not.toBeInTheDocument();
+        screen.getByRole('link', { name: 'Техника и подрядчики' })
+      ).toHaveAttribute('href', '/ru/equipment');
     } finally {
       delete process.env.NEXT_PUBLIC_EQUIPMENT_MENU;
     }

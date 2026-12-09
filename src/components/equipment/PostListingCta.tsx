@@ -20,6 +20,12 @@ export default function PostListingCta({
   place: PostListingPlace;
   whatsappNumber?: string | null;
 }) {
+  // Same switches as /equipment/new: no band that leads to a 404.
+  if (
+    process.env.EQUIPMENT_MARKETPLACE_ENABLED !== 'true' ||
+    process.env.EQUIPMENT_INTAKE_ENABLED !== 'true'
+  )
+    return null;
   const t = (key: string) => translate(locale, `postListing.${key}`);
   return (
     <section

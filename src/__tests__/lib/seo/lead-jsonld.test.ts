@@ -31,4 +31,17 @@ describe('lead JSON-LD', () => {
       'https://qaznedr.kz/en/leads/AU-4'
     );
   });
+
+  it('С2: puts the oblast crumb (the filtered catalogue) between the catalogue and the card', () => {
+    const items = leadJsonLd(lead, 'ru', undefined, {
+      name: 'Жамбылская область',
+      path: '/leads?region=zhambyl',
+    }).breadcrumb.itemListElement;
+    expect(items.map((i) => i.position)).toEqual([1, 2, 3, 4]);
+    expect(items[2]).toMatchObject({
+      name: 'Жамбылская область',
+      item: 'https://qaznedr.kz/ru/leads?region=zhambyl',
+    });
+    expect(items[3].item).toBe('https://qaznedr.kz/ru/leads/AU-4');
+  });
 });

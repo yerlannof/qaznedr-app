@@ -18,8 +18,15 @@ import {
 import {
   getPublishedLeadByCode,
   isWithdrawnShowcase,
+  listCatalogShowcaseLeads,
 } from '@/lib/leads/public-queries';
-import { isShowcaseRow, parseShowcase } from '@/lib/leads/showcase';
+import { showcaseRegionId } from '@/lib/leads/showcase-regions';
+import {
+  isShowcaseRow,
+  parseShowcase,
+  pickText,
+  type Showcase,
+} from '@/lib/leads/showcase';
 import ShowcaseWithdrawn from '@/components/showcase/ShowcaseWithdrawn';
 import { showcaseSeoText } from '@/lib/seo/showcase-seo';
 import ShowcaseDetail from '@/components/showcase/ShowcaseDetail';
@@ -60,7 +67,35 @@ export default async function LeadTeaserPage({
   if (isShowcaseRow(lead) && !showcase) notFound();
   if (showcase) {
     const text = showcaseSeoText(showcase, locale);
-    const jsonLd = leadJsonLd(lead, locale, text);
+    const regionId = showcaseRegionId(showcase.oblast.ru);
+    const jsonLd = leadJsonLd(
+      lead,
+      locale,
+      text,
+      regionId
+        ? {
+            name: pickText(showcase.oblast, locale).text,
+            path: `/leads?region=${regionId}`,
+          }
+        : undefined
+    );
+    // С2: other finds of this oblast, from the same set the catalogue shows.
+    let sameRegion: Showcase[] = [];
+    if (regionId) {
+      try {
+        sameRegion = (await listCatalogShowcaseLeads())
+          .map((row) => parseShowcase(row.showcase))
+          .filter(
+            (c): c is Showcase =>
+              !!c && showcaseRegionId(c.oblast.ru) === regionId
+          );
+      } catch {
+        sameRegion = []; // the card page never fails because of its neighbours
+      }
+    }
+    const others = sameRegion
+      .filter((c) => c.card_id !== showcase.card_id)
+      .slice(0, 4);
     return (
       <>
         <Navigation />
@@ -69,6 +104,8 @@ export default async function LeadTeaserPage({
             showcase={showcase}
             locale={locale}
             contacts={getContactConfig()}
+            others={others}
+            regionTotal={sameRegion.length || undefined}
           />
         </div>
         <PostListingCta

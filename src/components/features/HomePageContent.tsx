@@ -15,7 +15,7 @@ import {
   leadRegionName,
   leadSeoText,
 } from '@/lib/seo/lead-metadata';
-import { INSTAGRAM_URL, type Locale } from '@/lib/seo/site';
+import { INSTAGRAM_URL, ORG_ID, ORG_LOGO, type Locale } from '@/lib/seo/site';
 import type { HomeSnapshot } from '@/lib/leads/home';
 import { formatCheckDate } from '@/lib/leads/check-date';
 import { parseShowcase } from '@/lib/leads/showcase';
@@ -43,10 +43,10 @@ export default function HomePageContent({
   const organizationJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: 'QAZNEDR HOLDING',
     url: 'https://qaznedr.kz',
-    // Approved square brand mark (A3 master), also the discovery logo.
-    logo: 'https://qaznedr.kz/brand/apple-touch-icon.png',
+    logo: ORG_LOGO,
     description: t('portal.subtitle'),
     sameAs: [INSTAGRAM_URL],
     areaServed: { '@type': 'Country', name: 'Kazakhstan' },
@@ -100,6 +100,7 @@ export default function HomePageContent({
             name: 'QAZNEDR HOLDING',
             url: 'https://qaznedr.kz',
             inLanguage: ['ru', 'kk', 'en', 'zh-CN'],
+            publisher: { '@id': ORG_ID },
           }),
         }}
       />

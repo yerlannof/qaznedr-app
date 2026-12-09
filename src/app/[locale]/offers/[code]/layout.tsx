@@ -3,6 +3,7 @@ import { translate } from '@/lib/i18n/translations';
 import { pickText } from '@/lib/leads/showcase';
 import { getOffer } from '@/lib/offers';
 import { buildPageMetadata } from '@/lib/seo/metadata';
+import { clampDescription } from '@/lib/seo/clamp';
 import { toLocale } from '@/lib/seo/site';
 
 export async function generateMetadata({
@@ -23,7 +24,7 @@ export async function generateMetadata({
     locale,
     path: `/offers/${offer.code}`,
     title: pickText(offer.seo.title, locale).text,
-    description: pickText(offer.seo.description, locale).text,
+    description: clampDescription(pickText(offer.seo.description, locale).text),
   });
 }
 

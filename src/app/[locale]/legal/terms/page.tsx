@@ -4,7 +4,9 @@ import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
 import { buildTranslatedPageMetadata } from '@/lib/seo/metadata';
 import { termsFor } from '@/lib/content/terms';
-import { HREFLANG, LOCALES, toLocale } from '@/lib/seo/site';
+import { HREFLANG, LOCALES, localeUrl, toLocale } from '@/lib/seo/site';
+import { breadcrumbJsonLd } from '@/lib/seo/article-jsonld';
+import { translate } from '@/lib/i18n/translations';
 
 export async function generateMetadata({
   params,
@@ -27,10 +29,21 @@ export default async function TermsPage({
 }) {
   const locale = toLocale((await params).locale);
   const terms = termsFor(locale);
+  // С4: the only indexed page without structured data had none at all.
+  const breadcrumb = breadcrumbJsonLd([
+    { name: translate(locale, 'navigation.home'), url: localeUrl(locale) },
+    { name: terms.heading, url: localeUrl(locale, '/legal/terms') },
+  ]);
 
   return (
     <>
       <Navigation />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumb).replace(/</g, '\\u003c'),
+        }}
+      />
       <div className="min-h-screen bg-brand-bg text-brand-ink pt-20 lg:pt-24">
         <section
           lang={HREFLANG[locale]}

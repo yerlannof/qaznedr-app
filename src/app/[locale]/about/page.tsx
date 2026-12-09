@@ -14,6 +14,7 @@ import {
   SITE_NAME,
   SITE_URL,
   INSTAGRAM_URL,
+  ORG_ID,
   localeUrl,
   toLocale,
 } from '@/lib/seo/site';
@@ -50,6 +51,7 @@ export default async function AboutPage({
   const { t } = getServerTranslation(locale);
   const organization = {
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     sameAs: [INSTAGRAM_URL],

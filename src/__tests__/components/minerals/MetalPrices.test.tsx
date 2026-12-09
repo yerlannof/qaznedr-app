@@ -15,7 +15,7 @@ describe('MetalPrices', () => {
     const text = container.textContent ?? '';
     expect(text).toContain('Свинец, LME');
     expect(text).toContain('$ за тонну');
-    expect(text).toMatch(/за 12 месяцев: [+−]?\d/);
+    expect(text).toMatch(/за 12 месяцев: [+−-]?\d/);
     expect(text).toContain('не оценка участков');
     const licence = container.querySelector('a[rel~="license"]');
     expect(licence?.textContent).toBe('CC BY 4.0');

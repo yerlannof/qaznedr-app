@@ -1,5 +1,6 @@
 import {
   METAL_PRICES,
+  formatChange,
   formatMonth,
   formatPrice,
   seriesFor,
@@ -61,7 +62,7 @@ export default function MetalPrices({
                   {change !== null && (
                     <span className="block mt-1 text-sm text-brand-muted tabular-nums">
                       {t('change', {
-                        change: `${change > 0 ? '+' : change < 0 ? '−' : ''}${formatPrice(Math.abs(change), locale)} %`,
+                        change: formatChange(change, locale),
                       })}
                     </span>
                   )}
@@ -115,7 +116,9 @@ export default function MetalPrices({
               rel="noopener"
               data-market-review
             >
-              {t('review', { month })}
+              {t('review', {
+                issue: formatMonth(METAL_PRICES.updated.slice(0, 7), locale),
+              })}
             </a>
           </>
         )}

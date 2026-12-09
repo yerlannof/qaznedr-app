@@ -261,7 +261,15 @@ export const zh = {
       '哈萨克斯坦地质勘探用钻机、工程机械、地球物理、地球化学、实验室及其他服务。信息经 QAZNEDR 编辑审核。',
     photo: '照片 {n}',
   },
+  postListing: {
+    title: '免费发布设备或服务',
+    text: '钻机、挖掘机、实验室、地球物理、地质人员——投资者和矿权人都能看到您的信息。没时间填写表格？通过 WhatsApp 发送照片和简短说明，经您同意后我们代为发布。',
+    button: '免费发布',
+    whatsapp: '通过 WhatsApp 发送',
+  },
   equipmentIntake: {
+    photoLogin:
+      '添加照片需要先登录，只需一分钟。也可以不加照片：在“联系方式”步骤再登录。',
     assistedText:
       '没有时间填写？通过 WhatsApp 发送照片和简要说明，我们替您发布。',
     assistedButton: 'WhatsApp 联系',

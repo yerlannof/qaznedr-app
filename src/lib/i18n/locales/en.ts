@@ -292,7 +292,15 @@ export const en = {
       'Drilling rigs, heavy equipment, geophysics, geochemistry, laboratories and other exploration services in Kazakhstan. Listings are checked by the QAZNEDR editors.',
     photo: 'Photo {n}',
   },
+  postListing: {
+    title: 'List your equipment or service for free',
+    text: 'Drill rigs, excavators, labs, geophysics, geologists — investors and subsoil users will see your listing. No time for the form? Send a photo and a few words on WhatsApp and we will post it for you with your consent.',
+    button: 'List for free',
+    whatsapp: 'Send on WhatsApp',
+  },
   equipmentIntake: {
+    photoLogin:
+      'Sign in to add photos — it takes a minute. You can also skip photos: we will ask you to sign in at the Contact step.',
     assistedText:
       'No time to fill in the form? Send photos and a few words on WhatsApp and we will post it for you.',
     assistedButton: 'Message on WhatsApp',

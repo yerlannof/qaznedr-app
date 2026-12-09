@@ -7,7 +7,15 @@ export type ContactEvent =
   | 'wechat_copy'
   | 'contact_context_copy'
   | 'click_email'
-  | 'click_whatsapp';
+  | 'click_whatsapp'
+  // Equipment intake funnel (С7б): CTA outside the catalogue, form steps,
+  // sign-in completed on the form, submit result. Counted in Vercel Analytics
+  // only — the consent-gated providers keep their contact-only list.
+  | 'equipment_cta_click'
+  | 'equipment_intake_step'
+  | 'equipment_login_done'
+  | 'equipment_submit_ok'
+  | 'equipment_submit_error';
 
 // Vercel Analytics keeps property values up to 255 characters.
 const MAX_PATH = 255;
@@ -27,6 +35,8 @@ export function safeTrack(
     channel?: string;
     place?: string;
     guide?: string;
+    step?: string;
+    reason?: string;
   }
 ): void {
   try {

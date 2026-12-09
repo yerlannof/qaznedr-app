@@ -29,6 +29,8 @@ import {
 import { listPublishedOffers } from '@/lib/offers';
 import { listPublicPlots } from '@/lib/prospecting/plots';
 import ShowcaseDisclaimer from '@/components/showcase/ShowcaseDisclaimer';
+import PostListingCta from '@/components/equipment/PostListingCta';
+import { getContactConfig } from '@/lib/config/contacts';
 
 export default function HomePageContent({
   locale,
@@ -229,6 +231,11 @@ export default function HomePageContent({
       )}
       <HomeMinerals locale={locale} />
       <HomeServices locale={locale} />
+      <PostListingCta
+        locale={locale}
+        place="home"
+        whatsappNumber={getContactConfig().whatsappNumber}
+      />
       <section className="holding-section bg-brand-surface">
         <div className="brand-container">
           <h2 className="holding-title">

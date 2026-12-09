@@ -511,9 +511,71 @@ it('counts clicks on the "we will post it for you" WhatsApp links', async () => 
     link.addEventListener('click', (event) => event.preventDefault());
     fireEvent.click(link);
   }
-  expect(safeTrack).toHaveBeenCalledTimes(links.length);
+  const clicks = (safeTrack as jest.Mock).mock.calls.filter(
+    ([event]) => event === 'click_whatsapp'
+  );
+  expect(clicks).toHaveLength(links.length);
   expect(safeTrack).toHaveBeenLastCalledWith('click_whatsapp', {
     locale: 'ru',
     place: 'equipment_intake',
   });
+});
+
+it('funnel (С7б): reports the step reached and a sign-in finished on the form', async () => {
+  window.sessionStorage.clear();
+  const { unmount } = render(
+    <EquipmentIntake locale="ru" googleEnabled={true} />
+  );
+  await waitFor(() =>
+    expect(safeTrack).toHaveBeenCalledWith('equipment_intake_step', {
+      locale: 'ru',
+      step: '1',
+    })
+  );
+  expect(window.sessionStorage.getItem('qaznedr.equipmentIntake.anon')).toBe(
+    '1'
+  );
+  expect(safeTrack).not.toHaveBeenCalledWith(
+    'equipment_login_done',
+    expect.anything()
+  );
+  unmount();
+  mockSessionStatus = 'authenticated';
+  mockSessionUserId = 'owner-a';
+  render(<EquipmentIntake locale="ru" googleEnabled={true} />);
+  await waitFor(() =>
+    expect(safeTrack).toHaveBeenCalledWith('equipment_login_done', {
+      locale: 'ru',
+    })
+  );
+  expect(
+    window.sessionStorage.getItem('qaznedr.equipmentIntake.anon')
+  ).toBeNull();
+});
+
+it('funnel (С7б): a signed-in author who never was anonymous here is not counted as a sign-in', async () => {
+  window.sessionStorage.clear();
+  mockSessionStatus = 'authenticated';
+  mockSessionUserId = 'owner-a';
+  render(<EquipmentIntake locale="ru" googleEnabled={true} />);
+  await waitFor(() =>
+    expect(safeTrack).toHaveBeenCalledWith('equipment_intake_step', {
+      locale: 'ru',
+      step: '1',
+    })
+  );
+  expect(safeTrack).not.toHaveBeenCalledWith(
+    'equipment_login_done',
+    expect.anything()
+  );
+});
+
+it('offers the sign-in right at the photos on step 2 for a visitor (С7б)', () => {
+  render(<EquipmentIntake locale="ru" googleEnabled={true} />);
+  fireEvent.click(screen.getByRole('radio', { name: 'Буровая установка' }));
+  fireEvent.click(screen.getByRole('radio', { name: 'Сдаю в аренду' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Продолжить' }));
+  expect(screen.getByText('Шаг 2 из 4')).toBeInTheDocument();
+  expect(screen.getByText(/Чтобы добавить фото, войдите/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: /Google/ })).toBeInTheDocument();
 });

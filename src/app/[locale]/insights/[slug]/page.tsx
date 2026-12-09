@@ -16,6 +16,8 @@ import { articleJsonLd } from '@/lib/seo/article-jsonld';
 import { faqJsonLd } from '@/lib/content/faq';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { HREFLANG, toLocale } from '@/lib/seo/site';
+import PostListingCta from '@/components/equipment/PostListingCta';
+import { getContactConfig } from '@/lib/config/contacts';
 
 // Prerendered for the languages each guide is written in; other languages
 // are redirected to ru by the middleware. Unknown slugs render notFound()
@@ -184,6 +186,12 @@ export default async function InsightArticlePage({
             </ul>
           </section>
         )}
+
+        <PostListingCta
+          locale={locale}
+          place="guide"
+          whatsappNumber={getContactConfig().whatsappNumber}
+        />
 
         {slug === GUIDE.geologicalMap ? (
           <GeologicalSupport locale={locale} compact guideSlug={slug} />

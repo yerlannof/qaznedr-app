@@ -8,6 +8,7 @@ jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
 jest.mock('@/components/features/ClosingCta', () => () => null);
 jest.mock('@/components/features/GeologicalSupport', () => () => null);
+jest.mock('@/components/equipment/PostListingCta', () => () => null);
 
 const sourceHeadings = new Set([
   'Источники',

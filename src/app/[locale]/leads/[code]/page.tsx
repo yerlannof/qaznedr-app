@@ -26,6 +26,7 @@ import ShowcaseDetail from '@/components/showcase/ShowcaseDetail';
 import { isFreeStatus } from '@/lib/leads/types';
 import { getServerTranslation } from '@/lib/i18n/translations';
 import { GUIDE, insightHref } from '@/lib/insights/registry';
+import PostListingCta from '@/components/equipment/PostListingCta';
 
 export const dynamic = 'force-dynamic';
 const section = 'border-t border-brand-line py-8 lg:py-10';
@@ -332,6 +333,11 @@ export default async function LeadTeaserPage({
           </div>
         </div>
       </div>
+      <PostListingCta
+        locale={locale}
+        place="lead"
+        whatsappNumber={getContactConfig().whatsappNumber}
+      />
       <Footer />
       {[place, breadcrumb].map((data, i) => (
         <script

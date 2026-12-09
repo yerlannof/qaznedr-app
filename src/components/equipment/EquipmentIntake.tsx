@@ -238,6 +238,24 @@ export function EquipmentIntake({
   const ownerId = session?.user?.id ?? null;
   const [value, setValue] = useState<IntakeValue>(emptyIntake);
   const [step, setStep] = useState(1);
+  // Funnel events (С7б): every step the author reaches, and a sign-in that
+  // finished on this form (the flag survives the Google/e-mail round trip in
+  // sessionStorage of the same tab). Vercel Analytics only, no field values.
+  useEffect(() => {
+    safeTrack('equipment_intake_step', { locale, step: String(step) });
+  }, [locale, step]);
+  useEffect(() => {
+    const key = 'qaznedr.equipmentIntake.anon';
+    try {
+      if (authStatus === 'unauthenticated') sessionStorage.setItem(key, '1');
+      else if (authStatus === 'authenticated' && sessionStorage.getItem(key)) {
+        sessionStorage.removeItem(key);
+        safeTrack('equipment_login_done', { locale });
+      }
+    } catch {
+      // Storage may be blocked; the funnel just misses this sign-in.
+    }
+  }, [authStatus, locale]);
   const offerRef = useRef<HTMLFieldSetElement>(null);
   const scrollToOfferRef = useRef(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -889,11 +907,16 @@ export function EquipmentIntake({
       if (!acknowledgeWrite(ownerId, listing)) return;
       storage.remove(storageKey);
       setSubmitted(true);
+      safeTrack('equipment_submit_ok', { locale });
       setListingStatus(listing.status);
       setNotice(t('pending'));
     } catch (error) {
       if (clientRef.current !== client || ownerRef.current !== ownerId) return;
       const code = (error as IntakeClientError).code;
+      safeTrack('equipment_submit_error', {
+        locale,
+        reason: String(code ?? 'unknown'),
+      });
       const bound =
         !client.listing || storage.set(draftKey(ownerId), client.listing.id);
       setConflict(true);
@@ -1800,7 +1823,22 @@ export function EquipmentIntake({
                         {t('photoHint')}
                       </p>
                       {!ownerId && (
-                        <p className="text-sm">{t('loginRequired')}</p>
+                        // Photos need an account: offer the sign-in right here
+                        // instead of a dead end until step 3 (С7б).
+                        <div className="grid gap-3.5 bg-brand-surface p-[22px]">
+                          <p className="text-sm">{t('photoLogin')}</p>
+                          <MarketplaceSignIn
+                            locale={locale}
+                            googleEnabled={googleEnabled}
+                            emailEnabled={emailEnabled}
+                            callbackUrl={
+                              typeof window === 'undefined'
+                                ? `/${locale}/equipment/new`
+                                : window.location.pathname +
+                                  window.location.search
+                            }
+                          />
+                        </div>
                       )}
                     </div>
                     <details className="border-y border-brand-hair">

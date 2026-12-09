@@ -93,7 +93,9 @@ export default function Navigation({
       label: t('navigation.services'),
       href: guideServiceHref(locale, '/services', guide),
     },
-    ...(process.env.NEXT_PUBLIC_EQUIPMENT_MENU === 'true'
+    // Contractors find the equipment catalogue and its "post a listing" from
+    // the menu (С7б); NEXT_PUBLIC_EQUIPMENT_MENU=false still hides it.
+    ...(process.env.NEXT_PUBLIC_EQUIPMENT_MENU !== 'false'
       ? [
           {
             label: t('equipmentCatalog.eyebrow'),

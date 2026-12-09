@@ -11,6 +11,8 @@ import { getServerTranslation } from '@/lib/i18n/translations';
 import { SERVICE_TOPICS } from '@/lib/services/topics';
 import { toLocale } from '@/lib/seo/site';
 import { getGuideSlug } from '@/lib/insights/contact-context';
+import PostListingCta from '@/components/equipment/PostListingCta';
+import { getContactConfig } from '@/lib/config/contacts';
 
 export default async function ServicesPage({
   params,
@@ -47,6 +49,11 @@ export default async function ServicesPage({
           <GuideLinks locale={locale} heading={t('insights.servicesHeading')} />
         </section>
       </div>
+      <PostListingCta
+        locale={locale}
+        place="services"
+        whatsappNumber={getContactConfig().whatsappNumber}
+      />
       <ClosingCta locale={locale} variant="brand" guideSlug={guideSlug} />
       <Footer guideSlug={guideSlug} />
     </>

@@ -16,6 +16,7 @@ import {
   type Showcase,
 } from '@/lib/leads/showcase';
 import { showcaseRegionId } from '@/lib/leads/showcase-regions';
+import { factRows } from '@/lib/leads/showcase-facts';
 import type { Locale } from '@/lib/seo/site';
 
 const h2 = 'font-serif text-2xl lg:text-3xl leading-tight';
@@ -26,10 +27,16 @@ export default function ShowcaseDetail({
   showcase: card,
   locale,
   contacts,
+  others = [],
+  regionTotal,
 }: {
   showcase: Showcase;
   locale: Locale;
   contacts: ContactConfig;
+  /** С2: other catalogue finds of the same oblast (catalogue order, self excluded). */
+  others?: Showcase[];
+  /** С2: how many finds the catalogue holds in this oblast, this one included. */
+  regionTotal?: number;
 }) {
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
@@ -45,20 +52,31 @@ export default function ShowcaseDetail({
     : null;
   const source = card.source ? pickText(card.source, locale) : null;
   const satellite = card.satellite ? pickList(card.satellite, locale) : null;
+  const regionId = showcaseRegionId(card.oblast.ru);
+  const regionHref = regionId
+    ? `/${locale}/leads?region=${regionId}`
+    : `/${locale}/leads`;
+  const crumb =
+    'brand-focus min-h-11 inline-flex items-center underline underline-offset-4';
   return (
     <div className="brand-container pb-12 lg:pb-20">
       <nav
         aria-label={t('navigation.home')}
         className="flex flex-wrap items-center gap-3 py-6 text-sm text-brand-muted"
       >
-        <Link
-          className="brand-focus min-h-11 inline-flex items-center underline underline-offset-4"
-          href={`/${locale}/leads`}
-        >
+        <Link className={crumb} href={`/${locale}`}>
+          {t('navigation.home')}
+        </Link>
+        <span aria-hidden>/</span>
+        <Link className={crumb} href={`/${locale}/leads`}>
           {t('leadDetail.breadcrumbLeads')}
         </Link>
         <span aria-hidden>/</span>
-        <span>{code}</span>
+        <Link className={crumb} href={regionHref} lang={oblast.lang}>
+          {oblast.text}
+        </Link>
+        <span aria-hidden>/</span>
+        <span aria-current="page">{code}</span>
       </nav>
       <p className="text-sm uppercase tracking-wider text-brand-muted">
         {code}
@@ -81,16 +99,37 @@ export default function ShowcaseDetail({
             type={card.headline_type}
             size="lg"
           />
-          <ul lang={facts.lang} className="mt-3">
-            {facts.items.map((fact) => (
-              <li
-                key={fact}
-                className="border-t border-brand-line py-2.5 leading-relaxed"
-              >
-                {fact}
-              </li>
-            ))}
-          </ul>
+          <h2 className={`${h2} mt-10`}>{t('showcase.factsHeading')}</h2>
+          <table lang={facts.lang} className="mt-4 w-full border-collapse">
+            <tbody>
+              {factRows(facts.items).map((row, i) => (
+                <tr
+                  key={i}
+                  data-fact-row
+                  className="border-t border-brand-line align-top"
+                >
+                  {row.label ? (
+                    <>
+                      <th
+                        scope="row"
+                        className="w-[38%] py-2.5 pr-4 text-left font-normal text-brand-muted sm:w-56"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="py-2.5 leading-relaxed">{row.value}</td>
+                    </>
+                  ) : (
+                    <td colSpan={2} className="py-2.5 leading-relaxed">
+                      {row.value}
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-3 border-t border-brand-line pt-3 text-sm text-brand-muted">
+            {t('showcase.factsNote')}
+          </p>
           {satellite && satellite.items.length > 0 && (
             <ul lang={satellite.lang} className="mt-3">
               {satellite.items.map((line) => (
@@ -136,12 +175,67 @@ export default function ShowcaseDetail({
               className="border border-brand-line bg-brand-bg"
             />
             <figcaption className="mt-2 text-sm text-brand-muted">
-              {t('showcase.detailMapCaption')}
+              {t('showcase.detailMapCaption')}{' '}
+              {t('showcase.zoneRadius', {
+                km: Math.max(1, Math.round(card.zone.radius_km)),
+              })}
               <span className="mt-1 block text-xs">
                 {t('showcase.mapCredit')}
               </span>
             </figcaption>
           </figure>
+          {others.length > 0 && (
+            <section data-region-others className="mt-10">
+              <h2 className={h2}>{t('showcase.othersHeading')}</h2>
+              <ul className="mt-4">
+                {others.map((other) => {
+                  const kind = other.object_type
+                    ? pickText(other.object_type, locale)
+                    : null;
+                  const line = pickText(other.headline, locale);
+                  return (
+                    <li
+                      key={other.card_id}
+                      className="border-t border-brand-line py-3"
+                    >
+                      <Link
+                        className="brand-focus font-mono underline underline-offset-4"
+                        href={`/${locale}/leads/${other.card_id}`}
+                      >
+                        {other.card_id}
+                      </Link>{' '}
+                      ·{' '}
+                      {commodityLabel(
+                        other.commodity,
+                        locale,
+                        other.commodity_ru
+                      )}
+                      {kind && (
+                        <>
+                          {' · '}
+                          <span lang={kind.lang}>{kind.text}</span>
+                        </>
+                      )}
+                      <span
+                        lang={line.lang}
+                        className="mt-1 block text-sm text-brand-muted"
+                      >
+                        {line.text}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+              {regionTotal !== undefined && regionTotal > others.length + 1 && (
+                <Link
+                  className="brand-focus mt-4 inline-flex min-h-11 items-center underline underline-offset-4"
+                  href={regionHref}
+                >
+                  {t('showcase.othersAll', { count: regionTotal })}
+                </Link>
+              )}
+            </section>
+          )}
         </div>
         <aside className="space-y-4">
           {rights && (

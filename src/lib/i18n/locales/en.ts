@@ -1300,6 +1300,12 @@ export const en = {
     cardMapCaption: '{oblast} · approximate place, inside the circle',
     detailMapCaption:
       'The place is shown approximately: the object lies inside the circle. The exact place and materials follow a meeting.',
+    factsHeading: 'What is known',
+    factsNote:
+      'Numbers are given as written in the reports. Estimates from different reports and years do not add up. This is not a registry extract.',
+    zoneRadius: 'Circle radius: {km} km.',
+    othersHeading: 'Other objects in this region',
+    othersAll: 'All objects of this region in the catalogue: {count}',
     scansHeading: 'Report fragments',
     openScan: 'Open the fragment at full size',
     rightsHeading: 'Rights status',

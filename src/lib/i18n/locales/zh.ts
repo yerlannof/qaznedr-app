@@ -1223,6 +1223,12 @@ export const zh = {
     cardMapCaption: '{oblast} · 位置为示意，位于圆圈内',
     detailMapCaption:
       '位置仅为示意：对象位于圆圈之内。确切位置和资料在会面后提供。',
+    factsHeading: '已知信息',
+    factsNote:
+      '数字按报告原文列出。不同报告、不同年份的估算不可相加。本表不是登记册摘录。',
+    zoneRadius: '圆圈半径：{km} 公里。',
+    othersHeading: '本州其他对象',
+    othersAll: '目录中本州全部对象：{count}',
     scansHeading: '报告片段',
     openScan: '查看原尺寸片段',
     rightsHeading: '权属状态',

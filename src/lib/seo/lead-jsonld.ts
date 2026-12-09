@@ -9,7 +9,9 @@ import { localeUrl, type Locale } from './site';
 export function leadJsonLd(
   lead: LeadSeoInput,
   locale: Locale,
-  text?: { title: string; description: string }
+  text?: { title: string; description: string },
+  /** С2: the oblast crumb between the catalogue and the card (catalogue filtered by it). */
+  region?: { name: string; path: string }
 ) {
   const { title, description } = text ?? leadSeoText(lead, locale);
   const url = localeUrl(locale, `/leads/${lead.code}`);
@@ -38,7 +40,22 @@ export function leadJsonLd(
           name: translate(locale, 'leadDetail.breadcrumbLeads'),
           item: localeUrl(locale, '/leads'),
         },
-        { '@type': 'ListItem', position: 3, name: title, item: url },
+        ...(region
+          ? [
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: region.name,
+                item: localeUrl(locale, region.path),
+              },
+            ]
+          : []),
+        {
+          '@type': 'ListItem',
+          position: region ? 4 : 3,
+          name: title,
+          item: url,
+        },
       ],
     },
   };

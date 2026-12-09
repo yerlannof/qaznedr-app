@@ -137,3 +137,80 @@ it('С3: the contact block also carries the one inquiry form with the card code'
   expect(screen.getByLabelText('Недропользователь')).toBeInTheDocument();
   expect(screen.getByLabelText(/^Согласен\(на\) на обработку/)).toBeRequired();
 });
+
+describe('С2 object page', () => {
+  const labelled = {
+    ...fakeShowcase,
+    facts: {
+      ru: [
+        'Тип объекта: кварцевая жила',
+        'Автор отчёта оценил объект отрицательно — по кондициям и экономике своего времени',
+      ],
+    },
+  };
+
+  it('shows the facts as a «what is known» table in the package order, with the two caveats', () => {
+    const { container } = render(
+      <ShowcaseDetail showcase={labelled} locale="ru" contacts={contacts} />
+    );
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Что известно' })
+    ).toBeInTheDocument();
+    const rows = container.querySelectorAll('[data-fact-row]');
+    expect(rows).toHaveLength(2);
+    expect(rows[0].querySelector('th')).toHaveTextContent('Тип объекта');
+    expect(rows[0].querySelector('td')).toHaveTextContent('кварцевая жила');
+    expect(rows[1].querySelector('th')).toBeNull();
+    expect(rows[1]).toHaveTextContent(labelled.facts.ru[1]);
+    expect(
+      screen.getByText(/не суммируются\. Это не выписка из реестра/)
+    ).toBeInTheDocument();
+  });
+
+  it('breadcrumbs lead home, to the catalogue and to the catalogue of the oblast', () => {
+    const { container } = renderDetail();
+    expect(screen.getByRole('link', { name: 'Главная' })).toHaveAttribute(
+      'href',
+      '/ru'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Карагандинская область' })
+    ).toHaveAttribute('href', '/ru/leads?region=karagandy');
+    expect(
+      container.querySelector('nav [aria-current="page"]')
+    ).toHaveTextContent('QN-99');
+  });
+
+  it('states the circle radius, never a point', () => {
+    const { container } = renderDetail();
+    expect(screen.getByText(/Радиус круга — 50 км\./)).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-zone]')).toHaveLength(1);
+    expect(container.textContent).not.toMatch(/48[.,]5|70[.,]0/);
+  });
+
+  it('lists other finds of the oblast and links the rest of the catalogue', () => {
+    const other = { ...fakeShowcase, card_id: 'QN-100' };
+    const { container, rerender } = render(
+      <ShowcaseDetail
+        showcase={fakeShowcase}
+        locale="ru"
+        contacts={contacts}
+        others={[other]}
+        regionTotal={6}
+      />
+    );
+    const block = container.querySelector('[data-region-others]')!;
+    expect(block).not.toBeNull();
+    expect(screen.getByRole('link', { name: 'QN-100' })).toHaveAttribute(
+      'href',
+      '/ru/leads/QN-100'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Все объекты области в каталоге: 6' })
+    ).toHaveAttribute('href', '/ru/leads?region=karagandy');
+    rerender(
+      <ShowcaseDetail showcase={fakeShowcase} locale="ru" contacts={contacts} />
+    );
+    expect(container.querySelector('[data-region-others]')).toBeNull();
+  });
+});

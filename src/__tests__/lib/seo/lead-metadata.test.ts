@@ -79,6 +79,18 @@ describe('lead SEO text', () => {
     expect(leadMineralName('Sb', 'zh')).toBe('锑');
   });
 
+  it('names niobium and tantalum instead of the raw symbols', () => {
+    for (const [code, names] of [
+      ['Nb', ['Ниобий', 'Ниобий', 'Niobium', '铌']],
+      ['Ta', ['Тантал', 'Тантал', 'Tantalum', '钽']],
+    ] as const) {
+      (['ru', 'kz', 'en', 'zh'] as const).forEach((locale, i) =>
+        expect(leadMineralName(code, locale)).toBe(names[i])
+      );
+    }
+    expect(leadMineralName('Nb-Ta', 'ru')).toBe('Ниобий-тантал');
+  });
+
   it('falls back to the raw mineral code and tolerates nulls', () => {
     expect(leadMineralName('REE', 'en')).toBe('REE');
     expect(() =>

@@ -1499,7 +1499,7 @@ export const en = {
     sparkLabel: 'Price from {from} to {to}',
     note: 'This is the market price of the traded metal or concentrate, not a valuation of any area and not a deal price. Source:',
     source: 'World Bank, Commodity Price Data (The Pink Sheet)',
-    review: 'World Bank market review for {month} (PDF)',
+    review: 'World Bank monthly market review, {issue} issue (PDF)',
   },
   minerals: {
     hubTitle: '{mineral} · Areas',

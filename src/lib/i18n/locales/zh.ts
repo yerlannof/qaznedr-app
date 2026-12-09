@@ -1425,7 +1425,7 @@ export const zh = {
     sparkLabel: '{from}至{to}的价格走势',
     note: '此为金属或精矿在市场上的价格，并非对任何矿区的估值，也不是交易价格。来源：',
     source: '世界银行，Commodity Price Data（The Pink Sheet）',
-    review: '世界银行{month}市场综述（PDF，英文）',
+    review: '世界银行月度市场综述，{issue}期（PDF，英文）',
   },
   minerals: {
     hubTitle: '哈萨克斯坦{mineral}矿区',

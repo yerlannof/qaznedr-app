@@ -54,6 +54,15 @@ export function formatPrice(value: number, locale: Locale): string {
   }).format(value);
 }
 
+/** Signed percent in the locale's own style (ru «−8,1 %», en «-8.1%»). */
+export function formatChange(percent: number, locale: Locale): string {
+  return new Intl.NumberFormat(HREFLANG[locale], {
+    style: 'percent',
+    maximumFractionDigits: 1,
+    signDisplay: 'exceptZero',
+  }).format(percent / 100);
+}
+
 export function formatMonth(month: string, locale: Locale): string {
   const [y, m] = month.split('-').map(Number);
   return new Intl.DateTimeFormat(HREFLANG[locale], {

@@ -1,5 +1,6 @@
 import {
   METAL_PRICES,
+  formatChange,
   formatMonth,
   seriesFor,
   sparkPath,
@@ -47,6 +48,8 @@ describe('С6 metal prices data', () => {
     ).toBeCloseTo(-10);
     expect(formatMonth('2026-11', 'ru')).toMatch(/ноябр/);
     expect(formatMonth('2026-11', 'en')).toBe('November 2026');
+    expect(formatChange(-8.1, 'en')).toBe('-8.1%');
+    expect(formatChange(17.6, 'ru')).toMatch(/^\+17,6\s%$/);
   });
 
   it('draws a sparkline inside its box', () => {

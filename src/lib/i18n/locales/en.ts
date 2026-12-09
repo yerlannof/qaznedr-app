@@ -1480,6 +1480,27 @@ export const en = {
     back: '← Back',
     forward: 'Forward →',
   },
+  metalPrices: {
+    heading: 'World market price',
+    lede: 'Monthly average exchange prices from the World Bank; latest month: {month}.',
+    series: {
+      Au: 'Gold, spot',
+      Cu: 'Copper, LME, cathodes',
+      Pb: 'Lead, LME, refined',
+      Zn: 'Zinc, LME, high grade',
+      Fe: 'Iron ore, 62% Fe, CFR China',
+    },
+    unit: {
+      usd_per_troy_oz: '$ per troy ounce',
+      usd_per_tonne: '$ per tonne',
+      usd_per_dry_tonne: '$ per dry tonne',
+    },
+    change: 'over 12 months: {change}',
+    sparkLabel: 'Price from {from} to {to}',
+    note: 'This is the market price of the traded metal or concentrate, not a valuation of any area and not a deal price. Source:',
+    source: 'World Bank, Commodity Price Data (The Pink Sheet)',
+    review: 'World Bank market review for {month} (PDF)',
+  },
   minerals: {
     hubTitle: '{mineral} · Areas',
     hubDescription: '{mineral}: {text}',

@@ -1406,6 +1406,27 @@ export const zh = {
     back: '← 上一页',
     forward: '下一页 →',
   },
+  metalPrices: {
+    heading: '国际市场价格',
+    lede: '世界银行公布的月度平均交易价格，最新月份：{month}。',
+    series: {
+      Au: '黄金，现货',
+      Cu: '铜，LME，阴极铜',
+      Pb: '铅，LME，精炼铅',
+      Zn: '锌，LME，高纯锌',
+      Fe: '铁矿石，62% Fe，CFR 中国',
+    },
+    unit: {
+      usd_per_troy_oz: '美元/金衡盎司',
+      usd_per_tonne: '美元/吨',
+      usd_per_dry_tonne: '美元/干吨',
+    },
+    change: '12个月变化：{change}',
+    sparkLabel: '{from}至{to}的价格走势',
+    note: '此为金属或精矿在市场上的价格，并非对任何矿区的估值，也不是交易价格。来源：',
+    source: '世界银行，Commodity Price Data（The Pink Sheet）',
+    review: '世界银行{month}市场综述（PDF，英文）',
+  },
   minerals: {
     hubTitle: '哈萨克斯坦{mineral}矿区',
     hubDescription: '{mineral}：{text}',

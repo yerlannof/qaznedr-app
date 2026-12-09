@@ -295,7 +295,7 @@ export const en = {
   postListing: {
     title: 'List your equipment or service for free',
     text: 'Drill rigs, excavators, labs, geophysics, geologists — investors and subsoil users will see your listing. No time for the form? Send a photo and a few words on WhatsApp and we will post it for you with your consent.',
-    button: 'List for free',
+    button: 'List equipment/service for free',
     whatsapp: 'Send on WhatsApp',
   },
   equipmentIntake: {

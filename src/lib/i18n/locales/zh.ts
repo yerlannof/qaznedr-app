@@ -264,7 +264,7 @@ export const zh = {
   postListing: {
     title: '免费发布设备或服务',
     text: '钻机、挖掘机、实验室、地球物理、地质人员——投资者和矿权人都能看到您的信息。没时间填写表格？通过 WhatsApp 发送照片和简短说明，经您同意后我们代为发布。',
-    button: '免费发布',
+    button: '免费发布设备/服务',
     whatsapp: '通过 WhatsApp 发送',
   },
   equipmentIntake: {

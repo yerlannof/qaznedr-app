@@ -25,7 +25,9 @@ describe('PostListingCta (С7б)', () => {
     render(
       <PostListingCta locale="ru" place="lead" whatsappNumber="77000000000" />
     );
-    const button = screen.getByRole('link', { name: /Разместить бесплатно/ });
+    const button = screen.getByRole('link', {
+      name: 'Разместить технику/услугу бесплатно',
+    });
     expect(button).toHaveAttribute('href', '/ru/equipment/new');
     button.addEventListener('click', (e) => e.preventDefault());
     fireEvent.click(button);

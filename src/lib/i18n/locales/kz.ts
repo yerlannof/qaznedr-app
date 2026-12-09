@@ -1510,6 +1510,27 @@ export const kz = {
     back: '← Артқа',
     forward: 'Алға →',
   },
+  metalPrices: {
+    heading: 'Әлемдік нарықтағы баға',
+    lede: 'Дүниежүзілік банк деректері бойынша айлық орташа биржалық бағалар, соңғы ай — {month}.',
+    series: {
+      Au: 'Алтын, спот',
+      Cu: 'Мыс, LME, катодтар',
+      Pb: 'Қорғасын, LME, тазартылған',
+      Zn: 'Мырыш, LME, жоғары тазалықты',
+      Fe: 'Темір кені, 62 % Fe, CFR Қытай',
+    },
+    unit: {
+      usd_per_troy_oz: '$ / трой унциясы',
+      usd_per_tonne: '$ / тонна',
+      usd_per_dry_tonne: '$ / құрғақ тонна',
+    },
+    change: '12 айда: {change}',
+    sparkLabel: '{from} – {to} аралығындағы баға',
+    note: 'Бұл — нарықтағы тауарлық металдың немесе концентраттың бағасы, учаскелерді бағалау да, мәміле бағасы да емес. Дереккөз:',
+    source: 'Дүниежүзілік банк, Commodity Price Data (The Pink Sheet)',
+    review: 'Дүниежүзілік банктің {month} нарық шолуы (PDF, ағылш.)',
+  },
   minerals: {
     hubTitle: '{mineral} · Учаскелер',
     hubDescription: '{mineral}: {text}',

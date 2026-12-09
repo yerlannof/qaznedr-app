@@ -1492,6 +1492,27 @@ export const ru = {
     back: '← Назад',
     forward: 'Вперёд →',
   },
+  metalPrices: {
+    heading: 'Цена на мировом рынке',
+    lede: 'Среднемесячные биржевые цены по данным Всемирного банка, последний месяц — {month}.',
+    series: {
+      Au: 'Золото, спот',
+      Cu: 'Медь, LME, катоды',
+      Pb: 'Свинец, LME, рафинированный',
+      Zn: 'Цинк, LME, высокой чистоты',
+      Fe: 'Железная руда, 62 % Fe, CFR Китай',
+    },
+    unit: {
+      usd_per_troy_oz: '$ за тройскую унцию',
+      usd_per_tonne: '$ за тонну',
+      usd_per_dry_tonne: '$ за сухую тонну',
+    },
+    change: 'за 12 месяцев: {change}',
+    sparkLabel: 'Ход цены с {from} по {to}',
+    note: 'Это цена товарного металла или концентрата на рынке, а не оценка участков и не цена сделки. Источник:',
+    source: 'Всемирный банк, Commodity Price Data (The Pink Sheet)',
+    review: 'Обзор рынка Всемирного банка за {month} (PDF, англ.)',
+  },
   minerals: {
     hubTitle: '{mineral} · Участки',
     hubDescription: '{mineral}: {text}',

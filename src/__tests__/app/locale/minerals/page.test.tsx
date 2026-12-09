@@ -132,6 +132,10 @@ it.each(['gold', 'copper', 'lead-zinc', 'molybdenum', 'tungsten', 'iron'])(
     expect(html).toContain('BreadcrumbList');
     expect(html).toContain('/zh/leads?mineral=' + mineral);
     expect(PUBLIC_PAGES).toContain('/minerals/' + mineral);
+    // С6: a world price block only where the World Bank has an open series.
+    expect(html.includes('data-metal-prices')).toBe(
+      !['molybdenum', 'tungsten'].includes(mineral)
+    );
     const meta = await generateMetadata({ params });
     expect(meta.alternates?.canonical).toBe(
       'https://qaznedr.kz/zh/minerals/' + mineral

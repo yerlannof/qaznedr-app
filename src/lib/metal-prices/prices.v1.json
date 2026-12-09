@@ -1,0 +1,296 @@
+{
+  "source": "World Bank Commodity Price Data (The Pink Sheet)",
+  "source_page": "https://www.worldbank.org/en/research/commodity-markets",
+  "review_url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://www.worldbank.org/ext/en/legal/terms-conditions/datasets",
+  "updated": "2026-12-02",
+  "last_month": "2026-11",
+  "series": {
+    "Au": {
+      "unit": "usd_per_troy_oz",
+      "points": [
+        {
+          "month": "2025-11",
+          "value": 4087.0
+        },
+        {
+          "month": "2025-12",
+          "value": 4309.0
+        },
+        {
+          "month": "2026-01",
+          "value": 4753.0
+        },
+        {
+          "month": "2026-02",
+          "value": 5020.0
+        },
+        {
+          "month": "2026-03",
+          "value": 4856.0
+        },
+        {
+          "month": "2026-04",
+          "value": 4721.0
+        },
+        {
+          "month": "2026-05",
+          "value": 4587.0
+        },
+        {
+          "month": "2026-06",
+          "value": 4228.0
+        },
+        {
+          "month": "2026-07",
+          "value": 4073.0
+        },
+        {
+          "month": "2026-08",
+          "value": 4411.0
+        },
+        {
+          "month": "2026-09",
+          "value": 4319.0
+        },
+        {
+          "month": "2026-10",
+          "value": 4105.0
+        },
+        {
+          "month": "2026-11",
+          "value": 3821.0
+        }
+      ]
+    },
+    "Cu": {
+      "unit": "usd_per_tonne",
+      "points": [
+        {
+          "month": "2025-11",
+          "value": 10812.0
+        },
+        {
+          "month": "2025-12",
+          "value": 11785.0
+        },
+        {
+          "month": "2026-01",
+          "value": 13012.0
+        },
+        {
+          "month": "2026-02",
+          "value": 12951.0
+        },
+        {
+          "month": "2026-03",
+          "value": 12529.0
+        },
+        {
+          "month": "2026-04",
+          "value": 12951.0
+        },
+        {
+          "month": "2026-05",
+          "value": 13543.0
+        },
+        {
+          "month": "2026-06",
+          "value": 13552.0
+        },
+        {
+          "month": "2026-07",
+          "value": 13543.0
+        },
+        {
+          "month": "2026-08",
+          "value": 14326.0
+        },
+        {
+          "month": "2026-09",
+          "value": 14474.0
+        },
+        {
+          "month": "2026-10",
+          "value": 14508.0
+        },
+        {
+          "month": "2026-11",
+          "value": 13109.0
+        }
+      ]
+    },
+    "Pb": {
+      "unit": "usd_per_tonne",
+      "points": [
+        {
+          "month": "2025-11",
+          "value": 1998.0
+        },
+        {
+          "month": "2025-12",
+          "value": 1940.0
+        },
+        {
+          "month": "2026-01",
+          "value": 1995.0
+        },
+        {
+          "month": "2026-02",
+          "value": 1917.0
+        },
+        {
+          "month": "2026-03",
+          "value": 1878.0
+        },
+        {
+          "month": "2026-04",
+          "value": 1930.0
+        },
+        {
+          "month": "2026-05",
+          "value": 1991.0
+        },
+        {
+          "month": "2026-06",
+          "value": 1946.0
+        },
+        {
+          "month": "2026-07",
+          "value": 1842.0
+        },
+        {
+          "month": "2026-08",
+          "value": 1855.0
+        },
+        {
+          "month": "2026-09",
+          "value": 1873.0
+        },
+        {
+          "month": "2026-10",
+          "value": 1860.0
+        },
+        {
+          "month": "2026-11",
+          "value": 1837.0
+        }
+      ]
+    },
+    "Zn": {
+      "unit": "usd_per_tonne",
+      "points": [
+        {
+          "month": "2025-11",
+          "value": 3177.0
+        },
+        {
+          "month": "2025-12",
+          "value": 3168.0
+        },
+        {
+          "month": "2026-01",
+          "value": 3213.0
+        },
+        {
+          "month": "2026-02",
+          "value": 3324.0
+        },
+        {
+          "month": "2026-03",
+          "value": 3182.0
+        },
+        {
+          "month": "2026-04",
+          "value": 3364.0
+        },
+        {
+          "month": "2026-05",
+          "value": 3482.0
+        },
+        {
+          "month": "2026-06",
+          "value": 3539.0
+        },
+        {
+          "month": "2026-07",
+          "value": 3599.0
+        },
+        {
+          "month": "2026-08",
+          "value": 3875.0
+        },
+        {
+          "month": "2026-09",
+          "value": 4021.0
+        },
+        {
+          "month": "2026-10",
+          "value": 3818.0
+        },
+        {
+          "month": "2026-11",
+          "value": 3735.0
+        }
+      ]
+    },
+    "Fe": {
+      "unit": "usd_per_dry_tonne",
+      "points": [
+        {
+          "month": "2025-11",
+          "value": 102.5
+        },
+        {
+          "month": "2025-12",
+          "value": 104.6
+        },
+        {
+          "month": "2026-01",
+          "value": 105.5
+        },
+        {
+          "month": "2026-02",
+          "value": 98.8
+        },
+        {
+          "month": "2026-03",
+          "value": 104.5
+        },
+        {
+          "month": "2026-04",
+          "value": 106.1
+        },
+        {
+          "month": "2026-05",
+          "value": 108.6
+        },
+        {
+          "month": "2026-06",
+          "value": 100.8
+        },
+        {
+          "month": "2026-07",
+          "value": 98.2
+        },
+        {
+          "month": "2026-08",
+          "value": 96.3
+        },
+        {
+          "month": "2026-09",
+          "value": 97.7
+        },
+        {
+          "month": "2026-10",
+          "value": 90.8
+        },
+        {
+          "month": "2026-11",
+          "value": 90.6
+        }
+      ]
+    }
+  }
+}

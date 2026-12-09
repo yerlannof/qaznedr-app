@@ -9,6 +9,7 @@ import LeadCard from '@/components/cards/LeadCard';
 import ShowcaseList, { legacyLeads } from '@/components/showcase/ShowcaseList';
 import { getContactConfig } from '@/lib/config/contacts';
 import ClosingCta from '@/components/features/ClosingCta';
+import MetalPrices from '@/components/minerals/MetalPrices';
 import { mineralHub, hubMineralName, MINERAL_HUBS } from '@/lib/leads/minerals';
 import { listPublishedLeads } from '@/lib/leads/public-queries';
 import { getServerTranslation } from '@/lib/i18n/translations';
@@ -161,6 +162,10 @@ export default async function MineralPage({ params }: Props) {
             {t('leadDetail.breadcrumbLeads')} · {name}
           </Link>
         </section>
+        <MetalPrices
+          symbols={mineralHub(mineral)?.symbols ?? []}
+          locale={locale}
+        />
         <section className="brand-container py-12 border-t border-brand-line">
           <h2 className="font-serif text-3xl">
             {t('leadDetail.howItWorksHeading')}

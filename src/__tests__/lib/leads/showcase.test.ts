@@ -156,7 +156,12 @@ describe('fail-closed showcase rows', () => {
 describe('commodity labels', () => {
   const { commodityLabel } = jest.requireActual('@/lib/leads/showcase');
   it('uses the delivered Russian label and never lowercases unknown codes', () => {
-    expect(commodityLabel(['Au', 'Sb'], 'en')).toBe('Gold, Sb');
+    // Hf has no name in the dictionary (Sb got one on 18.11, Nb/Ta on 09.12).
+    expect(commodityLabel(['Au', 'Hf'], 'en')).toBe('Gold, Hf');
+    expect(commodityLabel(['Be', 'Nb', 'Ta'], 'en')).toBe(
+      'Beryllium, niobium, tantalum'
+    );
+    expect(commodityLabel(['Be', 'Nb', 'Ta'], 'zh')).toBe('铍、铌、钽');
     expect(commodityLabel(['Au', 'Cu'], 'ru', 'Золото, медь')).toBe(
       'Золото, медь'
     );

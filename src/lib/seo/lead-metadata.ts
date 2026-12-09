@@ -53,6 +53,9 @@ const MINERALS: Record<string, Record<Locale, string>> = {
   // Cobalt and antimony (chemical symbols) — filter showed raw «Co», «Sb» (18.11).
   CO: { ru: 'Кобальт', kz: 'Кобальт', en: 'Cobalt', zh: '钴' },
   SB: { ru: 'Сурьма', kz: 'Сурьма', en: 'Antimony', zh: '锑' },
+  // Niobium and tantalum (rare metals) — filter and table showed raw «Nb», «Ta» (09.12).
+  NB: { ru: 'Ниобий', kz: 'Ниобий', en: 'Niobium', zh: '铌' },
+  TA: { ru: 'Тантал', kz: 'Тантал', en: 'Tantalum', zh: '钽' },
 };
 
 // Region spellings used by the leads export that differ from filter-config.

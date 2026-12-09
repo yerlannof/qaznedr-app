@@ -1487,7 +1487,7 @@ export const en = {
   },
   metalPrices: {
     heading: 'World market price',
-    lede: 'Monthly average exchange prices from the World Bank; latest month: {month}.',
+    lede: 'Monthly average world prices from the World Bank; latest month: {month}.',
     series: {
       Au: 'Gold, spot',
       Cu: 'Copper, LME, cathodes',

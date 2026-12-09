@@ -1408,7 +1408,7 @@ export const zh = {
   },
   metalPrices: {
     heading: '国际市场价格',
-    lede: '世界银行公布的月度平均交易价格，最新月份：{month}。',
+    lede: '世界银行公布的月度平均国际价格，最新月份：{month}。',
     series: {
       Au: '黄金，现货',
       Cu: '铜，LME，阴极铜',

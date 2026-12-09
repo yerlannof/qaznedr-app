@@ -50,3 +50,21 @@ it.each(['en', 'zh', 'kz'] as const)(
     expect(html).toContain('P1');
   }
 );
+
+it('offers contractors to list equipment under the object (С7б), only while intake is on', async () => {
+  const render = async () =>
+    renderToStaticMarkup(
+      await Page({ params: Promise.resolve({ locale: 'ru', code: lead.code }) })
+    );
+  expect(await render()).not.toContain('data-post-listing');
+  process.env.EQUIPMENT_MARKETPLACE_ENABLED = 'true';
+  process.env.EQUIPMENT_INTAKE_ENABLED = 'true';
+  try {
+    const html = await render();
+    expect(html).toContain('data-post-listing="lead"');
+    expect(html).toContain('href="/ru/equipment/new"');
+  } finally {
+    delete process.env.EQUIPMENT_MARKETPLACE_ENABLED;
+    delete process.env.EQUIPMENT_INTAKE_ENABLED;
+  }
+});

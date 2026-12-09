@@ -71,6 +71,11 @@ export default async function LeadTeaserPage({
             contacts={getContactConfig()}
           />
         </div>
+        <PostListingCta
+          locale={locale}
+          place="lead"
+          whatsappNumber={getContactConfig().whatsappNumber}
+        />
         <Footer />
         {[jsonLd.place, jsonLd.breadcrumb].map((data, i) => (
           <script

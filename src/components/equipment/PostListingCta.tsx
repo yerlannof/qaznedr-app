@@ -1,6 +1,7 @@
 import { whatsappLink } from '@/lib/config/contacts';
 import { translate } from '@/lib/i18n/translations';
 import type { Locale } from '@/lib/seo/site';
+import { equipmentIntakeEnabled } from '@/lib/equipment-listings/flags';
 import PostListingActions from './PostListingActions';
 
 export type PostListingPlace = 'home' | 'services' | 'guide' | 'lead';
@@ -21,11 +22,7 @@ export default function PostListingCta({
   whatsappNumber?: string | null;
 }) {
   // Same switches as /equipment/new: no band that leads to a 404.
-  if (
-    process.env.EQUIPMENT_MARKETPLACE_ENABLED !== 'true' ||
-    process.env.EQUIPMENT_INTAKE_ENABLED !== 'true'
-  )
-    return null;
+  if (!equipmentIntakeEnabled()) return null;
   const t = (key: string) => translate(locale, `postListing.${key}`);
   return (
     <section

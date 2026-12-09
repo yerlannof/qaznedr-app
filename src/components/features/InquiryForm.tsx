@@ -188,7 +188,9 @@ export default function InquiryForm({
       )}
       <fieldset>
         <legend className={label}>{t('inquiry.roleLabel')}</legend>
-        <div className="grid grid-cols-2 gap-x-3">
+        <div
+          className={`grid gap-x-3 ${narrow ? 'grid-cols-1' : 'grid-cols-2'}`}
+        >
           {INQUIRY_ROLES.map((r) => (
             <label
               key={r}

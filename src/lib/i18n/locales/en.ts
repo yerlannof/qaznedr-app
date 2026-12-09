@@ -1300,7 +1300,7 @@ export const en = {
       'Numbers are given as written in the reports. Estimates from different reports and years do not add up. This is not a registry extract.',
     zoneRadius: 'Circle radius: {km} km.',
     othersHeading: 'Other objects in this region',
-    othersAll: 'All objects of this region in the catalogue: {count}',
+    othersAll: 'All objects of this region in the catalogue',
     scansHeading: 'Report fragments',
     openScan: 'Open the fragment at full size',
     rightsHeading: 'Rights status',

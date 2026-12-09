@@ -1228,7 +1228,7 @@ export const zh = {
       '数字按报告原文列出。不同报告、不同年份的估算不可相加。本表不是登记册摘录。',
     zoneRadius: '圆圈半径：{km} 公里。',
     othersHeading: '本州其他对象',
-    othersAll: '目录中本州全部对象：{count}',
+    othersAll: '目录中本州全部对象',
     scansHeading: '报告片段',
     openScan: '查看原尺寸片段',
     rightsHeading: '权属状态',

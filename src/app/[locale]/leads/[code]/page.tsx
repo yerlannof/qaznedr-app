@@ -105,7 +105,6 @@ export default async function LeadTeaserPage({
             locale={locale}
             contacts={getContactConfig()}
             others={others}
-            regionTotal={sameRegion.length || undefined}
           />
         </div>
         <PostListingCta

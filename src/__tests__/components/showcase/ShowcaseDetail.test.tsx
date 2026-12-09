@@ -196,7 +196,6 @@ describe('С2 object page', () => {
         locale="ru"
         contacts={contacts}
         others={[other]}
-        regionTotal={6}
       />
     );
     const block = container.querySelector('[data-region-others]')!;
@@ -206,7 +205,7 @@ describe('С2 object page', () => {
       '/ru/leads/QN-100'
     );
     expect(
-      screen.getByRole('link', { name: 'Все объекты области в каталоге: 6' })
+      screen.getByRole('link', { name: 'Все объекты области в каталоге' })
     ).toHaveAttribute('href', '/ru/leads?region=karagandy');
     rerender(
       <ShowcaseDetail showcase={fakeShowcase} locale="ru" contacts={contacts} />

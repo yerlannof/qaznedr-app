@@ -103,20 +103,25 @@ export default function ShowcaseDetail({
                 <tr
                   key={i}
                   data-fact-row
-                  className="border-t border-brand-line align-top"
+                  className="block border-t border-brand-line align-top sm:table-row"
                 >
                   {row.label ? (
                     <>
                       <th
                         scope="row"
-                        className="w-[38%] py-2.5 pr-4 text-left font-normal text-brand-muted sm:w-56"
+                        className="block pt-2.5 text-left text-sm font-normal text-brand-muted sm:table-cell sm:w-56 sm:py-2.5 sm:pr-4 sm:text-base"
                       >
                         {row.label}
                       </th>
-                      <td className="py-2.5 leading-relaxed">{row.value}</td>
+                      <td className="block pb-2.5 pt-1 leading-relaxed sm:table-cell sm:pt-2.5">
+                        {row.value}
+                      </td>
                     </>
                   ) : (
-                    <td colSpan={2} className="py-2.5 leading-relaxed">
+                    <td
+                      colSpan={2}
+                      className="block py-2.5 leading-relaxed sm:table-cell"
+                    >
                       {row.value}
                     </td>
                   )}

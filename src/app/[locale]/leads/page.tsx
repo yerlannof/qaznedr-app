@@ -42,7 +42,7 @@ import {
   type CatalogItem,
   type CatalogKind,
 } from '@/lib/catalog/types';
-import { listCatalogShowcaseLeads } from '@/lib/leads/public-queries';
+import { loadCatalogShowcaseLeads } from '@/lib/leads/public-queries';
 import { MINERAL_HUBS, hubMineralName } from '@/lib/leads/minerals';
 import { parseShowcase, type Showcase } from '@/lib/leads/showcase';
 import { listPublishedOffers } from '@/lib/offers';
@@ -86,7 +86,7 @@ export default async function LeadsCatalogPage({
 
   // Sources. Every published showcase card is loaded (no public 50-row cap),
   // so filtering, counting and ordering happen here, uniformly for every kind.
-  const leads = await listCatalogShowcaseLeads();
+  const leads = await loadCatalogShowcaseLeads();
   const showcases = new Map<string, Showcase>();
   const items: CatalogItem[] = [];
   for (const lead of leads) {

@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache';
+import { SHOWCASE_TAG } from '@/lib/leads/showcase-cache';
 import { z } from 'zod';
 import { SITE_URL } from './site';
 
@@ -72,5 +73,5 @@ async function fetchCompleteLeads(): Promise<SitemapLead[]> {
 export const loadSitemapLeads = unstable_cache(
   fetchCompleteLeads,
   ['sitemap-published-leads-v2'],
-  { revalidate: 3600 }
+  { revalidate: 3600, tags: [SHOWCASE_TAG] }
 );

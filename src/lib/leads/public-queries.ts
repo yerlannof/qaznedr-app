@@ -1,7 +1,9 @@
 import 'server-only';
+import { unstable_cache } from 'next/cache';
 import { createPublicClient, createServiceClient } from '@/lib/supabase/server';
 import { TEASER_COLUMNS, type LeadTeaser, type LeadType } from './types';
 import { mineralHub, matchesMineral } from './minerals';
+import { SHOWCASE_CACHE_SECONDS, SHOWCASE_TAG } from './showcase-cache';
 
 // Leads tables aren't in database.types.ts yet → cast the query builder to any
 // (matches the existing codebase convention). The anon client + RLS guarantees
@@ -120,6 +122,18 @@ export async function listCatalogShowcaseLeads(): Promise<LeadTeaser[]> {
   }
   throw new Error('Unable to load complete catalogue');
 }
+
+/**
+ * The /leads catalogue reads this. The query is the same for every filter and
+ * locale, so one entry serves them all. Writes retire it by tag
+ * (invalidateShowcase); the time limit is only a safety net. Bump the key when
+ * the selected shape changes. An exception is never cached.
+ */
+export const loadCatalogShowcaseLeads = unstable_cache(
+  listCatalogShowcaseLeads,
+  ['catalog-showcase-v1'],
+  { revalidate: SHOWCASE_CACHE_SECONDS, tags: [SHOWCASE_TAG] }
+);
 
 export async function getPublishedLeadByCode(
   code: string

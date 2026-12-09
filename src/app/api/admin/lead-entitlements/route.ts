@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { requireAdmin, forbidden } from '@/lib/auth/admin';
 import { watermarkToken } from '@/lib/leads/watermark';
+import { invalidateShowcase } from '@/lib/leads/showcase-cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,6 +53,8 @@ export async function POST(request: NextRequest) {
       .from('leads')
       .update({ status: 'SOLD' })
       .eq('id', lead_id);
+    // A sold exclusive card must leave the cached catalogue at once.
+    invalidateShowcase();
   }
 
   if (body.request_id) {

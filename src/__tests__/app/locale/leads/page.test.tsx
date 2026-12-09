@@ -5,10 +5,10 @@ import LeadsCatalogPage from '@/app/[locale]/leads/page';
 import { listPublicPlots } from '@/lib/prospecting/plots';
 import { listPublishedOffers } from '@/lib/offers';
 import { getServerTranslation } from '@/lib/i18n/translations';
-import { listCatalogShowcaseLeads } from '@/lib/leads/public-queries';
+import { loadCatalogShowcaseLeads } from '@/lib/leads/public-queries';
 
 jest.mock('@/lib/leads/public-queries', () => ({
-  listCatalogShowcaseLeads: jest.fn(),
+  loadCatalogShowcaseLeads: jest.fn(),
 }));
 jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
@@ -41,7 +41,7 @@ const schemaOf = (html: string) => {
   return JSON.parse(m![1]);
 };
 
-beforeEach(() => (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([]));
+beforeEach(() => (loadCatalogShowcaseLeads as jest.Mock).mockResolvedValue([]));
 
 it('lists the asset for sale with a localized CollectionPage schema', async () => {
   const html = await render('en');
@@ -81,7 +81,7 @@ it('lists artisanal-mining plots as their own kind', async () => {
 });
 
 it('never renders unrelated legacy rows next to filtered results', async () => {
-  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
+  (loadCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
     { code: 'CU-42' },
   ]);
   expect(await render('ru')).toContain('CU-42');
@@ -96,7 +96,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
   'legacy catalogue rows in %s, %s view',
   (locale, view) => {
     beforeEach(() => {
-      (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(legacyRows);
+      (loadCatalogShowcaseLeads as jest.Mock).mockResolvedValue(legacyRows);
     });
 
     it.each([{}, { kind: 'find' }, { sort: 'area_desc' }])(
@@ -178,7 +178,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
 );
 
 it('does not count or expose an invalid showcase as a legacy row', async () => {
-  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
+  (loadCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
     ...legacyRows,
     { code: 'QN-99', showcase: {} },
   ]);
@@ -222,7 +222,7 @@ it('shows cards by default and the long list on ?view=list', async () => {
 
 it('renders every published card, not the public 50-row cap (09.12: 61)', async () => {
   const rows = Array.from({ length: 61 }, (_, i) => ({ code: `CU-${i + 1}` }));
-  (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(rows);
+  (loadCatalogShowcaseLeads as jest.Mock).mockResolvedValue(rows);
   const html = await render('ru');
   for (const { code } of rows) expect(html).toContain(`>${code}</article>`);
 });

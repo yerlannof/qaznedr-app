@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createServiceClient } from '@/lib/supabase/server';
 import { requireAdmin, forbidden } from '@/lib/auth/admin';
+import { invalidateShowcase } from '@/lib/leads/showcase-cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,5 +48,6 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+  invalidateShowcase();
   return NextResponse.json({ success: true, data }, { status: 201 });
 }

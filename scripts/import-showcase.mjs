@@ -9,6 +9,12 @@
 //   node scripts/import-showcase.mjs --dir data/showcase/v1 --update-published
 //   node scripts/import-showcase.mjs --dir data/showcase/v1 --publish
 //
+// After any write the site's cached showcase is dropped: POST
+// <SITE_URL>/api/revalidate with REVALIDATE_SECRET from .env.local (--site
+// overrides the address, e.g. a preview; VERCEL_PROTECTION_BYPASS passes
+// preview protection). No secret → the import refuses to write; the reset
+// fails → exit≠0, and the operator calls /api/revalidate by hand.
+//
 // Order: validate everything → archive withdrawn/dropped cards → upload scans
 // → upsert DRAFT rows → delete unreferenced scans. Several packages (metals
 // v1, coal) share the table and the bucket: archiving touches only rows of
@@ -45,10 +51,43 @@ function env() {
   const url = get('NEXT_PUBLIC_SUPABASE_URL');
   const key = get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) throw new Error('Supabase URL/service key missing');
-  return { url, key };
+  return {
+    url,
+    key,
+    revalidateSecret: get('REVALIDATE_SECRET'),
+    siteUrl: get('SITE_URL') || 'https://qaznedr.kz',
+    bypass: get('VERCEL_PROTECTION_BYPASS'),
+  };
 }
 
-const { url: SUPABASE_URL, key: SERVICE_KEY } = env();
+const {
+  url: SUPABASE_URL,
+  key: SERVICE_KEY,
+  revalidateSecret: REVALIDATE_SECRET,
+  siteUrl: SITE_URL_ENV,
+  bypass: BYPASS,
+} = env();
+const SITE_URL = option('site', SITE_URL_ENV).replace(/\/$/, '');
+if (!dryRun && !REVALIDATE_SECRET)
+  throw new Error(
+    'REVALIDATE_SECRET missing in .env.local: a write without the cache reset would leave old cards on the site'
+  );
+
+// The catalogue caches the showcase; drop it after every write.
+async function resetSiteCache() {
+  const res = await fetch(`${SITE_URL}/api/revalidate`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${REVALIDATE_SECRET}`,
+      ...(BYPASS ? { 'x-vercel-protection-bypass': BYPASS } : {}),
+    },
+  });
+  if (!res.ok)
+    throw new Error(
+      `site cache NOT reset at ${SITE_URL}: ${res.status}; call POST /api/revalidate by hand`
+    );
+  console.log(`site cache reset at ${SITE_URL}`);
+}
 const auth = { apikey: SERVICE_KEY, Authorization: `Bearer ${SERVICE_KEY}` };
 const sha12 = (buf) =>
   createHash('sha256').update(buf).digest('hex').slice(0, 12);
@@ -405,6 +444,7 @@ if (publish) {
     console.log(
       `published ${changed.length} at ${new Date().toISOString()}: ${changed.map((r) => r.code).join(', ')}`
     );
+    await resetSiteCache();
   }
   process.exit(0);
 }
@@ -486,3 +526,5 @@ if (staleFiles.length) {
     console.log(`deleted from storage: ${staleFiles.join(', ')}`);
   }
 }
+
+if (!dryRun) await resetSiteCache();

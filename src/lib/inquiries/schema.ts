@@ -30,6 +30,10 @@ export type InquiryRole = (typeof INQUIRY_ROLES)[number];
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
 const text = (max: number) => z.string().trim().max(max);
+
+/** Visitor text limit: storedMessage puts ~80 chars of «Запрос/Кто/Согласие»
+ *  in front, and inquiries.message is capped at 2000 by the table. */
+export const INQUIRY_MESSAGE_MAX = 1900;
 const utmValue = z.string().max(200).optional();
 
 export const inquirySchema = z.object({
@@ -41,7 +45,7 @@ export const inquirySchema = z.object({
   contact: text(160)
     .default('')
     .refine((v) => v === '' || v.length >= 3),
-  message: text(2000).default(''),
+  message: text(INQUIRY_MESSAGE_MAX).default(''),
   request: z.enum(INQUIRY_REQUESTS).default('info'),
   role: z.enum(INQUIRY_ROLES),
   // С3: the form cannot be sent without ticking consent to data processing.

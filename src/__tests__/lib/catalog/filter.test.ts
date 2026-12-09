@@ -117,6 +117,22 @@ describe('parseCatalogParams', () => {
     ).toEqual(list);
     expect(activeFilterCount(list)).toBe(1);
   });
+
+  it('carries the table and map views (С1) in a shareable address', () => {
+    for (const view of ['table', 'map'] as const) {
+      const p = parseCatalogParams({ commodity: 'Au', region: 'east-kz', view });
+      expect(p.view).toBe(view);
+      expect(catalogQuery(p)).toBe(`?commodity=Au&region=east-kz&view=${view}`);
+      expect(
+        parseCatalogParams(
+          Object.fromEntries(new URLSearchParams(catalogQuery(p)))
+        )
+      ).toEqual(p);
+      // A view is not a filter: the chip count stays the facets only.
+      expect(activeFilterCount(p)).toBe(2);
+    }
+    expect(parseCatalogParams({ view: 'MAP' }).view).toBe('grid');
+  });
 });
 
 describe('filterCatalog', () => {

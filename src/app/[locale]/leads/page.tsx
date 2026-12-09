@@ -11,6 +11,8 @@ import CatalogFilters, {
 } from '@/components/catalog/CatalogFilters';
 import OfferCard from '@/components/offers/OfferCard';
 import ViewToggle from '@/components/catalog/ViewToggle';
+import CatalogTable from '@/components/catalog/CatalogTable';
+import CatalogMap from '@/components/catalog/CatalogMap';
 import {
   OfferGridCard,
   ProspectingGridCard,
@@ -24,6 +26,7 @@ import { REGIONS } from '@/lib/data/filter-config';
 import { getContactConfig } from '@/lib/config/contacts';
 import {
   activeFilterCount,
+  CATALOG_VIEWS,
   catalogQuery,
   EMPTY_PARAMS,
   facetCounts,
@@ -31,6 +34,7 @@ import {
   parseCatalogParams,
   type CatalogParams,
   type CatalogSort,
+  type CatalogView,
 } from '@/lib/catalog/filter';
 import { fromAssetOffer } from '@/lib/catalog/sources/offers';
 import { fromShowcaseLead } from '@/lib/catalog/sources/showcase';
@@ -374,28 +378,36 @@ export default async function LeadsCatalogPage({
                   <ViewToggle
                     locale={locale}
                     view={filters.view}
-                    gridHref={href({ ...filters, view: 'grid' })}
-                    listHref={href({ ...filters, view: 'list' })}
+                    hrefs={
+                      Object.fromEntries(
+                        CATALOG_VIEWS.map((v) => [
+                          v,
+                          href({ ...filters, view: v }),
+                        ])
+                      ) as Record<CatalogView, string>
+                    }
                   />
                 </div>
               </div>
 
-              {onlyKind === 'find' && shownFinds.length > 0 && (
-                <figure className="m-0 border-b border-brand-line py-6">
-                  <ZoneMap
-                    zones={shownFinds.map((i) => showcases.get(i.code)!.zone)}
-                    regions="shared"
-                    label={t('showcase.overviewLabel')}
-                    className="mx-auto max-w-4xl"
-                  />
-                  <figcaption className="mt-3 text-sm text-brand-muted">
-                    {t('showcase.overviewCaption')}
-                    <span className="mt-1 block text-xs">
-                      {t('showcase.mapCredit')}
-                    </span>
-                  </figcaption>
-                </figure>
-              )}
+              {onlyKind === 'find' &&
+                shownFinds.length > 0 &&
+                filters.view !== 'map' && (
+                  <figure className="m-0 border-b border-brand-line py-6">
+                    <ZoneMap
+                      zones={shownFinds.map((i) => showcases.get(i.code)!.zone)}
+                      regions="shared"
+                      label={t('showcase.overviewLabel')}
+                      className="mx-auto max-w-4xl"
+                    />
+                    <figcaption className="mt-3 text-sm text-brand-muted">
+                      {t('showcase.overviewCaption')}
+                      <span className="mt-1 block text-xs">
+                        {t('showcase.mapCredit')}
+                      </span>
+                    </figcaption>
+                  </figure>
+                )}
 
               {visibleCount === 0 ? (
                 <div className="mt-6 border border-brand-line bg-brand-surface px-6 py-14 text-center">
@@ -422,6 +434,32 @@ export default async function LeadsCatalogPage({
                     </Link>
                   </div>
                 </div>
+              ) : filters.view === 'map' ? (
+                <>
+                  <CatalogMap
+                    locale={locale}
+                    regionCounts={counts.regions}
+                    selected={filters.regions}
+                    regionName={(id) => regionLabel(id, locale)}
+                    regionHref={(ids) => href({ ...filters, regions: ids })}
+                    zones={shownFinds.map((i) => showcases.get(i.code)!.zone)}
+                  />
+                  {shown.length > 0 && (
+                    <CatalogTable
+                      items={shown}
+                      locale={locale}
+                      mineralName={(c) => leadMineralName(c, locale)}
+                      regionName={(id) => regionLabel(id, locale)}
+                    />
+                  )}
+                </>
+              ) : filters.view === 'table' ? (
+                <CatalogTable
+                  items={shown}
+                  locale={locale}
+                  mineralName={(c) => leadMineralName(c, locale)}
+                  regionName={(id) => regionLabel(id, locale)}
+                />
               ) : filters.view === 'grid' ? (
                 <>
                   <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">

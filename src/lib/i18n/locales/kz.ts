@@ -1254,10 +1254,25 @@ export const kz = {
       'east-kz': 'Шығыс Қазақстан облысы',
     },
   },
+  catalogTable: {
+    code: 'Шифр',
+    areaHa: 'Ауданы, га',
+    validUntil: 'Құқық мерзімі',
+  },
+  catalogMap: {
+    label: 'Қазақстан картасы: облыстар бойынша нысан саны',
+    regionCount: '{region}: {count}',
+    legend:
+      'Облыс түсі — таңдалған сүзгілер бойынша ондағы каталог нысандарының саны; тек соны көрсету үшін облысты басыңыз.',
+    legendZones:
+      'Шеңберлер — біздің табыстарымыздың шартты аймақтары, нүкте емес.',
+  },
   catalogGrid: {
     view: 'Түрі',
     viewGrid: 'Карточкалар',
     viewList: 'Тізім',
+    viewTable: 'Кесте',
+    viewMap: 'Карта',
     unverified: 'Верификацияланбаған',
     verified: 'QAZNEDR верификациялаған',
     unverifiedHint:

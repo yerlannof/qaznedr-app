@@ -312,8 +312,8 @@ export default function CatalogFilters({
         {params.kinds.map((k) => (
           <input key={k} type="hidden" name="kind" value={k} />
         ))}
-        {params.view === 'list' && (
-          <input type="hidden" name="view" value="list" />
+        {params.view !== 'grid' && (
+          <input type="hidden" name="view" value={params.view} />
         )}
         {groups(
           params,

@@ -1232,10 +1232,24 @@ export const en = {
       'east-kz': 'East Kazakhstan Region',
     },
   },
+  catalogTable: {
+    code: 'Code',
+    areaHa: 'Area, ha',
+    validUntil: 'Right valid until',
+  },
+  catalogMap: {
+    label: 'Map of Kazakhstan: number of objects by oblast',
+    regionCount: '{region}: {count}',
+    legend:
+      'Oblast colour shows how many catalogue objects it holds under the chosen filters; click an oblast to show only it.',
+    legendZones: 'Circles are approximate zones of our finds, not points.',
+  },
   catalogGrid: {
     view: 'View',
     viewGrid: 'Cards',
     viewList: 'List',
+    viewTable: 'Table',
+    viewMap: 'Map',
     unverified: 'Not verified',
     verified: 'Verified by QAZNEDR',
     unverifiedHint:

@@ -16,8 +16,11 @@ import {
 export const CATALOG_SORTS = ['newest', 'area_desc', 'valid_desc'] as const;
 export type CatalogSort = (typeof CATALOG_SORTS)[number];
 
-/** Cards by default (approved design 19); the list stays one click away. */
-export const CATALOG_VIEWS = ['grid', 'list'] as const;
+/**
+ * Cards by default (approved design 19); the list stays one click away.
+ * С1 (09.12): a compact table and a region map of the same filtered set.
+ */
+export const CATALOG_VIEWS = ['grid', 'list', 'table', 'map'] as const;
 export type CatalogView = (typeof CATALOG_VIEWS)[number];
 
 export interface CatalogParams {
@@ -79,7 +82,7 @@ export function parseCatalogParams(sp: RawParams): CatalogParams {
     sort: (CATALOG_SORTS as readonly string[]).includes(sort ?? '')
       ? (sort as CatalogSort)
       : 'newest',
-    view: values(sp.view)[0] === 'list' ? 'list' : 'grid',
+    view: oneOf(CATALOG_VIEWS, values(sp.view))[0] ?? 'grid',
   };
 }
 

@@ -1164,10 +1164,24 @@ export const zh = {
       'east-kz': '东哈萨克斯坦州',
     },
   },
+  catalogTable: {
+    code: '编号',
+    areaHa: '面积（公顷）',
+    validUntil: '权利有效期至',
+  },
+  catalogMap: {
+    label: '哈萨克斯坦地图：各州项目数量',
+    regionCount: '{region}：{count}',
+    legend:
+      '州的颜色表示在所选筛选条件下该州的目录项目数量；点击某州即可只显示该州。',
+    legendZones: '圆圈为我们发现的示意区域，并非具体点位。',
+  },
   catalogGrid: {
     view: '视图',
     viewGrid: '卡片',
     viewList: '列表',
+    viewTable: '表格',
+    viewMap: '地图',
     unverified: '未核验',
     verified: '已经 QAZNEDR 核验',
     unverifiedHint: 'QAZNEDR 团队尚未完成对该项目及文件的全面核查',

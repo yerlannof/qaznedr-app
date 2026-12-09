@@ -114,8 +114,10 @@ export default async function ProspectingIndexPage({
             <ViewToggle
               locale={locale}
               view={view}
-              gridHref={`/${locale}${PROSPECTING_PATH}`}
-              listHref={`/${locale}${PROSPECTING_PATH}?view=list`}
+              hrefs={{
+                grid: `/${locale}${PROSPECTING_PATH}`,
+                list: `/${locale}${PROSPECTING_PATH}?view=list`,
+              }}
             />
           </div>
           {view === 'grid' ? (

@@ -1236,10 +1236,24 @@ export const ru = {
       'east-kz': 'Восточно-Казахстанская область',
     },
   },
+  catalogTable: {
+    code: 'Шифр',
+    areaHa: 'Площадь, га',
+    validUntil: 'Право до',
+  },
+  catalogMap: {
+    label: 'Карта Казахстана: число объектов по областям',
+    regionCount: '{region}: {count}',
+    legend:
+      'Цвет области — сколько объектов каталога в ней при выбранных фильтрах; нажмите на область, чтобы показать только её.',
+    legendZones: 'Круги — условные зоны наших находок, не точки.',
+  },
   catalogGrid: {
     view: 'Вид',
     viewGrid: 'Карточки',
     viewList: 'Список',
+    viewTable: 'Таблица',
+    viewMap: 'Карта',
     unverified: 'Не верифицировано',
     verified: 'Верифицировано QAZNEDR',
     unverifiedHint:

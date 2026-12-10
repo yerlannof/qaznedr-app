@@ -42,9 +42,9 @@ it('keeps the Russian disclaimer verbatim from the geobase contract', () => {
   );
 });
 
-it('keeps the Russian coal disclaimer (coal package README, source wording per ПОРЯДОЧЕК P0 v2 10.12)', () => {
+it('keeps the Russian coal disclaimer (coal package README, no JORC or rights sentence since 10.12)', () => {
   expect(translate('ru', 'showcase.disclaimerCoal')).toBe(
-    'Карточки подготовлены нашими геологами по фондовым геологическим отчётам и сводным материалам по запасам. Запасы показаны классом размера в категориях советской классификации, с указанием стандарта. Это не оценка по JORC или иным современным стандартам. Статус прав — наша проверка по публичной карте недропользования на указанную дату, не выписка и не юридическое заключение. Место объекта показано условно: он находится внутри круга, центр круга с объектом не совпадает. Витрина не является публичной офертой. Материалы по объекту — после встречи.'
+    'Карточки подготовлены нашими геологами по фондовым геологическим отчётам и сводным материалам по запасам. Запасы показаны классом размера в категориях советской классификации, с указанием стандарта. Место объекта показано условно: он находится внутри круга, центр круга с объектом не совпадает. Витрина не является публичной офертой. Материалы по объекту — после встречи.'
   );
 });
 
@@ -52,4 +52,18 @@ it('prints the rights date with the "not an extract" caveat', () => {
   expect(
     translate('ru', 'showcase.rightsChecked', { date: '28.09.2026' })
   ).toBe('Проверено 28.09.2026, не выписка.');
+});
+
+it('no showcase disclaimer for anonymous cards speaks of rights or JORC (10.12)', () => {
+  for (const locale of ['ru', 'kz', 'en', 'zh'] as const) {
+    for (const key of [
+      'showcase.disclaimerNoRights',
+      'showcase.disclaimerCoal',
+    ]) {
+      const text = translate(locale, key);
+      expect(text).not.toMatch(
+        /JORC|наша проверка|біздің тексер|our check|核查/
+      );
+    }
+  }
 });

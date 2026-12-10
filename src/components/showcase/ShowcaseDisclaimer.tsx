@@ -16,11 +16,10 @@ export default function ShowcaseDisclaimer({
   const coal = cards?.some(isCoalShowcase) ?? false;
   const metalCards = cards?.filter((c) => !isCoalShowcase(c));
   const metals = !metalCards || metalCards.length > 0;
-  // The rights sentence is dropped only when no shown metal card prints rights.
-  const noRights =
-    !!metalCards &&
-    metalCards.length > 0 &&
-    metalCards.every((c) => c.rights && !c.rights.status);
+  // The rights sentence stays only while a shown metal card prints rights text.
+  // Since 10.12 anonymous cards carry none (Erlan: rights after the NDA), so a
+  // page that passes no cards (home) gets the version without it too.
+  const noRights = !metalCards?.some((c) => c.rights?.status);
   return (
     <aside
       aria-label={translate(locale, 'showcase.disclaimerLabel')}

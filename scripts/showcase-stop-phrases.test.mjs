@@ -3,7 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { stopPhraseHits } from './showcase-stop-phrases.mjs';
 
-const card = (facts, extra = {}) => ({ card_id: 'QN-01', headline: { ru: 'Золото 3,47 г/т' }, facts: { ru: facts }, ...extra });
+const card = (facts, extra = {}) => ({
+  card_id: 'QN-01',
+  headline: { ru: 'Золото 3,47 г/т' },
+  facts: { ru: facts },
+  ...extra,
+});
 
 test('live phrases of 10.12 are refused in every language', () => {
   for (const s of [
@@ -18,15 +23,19 @@ test('live phrases of 10.12 are refused in every language', () => {
     'on the state register as of 01.01.2011',
     '截至2011年1月1日列入国家统计',
     '93,9 тыс. т (руда или графит — в источнике не уточнено; утверждение не найдено)',
-    'объект малоперспективный', 'самостоятельного значения не имеет',
+    'объект малоперспективный',
+    'самостоятельного значения не имеет',
     'Запасы: по сводке запасов бассейна запасы отнесены к забалансовым',
     'бассейн қорлары жиынтығы бойынша қорлар баланстан тыс деп жатқызылған',
-    'the reserves were classed as off-balance', '储量列为表外储量',
+    'the reserves were classed as off-balance',
+    '储量列为表外储量',
     'низшая теплота рабочего топлива в наших материалах не дана',
     'Кейінгі жұмыстар біздің материалдарда жоқ',
-    'There is no later work in our materials', 'our materials contain no reserve figures',
+    'There is no later work in our materials',
+    'our materials contain no reserve figures',
     '我们的资料中没有更晚的工作',
-  ]) assert.ok(stopPhraseHits(card([s])).length > 0, s);
+  ])
+    assert.ok(stopPhraseHits(card([s])).length > 0, s);
 });
 
 test('facts that sell pass, including look-alikes', () => {
@@ -39,11 +48,21 @@ test('facts that sell pass, including look-alikes', () => {
     'Ash content 30 to 50%; the balance estimate included coals with ash up to 45%',
     'Источник: фондовые геологические отчёты (сканы в нашем архиве)',
     'Карточки подготовлены нашими геологами по фондовым геологическим отчётам и сводным материалам по запасам',
-  ]) assert.deepEqual(stopPhraseHits(card([s])), [], s);
+  ])
+    assert.deepEqual(stopPhraseHits(card([s])), [], s);
 });
 
 test('rights text may still say "our check"; the body may not', () => {
-  const rights = { status: { ru: 'Действующих лицензий нет (наша проверка по карте)' }, checked_at: '2026-11-11' };
-  assert.deepEqual(stopPhraseHits(card(['Тип: рудопроявление'], { rights })), []);
-  assert.equal(stopPhraseHits(card(['Свободен (наша проверка по карте)'])).length, 1);
+  const rights = {
+    status: { ru: 'Действующих лицензий нет (наша проверка по карте)' },
+    checked_at: '2026-11-11',
+  };
+  assert.deepEqual(
+    stopPhraseHits(card(['Тип: рудопроявление'], { rights })),
+    []
+  );
+  assert.equal(
+    stopPhraseHits(card(['Свободен (наша проверка по карте)'])).length,
+    1
+  );
 });

@@ -121,3 +121,13 @@ it('OfferGridCard without a seller photo shows its region outline, not an empty 
   );
   expect(withPhoto).not.toContain('Схема:');
 });
+
+it('keeps every card text at 13 px or more, also on a phone (audit P2)', () => {
+  const offer = listPublishedOffers().find((o) => o.code === 'QN-A01')!;
+  const html = [
+    renderToStaticMarkup(<OfferGridCard offer={offer} locale="ru" />),
+    renderToStaticMarkup(<ShowcaseGridCard card={fakeShowcase} locale="ru" />),
+  ].join('');
+  expect(html).not.toMatch(/\btext-(xs|\[1[0-2]px\])/);
+  expect(html).toContain('text-[13px]');
+});

@@ -50,7 +50,7 @@ export default function CatalogGridCard(p: GridCardProps) {
           title={t(
             verified ? 'catalogGrid.verifiedHint' : 'catalogGrid.unverifiedHint'
           )}
-          className={`absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 px-2 py-1 text-xs font-semibold ${
+          className={`absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 px-2 py-1 text-[13px] leading-snug font-semibold ${
             p.statusLabel
               ? 'bg-brand-ink text-brand-bg'
               : verified
@@ -77,12 +77,14 @@ export default function CatalogGridCard(p: GridCardProps) {
             </span>
           )}
         </span>
-        <span className="absolute right-3 top-3 z-10 bg-brand-chalk px-2 py-1 text-[11px] font-medium tracking-wide text-brand-slate">
+        <span className="absolute right-3 top-3 z-10 bg-brand-chalk px-2 py-1 text-[13px] leading-snug font-medium tracking-wide text-brand-slate">
           {p.code}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 px-5 pb-5 pt-5">
-        <p className="text-xs text-brand-muted">{p.kindLabel}</p>
+        <p className="text-[13px] leading-snug text-brand-muted">
+          {p.kindLabel}
+        </p>
         <Heading
           lang={p.titleLang}
           className="font-serif text-[22px] leading-tight"
@@ -122,7 +124,9 @@ export default function CatalogGridCard(p: GridCardProps) {
                 }`}
               >
                 {f.label && (
-                  <dt className="text-xs text-brand-muted">{f.label}</dt>
+                  <dt className="text-[13px] leading-snug text-brand-muted">
+                    {f.label}
+                  </dt>
                 )}
                 <dd className="font-serif text-[26px] leading-tight">
                   {f.value}
@@ -135,14 +139,14 @@ export default function CatalogGridCard(p: GridCardProps) {
           <p
             key={n.text}
             lang={n.lang}
-            className={`text-xs leading-relaxed text-brand-muted ${
+            className={`text-[13px] leading-relaxed text-brand-muted ${
               n.lines === 2 ? 'line-clamp-2' : ''
             }`}
           >
             {n.text}
           </p>
         ))}
-        <p className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-brand-line pt-2.5 text-xs text-brand-muted">
+        <p className="flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-brand-line pt-2.5 text-[13px] leading-snug text-brand-muted">
           <span>{p.footLeft}</span>
           <span className="font-semibold text-brand-ink">{p.footRight}</span>
         </p>

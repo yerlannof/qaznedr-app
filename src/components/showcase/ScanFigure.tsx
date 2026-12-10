@@ -1,9 +1,12 @@
 import Image from 'next/image';
-import { FileText } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 
 /**
  * A scan fragment exactly as delivered: no re-encoding (unoptimized), no crop,
  * no overlay; space reserved from the real size, never wider than 2x.
+ * Small type in a narrow column reads badly, so the full-size link is printed
+ * as text under the scan (design audit 10.12 п.4); the image stays a link for
+ * the mouse but out of the tab order, so the keyboard meets one link.
  */
 export default function ScanFigure({
   url,
@@ -30,6 +33,7 @@ export default function ScanFigure({
         target="_blank"
         rel="noopener"
         aria-label={openLabel}
+        tabIndex={-1}
         className="brand-focus block overflow-hidden border border-brand-line bg-white"
         style={{ maxWidth: `min(100%, ${width * 2}px)` }}
       >
@@ -45,10 +49,19 @@ export default function ScanFigure({
       </a>
       <figcaption
         lang={captionLang}
-        className="mt-2 flex items-center gap-2 text-sm text-brand-muted"
+        className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-brand-muted"
       >
         <FileText aria-hidden className="size-4 shrink-0" />
-        {caption}
+        <span>{caption}</span>
+        <a
+          href={src}
+          target="_blank"
+          rel="noopener"
+          className="brand-focus ml-auto inline-flex shrink-0 items-center gap-1 font-medium text-brand-ink underline underline-offset-4"
+        >
+          {openLabel}
+          <ArrowUpRight aria-hidden className="size-4" />
+        </a>
       </figcaption>
     </figure>
   );

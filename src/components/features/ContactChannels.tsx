@@ -95,17 +95,44 @@ export default function ContactChannels({
           <MessageCircle aria-hidden className="w-4 h-4 text-brand-muted" />
           {t('contact.wechatTitle')}
         </h3>
-        <p className="mt-1 text-xs text-brand-muted">
-          {t(!leadCode ? 'contact.wechatServiceHint' : 'contact.wechatHint')}
+        <p
+          className={`mt-1 text-xs text-brand-muted${leadCode && config.wechatId ? ' hidden md:block' : ''}`}
+        >
+          {leadCode
+            ? t('contact.wechatHint', { code: leadCode })
+            : t('contact.wechatServiceHint')}
         </p>
+        {leadCode && config.wechatId && (
+          // A QR code cannot be scanned by the phone that shows it: there the
+          // visitor copies the ID and opens WeChat in one tap.
+          <p
+            data-wechat="phone-hint"
+            className="mt-1 text-xs text-brand-muted md:hidden"
+          >
+            {t('contact.wechatPhoneHint', { code: leadCode })}
+          </p>
+        )}
         {config.wechatQrSrc && (
           <Image
             src={config.wechatQrSrc}
             alt={t('contact.wechatQrAlt')}
             width={176}
             height={176}
-            className="mt-3 border border-brand-line bg-white"
+            className={`mt-3 border border-brand-line bg-white${leadCode && config.wechatId ? ' hidden md:block' : ''}`}
           />
+        )}
+        {leadCode && config.wechatId && (
+          <a
+            href="weixin://"
+            data-wechat="open"
+            onClick={() => {
+              void copyWeChat();
+            }}
+            className="brand-button brand-focus mt-3 inline-flex min-h-11 items-center gap-2 px-4 text-sm md:hidden"
+          >
+            <MessageCircle aria-hidden className="size-4" />
+            {t('contact.wechatOpen')}
+          </a>
         )}
         {config.wechatId && (
           <div className="mt-3 flex items-center gap-2">

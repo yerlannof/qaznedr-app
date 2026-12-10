@@ -915,7 +915,11 @@ export const en = {
     subtitle:
       'Message us in your preferred messenger or send an inquiry — we reply within one business day.',
     wechatTitle: 'WeChat',
-    wechatHint: 'Scan the QR code in WeChat and mention the area code.',
+    wechatHint: 'Scan the QR code in WeChat and mention the area code {code}.',
+    wechatPhoneHint: 'Copy the ID, open WeChat, add us and mention the area code {code}.',
+    wechatOpen: 'Copy ID and open WeChat',
+    replyTime: 'We reply within 1 business day.',
+    requestMaterials: 'Request materials',
     wechatServiceHint:
       'Scan the QR code in WeChat and mention the inquiry topic.',
     wechatQrAlt: 'QAZNEDR HOLDING WeChat QR code',

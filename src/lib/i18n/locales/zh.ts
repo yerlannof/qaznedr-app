@@ -860,7 +860,11 @@ export const zh = {
     subtitle:
       '通过微信或 WhatsApp 联系我们，或提交在线咨询，我们将在一个工作日内回复。',
     wechatTitle: '微信',
-    wechatHint: '请用微信扫描二维码添加，并注明编号（如 QN-04）。',
+    wechatHint: '请用微信扫描二维码添加，并注明编号 {code}。',
+    wechatPhoneHint: '请复制微信号，打开微信添加我们，并注明编号 {code}。',
+    wechatOpen: '复制微信号并打开微信',
+    replyTime: '我们将在 1 个工作日内答复。',
+    requestMaterials: '索取资料',
     wechatServiceHint: '请用微信扫描二维码添加，并注明咨询主题。',
     wechatQrAlt: 'QAZNEDR HOLDING 微信二维码',
     copy: '复制',

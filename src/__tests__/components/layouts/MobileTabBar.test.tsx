@@ -35,13 +35,32 @@ describe('MobileTabBar', () => {
     );
   });
 
-  it('keeps the teaser context and code', () => {
+  it('gives a card one pinned request bar with the reply time (design audit п.3)', () => {
     setPath('/kz/leads/ABC-123');
-    render(<MobileTabBar />);
-    expect(screen.getByRole('link')).toHaveAttribute(
-      'href',
-      '/kz/leads/ABC-123#contact-channels'
-    );
+    const { container } = render(<MobileTabBar />);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/kz/leads/ABC-123#inquiry');
+    expect(link).toHaveTextContent('Материалдарды сұрау');
+    const bar = container.querySelector('[data-bar="lead-request"]');
+    expect(bar).toHaveClass('fixed', 'inset-x-0', 'bottom-0', 'md:hidden');
+    expect(bar).toHaveTextContent('1 жұмыс күні ішінде жауап береміз.');
+  });
+
+  it('keeps the card bar in place while the reader scrolls down', () => {
+    setPath('/ru/leads/QN-04');
+    const { container } = render(<MobileTabBar />);
+    Object.defineProperty(window, 'scrollY', {
+      value: 900,
+      configurable: true,
+    });
+    act(() => {
+      fireEvent.scroll(window);
+    });
+    const bar = container.querySelector('[data-bar="lead-request"]');
+    expect(bar).not.toHaveAttribute('data-hidden');
+    expect(bar).toHaveTextContent('Запросить материалы');
+    expect(bar).toHaveTextContent('Ответим за 1 рабочий день.');
+    Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
   });
 
   it('sends an asset page visitor to that asset’s contact block', () => {

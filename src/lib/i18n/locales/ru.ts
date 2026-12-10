@@ -919,7 +919,11 @@ export const ru = {
     subtitle:
       'Напишите в удобный мессенджер или оставьте заявку — ответим в течение рабочего дня.',
     wechatTitle: 'WeChat',
-    wechatHint: 'Отсканируйте QR-код в WeChat и укажите код участка.',
+    wechatHint: 'Отсканируйте QR-код в WeChat и укажите код участка {code}.',
+    wechatPhoneHint: 'Скопируйте ID, откройте WeChat, добавьте нас и укажите код участка {code}.',
+    wechatOpen: 'Скопировать ID и открыть WeChat',
+    replyTime: 'Ответим за 1 рабочий день.',
+    requestMaterials: 'Запросить материалы',
     wechatServiceHint: 'Отсканируйте QR-код в WeChat и укажите тему обращения.',
     wechatQrAlt: 'QR-код WeChat QAZNEDR HOLDING',
     copy: 'Копировать',

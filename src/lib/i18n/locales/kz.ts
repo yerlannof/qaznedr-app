@@ -932,7 +932,11 @@ export const kz = {
     subtitle:
       'Ыңғайлы мессенджерге жазыңыз немесе өтінім қалдырыңыз — бір жұмыс күні ішінде жауап береміз.',
     wechatTitle: 'WeChat',
-    wechatHint: 'WeChat-та QR-кодты сканерлеп, учаске кодын көрсетіңіз.',
+    wechatHint: 'WeChat-та QR-кодты сканерлеп, учаске кодын көрсетіңіз: {code}.',
+    wechatPhoneHint: 'ID-ді көшіріп, WeChat-ты ашыңыз, бізді қосып, учаске кодын көрсетіңіз: {code}.',
+    wechatOpen: 'ID-ді көшіріп, WeChat-ты ашу',
+    replyTime: '1 жұмыс күні ішінде жауап береміз.',
+    requestMaterials: 'Материалдарды сұрау',
     wechatServiceHint:
       'WeChat-та QR-кодты сканерлеп, өтініш тақырыбын көрсетіңіз.',
     wechatQrAlt: 'QAZNEDR HOLDING WeChat QR-коды',

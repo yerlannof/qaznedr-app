@@ -350,3 +350,36 @@ it('keeps the approved Russian offer code and NDA wording identical in WhatsApp 
   );
   await waitFor(() => expect(writeText).toHaveBeenCalledWith(expected));
 });
+
+describe('WeChat on a card (design audit п.3/6)', () => {
+  it('names the card’s own code, not an example', () => {
+    const { container } = render(
+      <ContactChannels config={full} locale="zh" leadCode="QN-201" />
+    );
+    const wechat = container.querySelector('[data-channel="wechat"]')!;
+    expect(wechat).toHaveTextContent('QN-201');
+    expect(wechat).not.toHaveTextContent('QN-04');
+  });
+
+  it('on a phone: copy the ID and open WeChat instead of a QR code', () => {
+    const { container } = render(
+      <ContactChannels config={full} locale="ru" leadCode="QN-201" />
+    );
+    const wechat = container.querySelector('[data-channel="wechat"]')!;
+    const open = wechat.querySelector('[data-wechat="open"]')!;
+    expect(open).toHaveAttribute('href', 'weixin://');
+    expect(open).toHaveClass('md:hidden');
+    expect(open).toHaveTextContent('Скопировать ID и открыть WeChat');
+    expect(wechat.querySelector('img')).toHaveClass('hidden', 'md:block');
+    expect(
+      wechat.querySelector('[data-wechat="phone-hint"]')
+    ).toHaveTextContent('укажите код участка QN-201');
+  });
+
+  it('service pages keep the QR code and no open link', () => {
+    const { container } = render(<ContactChannels config={full} locale="ru" />);
+    const wechat = container.querySelector('[data-channel="wechat"]')!;
+    expect(wechat.querySelector('[data-wechat="open"]')).toBeNull();
+    expect(wechat.querySelector('img')).not.toHaveClass('hidden');
+  });
+});

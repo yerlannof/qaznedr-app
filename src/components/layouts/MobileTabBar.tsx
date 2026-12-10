@@ -81,6 +81,32 @@ function ContactAction({ locale, href }: { locale: string; href: string }) {
   );
 }
 
+/**
+ * On a card the phone gets one pinned bar instead of the floating button: the
+ * single next step and the reply time, never over the text (design audit п.3).
+ * It stays put while scrolling; <main> keeps pb-24 free under it.
+ */
+function LeadRequestBar({ locale, href }: { locale: string; href: string }) {
+  return (
+    <div
+      data-bar="lead-request"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 px-4 pt-2 backdrop-blur md:hidden"
+      style={{ paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom))' }}
+    >
+      <Link
+        href={href}
+        className="brand-button brand-focus flex min-h-12 w-full items-center justify-center gap-2 text-sm"
+      >
+        <MessageCircle aria-hidden="true" className="size-5" />
+        {translate(locale, 'contact.requestMaterials')}
+      </Link>
+      <p className="mt-1 text-center text-xs text-brand-muted">
+        {translate(locale, 'contact.replyTime')}
+      </p>
+    </div>
+  );
+}
+
 function ServiceContactAction({
   locale,
   serviceTopic,
@@ -145,9 +171,16 @@ export default function MobileTabBar() {
 
   const isOffer = section === 'offers' && segments.length === 3;
   const isPlot = section === 'prospecting' && segments.length === 3;
-  const href = isTeaser
-    ? `${pathname.replace(/\/$/, '')}#contact-channels`
-    : isOffer || isPlot
+  if (isTeaser) {
+    return (
+      <LeadRequestBar
+        locale={locale}
+        href={`${pathname.replace(/\/$/, '')}#inquiry`}
+      />
+    );
+  }
+  const href =
+    isOffer || isPlot
       ? `${pathname.replace(/\/$/, '')}#contact`
       : guideContactHref(locale, guideFromPath(pathname));
   return <ContactAction locale={locale} href={href} />;

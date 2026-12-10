@@ -125,7 +125,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
         const { t } = getServerTranslation(locale as 'ru' | 'kz' | 'en' | 'zh');
         const count = unifiedCount + legacyRows.length;
         const shown = t('catalog.shown', { count });
-        expect(html).toContain(`aria-label="${shown}"`);
+        expect(html).toContain(`class="sr-only">${shown}</h2>`);
         expect(html).toContain(`<span>${shown}</span>`);
         expect(html).toContain('>CU-42</article>');
         expect(html).toContain('>AU-43</article>');
@@ -170,7 +170,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
       expect(list).toEqual([]);
       const { t } = getServerTranslation(locale as 'ru' | 'kz' | 'en' | 'zh');
       const shown = t('catalog.shown', { count: 0 });
-      expect(html).toContain(`aria-label="${shown}"`);
+      expect(html).toContain(`class="sr-only">${shown}</h2>`);
       expect(html).toContain(`<span>${shown}</span>`);
     });
 
@@ -185,7 +185,7 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
       ).toBe(true);
       const { t } = getServerTranslation(locale as 'ru' | 'kz' | 'en' | 'zh');
       const shown = t('catalog.shown', { count: list.length });
-      expect(html).toContain(`aria-label="${shown}"`);
+      expect(html).toContain(`class="sr-only">${shown}</h2>`);
       expect(html).toContain(`<span>${shown}</span>`);
     });
   }
@@ -204,7 +204,7 @@ it('does not count or expose an invalid showcase as a legacy row', async () => {
     listPublishedOffers().length + listPublicPlots().length + legacyRows.length
   );
   expect(html).toContain(
-    `aria-label="${getServerTranslation('ru').t('catalog.shown', { count: list.length })}"`
+    `class="sr-only">${getServerTranslation('ru').t('catalog.shown', { count: list.length })}</h2>`
   );
 });
 
@@ -252,6 +252,18 @@ it('explains «Не верифицировано» once above the cards and uses
   expect(list).not.toContain(note);
   const zh = await render('zh');
   expect(zh).toContain('卡片上的“未核验”标记仅表示');
+});
+
+it('puts one h2 over the results and the cards under it as h3, in the grid and the list (audit P2)', async () => {
+  for (const view of [undefined, 'list'] as const) {
+    const html = await render('ru', view ? { view } : {});
+    const results = html.slice(
+      html.indexOf('aria-labelledby="catalog-results"')
+    );
+    expect(results).toMatch(/<h2 id="catalog-results"[^>]*>Показано/);
+    expect(results.split('<h2').length - 1).toBe(1);
+    expect(results.split('<h3').length - 1).toBeGreaterThan(0);
+  }
 });
 
 it('renders every published card, not the public 50-row cap (09.12: 61)', async () => {

@@ -51,7 +51,9 @@ it.each(['en', 'zh', 'kz'] as const)(
   }
 );
 
-it('offers contractors to list equipment under the object (С7б), only while intake is on', async () => {
+// Design audit P2 (ЗАДАЧИ 11.12): «Разместите технику» right after the area
+// diluted the card's one action; it stays on /services, home and guides.
+it('keeps the equipment listing invite off the area card, even while intake is on', async () => {
   const render = async () =>
     renderToStaticMarkup(
       await Page({ params: Promise.resolve({ locale: 'ru', code: lead.code }) })
@@ -61,8 +63,8 @@ it('offers contractors to list equipment under the object (С7б), only while in
   process.env.EQUIPMENT_INTAKE_ENABLED = 'true';
   try {
     const html = await render();
-    expect(html).toContain('data-post-listing="lead"');
-    expect(html).toContain('href="/ru/equipment/new"');
+    expect(html).not.toContain('data-post-listing');
+    expect(html).not.toContain('href="/ru/equipment/new"');
   } finally {
     delete process.env.EQUIPMENT_MARKETPLACE_ENABLED;
     delete process.env.EQUIPMENT_INTAKE_ENABLED;

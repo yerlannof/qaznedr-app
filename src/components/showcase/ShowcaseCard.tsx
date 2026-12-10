@@ -23,14 +23,18 @@ export default function ShowcaseCard({
   showcase: card,
   locale,
   contacts,
+  headingLevel = 'h2',
   sharedRegions = false,
 }: {
   showcase: Showcase;
   locale: Locale;
   contacts: ContactConfig;
+  /** The showcase lists its cards under its own h2 (design audit P2). */
+  headingLevel?: 'h2' | 'h3';
   /** The page renders <KzRegionsSprite> once; the map uses it. */
   sharedRegions?: boolean;
 }) {
+  const Heading = headingLevel;
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
   const code = card.card_id;
@@ -58,9 +62,9 @@ export default function ShowcaseCard({
           <span className="bg-brand-accent px-2 py-0.5 font-semibold tracking-wide text-brand-slate">
             {code}
           </span>
-          <h2 className="font-semibold">
+          <Heading className="font-semibold">
             {commodityLabel(card.commodity, locale, card.commodity_ru)}
-          </h2>
+          </Heading>
         </div>
         <p className="mt-2 text-brand-muted">
           <span lang={oblast.lang}>{oblast.text}</span>

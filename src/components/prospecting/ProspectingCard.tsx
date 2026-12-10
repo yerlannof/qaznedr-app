@@ -19,11 +19,15 @@ export default function ProspectingCard({
   plot,
   locale,
   contacts,
+  headingLevel = 'h2',
 }: {
   plot: Plot;
   locale: Locale;
   contacts: ContactConfig;
+  /** The showcase lists its cards under its own h2 (design audit P2). */
+  headingLevel?: 'h2' | 'h3';
 }) {
+  const Heading = headingLevel;
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
   const { code } = plot;
@@ -62,7 +66,7 @@ export default function ProspectingCard({
             {t(open ? 'prospecting.statusOpen' : 'prospecting.statusMatched')}
           </span>
         </p>
-        <h2 className="mt-3 text-xl font-semibold">
+        <Heading className="mt-3 text-xl font-semibold">
           <Link
             prefetch={false}
             href={href}
@@ -72,7 +76,7 @@ export default function ProspectingCard({
               area: formatArea(plot.area_ha, locale),
             })}
           </Link>
-        </h2>
+        </Heading>
         <p className="mt-1 text-brand-muted">{placeLine(plot, locale)}</p>
         <dl className="mt-4 grid grid-cols-3 border-t border-brand-line">
           {figures.map(([value, label], i) => (

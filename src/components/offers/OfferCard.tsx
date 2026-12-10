@@ -17,11 +17,15 @@ export default function OfferCard({
   offer,
   locale,
   contacts,
+  headingLevel = 'h2',
 }: {
   offer: AssetOffer;
   locale: Locale;
   contacts: ContactConfig;
+  /** The showcase lists its cards under its own h2 (design audit P2). */
+  headingLevel?: 'h2' | 'h3';
 }) {
+  const Heading = headingLevel;
   const t = (key: string, params?: Record<string, unknown>) =>
     translate(locale, key, params);
   const pick = (v: Parameters<typeof pickText>[0]) => pickText(v, locale);
@@ -66,12 +70,12 @@ export default function OfferCard({
             {badge.text}
           </span>
         </p>
-        <h2
+        <Heading
           lang={title.lang}
           className="mt-3 text-xl font-semibold leading-snug"
         >
           {title.text}
-        </h2>
+        </Heading>
         <p lang={summary.lang} className="mt-2 text-brand-muted">
           {summary.text}
         </p>

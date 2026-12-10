@@ -265,6 +265,7 @@ export default async function LeadsCatalogPage({
           showcase={card}
           locale={locale}
           contacts={contacts}
+          headingLevel="h3"
           sharedRegions
         />
       ) : null;
@@ -277,6 +278,7 @@ export default async function LeadsCatalogPage({
           offer={offer}
           locale={locale}
           contacts={contacts}
+          headingLevel="h3"
         />
       ) : null;
     }
@@ -288,6 +290,7 @@ export default async function LeadsCatalogPage({
           plot={plot}
           locale={locale}
           contacts={contacts}
+          headingLevel="h3"
         />
       ) : null;
     }
@@ -301,6 +304,7 @@ export default async function LeadsCatalogPage({
           key={item.code}
           card={card}
           locale={locale}
+          headingLevel="h3"
           sharedRegions
         />
       ) : null;
@@ -308,12 +312,22 @@ export default async function LeadsCatalogPage({
     if (item.kind === 'asset') {
       const offer = offers.get(item.code);
       return offer ? (
-        <OfferGridCard key={item.code} offer={offer} locale={locale} />
+        <OfferGridCard
+          key={item.code}
+          offer={offer}
+          locale={locale}
+          headingLevel="h3"
+        />
       ) : null;
     }
     const plot = plots.get(item.code);
     return plot ? (
-      <ProspectingGridCard key={item.code} plot={plot} locale={locale} />
+      <ProspectingGridCard
+        key={item.code}
+        plot={plot}
+        locale={locale}
+        headingLevel="h3"
+      />
     ) : null;
   };
 
@@ -395,10 +409,11 @@ export default async function LeadsCatalogPage({
               />
             </aside>
 
-            <section
-              aria-label={t('catalog.shown', { count: visibleCount })}
-              className="min-w-0"
-            >
+            <section aria-labelledby="catalog-results" className="min-w-0">
+              {/* One h2 over the results, cards are h3 (design audit P2). */}
+              <h2 id="catalog-results" className="sr-only">
+                {t('catalog.shown', { count: visibleCount })}
+              </h2>
               <div className="flex flex-wrap items-center justify-between gap-3 border-y border-brand-line py-3 text-sm text-brand-muted">
                 <div className="flex flex-wrap items-center gap-2">
                   {chips.length ? (

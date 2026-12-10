@@ -104,12 +104,27 @@ export function pickList(
     : { items: value.ru, lang: 'ru' };
 }
 
-/** "Type of value: number" → both halves verbatim, split at the first colon. */
+/**
+ * A number and its unit never part at a line end: «0,09 %» stays whole
+ * (design audit 10.12 п.6). Only the space between a digit and the unit
+ * becomes a no-break space; the visible text is unchanged.
+ */
+export function glueUnits(text: string): string {
+  return text.replace(
+    /(\d)[ \t]+(?=(?:%|‰|ppm|г\/т|g\/t|克\/吨|г\/м[3³]|g\/m[3³])(?![\p{L}\d]))/gu,
+    '$1\u00a0'
+  );
+}
+
+/**
+ * "Type of value: number" → both halves verbatim, split at the first colon;
+ * numbers keep their units on the same line (glueUnits).
+ */
 export function splitHeadline(text: string): { type: string; value: string } {
   const match = /^(.+?[:：])\s*(.+)$/.exec(text);
   return match
-    ? { type: match[1], value: match[2] }
-    : { type: '', value: text };
+    ? { type: match[1], value: glueUnits(match[2]) }
+    : { type: '', value: glueUnits(text) };
 }
 
 /** The card prints a rights block (text + check date) only when it has rights text. */

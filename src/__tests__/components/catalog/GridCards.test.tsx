@@ -63,10 +63,10 @@ it('ShowcaseGridCard keeps the number with its type and a caveat', () => {
     <ShowcaseGridCard card={card} locale="ru" />
   );
   expect(html).toContain('Максимум в отдельной пробе:');
-  expect(html).toContain('золото до 12 г/т');
+  expect(html).toContain('золото до 12\u00a0г/т');
   // Type words come before the number in reading order (showcase contract).
   expect(html.indexOf('Максимум в отдельной пробе:')).toBeLessThan(
-    html.indexOf('золото до 12 г/т')
+    html.indexOf('золото до 12\u00a0г/т')
   );
   expect(html).toContain(fakeShowcase.facts.ru[0]);
   expect(html).toContain('Проверено');

@@ -14,7 +14,7 @@ import type { Locale } from '@/lib/seo/site';
 
 /**
  * The face of the home page is the product (design audit 10.12 п.5): one real
- * featured card — its number with the number's type, the first scan fragment
+ * featured card — its number with the number's type, the first report fragment
  * exactly as delivered (no crop, no re-encoding, as in ScanFigure) and the
  * approximate zone on the oblast outline. Only approved card text is picked;
  * nothing is recomposed.
@@ -73,7 +73,7 @@ export default function HeroSpecimen({
         )}
       </p>
       {scan ? (
-        <div className="mt-4 grid grid-cols-[minmax(0,1fr)_120px] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
+        <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
           <div className="min-w-0">
             <Image
               src={`${scan.url}?v=${scan.v}`}
@@ -81,7 +81,7 @@ export default function HeroSpecimen({
               height={scan.height}
               alt={caption!.text}
               unoptimized
-              sizes="(min-width: 1024px) 260px, 60vw"
+              sizes="(min-width: 1024px) 260px, (min-width: 640px) 60vw, 90vw"
               className="block h-auto w-full border border-brand-line/60 bg-white"
             />
             <p
@@ -92,7 +92,11 @@ export default function HeroSpecimen({
               <span className="line-clamp-2">{caption!.text}</span>
             </p>
           </div>
-          {map}
+          {/* On a phone the fragment takes the card's width (п.6: at 172 px
+              its lines could not be read); the zone follows, kept low. */}
+          <div className="max-h-[160px] overflow-hidden sm:max-h-none">
+            {map}
+          </div>
         </div>
       ) : (
         // A card without a scan fragment: the zone alone, at full width.

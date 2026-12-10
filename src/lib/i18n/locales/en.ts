@@ -6,7 +6,7 @@ export const en = {
   homeV2: {
     coalTile: 'In the catalogue: {count}',
     specimenNote:
-      'A catalogue card: the figure from an archive report and a fragment of its scan. The place is shown as an approximate zone.',
+      'A catalogue card: the figure from an archive report and a fragment of its page. The place is shown as an approximate zone.',
     specimenNoteNoScan:
       'A catalogue card: the figure from an archive report. The place is shown as an approximate zone.',
     mineralsLinkNote:

@@ -3,6 +3,7 @@ import {
   pickText,
   pickList,
   splitHeadline,
+  glueUnits,
   formatRightsDate,
 } from '@/lib/leads/showcase';
 
@@ -99,21 +100,21 @@ describe('splitHeadline', () => {
       splitHeadline('Максимум в отдельной пробе: золото до 9,9 г/т')
     ).toEqual({
       type: 'Максимум в отдельной пробе:',
-      value: 'золото до 9,9 г/т',
+      value: 'золото до 9,9\u00a0г/т',
     });
   });
 
   it('handles the full-width Chinese colon', () => {
     expect(splitHeadline('单个样品最高值：金 最高 9.9 克/吨')).toEqual({
       type: '单个样品最高值：',
-      value: '金 最高 9.9 克/吨',
+      value: '金 最高 9.9\u00a0克/吨',
     });
   });
 
   it('leaves a headline without a colon whole', () => {
     expect(splitHeadline('медь 0,50 %')).toEqual({
       type: '',
-      value: 'медь 0,50 %',
+      value: 'медь 0,50\u00a0%',
     });
   });
 });
@@ -174,4 +175,17 @@ it('accepts optional satellite lines', () => {
     satellite: { ru: ['Снимок ASTER: у точки признаки изменения'] },
   });
   expect(card?.satellite?.ru).toHaveLength(1);
+});
+
+describe('glueUnits', () => {
+  it('glues a number to its unit and leaves every other space alone', () => {
+    expect(glueUnits('свинец 2,6 %, цинк 0,09 %, серебро 3 г/т')).toBe(
+      'свинец 2,6\u00a0%, цинк 0,09\u00a0%, серебро 3\u00a0г/т'
+    );
+    expect(glueUnits('gold 1.2 g/t over 3 m')).toBe(
+      'gold 1.2\u00a0g/t over 3 m'
+    );
+    expect(glueUnits('3 г/тонну')).toBe('3 г/тонну');
+    expect(glueUnits('глубина 20 м')).toBe('глубина 20 м');
+  });
 });

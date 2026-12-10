@@ -22,6 +22,10 @@ test('live phrases of 10.12 are refused in every language', () => {
     'Запасы: по сводке запасов бассейна запасы отнесены к забалансовым',
     'бассейн қорлары жиынтығы бойынша қорлар баланстан тыс деп жатқызылған',
     'the reserves were classed as off-balance', '储量列为表外储量',
+    'низшая теплота рабочего топлива в наших материалах не дана',
+    'Кейінгі жұмыстар біздің материалдарда жоқ',
+    'There is no later work in our materials', 'our materials contain no reserve figures',
+    '我们的资料中没有更晚的工作',
   ]) assert.ok(stopPhraseHits(card([s])).length > 0, s);
 });
 
@@ -33,6 +37,8 @@ test('facts that sell pass, including look-alikes', () => {
     'Прогнозные запасы геологов (рукописная оценка авторов отчёта): порядка 1 млн т',
     'Источник: фондовые геологические отчёты и сводные материалы по запасам (сканы в нашем архиве)',
     'Ash content 30 to 50%; the balance estimate included coals with ash up to 45%',
+    'Источник: фондовые геологические отчёты (сканы в нашем архиве)',
+    'Карточки подготовлены нашими геологами по фондовым геологическим отчётам и сводным материалам по запасам',
   ]) assert.deepEqual(stopPhraseHits(card([s])), [], s);
 });
 

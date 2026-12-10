@@ -24,6 +24,8 @@ export const STOP_PHRASES = [
   // our remarks
   ['our remark', /утверждение\s+не\s+найдено|бекітілгені\s+табылмады|no\s+approval\s+record|未找到批准记录/i],
   ['our remark', /наша\s+проверка|біздің\s+тексер|our\s+(?:map\s+)?check|我们的核查|我方核查/i],
+  // "not in our materials" says what WE lack, not what the report says (ПОРЯДОЧЕК P0 v2); «в нашем архиве» of the source line stays
+  ['our remark', /в\s+наших\s+материал|біздің\s+материалдар|in\s+our\s+materials|our\s+materials\s+(?:contain|do|have)|我们的资料中/i],
 ];
 
 /** Every string of a value, with its path. */

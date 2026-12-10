@@ -29,8 +29,9 @@ jest.mock('@/lib/leads/public-queries', () => ({
   }),
 }));
 jest.mock('@/lib/leads/showcase', () => ({ isShowcaseRow: () => false }));
+const mockPrivate = { current: null as unknown };
 jest.mock('@/lib/leads/private-access', () => ({
-  readPrivateForEntitled: async () => null,
+  readPrivateForEntitled: async () => mockPrivate.current,
 }));
 
 describe('/leads/[code]/full — no access yet (audit P2, two palettes)', () => {
@@ -48,5 +49,36 @@ describe('/leads/[code]/full — no access yet (audit P2, two palettes)', () => 
     );
     expect(html).toContain('bg-brand-bg');
     expect(html).toContain('brand-button');
+  });
+});
+
+describe('/leads/[code]/full — open package (audit P2, two palettes, part 3b)', () => {
+  it('uses the site brand tokens only, labels at 13 px or more', async () => {
+    mockPrivate.current = {
+      watermarkToken: 'WM-0000',
+      private: {
+        name: 'Участок «Образец»',
+        raion: 'Район-заглушка',
+        lat: 50,
+        lon: 70,
+      },
+    };
+    const { default: Page } = await import(
+      '@/app/[locale]/leads/[code]/full/page'
+    );
+    const html = renderToStaticMarkup(
+      await Page({ params: Promise.resolve({ locale: 'ru', code: 'QN-0000' }) })
+    );
+    mockPrivate.current = null;
+    expect(html).toContain('Полный доступ');
+    expect(html).toContain('Участок «Образец»');
+    const page = html.replace(
+      /<div[^>]*aria-hidden="true"[\s\S]*?<\/div><\/div>/,
+      ''
+    );
+    expect(page).not.toMatch(
+      /\b(text|bg|border)-(gray|green|red)-\d|#0A84FF|#0A0A0A|#141414|rgba\(200,162,75|text-xs|text-\[1[0-2]px\]/
+    );
+    expect(page).toContain('bg-brand-surface');
   });
 });

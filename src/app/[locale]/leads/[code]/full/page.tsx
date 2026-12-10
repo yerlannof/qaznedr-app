@@ -5,7 +5,6 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/services/auth.config';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
-import { Badge } from '@/components/ui/badge';
 import LeadWatermark from '@/components/features/LeadWatermark';
 import LeadUnlockForm from '@/components/features/LeadUnlockForm';
 import { Lock, MapPin, FileText, ChevronRight } from 'lucide-react';
@@ -88,57 +87,58 @@ export default async function LeadFullPage({
 
   const Row = ({ label, value }: { label: string; value: React.ReactNode }) =>
     value ? (
-      <div className="py-2 border-b border-gray-100 dark:border-gray-800 last:border-0">
-        <dt className="text-xs uppercase tracking-wider text-gray-400">
+      <div className="border-b border-brand-hair py-2 last:border-0">
+        <dt className="text-[13px] uppercase tracking-wider text-brand-muted">
           {label}
         </dt>
-        <dd className="text-sm font-medium text-gray-900 dark:text-gray-100 mt-0.5">
-          {value}
-        </dd>
+        <dd className="mt-0.5 text-sm font-medium text-brand-ink">{value}</dd>
       </div>
     ) : null;
 
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-bg pt-16 text-brand-ink lg:pt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
           <LeadWatermark label={wm} />
           <div className="relative z-10">
             <nav
               aria-label="Breadcrumb"
-              className="text-sm text-gray-400 mb-6 flex items-center gap-1.5"
+              className="mb-6 flex items-center gap-1.5 text-sm text-brand-muted"
             >
-              <Link href={`/${locale}/leads`} className="hover:text-gray-600">
+              <Link
+                href={`/${locale}/leads`}
+                className="brand-focus underline-offset-4 hover:text-brand-ink hover:underline"
+              >
                 Находки
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <Link
                 href={`/${locale}/leads/${teaser.code}`}
-                className="hover:text-gray-600"
+                className="brand-focus underline-offset-4 hover:text-brand-ink hover:underline"
               >
                 {teaser.code}
               </Link>
               <ChevronRight className="w-3.5 h-3.5" />
-              <span className="text-gray-600 dark:text-gray-300">
+              <span aria-current="page" className="text-brand-ink">
                 Полный пакет
               </span>
             </nav>
 
             <div className="flex items-center gap-2 mb-1">
-              <Badge variant="gold">
-                <Lock className="w-3 h-3 mr-1" />
+              <span className="inline-flex items-center gap-1 border border-brand-line bg-brand-surface px-2 py-0.5 text-[13px] font-medium text-brand-ink">
+                <Lock aria-hidden className="h-3 w-3" />
                 Полный доступ
-              </Badge>
+              </span>
             </div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-50">
+            <h1 className="font-serif text-2xl text-brand-ink lg:text-3xl">
               {p.name || teaser.teaser_title || teaser.code}
             </h1>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-              <section className="rounded-xl border border-gray-200 dark:border-gray-700 p-5 bg-white/70 dark:bg-[#141414]/70">
-                <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
+              <section className="border border-brand-line bg-brand-surface p-5">
+                <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-brand-ink">
+                  <MapPin aria-hidden className="w-4 h-4" />
                   Привязка
                 </h2>
                 <dl>
@@ -157,9 +157,9 @@ export default async function LeadFullPage({
                 </dl>
               </section>
 
-              <section className="rounded-xl border border-gray-200 dark:border-gray-700 p-5 bg-white/70 dark:bg-[#141414]/70">
-                <h2 className="text-base font-semibold mb-3 flex items-center gap-2">
-                  <FileText className="w-4 h-4" />
+              <section className="border border-brand-line bg-brand-surface p-5">
+                <h2 className="mb-3 flex items-center gap-2 text-base font-semibold text-brand-ink">
+                  <FileText aria-hidden className="w-4 h-4" />
                   Данные и источник
                 </h2>
                 <dl>
@@ -173,7 +173,7 @@ export default async function LeadFullPage({
               </section>
             </div>
 
-            <p className="text-[12px] text-gray-400 mt-6">
+            <p className="mt-6 text-[13px] text-brand-muted">
               Документ помечен водяным знаком ({result.watermarkToken}) и
               привязан к вашему аккаунту. Передача третьим лицам нарушает
               соглашение и отслеживается.

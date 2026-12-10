@@ -270,7 +270,7 @@ export const zh = {
   },
   postListing: {
     title: '免费发布设备或服务',
-    text: '钻机、挖掘机、实验室、地球物理、地质人员——投资者和矿权人都能看到您的信息。没时间填写表格？通过 WhatsApp 发送照片和简短说明，经您同意后我们代为发布。',
+    text: '钻机、挖掘机、实验室、地球物理、地质人员——投资者和矿业权人都能看到您的信息。没时间填写表格？通过 WhatsApp 发送照片和简短说明，经您同意后我们代为发布。',
     button: '免费发布设备/服务',
     whatsapp: '通过 WhatsApp 发送',
   },
@@ -645,7 +645,7 @@ export const zh = {
     team: '我们的团队由哈萨克斯坦本地专家组成，其中包括从业50年的地质师。',
     what: '我们的工作',
     areas:
-      '精选矿区：据我们在卡片所示日期的核查，均未设矿权，地质情况已经研究。项目简介公开，详细资料在签署保密协议（NDA）后提供。',
+      '精选矿区：据我们在卡片所示日期的核查，均未设矿业权，地质情况已经研究。项目简介公开，详细资料在签署保密协议（NDA）后提供。',
     deal: '交易协助：许可证可办在投资者名下，或先办在本公司名下再转让，也可采用合资或 earn-in（分期投入取得权益）模式；具体形式在会面时商定。',
     geology:
       '地质与咨询：我们的地质师提供专业评估，协助办理许可证并开展野外工作。',
@@ -825,7 +825,7 @@ export const zh = {
     servicesInvestors: {
       title: '投资者服务：进入哈萨克斯坦矿产勘查项目',
       description:
-        '合作方式：许可证直接办理在投资者名下、合资企业、分阶段投资入股（earn-in）、矿区分析报告。从选区到矿权转让审批全程协助。',
+        '合作方式：许可证直接办理在投资者名下、合资企业、分阶段投资入股（earn-in）、矿区分析报告。从选区到矿业权转让审批全程协助。',
     },
     about: {
       title: '关于 QAZNEDR HOLDING',
@@ -957,7 +957,7 @@ export const zh = {
     trust: {
       verifiedTitle: '权属状态注明核查日期',
       verifiedDesc:
-        '我们对照公开的矿业权分布图核查矿区是否已设矿权，核查日期见矿区卡片。',
+        '我们对照公开的矿业权分布图核查矿区是否已设矿业权，核查日期见矿区卡片。',
       archiveTitle: '地质师的研究',
       archiveDesc: '每个矿区的地质情况均由我们的地质师依据地质档案报告研究。',
       gatesTitle: '签署保密协议后提供详情',
@@ -1010,7 +1010,7 @@ export const zh = {
     subtitle:
       '据我们在卡片所示日期的核查，以下矿区均未设矿业权。如您对某一矿区感兴趣，我们将为您的项目办理许可证并协助完成交易。名称、坐标和资料在会面并签署保密协议后提供。',
     ctaBrowse: '全部矿区',
-    ctaFree: '仅看未设矿权',
+    ctaFree: '仅看未设矿业权',
     freshHeading: '最新矿区',
     freshAll: '全部矿区',
   },
@@ -1261,7 +1261,7 @@ export const zh = {
     seoDescriptionNoRights: '{headline}。{oblast}。卡片编号 {code}。',
   },
   leadCard: {
-    badge: { sold: '已成交', free: '未设矿权' },
+    badge: { sold: '已成交', free: '未设矿业权' },
     types: { placer: '砂矿', bedrock: '原生矿', other: '项目' },
     titleFallback: '黄金 · {region}',
     regionFallback: '哈萨克斯坦',
@@ -1283,7 +1283,7 @@ export const zh = {
     postListing: '发布信息',
     miningLicenses: '采矿许可证',
     miningLicensesDesc: '矿物开采权',
-    explorationLicenses: '勘探许可证',
+    explorationLicenses: '勘查许可证',
     explorationLicensesDesc: '地质勘探许可',
     mineralOccurrences: '矿点',
     mineralOccurrencesDesc: '记录的矿物发现',
@@ -1323,7 +1323,7 @@ export const zh = {
     listingType: '发布类型',
     allTypes: '所有类型',
     miningLicenses: '开采许可证',
-    explorationLicenses: '勘探许可证',
+    explorationLicenses: '勘查许可证',
     mineralOccurrences: '矿点',
     priceRange: '价格（十亿坚戈）',
     apply: '应用',
@@ -1398,9 +1398,9 @@ export const zh = {
   },
   leadsCatalog: {
     eyebrow: '矿区展示 · 权属状态以我们的核查为准',
-    title: '未设矿权的金属矿区',
+    title: '未设矿业权的金属矿区',
     valueProp1:
-      '据我们对照矿业权分布图的核查，这些矿区未设矿权；核查日期见卡片。',
+      '据我们对照矿业权分布图的核查，这些矿区未设矿业权；核查日期见卡片。',
     valueProp2:
       '地质情况由我们的地质师依据地质档案报告研究。名称、坐标及资料在签署保密协议后提供。',
     foundCount: '找到：{count}',
@@ -1415,7 +1415,7 @@ export const zh = {
     sortNewest: '最新优先',
     sortValueDesc: '价格从高到低',
     sortConfidenceDesc: '可靠程度从高到低',
-    freeOnly: '仅看未设矿权',
+    freeOnly: '仅看未设矿业权',
     apply: '应用',
     reset: '重置',
     emptyTitle: '没有找到合适的矿区？',
@@ -1457,7 +1457,7 @@ export const zh = {
     includedHeading: '签署保密协议后会面洽谈：',
     breadcrumbLeads: '矿区',
     badgeSold: '已成交',
-    badgeFree: '未设矿权',
+    badgeFree: '未设矿业权',
     typeFallback: '项目',
     valueEvidenceHeading: '价值依据',
     gradeAu: '品位',
@@ -1575,7 +1575,7 @@ export const zh = {
     },
     type: {
       subsoilUser: '地下资源使用者',
-      subsoilUserDesc: '矿产资源开采或勘探许可证持有人',
+      subsoilUserDesc: '矿产资源开采或勘查许可证持有人',
       serviceProvider: '服务提供商',
       serviceProviderDesc: '为采矿业提供服务的公司',
       investor: '投资者 / 买家',

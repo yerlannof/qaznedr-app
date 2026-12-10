@@ -20,6 +20,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { stopPhraseHits } from './showcase-stop-phrases.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -152,6 +153,8 @@ function validateShowcase(s) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s.rights?.checked_at ?? ''))
     fail('rights date');
   loc(s.whatsapp_text, 'whatsapp_text');
+  const hits = stopPhraseHits(s);
+  if (hits.length) fail(`stop phrases (ANON_BUYER п.0): ${hits.join('; ')}`);
 }
 
 function localized(ru, t = {}) {

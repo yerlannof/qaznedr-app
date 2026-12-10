@@ -131,3 +131,10 @@ it('keeps every card text at 13 px or more, also on a phone (audit P2)', () => {
   expect(html).not.toMatch(/\btext-(xs|\[1[0-2]px\])/);
   expect(html).toContain('text-[13px]');
 });
+
+it('keeps Chinese figure labels from breaking inside a word, e.g. 矿体 (audit P2 follow-up)', () => {
+  const html = renderToStaticMarkup(
+    <ShowcaseGridCard card={fakeShowcase} locale="zh" />
+  );
+  expect(html).toMatch(/<dt class="break-keep /);
+});

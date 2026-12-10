@@ -124,7 +124,7 @@ export default function CatalogGridCard(p: GridCardProps) {
                 }`}
               >
                 {f.label && (
-                  <dt className="text-[13px] leading-snug text-brand-muted">
+                  <dt className="break-keep text-[13px] leading-snug text-brand-muted">
                     {f.label}
                   </dt>
                 )}

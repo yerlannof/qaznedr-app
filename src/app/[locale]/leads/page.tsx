@@ -353,7 +353,7 @@ export default async function LeadsCatalogPage({
           {kinds.length > 1 && (
             <nav
               aria-label={t('catalog.kindLabel')}
-              className="mt-8 flex max-w-full overflow-x-auto border border-brand-line sm:w-max"
+              className="mt-8 grid max-w-full auto-cols-fr grid-flow-col overflow-x-auto border border-brand-line sm:flex sm:w-max"
             >
               {[null, ...kinds].map((k) => {
                 const current =
@@ -373,7 +373,7 @@ export default async function LeadsCatalogPage({
                     href={kindHref(k)}
                     scroll={false}
                     aria-current={current ? 'page' : undefined}
-                    className={`brand-focus inline-flex min-h-12 shrink-0 items-center gap-1.5 whitespace-nowrap border-r border-brand-line px-4 last:border-r-0 ${current ? 'bg-brand-ink text-brand-bg' : ''}`}
+                    className={`brand-focus inline-flex min-h-12 shrink-0 flex-wrap items-center justify-center gap-x-1.5 border-r border-brand-line px-2.5 py-1.5 text-center leading-tight last:border-r-0 sm:flex-nowrap sm:justify-start sm:whitespace-nowrap sm:px-4 sm:py-0 ${current ? 'bg-brand-ink text-brand-bg' : ''}`}
                   >
                     {k === null ? t('catalog.all') : t(`catalog.kinds.${k}`)}
                     <span className="text-sm opacity-70">{n}</span>

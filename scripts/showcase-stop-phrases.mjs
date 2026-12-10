@@ -19,6 +19,8 @@ export const STOP_PHRASES = [
   ['state register', /мемлекеттік\s+(?:баланс|есепте)/i],
   ['state register', /state\s+balance|state\s+register/i],
   ['state register', /平衡表|列入国家统计/],
+  // off-balance class of a reserve summary reads as "not worth mining" (ПОРЯДОЧЕК #7161, QN-205)
+  ['state register', /забалансов|баланстан\s+тыс|off-balance|表外/i],
   // our remarks
   ['our remark', /утверждение\s+не\s+найдено|бекітілгені\s+табылмады|no\s+approval\s+record|未找到批准记录/i],
   ['our remark', /наша\s+проверка|біздің\s+тексер|our\s+(?:map\s+)?check|我们的核查|我方核查/i],

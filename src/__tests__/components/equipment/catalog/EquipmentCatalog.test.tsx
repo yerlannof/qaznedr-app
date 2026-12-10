@@ -158,3 +158,41 @@ it('counts clicks on the "we will post it for you" WhatsApp links', () => {
     lead: undefined,
   });
 });
+
+it('shows only the NB3 illustrations, never the old Higgsfield scenes', () => {
+  const props = {
+    locale: 'ru' as const,
+    covers: {},
+    marks: {},
+    counts: { ...zero, total: 1 },
+  };
+  const empty = render(
+    <EquipmentCatalog
+      {...props}
+      filters={{ page: 1 }}
+      result={{ items: [], total: 0, limit: 24 }}
+      counts={zero}
+    />
+  );
+  const full = render(
+    <EquipmentCatalog
+      {...props}
+      filters={{ page: 1 }}
+      result={{ items: [listing({})], total: 1, limit: 24 }}
+    />
+  );
+  const html = empty.container.innerHTML + full.container.innerHTML;
+  for (const name of [
+    'tools',
+    'lab',
+    'crew',
+    'drill-rig',
+    'field-camp',
+    'steppe',
+  ]) {
+    expect(html).toContain(
+      encodeURIComponent(`/brand/photo/nb3/scene-${name}`)
+    );
+  }
+  expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+});

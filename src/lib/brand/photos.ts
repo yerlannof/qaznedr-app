@@ -47,6 +47,10 @@ export const HEADERS = {
   insights: '/brand/photo/nb3/scene-core-store.webp',
   equipment: '/brand/photo/nb3/scene-machinery.webp',
   steppe: '/brand/photo/nb3/scene-steppe.webp',
+  // Equipment catalogue: section tiles and bands (NB3, 2026-12-11).
+  tools: '/brand/photo/nb3/scene-tools.webp',
+  lab: '/brand/photo/nb3/scene-lab.webp',
+  crew: '/brand/photo/nb3/scene-crew.webp',
 } as const;
 
 export const SCENES = {

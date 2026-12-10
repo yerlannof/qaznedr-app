@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Bell, Camera, MessageCircle } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
 import { regionLabel } from '@/lib/data/filter-config';
-import { SCENES } from '@/lib/brand/photos';
+import { HEADERS } from '@/lib/brand/photos';
 import TrackedWhatsAppLink from '@/components/features/TrackedWhatsAppLink';
 import { whatsappLink } from '@/lib/config/contacts';
 import type { PublicEquipmentListing } from '@/lib/equipment-listings/catalog-repository';
@@ -52,10 +52,10 @@ type Result = {
 
 const GROUPS = Object.keys(CATEGORY_GROUPS) as CategoryGroup[];
 const TILE_PHOTO: Record<CategoryGroup, string> = {
-  machinery: SCENES.drillRig,
-  toolsInstruments: SCENES.tools,
-  services: SCENES.lab,
-  people: SCENES.geologists,
+  machinery: HEADERS.services,
+  toolsInstruments: HEADERS.tools,
+  services: HEADERS.lab,
+  people: HEADERS.crew,
 };
 const FILTER_KEYS = [
   'offerType',
@@ -207,7 +207,7 @@ export default function EquipmentCatalog({
           </div>
           <div className="photo-tile relative aspect-[3/2]">
             <Image
-              src={SCENES.fieldCamp}
+              src={HEADERS.contact}
               alt=""
               fill
               sizes="(min-width: 1024px) 560px, 100vw"
@@ -522,7 +522,7 @@ export default function EquipmentCatalog({
       </div>
 
       <PhotoBand
-        src={SCENES.tools}
+        src={HEADERS.steppe}
         label={translate(locale, 'homeV2.illustration')}
       >
         <div className="grid max-w-[58ch] gap-[18px]">

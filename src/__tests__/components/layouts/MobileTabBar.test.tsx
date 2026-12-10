@@ -39,7 +39,7 @@ describe('MobileTabBar', () => {
     setPath('/kz/leads/ABC-123');
     const { container } = render(<MobileTabBar />);
     const link = screen.getByRole('link');
-    expect(link).toHaveAttribute('href', '/kz/leads/ABC-123#inquiry');
+    expect(link).toHaveAttribute('href', '/kz/leads/ABC-123#contact');
     expect(link).toHaveTextContent('Материалдарды сұрау');
     const bar = container.querySelector('[data-bar="lead-request"]');
     expect(bar).toHaveClass('fixed', 'inset-x-0', 'bottom-0', 'md:hidden');

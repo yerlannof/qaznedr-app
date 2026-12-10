@@ -272,7 +272,7 @@ export default async function LeadTeaserPage({
                 </p>
               </section>
               <LeadLockedSection locale={locale} />
-              <section id="inquiry" className={`${section} scroll-mt-24`}>
+              <section id="contact" className={`${section} scroll-mt-24`}>
                 <h2 className={heading}>{t('contact.discussHeading')}</h2>
                 <p className="mt-4 mb-6 text-brand-muted leading-relaxed">
                   {t('contact.discussNote')}{' '}
@@ -369,7 +369,7 @@ export default async function LeadTeaserPage({
                     <li key={key}>{t(`leadDetail.${key}`)}</li>
                   ))}
                 </ul>
-                <a className="brand-button mt-7 w-full" href="#inquiry">
+                <a className="brand-button mt-7 w-full" href="#contact">
                   {t('contact.discussHeading')}
                 </a>
               </div>

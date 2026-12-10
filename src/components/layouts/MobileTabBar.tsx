@@ -175,7 +175,7 @@ export default function MobileTabBar() {
     return (
       <LeadRequestBar
         locale={locale}
-        href={`${pathname.replace(/\/$/, '')}#inquiry`}
+        href={`${pathname.replace(/\/$/, '')}#contact`}
       />
     );
   }

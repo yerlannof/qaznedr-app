@@ -260,7 +260,10 @@ export default function ShowcaseDetail({
           >
             <h2 className="font-semibold">{t('showcase.contactHeading')}</h2>
             <p className="mt-2 mb-4 text-sm text-brand-muted">
-              {t('showcase.contactNote')}
+              {t('showcase.contactNote')}{' '}
+              <span data-reply-time className="text-brand-ink">
+                {t('contact.replyTime')}
+              </span>
             </p>
             <ContactChannels
               config={contacts}

@@ -112,6 +112,38 @@ export function catalogQuery(p: CatalogParams): string {
   return s ? `?${s}` : '';
 }
 
+/**
+ * Design audit 10.12 (P1-1): the cards and list views show one page at a time,
+ * so the catalogue stops shipping every card (1.26 MB HTML, 44 000 px on a phone).
+ * The page lives outside CatalogParams on purpose: any filter, sort or view link
+ * is built from CatalogParams and therefore lands on page 1.
+ */
+export const CATALOG_PAGE_SIZE = 12;
+
+export function parsePage(raw: string | string[] | undefined): number {
+  const n = Number(values(raw)[0] ?? '1');
+  return Number.isInteger(n) && n >= 1 && n <= 999 ? n : 1;
+}
+
+export function pagedQuery(p: CatalogParams, page: number): string {
+  const q = catalogQuery(p);
+  return page > 1 ? `${q ? `${q}&` : '?'}page=${page}` : q;
+}
+
+export function paginate<T>(
+  items: T[],
+  page: number,
+  size = CATALOG_PAGE_SIZE
+): { pages: number; current: number; slice: T[] } {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const current = Math.min(Math.max(1, page), pages);
+  return {
+    pages,
+    current,
+    slice: items.slice((current - 1) * size, current * size),
+  };
+}
+
 export function activeFilterCount(p: CatalogParams): number {
   return (
     p.kinds.length +

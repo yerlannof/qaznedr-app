@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import PageHero from '@/components/home/PageHero';
 import { SCENES } from '@/lib/brand/photos';
-import { ArrowUpRight, FileSearch, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  FileSearch,
+  X,
+} from 'lucide-react';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
 import LeadCard from '@/components/cards/LeadCard';
@@ -31,7 +37,10 @@ import {
   EMPTY_PARAMS,
   facetCounts,
   filterCatalog,
+  pagedQuery,
+  paginate,
   parseCatalogParams,
+  parsePage,
   type CatalogParams,
   type CatalogSort,
   type CatalogView,
@@ -84,7 +93,9 @@ export default async function LeadsCatalogPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const locale = toLocale((await params).locale);
-  const filters = parseCatalogParams(await searchParams);
+  const sp = await searchParams;
+  const filters = parseCatalogParams(sp);
+  const requestedPage = parsePage(sp.page);
   const { t } = getServerTranslation(locale);
   const contacts = getContactConfig();
 
@@ -183,6 +194,16 @@ export default async function LeadsCatalogPage({
       ? legacy
       : [];
   const visibleCount = shown.length + visibleLegacy.length;
+
+  // Cards and list views page through the set; table and map stay whole
+  // (they are compact and are the overview). Legacy cards close the last page.
+  const paged = filters.view === 'grid' || filters.view === 'list';
+  const pager = paginate(shown, paged ? requestedPage : 1);
+  const pageItems = paged ? pager.slice : shown;
+  const pageCount = paged ? pager.pages : 1;
+  const onLastPage = pager.current === pageCount;
+  const pageLegacy = onLastPage ? visibleLegacy : [];
+  const pageHref = (n: number) => `/${locale}/leads${pagedQuery(filters, n)}`;
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -463,7 +484,7 @@ export default async function LeadsCatalogPage({
               ) : filters.view === 'grid' ? (
                 <>
                   <div className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-                    {shown.map(renderGridItem)}
+                    {pageItems.map(renderGridItem)}
                   </div>
                   {shownFinds.length > 0 && onlyKind !== 'find' && (
                     <p className="mt-3 text-xs text-brand-muted">
@@ -472,12 +493,65 @@ export default async function LeadsCatalogPage({
                   )}
                 </>
               ) : (
-                <div>{shown.map(renderItem)}</div>
+                <div>{pageItems.map(renderItem)}</div>
               )}
 
-              {visibleLegacy.length > 0 && (
+              {pageCount > 1 && (
+                <nav
+                  aria-label={t('catalog.pagination')}
+                  className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line pt-5 text-sm"
+                >
+                  {pager.current > 1 ? (
+                    <Link
+                      href={pageHref(pager.current - 1)}
+                      rel="prev"
+                      className="brand-button-secondary brand-focus min-h-12"
+                    >
+                      <ArrowLeft aria-hidden className="size-4" />
+                      {t('catalog.prevPage')}
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                  <ol className="flex flex-wrap items-center gap-1">
+                    {Array.from({ length: pageCount }, (_, i) => i + 1).map(
+                      (n) => (
+                        <li key={n}>
+                          <Link
+                            href={pageHref(n)}
+                            aria-current={
+                              n === pager.current ? 'page' : undefined
+                            }
+                            aria-label={t('catalog.pageOf', {
+                              page: n,
+                              pages: pageCount,
+                            })}
+                            className={`brand-focus inline-flex min-h-11 min-w-11 items-center justify-center border border-brand-line ${n === pager.current ? 'bg-brand-ink text-brand-bg' : 'bg-brand-surface'}`}
+                          >
+                            {n}
+                          </Link>
+                        </li>
+                      )
+                    )}
+                  </ol>
+                  {pager.current < pageCount ? (
+                    <Link
+                      href={pageHref(pager.current + 1)}
+                      rel="next"
+                      className="brand-button brand-focus min-h-12"
+                    >
+                      {t('catalog.nextPage')}
+                      <ArrowRight aria-hidden className="size-4" />
+                    </Link>
+                  ) : (
+                    <span />
+                  )}
+                </nav>
+              )}
+
+              {pageLegacy.length > 0 && (
                 <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-                  {visibleLegacy.map((lead) => (
+                  {pageLegacy.map((lead) => (
                     <LeadCard key={lead.code} lead={lead} locale={locale} />
                   ))}
                 </div>
@@ -486,7 +560,9 @@ export default async function LeadsCatalogPage({
               {shownFinds.length > 0 && (
                 <ShowcaseDisclaimer
                   locale={locale}
-                  cards={shownFinds.map((i) => showcases.get(i.code)!)}
+                  cards={pageItems
+                    .filter((i) => i.kind === 'find')
+                    .map((i) => showcases.get(i.code)!)}
                 />
               )}
             </section>

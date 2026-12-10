@@ -1060,6 +1060,10 @@ export const zh = {
     },
     removeFilter: '移除筛选：{label}',
     emptyTitle: '暂无符合这些条件的结果',
+    pagination: '目录分页',
+    prevPage: '上一页',
+    nextPage: '下一页',
+    pageOf: '第 {page} 页，共 {pages} 页',
   },
   offer: {
     breadcrumb: '出售项目',

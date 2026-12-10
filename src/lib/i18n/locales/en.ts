@@ -1122,6 +1122,10 @@ export const en = {
     },
     removeFilter: 'Remove filter: {label}',
     emptyTitle: 'Nothing matches these filters yet',
+    pagination: 'Catalogue pages',
+    prevPage: 'Previous',
+    nextPage: 'Next',
+    pageOf: 'Page {page} of {pages}',
   },
   offer: {
     breadcrumb: 'Assets for sale',

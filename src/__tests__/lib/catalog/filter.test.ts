@@ -5,6 +5,9 @@ import {
   filterCatalog,
   parseCatalogParams,
   EMPTY_PARAMS,
+  pagedQuery,
+  paginate,
+  parsePage,
 } from '@/lib/catalog/filter';
 import type { CatalogItem } from '@/lib/catalog/types';
 
@@ -120,7 +123,11 @@ describe('parseCatalogParams', () => {
 
   it('carries the table and map views (С1) in a shareable address', () => {
     for (const view of ['table', 'map'] as const) {
-      const p = parseCatalogParams({ commodity: 'Au', region: 'east-kz', view });
+      const p = parseCatalogParams({
+        commodity: 'Au',
+        region: 'east-kz',
+        view,
+      });
       expect(p.view).toBe(view);
       expect(catalogQuery(p)).toBe(`?commodity=Au&region=east-kz&view=${view}`);
       expect(
@@ -180,5 +187,33 @@ describe('facetCounts', () => {
     expect(c.regions).toEqual({ kyzylorda: 1, zhambyl: 1 });
     expect(c.commodities).toEqual({ Au: 1, Zn: 1, Pb: 1 });
     expect(c.infra).toBe(0);
+  });
+});
+
+describe('pagination (design audit 10.12)', () => {
+  it('parses page safely', () => {
+    expect(parsePage(undefined)).toBe(1);
+    expect(parsePage('3')).toBe(3);
+    for (const bad of ['0', '-2', '1.5', 'abc', '1000'])
+      expect(parsePage(bad)).toBe(1);
+  });
+  it('adds page to the canonical query only after page 1', () => {
+    const p = parseCatalogParams({ commodity: 'Au' });
+    expect(pagedQuery(p, 1)).toBe('?commodity=Au');
+    expect(pagedQuery(p, 2)).toBe('?commodity=Au&page=2');
+    expect(pagedQuery(EMPTY_PARAMS, 3)).toBe('?page=3');
+  });
+  it('slices and clamps', () => {
+    const items = Array.from({ length: 64 }, (_, i) => i);
+    const first = paginate(items, 1);
+    expect(first.pages).toBe(6);
+    expect(first.slice).toEqual(items.slice(0, 12));
+    expect(paginate(items, 6).slice).toEqual(items.slice(60));
+    expect(paginate(items, 99).current).toBe(6);
+    expect(paginate([], 4)).toEqual({ pages: 1, current: 1, slice: [] });
+  });
+  it('filter links never carry the page', () => {
+    const p = parseCatalogParams({ commodity: 'Au', page: '4' } as never);
+    expect(catalogQuery(p)).toBe('?commodity=Au');
   });
 });

@@ -1126,6 +1126,10 @@ export const ru = {
     },
     removeFilter: 'Убрать фильтр: {label}',
     emptyTitle: 'По этим фильтрам пока ничего нет',
+    pagination: 'Страницы витрины',
+    prevPage: 'Назад',
+    nextPage: 'Дальше',
+    pageOf: 'Страница {page} из {pages}',
   },
   offer: {
     breadcrumb: 'Объекты на продажу',

@@ -6,6 +6,7 @@ import { listPublicPlots } from '@/lib/prospecting/plots';
 import { listPublishedOffers } from '@/lib/offers';
 import { getServerTranslation } from '@/lib/i18n/translations';
 import { listCatalogShowcaseLeads } from '@/lib/leads/public-queries';
+import { CATALOG_PAGE_SIZE } from '@/lib/catalog/filter';
 
 jest.mock('@/lib/leads/public-queries', () => ({
   listCatalogShowcaseLeads: jest.fn(),
@@ -84,7 +85,17 @@ it('never renders unrelated legacy rows next to filtered results', async () => {
   (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([
     { code: 'CU-42' },
   ]);
-  expect(await render('ru')).toContain('CU-42');
+  // Legacy rows close the last page of the paged cards view (audit 10.12).
+  const lastPage = String(
+    Math.max(
+      1,
+      Math.ceil(
+        (listPublishedOffers().length + listPublicPlots().length) /
+          CATALOG_PAGE_SIZE
+      )
+    )
+  );
+  expect(await render('ru', { page: lastPage })).toContain('CU-42');
   expect(await render('ru', { kind: 'asset' })).not.toContain('CU-42');
 });
 
@@ -102,12 +113,15 @@ describe.each(locales.flatMap((locale) => views.map((view) => [locale, view])))(
     it.each([{}, { kind: 'find' }, { sort: 'area_desc' }])(
       'includes visible rows in the count and JSON-LD for %j',
       async (facets) => {
-        const html = await render(locale, { ...facets, view });
-        const list = schemaOf(html).mainEntity.itemListElement;
         const unifiedCount =
           'kind' in facets
             ? 0
             : listPublishedOffers().length + listPublicPlots().length;
+        const page = String(
+          Math.max(1, Math.ceil(unifiedCount / CATALOG_PAGE_SIZE))
+        );
+        const html = await render(locale, { ...facets, view, page });
+        const list = schemaOf(html).mainEntity.itemListElement;
         const { t } = getServerTranslation(locale as 'ru' | 'kz' | 'en' | 'zh');
         const count = unifiedCount + legacyRows.length;
         const shown = t('catalog.shown', { count });
@@ -223,6 +237,43 @@ it('shows cards by default and the long list on ?view=list', async () => {
 it('renders every published card, not the public 50-row cap (09.12: 61)', async () => {
   const rows = Array.from({ length: 61 }, (_, i) => ({ code: `CU-${i + 1}` }));
   (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(rows);
-  const html = await render('ru');
-  for (const { code } of rows) expect(html).toContain(`>${code}</article>`);
+  // Paged since 10.12: every card is in the JSON-LD and reachable by the pager.
+  const first = await render('ru');
+  const urls = schemaOf(first).mainEntity.itemListElement.map(
+    (item: { url: string }) => item.url
+  );
+  for (const { code } of rows)
+    expect(urls).toContain(`https://qaznedr.kz/ru/leads/${code}`);
+  const last = await render('ru', { page: '999' });
+  for (const { code } of rows) expect(last).toContain(`>${code}</article>`);
+});
+
+describe('paged cards view (design audit 10.12)', () => {
+  beforeEach(() => {
+    (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue([]);
+  });
+  const total = () => listPublishedOffers().length + listPublicPlots().length;
+
+  it('ships one page of cards with a pager, keeps the full JSON-LD', async () => {
+    if (total() <= CATALOG_PAGE_SIZE) return;
+    const html = await render('ru');
+    const pages = Math.ceil(total() / CATALOG_PAGE_SIZE);
+    expect(html).toContain('aria-label="Страницы витрины"');
+    expect(html).toContain(`href="/ru/leads?page=2"`);
+    expect(html).toContain(`aria-label="Страница ${pages} из ${pages}"`);
+    expect(schemaOf(html).mainEntity.itemListElement).toHaveLength(total());
+    const all = await render('ru', { view: 'table' });
+    expect(html.length).toBeLessThan(all.length * 2);
+  });
+
+  it('clamps a page past the end and drops the pager for table view', async () => {
+    const far = await render('ru', { page: '999' });
+    const last = await render('ru', {
+      page: String(Math.max(1, Math.ceil(total() / CATALOG_PAGE_SIZE))),
+    });
+    expect(far).toBe(last);
+    expect(await render('ru', { view: 'table', page: '2' })).not.toContain(
+      'aria-label="Страницы витрины"'
+    );
+  });
 });

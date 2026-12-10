@@ -656,6 +656,11 @@ body {
       min-height: 380px;
     }
   }
+  /* Without a picture the height kept for it read as an empty dark band
+     (Ерлан 10.12 «сайт упал?»): the plain header is as tall as its text. */
+  .page-hero.page-hero-plain {
+    min-height: 0;
+  }
   .photo-band-scrim {
     position: absolute;
     inset: 0;

@@ -122,3 +122,20 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     }
   }
 );
+
+it.each(['ru', 'kz', 'en', 'zh'])(
+  'shows %s contact with a plain header (no generated picture)',
+  async (locale) => {
+    const html = renderToStaticMarkup(
+      await Contact({
+        params: Promise.resolve({ locale }),
+        searchParams: Promise.resolve({}),
+      })
+    );
+    // Design audit 10.12 п.5: no generated pictures, no «Иллюстрация» label.
+    expect(html).not.toContain('brand%2Fphoto');
+    expect(html).not.toContain('/brand/photo/');
+    expect(html).not.toContain(translate(locale, 'homeV2.illustration'));
+    expect(html).toContain('page-hero-plain');
+  }
+);

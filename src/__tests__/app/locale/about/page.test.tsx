@@ -8,13 +8,16 @@ jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
 
 it.each(['ru', 'kz', 'en', 'zh'])(
-  'renders %s about with a labelled photo header and destination links',
+  'renders %s about with a plain header (no generated picture) and destination links',
   async (locale) => {
     const html = renderToStaticMarkup(
       await AboutPage({ params: Promise.resolve({ locale }) })
     );
-    expect(html).toContain('%2Fbrand%2Fphoto%2Fscene-geologists.webp');
-    expect(html).toContain(translate(locale, 'homeV2.illustration'));
+    // Design audit 10.12 п.5: no generated pictures, no «Иллюстрация» label.
+    expect(html).not.toContain('brand%2Fphoto');
+    expect(html).not.toContain('/brand/photo/');
+    expect(html).not.toContain(translate(locale, 'homeV2.illustration'));
+    expect(html).toContain('page-hero-plain');
     expect(html).not.toContain('%2Fbrand%2Farchive-to-field-960.webp');
     for (const path of ['leads', 'contact', 'faq']) {
       expect(html).toContain(`href="/${locale}/${path}"`);

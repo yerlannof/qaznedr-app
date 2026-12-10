@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/home/PageHero';
-import { SCENES } from '@/lib/brand/photos';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import Navigation from '@/components/layouts/Navigation';
@@ -75,12 +74,9 @@ export default async function AboutPage({
       <Navigation overlay />
       <PageHero
         locale={locale}
-        src={SCENES.geologists}
         eyebrow={t('navigation.about')}
         title={t('holdingCompany.title')}
         lede={t('holdingCompany.intro')}
-        label={t('homeV2.illustration')}
-        position="center 30%"
       />
       <div className="bg-brand-bg text-brand-ink">
         <section className="brand-container py-14 lg:py-24">

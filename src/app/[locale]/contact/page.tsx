@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/home/PageHero';
-import { SCENES } from '@/lib/brand/photos';
 import Link from 'next/link';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
@@ -71,10 +70,8 @@ export default async function ContactPage({ params, searchParams }: Props) {
       <Navigation serviceTopic={topic} guideSlug={guideSlug} overlay />
       <PageHero
         locale={locale}
-        src={SCENES.foothills}
         title={t('contact.title')}
         lede={t('contact.subtitle')}
-        label={t('homeV2.illustration')}
       />
       <div className="bg-brand-bg text-brand-ink">
         <div className="brand-container py-12 lg:py-20">

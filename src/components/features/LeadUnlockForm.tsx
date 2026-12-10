@@ -56,23 +56,29 @@ export default function LeadUnlockForm({
       <div
         role="status"
         aria-live="polite"
-        className="rounded-xl border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950/30 p-5"
+        className="border border-brand-line bg-brand-surface p-5"
       >
         <div className="flex flex-col items-center text-center">
-          <CheckCircle2 className="w-8 h-8 text-green-600" />
-          <p className="mt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          <CheckCircle2 aria-hidden className="h-8 w-8 text-brand-ok" />
+          <p className="mt-2 text-sm font-semibold text-brand-ink">
             Заявка отправлена
           </p>
         </div>
-        <ol className="mt-4 space-y-2.5 text-sm text-gray-700 dark:text-gray-300">
+        <ol className="mt-4 space-y-2.5 text-sm text-brand-muted">
           <li className="flex items-start gap-2">
-            <Clock className="w-4 h-4 mt-0.5 shrink-0 text-gold-dark dark:text-gold-light" />
+            <Clock
+              aria-hidden
+              className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink"
+            />
             <span>
               Свяжемся в течение 24 часов и пришлём реквизиты для оплаты.
             </span>
           </li>
           <li className="flex items-start gap-2">
-            <FileText className="w-4 h-4 mt-0.5 shrink-0 text-gold-dark dark:text-gold-light" />
+            <FileText
+              aria-hidden
+              className="mt-0.5 h-4 w-4 shrink-0 text-brand-ink"
+            />
             <span>
               После оплаты передадим полный пакет: координаты, архивные данные
               опробования, юридический статус и контакты.
@@ -92,7 +98,7 @@ export default function LeadUnlockForm({
         onChange={(e) => setMessage(e.target.value)}
         placeholder="Коротко: ваш интерес / вопрос (необязательно)"
         rows={3}
-        className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-transparent px-3 py-2 text-sm"
+        className="brand-focus w-full min-h-11 border border-brand-line bg-brand-surface px-3 py-2 text-sm text-brand-ink placeholder:text-brand-muted"
       />
       <input
         id="lead-unlock-phone"
@@ -101,13 +107,13 @@ export default function LeadUnlockForm({
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         placeholder="Телефон для связи"
-        className="w-full rounded-lg border border-gray-200 dark:border-gray-700 bg-transparent px-3 py-2 text-sm"
+        className="brand-focus w-full min-h-11 border border-brand-line bg-brand-surface px-3 py-2 text-sm text-brand-ink placeholder:text-brand-muted"
       />
       <button
         type="submit"
         disabled={state === 'sending'}
         aria-busy={state === 'sending'}
-        className="w-full px-4 py-3 rounded-lg bg-gray-900 dark:bg-gray-100 dark:text-gray-900 text-white text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-60"
+        className="brand-button brand-focus w-full disabled:opacity-60"
       >
         {state === 'sending'
           ? 'Отправка…'
@@ -116,7 +122,10 @@ export default function LeadUnlockForm({
             : 'Войти и запросить доступ'}
       </button>
       {state === 'error' && (
-        <p className="text-xs text-red-500 text-center">
+        <p
+          role="alert"
+          className="text-center text-sm font-medium text-brand-bad"
+        >
           Не удалось отправить. Попробуйте ещё раз.
         </p>
       )}

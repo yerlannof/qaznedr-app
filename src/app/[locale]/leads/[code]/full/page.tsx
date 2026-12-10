@@ -51,26 +51,28 @@ export default async function LeadFullPage({
     return (
       <>
         <Navigation />
-        <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+        <main className="min-h-screen bg-brand-bg pt-16 text-brand-ink lg:pt-20">
           <div className="max-w-2xl mx-auto px-4 py-16 text-center">
-            <div className="w-14 h-14 rounded-2xl bg-[rgba(200,162,75,0.12)] flex items-center justify-center mx-auto">
-              <Lock className="w-7 h-7 text-gold-dark dark:text-gold-light" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center border border-brand-line bg-brand-surface">
+              <Lock aria-hidden className="h-7 w-7 text-brand-ink" />
             </div>
-            <h1 className="mt-5 text-2xl font-bold text-gray-900 dark:text-gray-50">
+            <h1 className="mt-5 font-serif text-2xl text-brand-ink">
               Доступ ещё не открыт
             </h1>
-            <p className="mt-2 text-gray-500">
+            <p className="mt-2 text-brand-muted">
               Полные данные по находке{' '}
               <span className="font-mono">{teaser.code}</span> (название, точные
               координаты, первоисточник) передаются после заявки и соглашения.
             </p>
-            <div className="mt-8 text-left rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-              <h2 className="text-sm font-semibold mb-3">Оставить заявку</h2>
+            <div className="mt-8 border border-brand-line bg-brand-surface p-5 text-left">
+              <h2 className="mb-3 text-sm font-semibold text-brand-ink">
+                Оставить заявку
+              </h2>
               <LeadUnlockForm code={teaser.code} locale={locale} />
             </div>
             <Link
               href={`/${locale}/leads/${teaser.code}`}
-              className="inline-block mt-6 text-sm text-[#0A84FF] hover:underline"
+              className="brand-focus mt-6 inline-flex min-h-11 items-center text-sm text-brand-ink underline underline-offset-4"
             >
               ← Вернуться к тизеру
             </Link>

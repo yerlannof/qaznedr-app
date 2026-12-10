@@ -438,6 +438,15 @@ export default async function LeadsCatalogPage({
                 </div>
               </div>
 
+              {visibleCount > 0 && filters.view === 'grid' && (
+                <p
+                  data-section="unverified-note"
+                  className="mt-3 text-sm text-brand-muted"
+                >
+                  {t('catalogGrid.unverifiedNote')}
+                </p>
+              )}
+
               {onlyKind === 'find' &&
                 shownFinds.length > 0 &&
                 filters.view !== 'map' && (

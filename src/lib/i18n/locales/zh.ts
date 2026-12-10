@@ -1050,9 +1050,9 @@ export const zh = {
     },
     groupsLabel: '矿产类别',
     groups: {
-      metals_tpi: '金属（固体矿产）',
-      opi: '建材（普通建筑材料矿产）',
-      coal: '煤炭（固体矿产）',
+      metals_tpi: '金属',
+      opi: '建筑材料',
+      coal: '煤炭',
     },
     commoditiesLabel: '矿种',
     regionsLabel: '地区',
@@ -1210,6 +1210,8 @@ export const zh = {
     viewTable: '表格',
     viewMap: '地图',
     unverified: '未核验',
+    unverifiedNote:
+      '卡片上的“未核验”标记仅表示：QAZNEDR 团队尚未完成对该项目及文件的全面核查。',
     verified: '已经 QAZNEDR 核验',
     unverifiedHint: 'QAZNEDR 团队尚未完成对该项目及文件的全面核查',
     verifiedHint: '该项目及文件已由 QAZNEDR 团队核查',

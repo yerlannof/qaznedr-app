@@ -787,7 +787,8 @@ export const ru = {
       artisanalEquipment: 'Техника для старательства: что разрешает лицензия',
       foreignInvestor:
         'Как иностранному инвестору получить право недропользования',
-      explorationLicence: 'Лицензия на разведку ТПИ: процесс по шагам',
+      explorationLicence:
+        'Лицензия на разведку твёрдых полезных ископаемых: процесс по шагам',
       reserveClassification:
         'Классификации запасов: ГКЗ, KAZRC/JORC, GB/T 17766',
       rightsTransfer:
@@ -1115,15 +1116,15 @@ export const ru = {
     kindLabel: 'Тип предложения',
     all: 'Все',
     kinds: {
-      asset: 'Объекты на продажу',
-      find: 'Наши находки',
+      asset: 'На продажу',
+      find: 'Отобрано геологами',
       prospecting: 'Старательство',
     },
     groupsLabel: 'Группа сырья',
     groups: {
-      metals_tpi: 'Металлы (ТПИ)',
-      opi: 'Стройматериалы (ОПИ)',
-      coal: 'Уголь (ТПИ)',
+      metals_tpi: 'Металлы',
+      opi: 'Стройматериалы',
+      coal: 'Уголь',
     },
     commoditiesLabel: 'Сырьё',
     regionsLabel: 'Регион',
@@ -1287,6 +1288,8 @@ export const ru = {
     viewTable: 'Таблица',
     viewMap: 'Карта',
     unverified: 'Не верифицировано',
+    unverifiedNote:
+      'Отметка «Не верифицировано» на карточке значит одно: полную проверку объекта и документов команда QAZNEDR ещё не провела.',
     verified: 'Верифицировано QAZNEDR',
     unverifiedHint:
       'Полная проверка объекта и документов командой QAZNEDR ещё не проведена',

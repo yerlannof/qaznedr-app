@@ -1112,15 +1112,15 @@ export const en = {
     kindLabel: 'Offer type',
     all: 'All',
     kinds: {
-      asset: 'Assets for sale',
-      find: 'Our finds',
+      asset: 'For sale',
+      find: "Geologists' picks",
       prospecting: 'Artisanal mining',
     },
     groupsLabel: 'Commodity group',
     groups: {
-      metals_tpi: 'Metals (solid minerals)',
-      opi: 'Construction materials (common minerals)',
-      coal: 'Coal (solid minerals)',
+      metals_tpi: 'Metals',
+      opi: 'Construction materials',
+      coal: 'Coal',
     },
     commoditiesLabel: 'Commodity',
     regionsLabel: 'Region',
@@ -1284,6 +1284,8 @@ export const en = {
     viewTable: 'Table',
     viewMap: 'Map',
     unverified: 'Not verified',
+    unverifiedNote:
+      'The “Not verified” mark on a card means only that the QAZNEDR team has not yet completed a full check of the asset and its documents.',
     verified: 'Verified by QAZNEDR',
     unverifiedHint:
       'The QAZNEDR team has not yet completed a full check of the object and documents',

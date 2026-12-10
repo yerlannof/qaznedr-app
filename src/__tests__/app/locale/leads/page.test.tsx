@@ -234,6 +234,26 @@ it('shows cards by default and the long list on ?view=list', async () => {
   expect(list).toContain('Работа на участке по договору с держателем лицензии');
 });
 
+it('explains «Не верифицировано» once above the cards and uses plain group and tab names (audit п.7)', async () => {
+  const grid = await render('ru');
+  const note = 'Отметка «Не верифицировано» на карточке значит одно';
+  expect(grid.split(note)).toHaveLength(2);
+  expect(grid).toContain('data-section="unverified-note"');
+  // Group labels only: sellers' own offer texts keep their wording.
+  expect(grid).not.toMatch(/(Металлы|Уголь) \(ТПИ\)|Стройматериалы \(ОПИ\)/);
+  for (const locale of ['ru', 'kz', 'en', 'zh']) {
+    const { t } = getServerTranslation(locale);
+    for (const g of ['metals_tpi', 'opi', 'coal'])
+      expect(t(`catalog.groups.${g}`)).not.toMatch(/[(（]/);
+    expect(t('catalog.kinds.find')).not.toMatch(/Наши|Our|Біздің/);
+  }
+  expect(grid).not.toContain('Наши находки');
+  const list = await render('ru', { view: 'list' });
+  expect(list).not.toContain(note);
+  const zh = await render('zh');
+  expect(zh).toContain('卡片上的“未核验”标记仅表示');
+});
+
 it('renders every published card, not the public 50-row cap (09.12: 61)', async () => {
   const rows = Array.from({ length: 61 }, (_, i) => ({ code: `CU-${i + 1}` }));
   (listCatalogShowcaseLeads as jest.Mock).mockResolvedValue(rows);

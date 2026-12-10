@@ -150,3 +150,11 @@ it('keeps the ТПИ/ОПИ bracket labels out of every offer text', () => {
     /\((ТПИ|ОПИ|ҚПҚ|КТПҚ|solid minerals|common minerals)\)|（(固体矿产|普通矿产)）/
   );
 });
+
+// ПОРЯДОЧЕК/ЗАДАЧИ 11.12: the site says 矿业权 for subsoil rights (п.7б); our
+// Chinese translation of the offers says the same, never the short 矿权.
+it('uses 矿业权, not 矿权, in the Chinese offer texts', () => {
+  const text = JSON.stringify(rows);
+  expect(text).toContain('矿业权');
+  expect(text).not.toMatch(/(?<!业)矿权/);
+});

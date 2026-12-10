@@ -213,3 +213,14 @@ describe('С2 object page', () => {
     expect(container.querySelector('[data-region-others]')).toBeNull();
   });
 });
+
+it('joins the Chinese contact note and reply time without a space after «。» (п.7б)', () => {
+  const { container } = renderDetail('zh');
+  const note = container.querySelector('[data-reply-time]')!.parentElement!;
+  expect(note.textContent).toContain('。我们将在');
+  const ru =
+    renderDetail('ru').container.querySelector(
+      '[data-reply-time]'
+    )!.parentElement!;
+  expect(ru.textContent).toMatch(/\. Ответим|\S \S/);
+});

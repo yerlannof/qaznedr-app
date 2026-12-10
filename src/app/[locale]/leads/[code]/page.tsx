@@ -275,7 +275,8 @@ export default async function LeadTeaserPage({
               <section id="contact" className={`${section} scroll-mt-24`}>
                 <h2 className={heading}>{t('contact.discussHeading')}</h2>
                 <p className="mt-4 mb-6 text-brand-muted leading-relaxed">
-                  {t('contact.discussNote')}{' '}
+                  {t('contact.discussNote')}
+                  {locale === 'zh' ? '' : ' '}
                   <span data-reply-time className="text-brand-ink">
                     {t('contact.replyTime')}
                   </span>

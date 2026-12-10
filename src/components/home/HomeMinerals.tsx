@@ -1,34 +1,34 @@
 import { keepWords } from '@/lib/i18n/keep-words';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileText } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
 import { MINERAL_HUBS, hubMineralName } from '@/lib/leads/minerals';
 import { leadMineralName } from '@/lib/seo/lead-metadata';
 import type { Locale } from '@/lib/seo/site';
-import type { MineralScan } from '@/lib/leads/home';
-import { pickText } from '@/lib/leads/showcase';
+import type { ReportFragment } from '@/lib/leads/home';
+import { commodityLabel, pickText } from '@/lib/leads/showcase';
 
 /**
  * Commodity rail (design audit 10.12 п.5): links straight into the catalogue
  * filtered by the metal, each with the count that filter lists — no specimen
  * illustrations. A metal with nothing in the catalogue is left out; without
  * counts (database unavailable) every metal shows, with no made-up number.
- * Step 4: a tile whose filter lists a card with a scan carries that card's
- * first report fragment — a real page, not an illustration; without one the
- * tile stays text only, with no empty frame.
+ * Step 4: under the tiles, real report fragments from published cards, each
+ * exactly as delivered (no crop) and linked to its card; without fragments
+ * the row is not rendered, so there is no empty frame.
  */
 export default function HomeMinerals({
   locale,
   counts,
   coal,
-  scans,
+  fragments = [],
 }: {
   locale: Locale;
   /** Per hub slug, from the home snapshot; undefined = unknown. */
   counts?: Record<string, number>;
   coal?: number;
-  scans?: Record<string, MineralScan>;
+  fragments?: ReportFragment[];
 }) {
   const t = (key: string, p?: Record<string, unknown>) =>
     translate(locale, key, p);
@@ -77,19 +77,8 @@ export default function HomeMinerals({
                 href={item.href}
                 prefetch={false}
                 data-mineral={item.key}
-                className="group flex h-full min-h-[112px] flex-col justify-between border border-brand-line/60 p-4 transition-colors hover:border-brand-chalk"
+                className="group flex min-h-[112px] flex-col justify-between border border-brand-line/60 p-4 transition-colors hover:border-brand-chalk"
               >
-                {scans?.[item.key] && (
-                  <Image
-                    src={`${scans[item.key].url}?v=${scans[item.key].v}`}
-                    width={scans[item.key].width}
-                    height={scans[item.key].height}
-                    alt={pickText(scans[item.key].caption, locale).text}
-                    unoptimized
-                    data-scan={scans[item.key].code}
-                    className="mb-4 block h-24 w-full border border-brand-line/60 bg-white object-cover object-left-top"
-                  />
-                )}
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-serif text-xl">{item.name}</span>
                   <span className="text-xs text-brand-muted">
@@ -110,6 +99,49 @@ export default function HomeMinerals({
             </li>
           ))}
         </ul>
+        {fragments.length > 0 && (
+          <div className="mt-12 lg:mt-16" data-section="report-fragments">
+            <p className="holding-eyebrow">{t('homeV2.fragmentsTitle')}</p>
+            <ul className="mt-5 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {fragments.map((f) => {
+                const caption = pickText(f.caption, locale);
+                return (
+                  <li key={f.code}>
+                    <Link
+                      href={`/${locale}/leads/${f.code}`}
+                      prefetch={false}
+                      className="brand-focus group block"
+                    >
+                      <Image
+                        src={`${f.url}?v=${f.v}`}
+                        width={f.width}
+                        height={f.height}
+                        alt={caption.text}
+                        unoptimized
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
+                        className="block h-auto w-full border border-brand-line/60 bg-white"
+                      />
+                      <span className="mt-2 flex gap-1.5 text-xs leading-snug text-brand-muted">
+                        <FileText
+                          aria-hidden
+                          className="mt-px size-3.5 shrink-0"
+                        />
+                        <span>
+                          <span className="font-semibold text-brand-chalk">
+                            {f.code}
+                          </span>
+                          {' · '}
+                          {commodityLabel(f.commodity, locale, f.commodity_ru)}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

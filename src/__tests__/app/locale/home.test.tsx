@@ -88,9 +88,14 @@ it('puts the first featured card in the hero and links metals into the catalogue
       tungsten: 0,
       iron: 1,
     },
-    mineralScans: {
-      gold: { ...card.images[0], code: card.card_id },
-    },
+    fragments: [
+      {
+        ...card.images[0],
+        code: 'QN-TEST-F',
+        commodity: card.commodity,
+        commodity_ru: card.commodity_ru,
+      },
+    ],
   });
   const html = renderToStaticMarkup(
     await Home({ params: Promise.resolve({ locale: 'ru' }) })
@@ -110,19 +115,12 @@ it('puts the first featured card in the hero and links metals into the catalogue
   expect(html).toContain('В каталоге: 12');
   expect(html).not.toContain('href="/ru/leads?mineral=copper"');
   expect(html).toContain('href="/ru/leads?commodity=coal"');
-  // Step 4: the gold tile carries the real report fragment; a tile without
-  // one (iron) stays text only, with no empty frame.
-  const gold = html.slice(
-    html.indexOf('data-mineral="gold"'),
-    html.indexOf('</a>', html.indexOf('data-mineral="gold"'))
-  );
-  expect(gold).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
-  expect(gold).toContain(`data-scan="${card.card_id}"`);
-  const iron = html.slice(
-    html.indexOf('data-mineral="iron"'),
-    html.indexOf('</a>', html.indexOf('data-mineral="iron"'))
-  );
-  expect(iron).not.toContain('<img');
+  // Step 4: real report fragments under the metal tiles, uncropped, each
+  // linked to its card.
+  const frag = html.slice(html.indexOf('data-section="report-fragments"'));
+  expect(frag).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
+  expect(frag).toContain('href="/ru/leads/QN-TEST-F"');
+  expect(frag).toContain(translate('ru', 'homeV2.fragmentsTitle'));
 });
 
 it('a featured card without a scan: no image and no promise of a scan in the hero', async () => {

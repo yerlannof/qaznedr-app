@@ -235,7 +235,7 @@ export default function HomePageContent({
         locale={locale}
         counts={snapshot.minerals}
         coal={snapshot.coal}
-        scans={snapshot.mineralScans}
+        fragments={snapshot.fragments}
       />
       <HomeServices locale={locale} />
       <PostListingCta

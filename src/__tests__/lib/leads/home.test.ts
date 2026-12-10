@@ -41,7 +41,7 @@ it('keeps a real zero distinct from unavailable statistics', async () => {
     stats: { total: 0, regions: 0 },
     leads: [],
     coal: 0,
-    mineralScans: {},
+    fragments: [],
     minerals: expect.any(Object),
   });
 });
@@ -140,4 +140,31 @@ it('counts each metal hub the way /leads?mineral=<slug> lists it (audit п.5)', 
   expect(snap.minerals!.copper).toBe(1 + extra('copper'));
   expect(snap.minerals!.tungsten).toBe(extra('tungsten'));
   expect(snap.coal).toBe(1);
+});
+
+it('report fragments: one per first commodity, the hero card out, at most four (audit п.5, step 4)', async () => {
+  const hero = {
+    ...fakeShowcase,
+    commodity: ['Pb'],
+    featured: { rank: 1, fact: fakeShowcase.headline },
+  };
+  const kinds = [['Au'], ['Au', 'Cu'], ['Cu'], ['coal'], ['W'], ['Mo']];
+  const rows = [
+    hero,
+    ...kinds.map((commodity) => ({ ...fakeShowcase, commodity })),
+  ].map((card, i) => ({ code: `QN-99-${i}`, region: 'ВКО', showcase: card }));
+  rows.push({
+    code: 'QN-99-x',
+    region: 'ВКО',
+    showcase: { ...fakeShowcase, commodity: ['Fe'], images: [] },
+  });
+  read.mockResolvedValue({ leads: rows, total: rows.length });
+  const snap = await loadHomeSnapshot();
+  expect(snap.fragments!.map((f) => f.commodity[0])).toEqual([
+    'Au',
+    'Cu',
+    'coal',
+    'W',
+  ]);
+  expect(snap.fragments![0].url).toBe(fakeShowcase.images[0].url);
 });

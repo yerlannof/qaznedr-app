@@ -28,14 +28,20 @@ export interface HomeSnapshot {
    */
   minerals?: Record<string, number>;
   /**
-   * Per metal hub (and 'coal'): the first report fragment of a published card
-   * that the hub's filter lists — a real page of a report, shown on the metal
-   * tile instead of a generated specimen (design audit п.5, step 4).
+   * Real report fragments for the metals section (design audit п.5, step 4):
+   * the first fragment of published cards, one per first commodity, the hero
+   * card left out, at most four, in catalogue order.
    */
-  mineralScans?: Record<string, MineralScan>;
+  fragments?: ReportFragment[];
 }
 
-export type MineralScan = Showcase['images'][number] & { code: string };
+export type ReportFragment = Showcase['images'][number] & {
+  code: string;
+  commodity: Showcase['commodity'];
+  commodity_ru: Showcase['commodity_ru'];
+};
+
+const FRAGMENTS = 4;
 
 const TTL_MS = 60_000;
 let cached: { at: number; value: HomeSnapshot } | null = null;
@@ -64,8 +70,8 @@ export async function loadHomeSnapshot(): Promise<HomeSnapshot> {
   let leads: LeadTeaser[] = [];
   let coal = 0;
   const items: CatalogItem[] = [];
-  const scanByCode = new Map<string, MineralScan>();
-  let coalScan: MineralScan | undefined;
+  const fragments: ReportFragment[] = [];
+  const seen = new Set<string>();
   try {
     const stats = await collectLeadStats(async (page) => {
       const result = await listPublishedLeads({ page, limit: LEADS_PAGE_SIZE });
@@ -79,10 +85,20 @@ export async function loadHomeSnapshot(): Promise<HomeSnapshot> {
         if (!card) continue;
         items.push(fromShowcaseLead(lead, card));
         const first = card.images[0];
-        if (first) {
-          const scan = { ...first, code: card.card_id };
-          scanByCode.set(card.card_id, scan);
-          if (!coalScan && isCoalShowcase(card)) coalScan = scan;
+        const kind = isCoalShowcase(card) ? 'coal' : (card.commodity[0] ?? '');
+        if (
+          first &&
+          fragments.length < FRAGMENTS &&
+          card.featured?.rank !== 1 &&
+          !seen.has(kind)
+        ) {
+          seen.add(kind);
+          fragments.push({
+            ...first,
+            code: card.card_id,
+            commodity: card.commodity,
+            commodity_ru: card.commodity_ru,
+          });
         }
       }
       return result;
@@ -91,20 +107,12 @@ export async function loadHomeSnapshot(): Promise<HomeSnapshot> {
       items.push(fromAssetOffer(offer));
     for (const plot of listPublicPlots()) items.push(fromProspectingPlot(plot));
     const minerals: Record<string, number> = {};
-    const mineralScans: Record<string, MineralScan> = {};
-    for (const hub of MINERAL_HUBS) {
-      const listed = filterCatalog(
+    for (const hub of MINERAL_HUBS)
+      minerals[hub.slug] = filterCatalog(
         items,
         parseCatalogParams({ mineral: hub.slug })
-      );
-      minerals[hub.slug] = listed.length;
-      const scan = listed
-        .map((item) => scanByCode.get(item.code))
-        .find(Boolean);
-      if (scan) mineralScans[hub.slug] = scan;
-    }
-    if (coalScan) mineralScans.coal = coalScan;
-    const value = { stats, leads, coal, minerals, mineralScans };
+      ).length;
+    const value = { stats, leads, coal, minerals, fragments };
     cached = { at: Date.now(), value };
     return value;
   } catch {

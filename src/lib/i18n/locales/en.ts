@@ -9,6 +9,7 @@ export const en = {
       'A catalogue card: the figure from an archive report and a fragment of its page. The place is shown as an approximate zone.',
     specimenNoteNoScan:
       'A catalogue card: the figure from an archive report. The place is shown as an approximate zone.',
+    fragmentsTitle: 'Pages of archive reports from the cards',
     fieldPhotosTitle: 'Photos from sites in the catalogue',
     fieldPhotosCredit:
       'Photos provided by the sellers of the assets; the caption says what is shown.',

@@ -2,17 +2,27 @@ jest.mock('@vercel/analytics', () => ({ track: jest.fn() }));
 import { render, screen } from '@testing-library/react';
 import PortalWelcomeHero from '@/components/features/PortalWelcomeHero';
 import { translate } from '@/lib/i18n/translations';
+import { REGISTRY_ORE_OBJECTS, groupDigits } from '@/lib/portal/registry-count';
 
 it('keeps Kazakh counts stable even when the browser falls back to English ICU formatting', () => {
   const fallback = jest.spyOn(Intl, 'NumberFormat').mockImplementation(
     () =>
       ({
-        format: (n: number) => (n === 7152 ? '7,152' : String(n)),
+        format: (n: number) =>
+          n === REGISTRY_ORE_OBJECTS ? groupDigits(n, 'en') : String(n),
       }) as Intl.NumberFormat
   );
   try {
     render(<PortalWelcomeHero locale="kz" stats={{ total: 31, regions: 9 }} />);
-    expect(screen.getByText('7 152')).toBeInTheDocument();
+    expect(
+      // Testing Library folds the no-break space into a plain one.
+      screen.getByText(
+        groupDigits(REGISTRY_ORE_OBJECTS, 'kz').replace(/\u00a0/g, ' ')
+      )
+    ).toBeInTheDocument();
+    expect(groupDigits(REGISTRY_ORE_OBJECTS, 'kz')).toMatch(
+      /^\d{1,3}(\u00a0\d{3})+$/
+    );
   } finally {
     fallback.mockRestore();
   }

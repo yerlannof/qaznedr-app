@@ -19,6 +19,7 @@ import {
   toLocale,
 } from '@/lib/seo/site';
 import { breadcrumbJsonLd } from '@/lib/seo/article-jsonld';
+import { REGISTRY_ORE_OBJECTS, groupDigits } from '@/lib/portal/registry-count';
 
 export async function generateMetadata({
   params,
@@ -98,7 +99,9 @@ export default async function AboutPage({
           </div>
           <div className="mt-12 border-y border-brand-line py-8 md:flex md:items-start md:gap-12">
             <div>
-              <p className="font-serif text-5xl">7 152</p>
+              <p className="font-serif text-5xl tabular-nums">
+                {groupDigits(REGISTRY_ORE_OBJECTS, locale)}
+              </p>
               <p className="mt-3 text-sm text-brand-muted">
                 {t('portal.statsRegistryLabel')}
               </p>

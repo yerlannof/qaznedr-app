@@ -7,6 +7,7 @@ import BrandContour from '@/components/features/BrandContour';
 import { safeTrack } from '@/lib/analytics/events';
 import { translate } from '@/lib/i18n/client';
 import { getContactConfig, primaryContactCta } from '@/lib/config/contacts';
+import { REGISTRY_ORE_OBJECTS } from '@/lib/portal/registry-count';
 
 export default function PortalWelcomeHero({
   locale,
@@ -94,7 +95,7 @@ export default function PortalWelcomeHero({
               {t('portal.statsRegistryLabel')}
             </dt>
             <dd className="font-serif text-5xl mt-3 tabular-nums">
-              {number(7152)}
+              {number(REGISTRY_ORE_OBJECTS)}
             </dd>
           </div>
           {stats && stats.total > 0 && (

@@ -7,6 +7,7 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { safeTrack } from '@/lib/analytics/events';
 import { translate } from '@/lib/i18n/client';
 import { getContactConfig, primaryContactCta } from '@/lib/config/contacts';
+import { REGISTRY_ORE_OBJECTS } from '@/lib/portal/registry-count';
 
 /**
  * Home hero. Since the design audit 10.12 п.5 the face is the product, not a
@@ -34,7 +35,7 @@ export default function HomeHero({
       locale === 'ru' || locale === 'kz' ? ' ' : ','
     );
   const figures = [
-    { label: t('portal.statsRegistryLabel'), value: 7152 },
+    { label: t('portal.statsRegistryLabel'), value: REGISTRY_ORE_OBJECTS },
     ...(stats && stats.total > 0
       ? [
           { label: t('portal.statsLeadsLabel'), value: stats.total },

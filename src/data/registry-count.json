@@ -1,0 +1,9 @@
+{
+  "count": 10023,
+  "label": "Рудных объектов в нашем реестре",
+  "filter": "строки реестра, где в commodity есть хотя бы один металл (scripts/site_registry_count.py, is_ore)",
+  "rows_total": 12341,
+  "rows_with_commodity": 11476,
+  "registry_sha16": "8e79bb7c79a40d9c",
+  "measured": "2026-12-10"
+}

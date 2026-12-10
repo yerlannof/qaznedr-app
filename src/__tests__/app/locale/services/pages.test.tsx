@@ -44,12 +44,14 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain(`/${locale}/services/legal`);
     expect(html).toContain('"@type":"Service"');
     expect(html).toContain('"@type":"BreadcrumbList"');
-    // Design audit 10.12 п.5: no generated pictures — a plain dark header,
-    // no scene photo, no «Иллюстрация» label anywhere on the page.
-    expect(html).not.toContain('brand%2Fphoto');
-    expect(html).not.toContain('/brand/photo/');
-    expect(html).not.toContain(translate(locale, 'homeV2.illustration'));
-    expect(html).toContain('page-hero-plain');
+    // Erlan 11.12: the header carries a Nano Banana 3 illustration with the
+    // visible «Иллюстрация» label; no old Higgsfield scene photos.
+    expect(html).toContain(
+      encodeURIComponent('/brand/photo/nb3/scene-drill-rig.webp')
+    );
+    expect(html).toContain(translate(locale, 'homeV2.illustration'));
+    expect(html).not.toContain('page-hero-plain');
+    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
     expect(html).not.toContain('/brand/archive-to-field-960.webp');
     expect(html).not.toMatch(
       /Идёт набор|поставщик|Найдите эксперта|type="search"/i

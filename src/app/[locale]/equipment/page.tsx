@@ -10,7 +10,7 @@ import PageHero from '@/components/home/PageHero';
 import EquipmentCatalog, {
   type CatalogCounts,
 } from '@/components/equipment/catalog/EquipmentCatalog';
-import { SCENES } from '@/lib/brand/photos';
+import { HEADERS } from '@/lib/brand/photos';
 import { getContactConfig } from '@/lib/config/contacts';
 import { translate } from '@/lib/i18n/translations';
 import { regionLabel } from '@/lib/data/filter-config';
@@ -208,7 +208,7 @@ export default async function EquipmentCatalogPage({
       <PageHero
         locale={locale}
         compact
-        src={SCENES.machinery}
+        src={HEADERS.equipment}
         eyebrow={t('eyebrow')}
         title={t('title')}
         lede={t('intro')}

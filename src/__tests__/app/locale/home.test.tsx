@@ -55,10 +55,12 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(hero).not.toContain(translate(locale, 'homeV2.illustration'));
     // …and none further down either: the team and closing bands and the
     // service tiles are plain since the same step (no scene photos at all).
-    expect(html).not.toContain('brand%2Fphoto');
-    expect(html).not.toContain('/brand/photo/');
-    // The label as its own text node (zh map labels say 示意图 too — a schema).
-    expect(html).not.toContain(`>${translate(locale, 'homeV2.illustration')}<`);
+    // Erlan 11.12: the metal tiles carry Nano Banana 3 illustrations with the
+    // «Иллюстрация» label; still no old Higgsfield scenes on the home page.
+    expect(html).not.toMatch(/\/brand\/photo\/(?!nb3\/)/);
+    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/specimen-'));
+    expect(html).toContain(`>${translate(locale, 'homeV2.illustration')}<`);
     expect(html.match(/photo-band-plain/g)).toHaveLength(2);
     // Step 4: real photographs of published offers, linked to their pages,
     // with the sellers' credit — the same files the offer pages show.

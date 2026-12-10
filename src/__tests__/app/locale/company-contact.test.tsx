@@ -124,7 +124,7 @@ it.each(['ru', 'kz', 'en', 'zh'])(
 );
 
 it.each(['ru', 'kz', 'en', 'zh'])(
-  'shows %s contact with a plain header (no generated picture)',
+  'shows %s contact with the field-camp illustration header',
   async (locale) => {
     const html = renderToStaticMarkup(
       await Contact({
@@ -132,10 +132,13 @@ it.each(['ru', 'kz', 'en', 'zh'])(
         searchParams: Promise.resolve({}),
       })
     );
-    // Design audit 10.12 п.5: no generated pictures, no «Иллюстрация» label.
-    expect(html).not.toContain('brand%2Fphoto');
-    expect(html).not.toContain('/brand/photo/');
-    expect(html).not.toContain(translate(locale, 'homeV2.illustration'));
-    expect(html).toContain('page-hero-plain');
+    // Erlan 11.12: the header carries a Nano Banana 3 illustration with the
+    // visible «Иллюстрация» label; no old Higgsfield scene photos.
+    expect(html).toContain(
+      encodeURIComponent('/brand/photo/nb3/scene-field-camp.webp')
+    );
+    expect(html).toContain(translate(locale, 'homeV2.illustration'));
+    expect(html).not.toContain('page-hero-plain');
+    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
   }
 );

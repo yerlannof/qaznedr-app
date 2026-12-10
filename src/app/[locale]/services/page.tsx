@@ -1,3 +1,4 @@
+import { HEADERS } from '@/lib/brand/photos';
 import Navigation from '@/components/layouts/Navigation';
 import PageHero from '@/components/home/PageHero';
 import Footer from '@/components/layouts/Footer';
@@ -34,6 +35,8 @@ export default async function ServicesPage({
       <Navigation guideSlug={guideSlug} overlay />
       <PageHero
         locale={locale}
+        src={HEADERS.services}
+        label={t('homeV2.illustration')}
         eyebrow={t('navigation.services')}
         title={t('services.hero.title')}
         lede={t('homeV2.servicesTitle')}

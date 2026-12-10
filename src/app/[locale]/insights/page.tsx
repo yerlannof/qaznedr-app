@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import PageHero from '@/components/home/PageHero';
-import { SCENES } from '@/lib/brand/photos';
+import { HEADERS } from '@/lib/brand/photos';
 import Link from 'next/link';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
@@ -65,7 +65,7 @@ export default async function InsightsPage({
       <PageHero
         locale={locale}
         compact
-        src={SCENES.coreStill}
+        src={HEADERS.insights}
         eyebrow={t('insights.eyebrow')}
         title={t('insights.title')}
         lede={t('insights.subtitle')}

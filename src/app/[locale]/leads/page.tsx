@@ -1,3 +1,4 @@
+import { HEADERS } from '@/lib/brand/photos';
 import type { Metadata } from 'next';
 import {
   buildPageMetadata,
@@ -323,6 +324,8 @@ export default async function LeadsCatalogPage({
       <PageHero
         locale={locale}
         compact
+        src={HEADERS.catalog}
+        label={t('homeV2.illustration')}
         eyebrow={t('catalog.eyebrow')}
         title={t('catalog.title')}
         lede={t(

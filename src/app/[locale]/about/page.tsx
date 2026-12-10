@@ -1,3 +1,4 @@
+import { HEADERS } from '@/lib/brand/photos';
 import type { Metadata } from 'next';
 import PageHero from '@/components/home/PageHero';
 import Link from 'next/link';
@@ -74,6 +75,8 @@ export default async function AboutPage({
       <Navigation overlay />
       <PageHero
         locale={locale}
+        src={HEADERS.about}
+        label={t('homeV2.illustration')}
         eyebrow={t('navigation.about')}
         title={t('holdingCompany.title')}
         lede={t('holdingCompany.intro')}

@@ -1,15 +1,19 @@
-// Generated illustration photos (Higgsfield, 2026-10-20). They show the
-// look of a commodity or of our work, never an actual area: every use carries
-// the «Иллюстрация» label and no caption may tie a photo to a card's place.
+// Generated illustration photos. They show the look of a commodity or of our
+// work, never an actual area: every use carries the «Иллюстрация» label and no
+// caption may tie a photo to a card's place.
+// SPECIMENS and HEADERS: Nano Banana 3 via OpenRouter, 2026-12-11 (Erlan's
+// word: illustrations again, documentary, not glossy); prompts and cost in the
+// geobase, data/research/site_ai_images_2026-12-11/log.jsonl.
+// SCENES: Higgsfield, 2026-10-20.
 
 export const SPECIMENS = {
-  gold: '/brand/photo/specimen-gold.webp',
-  copper: '/brand/photo/specimen-copper.webp',
-  coal: '/brand/photo/specimen-coal.webp',
-  'lead-zinc': '/brand/photo/specimen-lead-zinc.webp',
-  tungsten: '/brand/photo/specimen-tungsten.webp',
-  molybdenum: '/brand/photo/specimen-molybdenum.webp',
-  iron: '/brand/photo/specimen-iron.webp',
+  gold: '/brand/photo/nb3/specimen-gold.webp',
+  copper: '/brand/photo/nb3/specimen-copper.webp',
+  coal: '/brand/photo/nb3/specimen-coal.webp',
+  'lead-zinc': '/brand/photo/nb3/specimen-lead-zinc.webp',
+  tungsten: '/brand/photo/nb3/specimen-tungsten.webp',
+  molybdenum: '/brand/photo/nb3/specimen-molybdenum.webp',
+  iron: '/brand/photo/nb3/specimen-iron.webp',
 } as const;
 
 export type SpecimenKey = keyof typeof SPECIMENS;
@@ -33,6 +37,17 @@ export function specimenFor(commodity: readonly string[]): SpecimenKey | null {
   }
   return null;
 }
+
+/** Section headers (Nano Banana 3, 2026-12-11). */
+export const HEADERS = {
+  catalog: '/brand/photo/nb3/scene-trench.webp',
+  about: '/brand/photo/nb3/scene-map-desk.webp',
+  services: '/brand/photo/nb3/scene-drill-rig.webp',
+  contact: '/brand/photo/nb3/scene-field-camp.webp',
+  insights: '/brand/photo/nb3/scene-core-store.webp',
+  equipment: '/brand/photo/nb3/scene-machinery.webp',
+  steppe: '/brand/photo/nb3/scene-steppe.webp',
+} as const;
 
 export const SCENES = {
   mapDesk: '/brand/photo/scene-map-desk.webp',

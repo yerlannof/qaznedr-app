@@ -1,3 +1,4 @@
+import { HEADERS } from '@/lib/brand/photos';
 import type { Metadata } from 'next';
 import PageHero from '@/components/home/PageHero';
 import Link from 'next/link';
@@ -70,6 +71,8 @@ export default async function ContactPage({ params, searchParams }: Props) {
       <Navigation serviceTopic={topic} guideSlug={guideSlug} overlay />
       <PageHero
         locale={locale}
+        src={HEADERS.contact}
+        label={t('homeV2.illustration')}
         title={t('contact.title')}
         lede={t('contact.subtitle')}
       />

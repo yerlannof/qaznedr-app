@@ -1142,6 +1142,10 @@ export const kz = {
     },
     removeFilter: 'Сүзгіні алып тастау: {label}',
     emptyTitle: 'Бұл сүзгілер бойынша әзірге ештеңе жоқ',
+    pagination: 'Витрина беттері',
+    prevPage: 'Артқа',
+    nextPage: 'Әрі қарай',
+    pageOf: '{pages} беттің {page}-беті',
   },
   offer: {
     breadcrumb: 'Сатылатын нысандар',

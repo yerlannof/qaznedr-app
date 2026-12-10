@@ -17,7 +17,11 @@ function loadConfig() {
     })
   ) as {
     images: { domains?: string[]; minimumCacheTTL?: number };
-    headers: { source: string; headers: { key: string; value: string }[] }[];
+    headers: {
+      source: string;
+      headers: { key: string; value: string }[];
+      missing?: { type: string; key: string }[];
+    }[];
   };
 }
 
@@ -55,4 +59,31 @@ it('keeps optimised images cached and drops placeholder image hosts', () => {
   expect(
     (config.images.domains ?? []).some((d) => d.includes('your-supabase'))
   ).toBe(false);
+});
+
+// Pages that render per request but may be kept by Vercel's CDN: at most
+// 5 minutes, never stale, never for RSC requests (a card taken off the
+// showcase leaves within 5 minutes). Design audit п.8 added /leads.
+const cdnRule = (source: string) =>
+  config.headers.find((rule) => rule.source === source);
+it.each([
+  ['/:locale(ru|kz|en|zh)', 240],
+  ['/:locale(ru|kz|en|zh)/minerals/:mineral', 300],
+  ['/:locale(ru|kz|en|zh)/leads', 300],
+  ['/:locale(ru|kz|en|zh)/leads/:code', 300],
+])('lets the CDN keep %s for %i s, never stale', (source, maxAge) => {
+  const rule = cdnRule(source) as
+    | ((typeof config.headers)[number] & { missing?: { key: string }[] })
+    | undefined;
+  expect(rule?.headers).toEqual([
+    { key: 'Vercel-CDN-Cache-Control', value: `max-age=${maxAge}` },
+  ]);
+  expect(rule?.missing?.map((m) => m.key)).toEqual(['rsc']);
+});
+
+it('never lets the CDN keep the full card, which reads the session', () => {
+  for (const { source, headers } of config.headers) {
+    if (!headers.some((h) => h.key === 'Vercel-CDN-Cache-Control')) continue;
+    expect(source).not.toMatch(/full|:path\*|account|admin|api/);
+  }
 });

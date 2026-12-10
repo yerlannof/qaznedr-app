@@ -94,8 +94,10 @@ const nextConfig = {
           },
         ],
       },
-      // Home page and mineral hubs render per request (force-dynamic), so a
-      // card taken off the showcase leaves them within 5 minutes. Only
+      // Home page, mineral hubs, the showcase and its cards render per request
+      // (force-dynamic), so a card taken off the showcase leaves them within
+      // 5 minutes. /leads/:code/full is not matched (one segment): it reads
+      // the session and must never be shared. Only
       // Vercel's CDN keeps the HTML: max-age without stale-while-revalidate,
       // so an expired copy is never served (an ISR page was, 38–43 min).
       // Next's own Cache-Control stays no-store for browsers; RSC requests
@@ -103,6 +105,10 @@ const nextConfig = {
       ...[
         { source: '/:locale(ru|kz|en|zh)', maxAge: 240 },
         { source: '/:locale(ru|kz|en|zh)/minerals/:mineral', maxAge: 300 },
+        // Design audit п.8: the showcase and its cards came uncached (SSR
+        // 1.8–3.1 s on every visit). No in-memory cache behind them.
+        { source: '/:locale(ru|kz|en|zh)/leads', maxAge: 300 },
+        { source: '/:locale(ru|kz|en|zh)/leads/:code', maxAge: 300 },
       ].map(({ source, maxAge }) => ({
         source,
         missing: [{ type: 'header', key: 'rsc' }],

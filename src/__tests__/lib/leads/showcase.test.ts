@@ -3,6 +3,7 @@ import {
   pickText,
   pickList,
   splitHeadline,
+  glueCjkNames,
   glueUnits,
   formatRightsDate,
 } from '@/lib/leads/showcase';
@@ -107,7 +108,7 @@ describe('splitHeadline', () => {
   it('handles the full-width Chinese colon', () => {
     expect(splitHeadline('单个样品最高值：金 最高 9.9 克/吨')).toEqual({
       type: '单个样品最高值：',
-      value: '金 最高 9.9\u00a0克/吨',
+      value: '金 最高\u00a09.9\u00a0克/吨',
     });
   });
 
@@ -187,5 +188,18 @@ describe('glueUnits', () => {
     );
     expect(glueUnits('3 г/тонну')).toBe('3 г/тонну');
     expect(glueUnits('глубина 20 м')).toBe('глубина 20 м');
+  });
+});
+
+describe('glueCjkNames', () => {
+  it('keeps a Chinese metal with its number and leaves other text alone (п.7б)', () => {
+    expect(glueCjkNames('铅 2.6 %，锌 0.09 %，银 3 g/t')).toBe(
+      '铅\u00a02.6 %，锌\u00a00.09 %，银\u00a03 g/t'
+    );
+    expect(glueCjkNames('свинец 2,6 %')).toBe('свинец 2,6 %');
+    expect(glueCjkNames('深度 2–4 m')).toBe('深度\u00a02–4 m');
+    expect(splitHeadline('平均值：铅 2.6 %，银 3 g/t').value).toBe(
+      '铅\u00a02.6\u00a0%，银\u00a03\u00a0g/t'
+    );
   });
 });

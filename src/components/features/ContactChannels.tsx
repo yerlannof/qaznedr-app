@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { safeTrack } from '@/lib/analytics/events';
 import { Check, Copy, Mail, MessageCircle } from 'lucide-react';
 import type { ServiceTopic } from '@/lib/services/topics';
@@ -25,6 +25,22 @@ interface ContactChannelsProps {
 }
 
 const card = 'border border-brand-line bg-brand-surface p-5';
+
+/**
+ * A card code never splits at its hyphen («QN-» / «201», ZH card 11.12).
+ * Only the rendering changes: the copied text stays as it is.
+ */
+function keepCodes(text: string): ReactNode {
+  return text.split(/(QN-[A-Z0-9]+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+}
 
 export default function ContactChannels({
   config,
@@ -99,7 +115,7 @@ export default function ContactChannels({
           className={`mt-1 text-xs text-brand-muted${leadCode && config.wechatId ? ' hidden md:block' : ''}`}
         >
           {leadCode
-            ? t('contact.wechatHint', { code: leadCode })
+            ? keepCodes(t('contact.wechatHint', { code: leadCode }))
             : t('contact.wechatServiceHint')}
         </p>
         {leadCode && config.wechatId && (
@@ -109,7 +125,7 @@ export default function ContactChannels({
             data-wechat="phone-hint"
             className="mt-1 text-xs text-brand-muted md:hidden"
           >
-            {t('contact.wechatPhoneHint', { code: leadCode })}
+            {keepCodes(t('contact.wechatPhoneHint', { code: leadCode }))}
           </p>
         )}
         {config.wechatQrSrc && (
@@ -156,7 +172,7 @@ export default function ContactChannels({
         {message && (
           <div className="mt-4 border-t border-brand-line pt-4">
             <span className="whitespace-pre-line break-words select-all text-sm text-brand-ink">
-              {message}
+              {keepCodes(message)}
             </span>
             <button
               type="button"

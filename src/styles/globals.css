@@ -762,3 +762,13 @@ html[lang='zh-CN'] h2,
 html[lang='zh-CN'] p {
   line-break: strict;
 }
+
+/* Chinese breaks between any two characters, so a heading could end with a
+   lone «州» or a sentence with «策» (п.7б, 11.12): headings balance their
+   lines, other text avoids a one-character last line. */
+:lang(zh) :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+:lang(zh) :is(p, li, label, dd, td) {
+  text-wrap: pretty;
+}

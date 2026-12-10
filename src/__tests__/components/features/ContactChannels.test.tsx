@@ -48,6 +48,20 @@ describe('ContactChannels', () => {
       guide: GUIDE.geologicalDueDiligence,
     });
   });
+  it('never splits a card code at its hyphen in the WeChat hint and message (п.7б)', () => {
+    const { container } = render(
+      <ContactChannels config={full} locale="zh" leadCode="QN-201" />
+    );
+    const kept = [...container.querySelectorAll('span.whitespace-nowrap')].map(
+      (n) => n.textContent
+    );
+    // hint (desktop and phone) and the prepared message
+    expect(kept.filter((t) => t === 'QN-201').length).toBeGreaterThanOrEqual(2);
+    expect(container.textContent).toContain(
+      '我对 qaznedr.kz 上的项目 QN-201 感兴趣'
+    );
+  });
+
   it('puts WeChat first for Chinese visitors', () => {
     const { container } = render(
       <ContactChannels config={full} locale="zh" leadCode="AU-1" />

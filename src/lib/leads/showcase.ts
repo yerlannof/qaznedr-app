@@ -117,14 +117,26 @@ export function glueUnits(text: string): string {
 }
 
 /**
+ * In Chinese a metal is one or two characters, and a line may break before
+ * any of them: «银» stayed at the end of a line and «3 g/t» began the next
+ * (home hero, 11.12). The space between a Chinese name and its number
+ * becomes a no-break space, so the pair moves as one.
+ */
+export function glueCjkNames(text: string): string {
+  return text.replace(/(\p{Script=Han})[ \t]+(?=\d)/gu, '$1\u00a0');
+}
+
+/**
  * "Type of value: number" → both halves verbatim, split at the first colon;
- * numbers keep their units on the same line (glueUnits).
+ * numbers keep their units on the same line (glueUnits), a Chinese metal
+ * keeps its number (glueCjkNames).
  */
 export function splitHeadline(text: string): { type: string; value: string } {
   const match = /^(.+?[:：])\s*(.+)$/.exec(text);
+  const glue = (value: string) => glueCjkNames(glueUnits(value));
   return match
-    ? { type: match[1], value: glueUnits(match[2]) }
-    : { type: '', value: glueUnits(text) };
+    ? { type: match[1], value: glue(match[2]) }
+    : { type: '', value: glue(text) };
 }
 
 /** The card prints a rights block (text + check date) only when it has rights text. */

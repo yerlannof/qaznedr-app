@@ -46,6 +46,13 @@ describe('MobileTabBar', () => {
     expect(bar).toHaveTextContent('1 жұмыс күні ішінде жауап береміз.');
   });
 
+  it('keeps the request bar readable in the dark theme (brand surface under muted reply time)', () => {
+    setPath('/ru/leads/ABC-123');
+    const { container } = render(<MobileTabBar />);
+    const bar = container.querySelector('[data-bar="lead-request"]');
+    expect(bar).toHaveClass('dark:bg-brand-surface');
+  });
+
   it('keeps the card bar in place while the reader scrolls down', () => {
     setPath('/ru/leads/QN-04');
     const { container } = render(<MobileTabBar />);

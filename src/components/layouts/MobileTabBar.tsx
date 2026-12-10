@@ -90,7 +90,7 @@ function LeadRequestBar({ locale, href }: { locale: string; href: string }) {
   return (
     <div
       data-bar="lead-request"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 px-4 pt-2 backdrop-blur md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 px-4 pt-2 backdrop-blur md:hidden dark:bg-brand-surface"
       style={{ paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom))' }}
     >
       <Link

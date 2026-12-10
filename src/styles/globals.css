@@ -759,6 +759,8 @@ html[lang='zh-CN'] .uppercase {
 }
 html[lang='zh-CN'] h1,
 html[lang='zh-CN'] h2,
+/* showcase cards are h3 since design audit P2: same breaking as before */
+html[lang='zh-CN'] h3,
 html[lang='zh-CN'] p {
   line-break: strict;
 }

@@ -7,6 +7,7 @@ export const zh = {
     coalTile: '目录中共 {count} 个',
     specimenNote:
       '目录卡片：档案报告中的数据及其扫描件片段。位置以示意范围表示。',
+    specimenNoteNoScan: '目录卡片：档案报告中的数据。位置以示意范围表示。',
     mineralsLinkNote: '数字为目录中该矿种的发现与项目数量',
     illustration: '示意图',
     showcaseEyebrow: '项目展示',

@@ -35,6 +35,15 @@ export default function HeroSpecimen({
   const scan = card.images[0];
   const caption = scan ? pickText(scan.caption, locale) : null;
   const href = `/${locale}/leads/${card.card_id}`;
+  const map = (
+    <ZoneMap
+      zones={[card.zone]}
+      highlight={showcaseRegionId(card.oblast.ru)}
+      view="region"
+      label={t('showcase.cardMapLabel', { oblast: oblast.text })}
+      className="border border-brand-line/60 bg-brand-chalk/5"
+    />
+  );
   return (
     <figure
       data-hero="specimen"
@@ -53,7 +62,7 @@ export default function HeroSpecimen({
         {parts.type ? (
           <>
             <span className="block text-xs text-brand-muted">{parts.type}</span>
-            <span className="block font-serif font-light text-[34px] leading-tight tabular-nums sm:text-[40px]">
+            <span className="block font-serif font-light text-[26px] leading-tight tabular-nums sm:text-[32px]">
               {parts.value}
             </span>
           </>
@@ -63,8 +72,8 @@ export default function HeroSpecimen({
           </span>
         )}
       </p>
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_120px] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
-        {scan ? (
+      {scan ? (
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)_120px] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_150px]">
           <div className="min-w-0">
             <Image
               src={`${scan.url}?v=${scan.v}`}
@@ -83,19 +92,16 @@ export default function HeroSpecimen({
               <span className="line-clamp-2">{caption!.text}</span>
             </p>
           </div>
-        ) : (
-          <span />
-        )}
-        <ZoneMap
-          zones={[card.zone]}
-          highlight={showcaseRegionId(card.oblast.ru)}
-          view="region"
-          label={t('showcase.cardMapLabel', { oblast: oblast.text })}
-          className="border border-brand-line/60 bg-brand-chalk/5"
-        />
-      </div>
+          {map}
+        </div>
+      ) : (
+        // A card without a scan fragment: the zone alone, at full width.
+        <div className="mt-4 max-h-[220px] overflow-hidden">{map}</div>
+      )}
       <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-brand-line/40 pt-4 text-xs text-brand-muted">
-        <span>{t('homeV2.specimenNote')}</span>
+        <span>
+          {t(scan ? 'homeV2.specimenNote' : 'homeV2.specimenNoteNoScan')}
+        </span>
         <Link
           href={href}
           prefetch={false}

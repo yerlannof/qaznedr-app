@@ -7,6 +7,8 @@ export const en = {
     coalTile: 'In the catalogue: {count}',
     specimenNote:
       'A catalogue card: the figure from an archive report and a fragment of its scan. The place is shown as an approximate zone.',
+    specimenNoteNoScan:
+      'A catalogue card: the figure from an archive report. The place is shown as an approximate zone.',
     mineralsLinkNote:
       'The number is the finds and assets in the catalogue for this metal',
     illustration: 'Illustration',

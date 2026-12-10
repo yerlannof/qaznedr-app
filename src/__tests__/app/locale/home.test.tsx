@@ -84,6 +84,7 @@ it('puts the first featured card in the hero and links metals into the catalogue
   expect(hero).toContain('data-hero="specimen"');
   expect(hero).toContain(card.card_id);
   expect(hero).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
+  expect(hero).toContain(translate('ru', 'homeV2.specimenNote'));
   expect(hero).toContain('<svg');
   expect(hero).toContain(`href="/ru/leads/${card.card_id}"`);
   // The hero card is not repeated in the grid below.
@@ -93,4 +94,40 @@ it('puts the first featured card in the hero and links metals into the catalogue
   expect(html).toContain('В каталоге: 12');
   expect(html).not.toContain('href="/ru/leads?mineral=copper"');
   expect(html).toContain('href="/ru/leads?commodity=coal"');
+});
+
+it('a featured card without a scan: no image and no promise of a scan in the hero', async () => {
+  const { loadHomeSnapshot } = jest.requireMock('@/lib/leads/home');
+  const { fakeShowcase } = jest.requireActual('../../mocks/showcase-fixture');
+  const card = {
+    ...fakeShowcase,
+    images: [],
+    featured: { rank: 1, fact: fakeShowcase.headline },
+  };
+  loadHomeSnapshot.mockResolvedValueOnce({
+    stats: null,
+    leads: [{ code: card.card_id, region: 'ВКО', showcase: card }],
+    coal: 0,
+  });
+  const html = renderToStaticMarkup(
+    await Home({ params: Promise.resolve({ locale: 'ru' }) })
+  );
+  const heroStart = html.indexOf('class="home-hero"');
+  const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
+  expect(hero).toContain('data-hero="specimen"');
+  expect(hero).not.toContain('<img');
+  expect(hero).toContain('<svg');
+  expect(hero).toContain(translate('ru', 'homeV2.specimenNoteNoScan'));
+  expect(hero).not.toContain(translate('ru', 'homeV2.specimenNote'));
+});
+
+it('keeps the photo-tile rules the services tiles rely on (lost once with the hero media, 10.12)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const css = require('fs').readFileSync(
+    require('path').join(process.cwd(), 'src/styles/globals.css'),
+    'utf8'
+  );
+  expect(css).toMatch(
+    /\.photo-tile \{\s*position: relative;\s*overflow: hidden;/
+  );
 });

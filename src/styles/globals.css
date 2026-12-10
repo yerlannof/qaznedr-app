@@ -606,6 +606,31 @@ body {
     outline: 2px solid #e9ece6;
     outline-offset: 4px;
   }
+  /* Photo-led blocks: image tiles zoom slowly on hover, no frames. */
+  .photo-tile {
+    position: relative;
+    overflow: hidden;
+    background: #1b2930;
+  }
+  .photo-tile img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .group:hover .photo-tile img,
+  .photo-tile:hover img {
+    transform: scale(1.04);
+  }
+  .photo-chip {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1;
+    padding: 5px 8px;
+    font-size: 11px;
+    line-height: 1;
+    background: rgb(20 31 37 / 0.6);
+    color: #e9ece6;
+  }
+
   .photo-band {
     position: relative;
     overflow: hidden;

@@ -93,10 +93,9 @@ export default function HeroSpecimen({
             </p>
           </div>
           {/* On a phone the fragment takes the card's width (п.6: at 172 px
-              its lines could not be read); the zone follows, kept low. */}
-          <div className="max-h-[160px] overflow-hidden sm:max-h-none">
-            {map}
-          </div>
+              its lines could not be read); the zone follows, narrower and
+              never cropped. */}
+          <div className="w-2/3 sm:w-auto">{map}</div>
         </div>
       ) : (
         // A card without a scan fragment: the zone alone, at full width.

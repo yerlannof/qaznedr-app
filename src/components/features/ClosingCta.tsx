@@ -1,6 +1,4 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import { SCENES } from '@/lib/brand/photos';
 import { ArrowRight } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
 import type { ServiceTopic } from '@/lib/services/topics';
@@ -21,18 +19,11 @@ export default function ClosingCta({
   const t = (key: string) => translate(locale, key);
   const isBrand = variant === 'brand';
   if (isBrand) {
-    // Photo band (owner redesign 2026-10-20): mountains behind the CTA.
+    // Dark closing band; the generated mountain photo is gone since the
+    // design audit 10.12 п.5.
     return (
-      <section className="photo-band">
-        <Image
-          src={SCENES.foothills}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-        />
-        <div className="photo-band-scrim" aria-hidden="true" />
-        <div className="relative z-[1] brand-container py-20 lg:py-32">
+      <section className="photo-band photo-band-plain">
+        <div className="relative z-[1] brand-container py-16 lg:py-24">
           <h2 className="font-serif font-light max-w-[16ch] text-[34px] md:text-[48px] lg:text-[60px] leading-[1.04] tracking-[-0.025em]">
             {t('insights.ctaTitle')}
           </h2>
@@ -55,9 +46,6 @@ export default function ClosingCta({
             </Link>
           </div>
         </div>
-        <span className="absolute z-[1] right-5 bottom-3 text-[11px] text-brand-chalk/55">
-          {t('homeV2.illustration')}
-        </span>
       </section>
     );
   }

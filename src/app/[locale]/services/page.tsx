@@ -1,6 +1,5 @@
 import Navigation from '@/components/layouts/Navigation';
 import PageHero from '@/components/home/PageHero';
-import { SCENES } from '@/lib/brand/photos';
 import Footer from '@/components/layouts/Footer';
 import GuideLinks from '@/components/features/GuideLinks';
 import ClosingCta from '@/components/features/ClosingCta';
@@ -35,11 +34,9 @@ export default async function ServicesPage({
       <Navigation guideSlug={guideSlug} overlay />
       <PageHero
         locale={locale}
-        src={SCENES.mapDesk}
         eyebrow={t('navigation.services')}
         title={t('services.hero.title')}
         lede={t('homeV2.servicesTitle')}
-        label={t('homeV2.illustration')}
       />
       <div className="bg-brand-bg text-brand-ink">
         <section className="brand-container py-14 lg:py-24">

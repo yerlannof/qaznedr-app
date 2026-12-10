@@ -1,23 +1,20 @@
-import Image from 'next/image';
 import { keepWords } from '@/lib/i18n/keep-words';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
-import { SCENES } from '@/lib/brand/photos';
 import type { ServiceTopic } from '@/lib/services/topics';
 import type { Locale } from '@/lib/seo/site';
 
-const TILES: { topic: ServiceTopic; path: string; src: string }[] = [
-  { topic: 'licensing', path: '/services/legal', src: SCENES.mapDesk },
-  {
-    topic: 'due-diligence',
-    path: '/services#due-diligence',
-    src: SCENES.coreStore,
-  },
-  { topic: 'geology', path: '/services/geological', src: SCENES.fieldCamp },
+const TILES: { topic: ServiceTopic; path: string }[] = [
+  { topic: 'licensing', path: '/services/legal' },
+  { topic: 'due-diligence', path: '/services#due-diligence' },
+  { topic: 'geology', path: '/services/geological' },
 ];
 
-/** Three photo-led service tiles; analytics stays a text link. */
+/**
+ * Three service tiles, text only since the design audit 10.12 п.5 (the
+ * generated scene photos are gone); analytics stays a text link.
+ */
 export default function HomeServices({ locale }: { locale: Locale }) {
   const t = (key: string) => translate(locale, key);
   return (
@@ -35,18 +32,8 @@ export default function HomeServices({ locale }: { locale: Locale }) {
             <li key={tile.topic}>
               <Link
                 href={`/${locale}${tile.path}`}
-                className="group grid gap-4"
+                className="group grid gap-4 border-t border-brand-ink pt-6"
               >
-                <span className="photo-tile block aspect-[16/11]">
-                  <Image
-                    src={tile.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                  <span className="photo-chip">{t('homeV2.illustration')}</span>
-                </span>
                 <span className="flex items-start justify-between gap-4">
                   <span className="font-serif text-2xl lg:text-[28px] leading-tight">
                     {t(`holdingServices.${tile.topic}.title`)}

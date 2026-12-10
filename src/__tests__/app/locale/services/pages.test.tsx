@@ -44,9 +44,12 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain(`/${locale}/services/legal`);
     expect(html).toContain('"@type":"Service"');
     expect(html).toContain('"@type":"BreadcrumbList"');
-    // Redesign 20: photo header labelled as an illustration.
-    expect(html).toContain('%2Fbrand%2Fphoto%2Fscene-map-desk.webp');
-    expect(html).toContain(translate(locale, 'homeV2.illustration'));
+    // Design audit 10.12 п.5: no generated pictures — a plain dark header,
+    // no scene photo, no «Иллюстрация» label anywhere on the page.
+    expect(html).not.toContain('brand%2Fphoto');
+    expect(html).not.toContain('/brand/photo/');
+    expect(html).not.toContain(translate(locale, 'homeV2.illustration'));
+    expect(html).toContain('page-hero-plain');
     expect(html).not.toContain('/brand/archive-to-field-960.webp');
     expect(html).not.toMatch(
       /Идёт набор|поставщик|Найдите эксперта|type="search"/i

@@ -8,7 +8,6 @@ import HeroSpecimen from '@/components/home/HeroSpecimen';
 import HomeMinerals from '@/components/home/HomeMinerals';
 import HomeServices from '@/components/home/HomeServices';
 import PhotoBand from '@/components/home/PhotoBand';
-import { SCENES } from '@/lib/brand/photos';
 import { translate } from '@/lib/i18n/translations';
 import { GUIDE } from '@/lib/insights/registry';
 import {
@@ -264,11 +263,7 @@ export default function HomePageContent({
           </ol>
         </div>
       </section>
-      <PhotoBand
-        src={SCENES.geologists}
-        label={t('homeV2.illustration')}
-        labelledBy="home-team"
-      >
+      <PhotoBand labelledBy="home-team">
         <span className="holding-eyebrow">{t('navigation.about')}</span>
         <h2
           id="home-team"
@@ -323,11 +318,7 @@ export default function HomePageContent({
           </div>
         </div>
       </section>
-      <PhotoBand
-        src={SCENES.foothills}
-        label={t('homeV2.illustration')}
-        labelledBy="home-cta"
-      >
+      <PhotoBand labelledBy="home-cta">
         <h2
           id="home-cta"
           className="font-serif font-light max-w-[16ch] text-[36px] md:text-[54px] lg:text-[68px] leading-[1.03] tracking-[-0.025em]"

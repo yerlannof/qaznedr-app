@@ -53,6 +53,13 @@ it.each(['ru', 'kz', 'en', 'zh'])(
       html.indexOf('</section>', html.indexOf('class="home-hero"'))
     );
     expect(hero).not.toContain(translate(locale, 'homeV2.illustration'));
+    // …and none further down either: the team and closing bands and the
+    // service tiles are plain since the same step (no scene photos at all).
+    expect(html).not.toContain('brand%2Fphoto');
+    expect(html).not.toContain('/brand/photo/');
+    // The label as its own text node (zh map labels say 示意图 too — a schema).
+    expect(html).not.toContain(`>${translate(locale, 'homeV2.illustration')}<`);
+    expect(html.match(/photo-band-plain/g)).toHaveLength(2);
   }
 );
 
@@ -121,7 +128,7 @@ it('a featured card without a scan: no image and no promise of a scan in the her
   expect(hero).not.toContain(translate('ru', 'homeV2.specimenNote'));
 });
 
-it('keeps the photo-tile rules the services tiles rely on (lost once with the hero media, 10.12)', () => {
+it('keeps the photo-tile rules the catalogue and equipment tiles rely on (lost once with the hero media, 10.12)', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const css = require('fs').readFileSync(
     require('path').join(process.cwd(), 'src/styles/globals.css'),

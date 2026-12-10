@@ -33,4 +33,10 @@ describe('design audit P2 — focus ring, reduced motion, checkboxes, button con
     expect(rule).toContain('text-brand-deep');
     expect(rule).not.toContain('text-brand-slate');
   });
+
+  it('rings the open login form fields in brand ink, not iOS blue', () => {
+    const page = src('src/app/[locale]/auth/login/page.tsx');
+    expect(page).not.toMatch(/#0A84FF/i);
+    expect(page).toContain('focus:ring-brand-ink');
+  });
 });

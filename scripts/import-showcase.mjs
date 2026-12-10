@@ -296,10 +296,12 @@ async function uploadImage(file) {
   );
   if (!res.ok)
     throw new Error(`upload ${file}: ${res.status} ${await res.text()}`);
-  // Read back through the authenticated endpoint (no CDN cache in between).
+  // Read back through the authenticated endpoint. It is CDN-cached too (cf HIT
+  // with the old bytes after an upsert of the same path, 10.12), so the query
+  // string makes every read-back its own cache key.
   const back = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/authenticated/${BUCKET}/${objectPath(file)}`,
-    { headers: auth }
+    `${SUPABASE_URL}/storage/v1/object/authenticated/${BUCKET}/${objectPath(file)}?readback=${Date.now()}`,
+    { headers: auth, cache: 'no-store' }
   );
   const stored = Buffer.from(await back.arrayBuffer());
   if (!back.ok || sha12(stored) !== sha12(bytes))

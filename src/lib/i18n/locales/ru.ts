@@ -1288,6 +1288,7 @@ export const ru = {
     viewTable: 'Таблица',
     viewMap: 'Карта',
     unverified: 'Не верифицировано',
+    regionMapLabel: 'Схема: {oblast}',
     unverifiedNote:
       'Отметка «Не верифицировано» на карточке значит одно: полную проверку объекта и документов команда QAZNEDR ещё не провела.',
     verified: 'Верифицировано QAZNEDR',

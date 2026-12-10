@@ -1210,6 +1210,7 @@ export const zh = {
     viewTable: '表格',
     viewMap: '地图',
     unverified: '未核验',
+    regionMapLabel: '示意图：{oblast}',
     unverifiedNote:
       '卡片上的“未核验”标记仅表示：QAZNEDR 团队尚未完成对该项目及文件的全面核查。',
     verified: '已经 QAZNEDR 核验',

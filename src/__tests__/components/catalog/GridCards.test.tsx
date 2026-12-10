@@ -103,3 +103,21 @@ it('gives the verification hint to screen readers', () => {
   );
   expect(html).toContain('Полная проверка объекта и документов');
 });
+
+it('OfferGridCard without a seller photo shows its region outline, not an empty band (QN-A03, 11.12)', () => {
+  const offer = listPublishedOffers().find((o) => o.code === 'QN-A03')!;
+  expect(offer.images).toHaveLength(0);
+  const html = renderToStaticMarkup(
+    <OfferGridCard offer={offer} locale="ru" />
+  );
+  expect(html).toContain('aria-label="Схема: Алматинская"');
+  expect(html).toContain('<svg');
+  expect(html).not.toContain('<img');
+  const withPhoto = renderToStaticMarkup(
+    <OfferGridCard
+      offer={listPublishedOffers().find((o) => o.code === 'QN-A01')!}
+      locale="ru"
+    />
+  );
+  expect(withPhoto).not.toContain('Схема:');
+});

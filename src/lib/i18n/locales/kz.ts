@@ -1307,6 +1307,7 @@ export const kz = {
     viewTable: 'Кесте',
     viewMap: 'Карта',
     unverified: 'Верификацияланбаған',
+    regionMapLabel: 'Сызба: {oblast}',
     unverifiedNote:
       'Карточкадағы «Верификацияланбаған» белгісі тек мынаны білдіреді: QAZNEDR командасы нысан мен құжаттарды толық тексеруді әлі аяқтаған жоқ.',
     verified: 'QAZNEDR верификациялаған',

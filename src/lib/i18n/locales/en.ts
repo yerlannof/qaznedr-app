@@ -1284,6 +1284,7 @@ export const en = {
     viewTable: 'Table',
     viewMap: 'Map',
     unverified: 'Not verified',
+    regionMapLabel: 'Map: {oblast}',
     unverifiedNote:
       'The “Not verified” mark on a card means only that the QAZNEDR team has not yet completed a full check of the asset and its documents.',
     verified: 'Verified by QAZNEDR',

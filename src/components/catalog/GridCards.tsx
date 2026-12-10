@@ -3,6 +3,7 @@ import CatalogGridCard from './CatalogGridCard';
 import PlotOutline from '@/components/prospecting/PlotOutline';
 import ZoneMap from '@/components/showcase/ZoneMap';
 import { verifiedOn } from '@/lib/catalog/verified';
+import { regionLabel } from '@/lib/data/filter-config';
 import { SPECIMENS, specimenFor } from '@/lib/brand/photos';
 import { translate } from '@/lib/i18n/translations';
 import {
@@ -110,7 +111,19 @@ export function OfferGridCard({
             sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw"
             className="object-cover"
           />
-        ) : null
+        ) : (
+          // No seller photo: the region outline, not an illustration that
+          // could pass for the area (QN-A03, 11.12: an empty band instead).
+          <ZoneMap
+            zones={[]}
+            highlight={offer.region}
+            view="region"
+            label={t('catalogGrid.regionMapLabel', {
+              oblast: regionLabel(offer.region, locale),
+            })}
+            className="h-full w-full"
+          />
+        )
       }
       verifiedOn={verifiedOn(offer.code)}
       kindLabel={badge.text}

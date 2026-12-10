@@ -102,7 +102,7 @@ export default function HomeMinerals({
         {fragments.length > 0 && (
           <div className="mt-12 lg:mt-16" data-section="report-fragments">
             <p className="holding-eyebrow">{t('homeV2.fragmentsTitle')}</p>
-            <ul className="mt-5 grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-5 grid items-start gap-6 sm:grid-cols-3">
               {fragments.map((f) => {
                 const caption = pickText(f.caption, locale);
                 return (
@@ -119,7 +119,7 @@ export default function HomeMinerals({
                         alt={caption.text}
                         unoptimized
                         loading="lazy"
-                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 90vw"
+                        sizes="(min-width: 1024px) 380px, (min-width: 640px) 30vw, 90vw"
                         className="block h-auto w-full border border-brand-line/60 bg-white"
                       />
                       <span className="mt-2 flex gap-1.5 text-xs leading-snug text-brand-muted">

@@ -30,7 +30,7 @@ export interface HomeSnapshot {
   /**
    * Real report fragments for the metals section (design audit п.5, step 4):
    * the first fragment of published cards, one per first commodity, the hero
-   * card left out, at most four, in catalogue order.
+   * card left out, at most three, in catalogue order.
    */
   fragments?: ReportFragment[];
 }
@@ -41,7 +41,7 @@ export type ReportFragment = Showcase['images'][number] & {
   commodity_ru: Showcase['commodity_ru'];
 };
 
-const FRAGMENTS = 4;
+const FRAGMENTS = 3;
 
 const TTL_MS = 60_000;
 let cached: { at: number; value: HomeSnapshot } | null = null;

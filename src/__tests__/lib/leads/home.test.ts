@@ -142,7 +142,7 @@ it('counts each metal hub the way /leads?mineral=<slug> lists it (audit п.5)', 
   expect(snap.coal).toBe(1);
 });
 
-it('report fragments: one per first commodity, the hero card out, at most four (audit п.5, step 4)', async () => {
+it('report fragments: one per first commodity, the hero card out, at most three (audit п.5, step 4)', async () => {
   const hero = {
     ...fakeShowcase,
     commodity: ['Pb'],
@@ -164,7 +164,6 @@ it('report fragments: one per first commodity, the hero card out, at most four (
     'Au',
     'Cu',
     'coal',
-    'W',
   ]);
   expect(snap.fragments![0].url).toBe(fakeShowcase.images[0].url);
 });

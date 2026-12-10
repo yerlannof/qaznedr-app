@@ -142,7 +142,7 @@ export default function CatalogFilters({
                   value={o.id}
                   checked={checked}
                   onChange={() => onToggle(key, o.id)}
-                  className="size-[18px] shrink-0 accent-[#253740]"
+                  className="size-[18px] shrink-0 accent-brand-ink"
                 />
                 <span className="min-w-0 flex-1">{o.label}</span>
                 <span className="text-sm tabular-nums text-brand-muted">
@@ -182,7 +182,7 @@ export default function CatalogFilters({
                 value="1"
                 checked={p.infra}
                 onChange={onInfra}
-                className="size-[18px] shrink-0 accent-[#253740]"
+                className="size-[18px] shrink-0 accent-brand-ink"
               />
               <span className="min-w-0 flex-1">{t('catalog.infraOption')}</span>
               <span className="text-sm tabular-nums text-brand-muted">

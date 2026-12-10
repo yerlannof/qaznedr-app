@@ -204,7 +204,7 @@ export default function InquiryForm({
                 required
                 checked={role === r}
                 onChange={() => setRole(r)}
-                className="size-[18px] shrink-0 accent-[#253740]"
+                className="size-[18px] shrink-0 accent-brand-ink"
               />
               {t(`inquiry.role_${r}`)}
             </label>
@@ -316,7 +316,7 @@ export default function InquiryForm({
           type="checkbox"
           name="consent"
           required
-          className="mt-0.5 size-[18px] shrink-0 accent-[#253740]"
+          className="mt-0.5 size-[18px] shrink-0 accent-brand-ink"
         />
         <span>
           {t('inquiry.consentBefore')}

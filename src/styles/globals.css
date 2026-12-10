@@ -291,21 +291,11 @@ body {
 
   /* Accessibility: keyboard focus indicator */
   :focus-visible {
-    outline: 2px solid #0a84ff;
+    outline: 2px solid var(--brand-ink);
     outline-offset: 2px;
   }
 
-  /* Accessibility: reduced motion for motion-sensitive users */
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
+  /* Reduced motion: one global guard, unlayered, below (design audit P2). */
 }
 
 /* Accessibility: screen-reader-only fallback (Tailwind also provides .sr-only) */
@@ -418,7 +408,8 @@ body {
     @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-[15px] font-medium rounded-none border transition-colors duration-200;
   }
   .brand-button {
-    @apply bg-brand-accent text-brand-slate border-transparent hover:bg-brand-accent-hi;
+    /* deep ink on accent: 5.2:1 (slate was 4.3:1, design audit P2) */
+    @apply bg-brand-accent text-brand-deep border-transparent hover:bg-brand-accent-hi;
   }
   .brand-button-secondary {
     @apply bg-transparent text-brand-ink border-brand-line hover:border-brand-ink;

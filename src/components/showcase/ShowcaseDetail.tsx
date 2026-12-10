@@ -11,6 +11,7 @@ import type { ContactConfig } from '@/lib/config/contacts';
 import {
   commodityLabel,
   formatRightsDate,
+  glueUnits,
   pickList,
   pickText,
   type Showcase,
@@ -114,7 +115,7 @@ export default function ShowcaseDetail({
                         {row.label}
                       </th>
                       <td className="block pb-2.5 pt-1 leading-relaxed sm:table-cell sm:pt-2.5">
-                        {row.value}
+                        {glueUnits(row.value)}
                       </td>
                     </>
                   ) : (
@@ -122,7 +123,7 @@ export default function ShowcaseDetail({
                       colSpan={2}
                       className="block py-2.5 leading-relaxed sm:table-cell"
                     >
-                      {row.value}
+                      {glueUnits(row.value)}
                     </td>
                   )}
                 </tr>

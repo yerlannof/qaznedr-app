@@ -1130,6 +1130,7 @@ export const ru = {
     prevPage: 'Назад',
     nextPage: 'Дальше',
     pageOf: 'Страница {page} из {pages}',
+    pageN: 'страница {page}',
   },
   offer: {
     breadcrumb: 'Объекты на продажу',

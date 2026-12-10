@@ -1,3 +1,8 @@
+import type { Metadata } from 'next';
+import {
+  buildPageMetadata,
+  buildTranslatedPageMetadata,
+} from '@/lib/seo/metadata';
 import Link from 'next/link';
 import PageHero from '@/components/home/PageHero';
 import { SCENES } from '@/lib/brand/photos';
@@ -82,6 +87,28 @@ function options(
         (counts[b.id] ?? 0) - (counts[a.id] ?? 0) ||
         a.label.localeCompare(b.label)
     );
+}
+
+/** Page one keeps the layout's catalogue metadata; from page 2 each page is
+ * its own canonical address (ПОРЯДОЧЕК 10.12), with hreflang to the same page
+ * in the other languages and the page number in the title. */
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}): Promise<Metadata> {
+  const locale = toLocale((await params).locale);
+  const page = parsePage((await searchParams).page);
+  if (page <= 1) return buildTranslatedPageMetadata(locale, '/leads', 'leads');
+  const { t } = getServerTranslation(locale);
+  return buildPageMetadata({
+    locale,
+    path: `/leads?page=${page}`,
+    title: `${t('seo.leads.title')} · ${t('catalog.pageN').replace('{page}', String(page))}`,
+    description: t('seo.leads.description'),
+  });
 }
 
 /** Unified catalogue: our finds, artisanal plots and assets for sale (design 18). */

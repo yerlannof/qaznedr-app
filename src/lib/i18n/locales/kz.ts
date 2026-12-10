@@ -1146,6 +1146,7 @@ export const kz = {
     prevPage: 'Артқа',
     nextPage: 'Әрі қарай',
     pageOf: '{pages} беттің {page}-беті',
+    pageN: '{page}-бет',
   },
   offer: {
     breadcrumb: 'Сатылатын нысандар',

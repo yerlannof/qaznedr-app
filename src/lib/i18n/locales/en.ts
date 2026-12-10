@@ -1126,6 +1126,7 @@ export const en = {
     prevPage: 'Previous',
     nextPage: 'Next',
     pageOf: 'Page {page} of {pages}',
+    pageN: 'page {page}',
   },
   offer: {
     breadcrumb: 'Assets for sale',

@@ -1064,6 +1064,7 @@ export const zh = {
     prevPage: '上一页',
     nextPage: '下一页',
     pageOf: '第 {page} 页，共 {pages} 页',
+    pageN: '第 {page} 页',
   },
   offer: {
     breadcrumb: '出售项目',

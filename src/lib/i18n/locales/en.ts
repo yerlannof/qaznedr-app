@@ -23,7 +23,7 @@ export const en = {
     mineralsNote: 'Illustrations: ore specimens, not from our areas',
     servicesTitle: 'Support from choosing an area to the licence',
     photosNote:
-      'Photos on this site are illustrations; they do not depict actual areas.',
+      "Photos without a seller's credit are illustrations; they do not depict actual areas.",
   },
   marketplaceSignIn: {
     consentBefore: 'By continuing, you agree to data processing under the ',

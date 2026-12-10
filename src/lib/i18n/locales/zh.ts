@@ -19,7 +19,7 @@ export const zh = {
     mineralsTitle: '投资者在哈萨克斯坦关注的矿种',
     mineralsNote: '示意图：矿石标本，并非来自我们的矿区',
     servicesTitle: '从选择矿区到取得许可证的全程支持',
-    photosNote: '网站图片均为示意图，并非实际矿区。',
+    photosNote: '未注明卖方提供的网站图片均为示意图，并非实际矿区。',
   },
   marketplaceSignIn: {
     consentBefore: '继续即表示您同意按照以下条款处理数据：',

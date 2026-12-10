@@ -5,6 +5,12 @@ jest.mock('@/lib/leads/public-queries', () => ({
 }));
 import { listPublishedLeads } from '@/lib/leads/public-queries';
 import { loadHomeSnapshot } from '@/lib/leads/home';
+import { fakeShowcase } from '../../mocks/showcase-fixture';
+import { filterCatalog, parseCatalogParams } from '@/lib/catalog/filter';
+import { fromAssetOffer } from '@/lib/catalog/sources/offers';
+import { fromProspectingPlot } from '@/lib/catalog/sources/prospecting';
+import { listPublishedOffers } from '@/lib/offers';
+import { listPublicPlots } from '@/lib/prospecting/plots';
 const read = listPublishedLeads as jest.Mock;
 let epoch = 100000;
 beforeEach(() => {
@@ -35,6 +41,7 @@ it('keeps a real zero distinct from unavailable statistics', async () => {
     stats: { total: 0, regions: 0 },
     leads: [],
     coal: 0,
+    minerals: expect.any(Object),
   });
 });
 it('hides partial data and invented fallback counts when any page fails', async () => {
@@ -48,6 +55,7 @@ it('hides partial data and invented fallback counts when any page fails', async 
     stats: null,
     leads: [],
     coal: 0,
+    minerals: {},
   });
 });
 
@@ -105,4 +113,30 @@ it('never falls back to legacy teasers for an unparsable showcase row', async ()
     total: 1,
   });
   expect((await loadHomeSnapshot()).leads).toEqual([]);
+});
+
+it('counts each metal hub the way /leads?mineral=<slug> lists it (audit п.5)', async () => {
+  // card_id is tied to the image paths in the fixture: vary commodity only.
+  const gold = { ...fakeShowcase, commodity: ['Au'] };
+  const goldCopper = { ...fakeShowcase, commodity: ['Au', 'Cu'] };
+  const coal = { ...fakeShowcase, commodity: ['coal'] };
+  const rows = [gold, goldCopper, coal].map((card, i) => ({
+    code: `QN-99-${i}`,
+    region: 'ВКО',
+    showcase: card,
+  }));
+  read.mockResolvedValue({ leads: rows, total: 3 });
+  const snap = await loadHomeSnapshot();
+  const extra = (slug: string) =>
+    filterCatalog(
+      [
+        ...listPublishedOffers().map(fromAssetOffer),
+        ...listPublicPlots().map(fromProspectingPlot),
+      ],
+      parseCatalogParams({ mineral: slug })
+    ).length;
+  expect(snap.minerals!.gold).toBe(2 + extra('gold'));
+  expect(snap.minerals!.copper).toBe(1 + extra('copper'));
+  expect(snap.minerals!.tungsten).toBe(extra('tungsten'));
+  expect(snap.coal).toBe(1);
 });

@@ -546,39 +546,17 @@ body {
     border-color: #e9ece6;
   }
 
-  /* Home hero: full-bleed aerial loop (generated illustration). */
+  /* Home hero: headline + one real card (design audit 10.12 п.5). */
   .home-hero {
     position: relative;
     display: flex;
-    min-height: min(920px, 100svh);
+    min-height: min(760px, 100svh);
     overflow: hidden;
     background: #1b2930;
     color: #e9ece6;
     --brand-ink: #e9ece6;
     --brand-muted: #cad2ca;
     --brand-line: #8fa19e;
-  }
-  .home-hero-media,
-  .home-hero-video,
-  .home-hero-scrim {
-    position: absolute;
-    inset: 0;
-  }
-  .home-hero-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .home-hero-scrim {
-    background:
-      linear-gradient(
-        90deg,
-        rgb(20 31 37 / 0.85) 0%,
-        rgb(20 31 37 / 0.45) 45%,
-        rgb(20 31 37 / 0) 75%
-      ),
-      linear-gradient(0deg, rgb(20 31 37 / 0.9) 0%, rgb(20 31 37 / 0) 42%),
-      linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 22%);
   }
   .home-hero-body {
     position: relative;
@@ -589,6 +567,17 @@ body {
     gap: 40px;
     padding-top: 128px;
     padding-bottom: 44px;
+  }
+  .home-hero-grid {
+    display: grid;
+    gap: 40px;
+    align-items: end;
+  }
+  @media (min-width: 1024px) {
+    .home-hero-grid {
+      grid-template-columns: minmax(0, 1fr) 440px;
+      gap: 56px;
+    }
   }
   .home-hero-eyebrow {
     color: rgb(233 236 230 / 0.75);
@@ -613,62 +602,9 @@ body {
     padding-left: 18px;
     border-left: 1px solid rgb(233 236 230 / 0.22);
   }
-  .home-hero-credit {
-    position: absolute;
-    z-index: 1;
-    right: 20px;
-    bottom: 12px;
-    font-size: 11px;
-    color: rgb(233 236 230 / 0.55);
-  }
   .home-hero a:focus-visible {
     outline: 2px solid #e9ece6;
     outline-offset: 4px;
-  }
-  @media (max-width: 767px) {
-    .home-hero {
-      min-height: 760px;
-    }
-    .home-hero-scrim {
-      background:
-        linear-gradient(
-          0deg,
-          rgb(20 31 37 / 0.94) 0%,
-          rgb(20 31 37 / 0.62) 52%,
-          rgb(20 31 37 / 0.1) 80%
-        ),
-        linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 24%);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-hero-video {
-      display: none;
-    }
-  }
-
-  /* Photo-led blocks: image tiles zoom slowly on hover, no frames. */
-  .photo-tile {
-    position: relative;
-    overflow: hidden;
-    background: #1b2930;
-  }
-  .photo-tile img {
-    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .group:hover .photo-tile img,
-  .photo-tile:hover img {
-    transform: scale(1.04);
-  }
-  .photo-chip {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    z-index: 1;
-    padding: 5px 8px;
-    font-size: 11px;
-    line-height: 1;
-    background: rgb(20 31 37 / 0.6);
-    color: #e9ece6;
   }
   .photo-band {
     position: relative;

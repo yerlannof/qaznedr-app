@@ -5,6 +5,9 @@
 export const ru = {
   homeV2: {
     coalTile: 'В каталоге: {count}',
+    specimenNote:
+      'Карточка из каталога: число из фондового отчёта и фрагмент его скана. Место показано условной зоной.',
+    mineralsLinkNote: 'Число — находки и объекты каталога по этому металлу',
     illustration: 'Иллюстрация',
     showcaseEyebrow: 'Витрина',
     showcaseTitle: 'Участки, отобранные нашими геологами',
@@ -920,7 +923,8 @@ export const ru = {
       'Напишите в удобный мессенджер или оставьте заявку — ответим в течение рабочего дня.',
     wechatTitle: 'WeChat',
     wechatHint: 'Отсканируйте QR-код в WeChat и укажите код участка {code}.',
-    wechatPhoneHint: 'Скопируйте ID, откройте WeChat, добавьте нас и укажите код участка {code}.',
+    wechatPhoneHint:
+      'Скопируйте ID, откройте WeChat, добавьте нас и укажите код участка {code}.',
     wechatOpen: 'Скопировать ID и открыть WeChat',
     replyTime: 'Ответим за 1 рабочий день.',
     requestMaterials: 'Запросить материалы',

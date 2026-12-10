@@ -5,6 +5,10 @@
 export const en = {
   homeV2: {
     coalTile: 'In the catalogue: {count}',
+    specimenNote:
+      'A catalogue card: the figure from an archive report and a fragment of its scan. The place is shown as an approximate zone.',
+    mineralsLinkNote:
+      'The number is the finds and assets in the catalogue for this metal',
     illustration: 'Illustration',
     showcaseEyebrow: 'Showcase',
     showcaseTitle: 'Areas selected by our geologists',
@@ -916,7 +920,8 @@ export const en = {
       'Message us in your preferred messenger or send an inquiry — we reply within one business day.',
     wechatTitle: 'WeChat',
     wechatHint: 'Scan the QR code in WeChat and mention the area code {code}.',
-    wechatPhoneHint: 'Copy the ID, open WeChat, add us and mention the area code {code}.',
+    wechatPhoneHint:
+      'Copy the ID, open WeChat, add us and mention the area code {code}.',
     wechatOpen: 'Copy ID and open WeChat',
     replyTime: 'We reply within 1 business day.',
     requestMaterials: 'Request materials',

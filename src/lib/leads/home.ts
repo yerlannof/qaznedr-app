@@ -3,12 +3,25 @@ import { listPublishedLeads } from './public-queries';
 import { collectLeadStats, LEADS_PAGE_SIZE } from './stats';
 import type { LeadTeaser } from './types';
 import { isCoalShowcase, isShowcaseRow, parseShowcase } from './showcase';
+import { MINERAL_HUBS } from './minerals';
+import { filterCatalog, parseCatalogParams } from '@/lib/catalog/filter';
+import { fromShowcaseLead } from '@/lib/catalog/sources/showcase';
+import { fromAssetOffer } from '@/lib/catalog/sources/offers';
+import { fromProspectingPlot } from '@/lib/catalog/sources/prospecting';
+import { listPublishedOffers } from '@/lib/offers';
+import { listPublicPlots } from '@/lib/prospecting/plots';
+import type { CatalogItem } from '@/lib/catalog/types';
 
 export interface HomeSnapshot {
   stats: { total: number; regions: number } | null;
   leads: LeadTeaser[];
   /** Published coal finds, for the home tile into the coal filter. */
   coal: number;
+  /**
+   * Per metal hub: what /leads?mineral=<slug> lists, counted by the same
+   * catalogue filter (design audit 10.12 п.5: metal tiles = links with counts).
+   */
+  minerals?: Record<string, number>;
 }
 
 const TTL_MS = 60_000;
@@ -37,6 +50,7 @@ export async function loadHomeSnapshot(): Promise<HomeSnapshot> {
   if (cached && Date.now() - cached.at < TTL_MS) return cached.value;
   let leads: LeadTeaser[] = [];
   let coal = 0;
+  const items: CatalogItem[] = [];
   try {
     const stats = await collectLeadStats(async (page) => {
       const result = await listPublishedLeads({ page, limit: LEADS_PAGE_SIZE });
@@ -45,12 +59,25 @@ export async function loadHomeSnapshot(): Promise<HomeSnapshot> {
         const card = parseShowcase(lead.showcase);
         return card ? isCoalShowcase(card) : false;
       }).length;
+      for (const lead of result.leads) {
+        const card = parseShowcase(lead.showcase);
+        if (card) items.push(fromShowcaseLead(lead, card));
+      }
       return result;
     });
-    const value = { stats, leads, coal };
+    for (const offer of listPublishedOffers())
+      items.push(fromAssetOffer(offer));
+    for (const plot of listPublicPlots()) items.push(fromProspectingPlot(plot));
+    const minerals: Record<string, number> = {};
+    for (const hub of MINERAL_HUBS)
+      minerals[hub.slug] = filterCatalog(
+        items,
+        parseCatalogParams({ mineral: hub.slug })
+      ).length;
+    const value = { stats, leads, coal, minerals };
     cached = { at: Date.now(), value };
     return value;
   } catch {
-    return { stats: null, leads: [], coal: 0 };
+    return { stats: null, leads: [], coal: 0, minerals: {} };
   }
 }

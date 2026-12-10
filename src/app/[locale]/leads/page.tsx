@@ -5,7 +5,6 @@ import {
 } from '@/lib/seo/metadata';
 import Link from 'next/link';
 import PageHero from '@/components/home/PageHero';
-import { SCENES } from '@/lib/brand/photos';
 import {
   ArrowLeft,
   ArrowRight,
@@ -324,13 +323,11 @@ export default async function LeadsCatalogPage({
       <PageHero
         locale={locale}
         compact
-        src={SCENES.folds}
         eyebrow={t('catalog.eyebrow')}
         title={t('catalog.title')}
         lede={t(
           kinds.includes('prospecting') ? 'catalog.lede' : 'catalog.ledeNoPlots'
         )}
-        label={t('homeV2.illustration')}
       />
       <div className="min-h-screen bg-brand-bg text-brand-ink">
         <div className="brand-container pb-16 pt-8 lg:pt-10">

@@ -2,8 +2,10 @@ import Image from 'next/image';
 import { keepWords } from '@/lib/i18n/keep-words';
 
 /**
- * Photo header for inner pages: a generated illustration under the h1, with
- * the transparent overlay header on top (Navigation `overlay`).
+ * Header for inner pages under the transparent overlay header (Navigation
+ * `overlay`): a generated illustration under the h1, or — without `src` —
+ * the plain dark ground with no picture and no «Иллюстрация» label (the
+ * catalogue since the design audit 10.12 п.5: the cards are the picture).
  */
 export default function PageHero({
   src,
@@ -16,12 +18,12 @@ export default function PageHero({
   compact = false,
   locale = '',
 }: {
-  src: string;
+  src?: string;
   eyebrow?: string;
   title: string;
   lede?: string;
-  /** Visible «Иллюстрация» label. */
-  label: string;
+  /** Visible «Иллюстрация» label; shown only with a picture. */
+  label?: string;
   children?: React.ReactNode;
   position?: string;
   /** Lower header for working pages (catalogue): filters stay near the top. */
@@ -31,18 +33,22 @@ export default function PageHero({
 }) {
   return (
     <header
-      className={`photo-band page-hero ${compact ? 'page-hero-compact' : ''}`}
+      className={`photo-band page-hero ${compact ? 'page-hero-compact' : ''} ${src ? '' : 'page-hero-plain'}`}
     >
-      <Image
-        src={src}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-        style={{ objectPosition: position }}
-      />
-      <div className="photo-band-scrim" aria-hidden="true" />
+      {src && (
+        <>
+          <Image
+            src={src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: position }}
+          />
+          <div className="photo-band-scrim" aria-hidden="true" />
+        </>
+      )}
       <div className="relative z-[1] brand-container flex min-h-[inherit] flex-col justify-end pt-32 pb-12 lg:pb-16">
         {eyebrow && (
           <p className="holding-eyebrow text-brand-chalk/75">{eyebrow}</p>
@@ -57,9 +63,11 @@ export default function PageHero({
         )}
         {children}
       </div>
-      <span className="absolute z-[1] right-5 bottom-3 text-[11px] text-brand-chalk/55">
-        {label}
-      </span>
+      {src && label && (
+        <span className="absolute z-[1] right-5 bottom-3 text-[11px] text-brand-chalk/55">
+          {label}
+        </span>
+      )}
     </header>
   );
 }

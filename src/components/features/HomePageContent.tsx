@@ -4,6 +4,7 @@ import { ArrowUpRight, FileText } from 'lucide-react';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
 import HomeHero from '@/components/home/HomeHero';
+import HeroSpecimen from '@/components/home/HeroSpecimen';
 import HomeMinerals from '@/components/home/HomeMinerals';
 import HomeServices from '@/components/home/HomeServices';
 import PhotoBand from '@/components/home/PhotoBand';
@@ -19,8 +20,6 @@ import { INSTAGRAM_URL, ORG_ID, ORG_LOGO, type Locale } from '@/lib/seo/site';
 import type { HomeSnapshot } from '@/lib/leads/home';
 import { formatCheckDate } from '@/lib/leads/check-date';
 import { parseShowcase } from '@/lib/leads/showcase';
-import Image from 'next/image';
-import { SPECIMENS } from '@/lib/brand/photos';
 import {
   OfferGridCard,
   ProspectingGridCard,
@@ -63,8 +62,16 @@ export default function HomePageContent({
   const coalCount = snapshot.coal;
   // One published offer first, then the geobase's featured finds, then plots.
   const offers = listPublishedOffers().slice(0, 1);
-  const featured = snapshot.leads
-    .filter((l) => parseShowcase(l.showcase)?.featured)
+  // The first featured card is the hero's specimen (design audit 10.12 п.5);
+  // the grid below goes on from the next one, so no card shows twice.
+  const featuredAll = snapshot.leads.filter(
+    (l) => parseShowcase(l.showcase)?.featured
+  );
+  const heroCard = featuredAll[0]
+    ? parseShowcase(featuredAll[0].showcase)
+    : null;
+  const featured = featuredAll
+    .slice(1)
     .slice(0, Math.max(0, HOME_CARDS - offers.length));
   const legacyLeads = snapshot.leads
     .filter((l) => !parseShowcase(l.showcase))
@@ -105,7 +112,13 @@ export default function HomePageContent({
         }}
       />
       <Navigation overlay />
-      <HomeHero locale={locale} stats={snapshot.stats} />
+      <HomeHero
+        locale={locale}
+        stats={snapshot.stats}
+        specimen={
+          heroCard ? <HeroSpecimen card={heroCard} locale={locale} /> : null
+        }
+      />
       {hasCards && (
         <section className="holding-section" aria-labelledby="home-areas">
           <div className="brand-container">
@@ -137,7 +150,6 @@ export default function HomePageContent({
                   card={parseShowcase(lead.showcase)!}
                   locale={locale}
                   headingLevel="h3"
-                  photo
                 />
               ))}
               {plots.map((plot) => (
@@ -182,17 +194,6 @@ export default function HomePageContent({
                   href={`/${locale}/leads?commodity=coal`}
                   className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-brand-deep p-6 text-brand-chalk"
                 >
-                  <Image
-                    src={SPECIMENS.coal}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-[1.04]"
-                  />
-                  <span
-                    aria-hidden
-                    className="absolute inset-0 bg-gradient-to-t from-brand-deep via-brand-deep/60 to-transparent"
-                  />
                   <span className="relative text-xs text-brand-chalk/70">
                     {t('catalog.kinds.find')}
                   </span>
@@ -208,9 +209,6 @@ export default function HomePageContent({
                       aria-hidden
                       className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
-                  </span>
-                  <span className="absolute right-3 top-3 text-[11px] text-brand-chalk/55">
-                    {t('homeV2.illustration')}
                   </span>
                 </Link>
               )}
@@ -230,7 +228,11 @@ export default function HomePageContent({
           </div>
         </section>
       )}
-      <HomeMinerals locale={locale} />
+      <HomeMinerals
+        locale={locale}
+        counts={snapshot.minerals}
+        coal={snapshot.coal}
+      />
       <HomeServices locale={locale} />
       <PostListingCta
         locale={locale}

@@ -44,19 +44,53 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain(`/${locale}/contact`);
     expect(html).toContain('7');
     expect(html).not.toMatch(/>31<|>9</);
-    // Redesign 20: silent aerial loop with a still poster, labelled as an
-    // illustration; the coal tile counts published coal finds.
-    expect(html).toContain('hero-ridges.mp4');
-    expect(html).toContain('muted');
-    // The still under the video is the optimised next/image copy; a poster
-    // would download the raw 124 KB file a second time. The video paints
-    // nothing until its first frame, so the still shows through instead.
-    const video = html.match(/<video\b[^>]*>/)?.[0] ?? '';
-    expect(video).toContain('class="home-hero-video"');
-    expect(video).not.toContain('poster');
-    expect(html).toMatch(
-      /<img\b[^>]*src="\/_next\/image\?url=%2Fbrand%2Fphoto%2Fhero-ridges\.webp/
+    // Design audit 10.12 п.5: the face is the product — no generated aerial
+    // loop or still under the headline, no «Иллюстрация» label in the hero.
+    expect(html).not.toContain('<video');
+    expect(html).not.toContain('hero-ridges');
+    const hero = html.slice(
+      html.indexOf('class="home-hero"'),
+      html.indexOf('</section>', html.indexOf('class="home-hero"'))
     );
-    expect(html).toContain(translate(locale, 'homeV2.illustration'));
+    expect(hero).not.toContain(translate(locale, 'homeV2.illustration'));
   }
 );
+
+it('puts the first featured card in the hero and links metals into the catalogue (audit п.5)', async () => {
+  const { loadHomeSnapshot } = jest.requireMock('@/lib/leads/home');
+  const { fakeShowcase } = jest.requireActual('../../mocks/showcase-fixture');
+  const card = {
+    ...fakeShowcase,
+    featured: { rank: 1, fact: fakeShowcase.headline },
+  };
+  loadHomeSnapshot.mockResolvedValueOnce({
+    stats: { total: 61, regions: 9 },
+    leads: [{ code: card.card_id, region: 'ВКО', showcase: card }],
+    coal: 4,
+    minerals: {
+      gold: 12,
+      copper: 0,
+      'lead-zinc': 3,
+      molybdenum: 0,
+      tungsten: 0,
+      iron: 1,
+    },
+  });
+  const html = renderToStaticMarkup(
+    await Home({ params: Promise.resolve({ locale: 'ru' }) })
+  );
+  const heroStart = html.indexOf('class="home-hero"');
+  const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
+  expect(hero).toContain('data-hero="specimen"');
+  expect(hero).toContain(card.card_id);
+  expect(hero).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
+  expect(hero).toContain('<svg');
+  expect(hero).toContain(`href="/ru/leads/${card.card_id}"`);
+  // The hero card is not repeated in the grid below.
+  expect(html.split(`href="/ru/leads/${card.card_id}"`).length - 1).toBe(1);
+  // Metals: links with the catalogue count; empty metals are left out.
+  expect(html).toContain('href="/ru/leads?mineral=gold"');
+  expect(html).toContain('В каталоге: 12');
+  expect(html).not.toContain('href="/ru/leads?mineral=copper"');
+  expect(html).toContain('href="/ru/leads?commodity=coal"');
+});

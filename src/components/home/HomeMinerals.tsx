@@ -1,31 +1,46 @@
-import Image from 'next/image';
 import { keepWords } from '@/lib/i18n/keep-words';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
 import { MINERAL_HUBS, hubMineralName } from '@/lib/leads/minerals';
 import { leadMineralName } from '@/lib/seo/lead-metadata';
-import { SPECIMENS } from '@/lib/brand/photos';
 import type { Locale } from '@/lib/seo/site';
 
-/** Commodity rail: specimen illustrations linking to the mineral hubs. */
-export default function HomeMinerals({ locale }: { locale: Locale }) {
-  const t = (key: string) => translate(locale, key);
+/**
+ * Commodity rail (design audit 10.12 п.5): links straight into the catalogue
+ * filtered by the metal, each with the count that filter lists — no specimen
+ * illustrations. A metal with nothing in the catalogue is left out; without
+ * counts (database unavailable) every metal shows, with no made-up number.
+ */
+export default function HomeMinerals({
+  locale,
+  counts,
+  coal,
+}: {
+  locale: Locale;
+  /** Per hub slug, from the home snapshot; undefined = unknown. */
+  counts?: Record<string, number>;
+  coal?: number;
+}) {
+  const t = (key: string, p?: Record<string, unknown>) =>
+    translate(locale, key, p);
+  const known = counts && Object.keys(counts).length > 0;
   const items = [
     ...MINERAL_HUBS.map((hub) => ({
       key: hub.slug,
       name: hubMineralName(hub.slug, locale),
       symbol: hub.symbols.join(' '),
-      href: `/${locale}/minerals/${hub.slug}`,
-      src: SPECIMENS[hub.slug],
+      href: `/${locale}/leads?mineral=${hub.slug}`,
+      count: known ? (counts![hub.slug] ?? 0) : null,
     })),
     {
       key: 'coal',
       name: leadMineralName('COAL', locale),
       symbol: 'C',
       href: `/${locale}/leads?commodity=coal`,
-      src: SPECIMENS.coal,
+      count: known ? (coal ?? 0) : null,
     },
-  ];
+  ].filter((item) => item.count === null || item.count > 0);
   return (
     <section
       className="holding-section holding-dark"
@@ -41,33 +56,36 @@ export default function HomeMinerals({ locale }: { locale: Locale }) {
               {keepWords(t('homeV2.mineralsTitle'), locale)}
             </h2>
           </div>
-          <p className="text-sm text-brand-muted">{t('homeV2.mineralsNote')}</p>
+          {known && (
+            <p className="text-sm text-brand-muted">
+              {t('homeV2.mineralsLinkNote')}
+            </p>
+          )}
         </div>
-        <ul className="-mx-5 md:mx-0 flex md:grid md:grid-cols-4 lg:grid-cols-7 gap-3 md:gap-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-pl-5 px-5 md:px-0 pb-2 md:pb-0 [scrollbar-width:none]">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7 lg:gap-4">
           {items.map((item) => (
-            <li
-              key={item.key}
-              className="shrink-0 basis-[62%] sm:basis-[40%] md:basis-auto snap-start"
-            >
+            <li key={item.key}>
               <Link
                 href={item.href}
                 prefetch={false}
-                className="group grid gap-3"
+                data-mineral={item.key}
+                className="group flex min-h-[112px] flex-col justify-between border border-brand-line/60 p-4 transition-colors hover:border-brand-chalk"
               >
-                <span className="photo-tile block aspect-[3/4]">
-                  <Image
-                    src={item.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 62vw, (max-width: 1023px) 25vw, 180px"
-                    className="object-cover"
-                  />
-                </span>
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-serif text-xl">{item.name}</span>
                   <span className="text-xs text-brand-muted">
                     {item.symbol}
                   </span>
+                </span>
+                <span className="mt-4 flex items-center justify-between gap-2 text-sm">
+                  <span className="text-brand-muted">
+                    {item.count !== null &&
+                      t('homeV2.coalTile', { count: item.count })}
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="size-4 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </span>
               </Link>
             </li>

@@ -142,3 +142,11 @@ describe('anonymity of public offer cards', () => {
       expect(lower.includes(term) ? term : null).toBeNull();
   });
 });
+
+// Erlan via ЗАДАЧИ 11.12 («Да, убрать»): no subsoil-code labels in brackets in
+// the sellers' offers, in any language (the licence wording stays).
+it('keeps the ТПИ/ОПИ bracket labels out of every offer text', () => {
+  expect(JSON.stringify(rows)).not.toMatch(
+    /\((ТПИ|ОПИ|ҚПҚ|КТПҚ|solid minerals|common minerals)\)|（(固体矿产|普通矿产)）/
+  );
+});

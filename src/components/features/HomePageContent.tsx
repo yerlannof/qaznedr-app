@@ -7,6 +7,7 @@ import HomeHero from '@/components/home/HomeHero';
 import HeroSpecimen from '@/components/home/HeroSpecimen';
 import HomeMinerals from '@/components/home/HomeMinerals';
 import HomeServices from '@/components/home/HomeServices';
+import HomeFieldPhotos from '@/components/home/HomeFieldPhotos';
 import PhotoBand from '@/components/home/PhotoBand';
 import { translate } from '@/lib/i18n/translations';
 import { GUIDE } from '@/lib/insights/registry';
@@ -119,7 +120,10 @@ export default function HomePageContent({
         }
       />
       {hasCards && (
-        <section className="holding-section" aria-labelledby="home-areas">
+        <section
+          className="holding-section pb-12 md:pb-16"
+          aria-labelledby="home-areas"
+        >
           <div className="brand-container">
             <div className="grid md:grid-cols-[1.2fr_1fr] gap-6 lg:gap-16 items-end mb-10 lg:mb-14">
               <div>
@@ -231,6 +235,7 @@ export default function HomePageContent({
         locale={locale}
         counts={snapshot.minerals}
         coal={snapshot.coal}
+        scans={snapshot.mineralScans}
       />
       <HomeServices locale={locale} />
       <PostListingCta
@@ -263,6 +268,7 @@ export default function HomePageContent({
           </ol>
         </div>
       </section>
+      <HomeFieldPhotos offers={listPublishedOffers()} locale={locale} />
       <PhotoBand labelledBy="home-team">
         <span className="holding-eyebrow">{t('navigation.about')}</span>
         <h2

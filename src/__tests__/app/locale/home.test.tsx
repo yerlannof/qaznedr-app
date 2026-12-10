@@ -60,6 +60,12 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     // The label as its own text node (zh map labels say 示意图 too — a schema).
     expect(html).not.toContain(`>${translate(locale, 'homeV2.illustration')}<`);
     expect(html.match(/photo-band-plain/g)).toHaveLength(2);
+    // Step 4: real photographs of published offers, linked to their pages,
+    // with the sellers' credit — the same files the offer pages show.
+    const field = html.slice(html.indexOf('data-section="field-photos"'));
+    expect(field).toContain('src="/offers/QN-A01/');
+    expect(field).toContain(`href="/${locale}/offers/QN-A01"`);
+    expect(field).toContain(translate(locale, 'homeV2.fieldPhotosCredit'));
   }
 );
 
@@ -82,6 +88,9 @@ it('puts the first featured card in the hero and links metals into the catalogue
       tungsten: 0,
       iron: 1,
     },
+    mineralScans: {
+      gold: { ...card.images[0], code: card.card_id },
+    },
   });
   const html = renderToStaticMarkup(
     await Home({ params: Promise.resolve({ locale: 'ru' }) })
@@ -101,6 +110,19 @@ it('puts the first featured card in the hero and links metals into the catalogue
   expect(html).toContain('В каталоге: 12');
   expect(html).not.toContain('href="/ru/leads?mineral=copper"');
   expect(html).toContain('href="/ru/leads?commodity=coal"');
+  // Step 4: the gold tile carries the real report fragment; a tile without
+  // one (iron) stays text only, with no empty frame.
+  const gold = html.slice(
+    html.indexOf('data-mineral="gold"'),
+    html.indexOf('</a>', html.indexOf('data-mineral="gold"'))
+  );
+  expect(gold).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
+  expect(gold).toContain(`data-scan="${card.card_id}"`);
+  const iron = html.slice(
+    html.indexOf('data-mineral="iron"'),
+    html.indexOf('</a>', html.indexOf('data-mineral="iron"'))
+  );
+  expect(iron).not.toContain('<img');
 });
 
 it('a featured card without a scan: no image and no promise of a scan in the hero', async () => {

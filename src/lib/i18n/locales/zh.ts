@@ -8,6 +8,8 @@ export const zh = {
     specimenNote:
       '目录卡片：档案报告中的数据及其页面片段。位置以示意范围表示。',
     specimenNoteNoScan: '目录卡片：档案报告中的数据。位置以示意范围表示。',
+    fieldPhotosTitle: '目录中项目的现场照片',
+    fieldPhotosCredit: '照片由项目卖方提供；说明文字为照片内容。',
     mineralsLinkNote: '数字为目录中该矿种的发现与项目数量',
     illustration: '示意图',
     showcaseEyebrow: '项目展示',

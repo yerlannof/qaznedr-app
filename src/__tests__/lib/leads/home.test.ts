@@ -41,6 +41,7 @@ it('keeps a real zero distinct from unavailable statistics', async () => {
     stats: { total: 0, regions: 0 },
     leads: [],
     coal: 0,
+    mineralScans: {},
     minerals: expect.any(Object),
   });
 });

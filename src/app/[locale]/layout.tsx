@@ -115,7 +115,7 @@ export default async function LocaleLayout({
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-gray-900 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-brand-accent focus:text-brand-deep focus:px-4 focus:py-2"
         >
           {t('common.skipToContent')}
         </a>

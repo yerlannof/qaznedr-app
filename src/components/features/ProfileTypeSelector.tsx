@@ -89,10 +89,10 @@ export default function ProfileTypeSelector() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <div className="text-center mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-3">
+        <h1 className="font-serif text-3xl font-light text-brand-ink mb-3">
           {getLabel('profile.setup.title', 'Выберите тип профиля')}
         </h1>
-        <p className="text-gray-600 dark:text-gray-400 text-lg">
+        <p className="text-brand-muted text-lg">
           {getLabel(
             'profile.setup.subtitle',
             'Это поможет нам настроить платформу под ваши потребности'
@@ -107,29 +107,23 @@ export default function ProfileTypeSelector() {
             <button
               key={card.type}
               onClick={() => setSelected(card.type)}
-              className={`relative flex flex-col items-center text-center p-6 rounded-xl border-2 transition-all cursor-pointer ${
+              className={`brand-focus relative flex flex-col items-center text-center p-6 border-2 transition-colors cursor-pointer ${
                 isSelected
-                  ? 'border-[#0A84FF] bg-gray-50 dark:bg-gray-800 shadow-md'
-                  : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:shadow-md hover:border-gray-300 dark:hover:border-gray-600'
+                  ? 'border-brand-accent bg-brand-surface'
+                  : 'border-brand-line bg-brand-surface hover:border-brand-ink'
               }`}
             >
-              <card.icon className="w-10 h-10 mb-4 text-gray-600 dark:text-gray-300" />
-              <h3
-                className={`text-lg font-semibold mb-2 ${
-                  isSelected
-                    ? 'text-gray-900 dark:text-gray-100'
-                    : 'text-gray-900 dark:text-white'
-                }`}
-              >
+              <card.icon className="w-10 h-10 mb-4 text-brand-ink" />
+              <h3 className="text-lg font-semibold mb-2 text-brand-ink">
                 {getLabel(card.titleKey, card.fallbackTitle)}
               </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-brand-muted">
                 {getLabel(card.descriptionKey, card.fallbackDescription)}
               </p>
               {isSelected && (
-                <div className="absolute top-3 right-3 w-6 h-6 bg-gray-900 rounded-full flex items-center justify-center">
+                <div className="absolute top-3 right-3 w-6 h-6 bg-brand-accent rounded-full flex items-center justify-center">
                   <svg
-                    className="w-4 h-4 text-white"
+                    className="w-4 h-4 text-brand-deep"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -149,7 +143,7 @@ export default function ProfileTypeSelector() {
       </div>
 
       {error && (
-        <div className="mb-6 p-4 rounded-lg bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm text-center">
+        <div className="mb-6 p-4 border border-brand-bad text-brand-ink text-sm text-center">
           {error}
         </div>
       )}
@@ -158,10 +152,10 @@ export default function ProfileTypeSelector() {
         <button
           onClick={handleSubmit}
           disabled={!selected || isSubmitting}
-          className={`px-8 py-3 rounded-lg font-medium text-white transition-all ${
+          className={`brand-button px-8 ${
             selected && !isSubmitting
-              ? 'bg-gray-900 hover:bg-gray-800 cursor-pointer'
-              : 'bg-gray-300 dark:bg-gray-700 cursor-not-allowed'
+              ? 'cursor-pointer'
+              : 'opacity-50 cursor-not-allowed'
           }`}
         >
           {isSubmitting

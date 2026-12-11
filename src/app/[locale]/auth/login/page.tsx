@@ -29,9 +29,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-gray-50 dark:bg-[#0A0A0A]">
-      <div className="w-full max-w-md border border-gray-200 dark:border-gray-700 rounded-xl p-8 bg-white dark:bg-[#141414]">
-        <h1 className="text-2xl font-semibold tracking-tight text-center text-gray-900 dark:text-gray-50">
+    <div className="min-h-screen flex items-center justify-center px-4 bg-brand-bg text-brand-ink">
+      <div className="w-full max-w-md border border-brand-line p-8 bg-brand-surface">
+        <h1 className="font-serif text-3xl font-light tracking-tight text-center text-brand-ink">
           Войти
         </h1>
 
@@ -39,7 +39,7 @@ export default function LoginPage() {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="email"
-              className="text-xs font-medium uppercase tracking-wider text-gray-400"
+              className="text-xs font-medium uppercase tracking-wider text-brand-muted"
             >
               Электронная почта
             </label>
@@ -49,7 +49,7 @@ export default function LoginPage() {
               type="email"
               autoComplete="email"
               required
-              className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-gray-50 bg-white dark:bg-[#0A0A0A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-ink focus:border-transparent transition-colors"
+              className="w-full min-h-11 px-3 py-2.5 border border-brand-line text-sm text-brand-ink bg-brand-bg placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-ink focus:border-transparent transition-colors"
               placeholder="email@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -59,7 +59,7 @@ export default function LoginPage() {
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="password"
-              className="text-xs font-medium uppercase tracking-wider text-gray-400"
+              className="text-xs font-medium uppercase tracking-wider text-brand-muted"
             >
               Пароль
             </label>
@@ -69,7 +69,7 @@ export default function LoginPage() {
               type="password"
               autoComplete="current-password"
               required
-              className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-gray-50 bg-white dark:bg-[#0A0A0A] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-ink focus:border-transparent transition-colors"
+              className="w-full min-h-11 px-3 py-2.5 border border-brand-line text-sm text-brand-ink bg-brand-bg placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-brand-ink focus:border-transparent transition-colors"
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -77,16 +77,16 @@ export default function LoginPage() {
           </div>
 
           {error && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20">
-              <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+            <div className="flex items-start gap-2 p-3 border border-brand-bad">
+              <AlertCircle className="w-4 h-4 text-brand-bad flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-brand-ink">{error}</p>
             </div>
           )}
 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-2.5 px-4 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            className="brand-button w-full mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Вход...' : 'Войти'}
           </button>
@@ -94,19 +94,17 @@ export default function LoginPage() {
 
         <div className="relative my-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200 dark:border-gray-700" />
+            <div className="w-full border-t border-brand-line" />
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-white dark:bg-[#141414] px-2 text-gray-400">
-              или
-            </span>
+            <span className="bg-brand-surface px-2 text-brand-muted">или</span>
           </div>
         </div>
 
         <button
           type="button"
           onClick={() => signIn('google', { callbackUrl: `/${locale}/admin` })}
-          className="w-full py-2.5 px-4 border border-gray-200 dark:border-gray-700 rounded-lg font-medium text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-transparent hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
+          className="brand-button-secondary w-full"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path

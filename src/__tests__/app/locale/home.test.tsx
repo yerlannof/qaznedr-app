@@ -45,24 +45,26 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain(`/${locale}/contact`);
     expect(html).toContain('7');
     expect(html).not.toMatch(/>31<|>9</);
-    // Design audit 10.12 п.5: the face is the product — no generated aerial
-    // loop or still under the headline, no «Иллюстрация» label in the hero.
-    expect(html).not.toContain('<video');
-    expect(html).not.toContain('hero-ridges');
+    // Erlan 11.12 (via ЗАДАЧИ): the aerial loop is back under the headline when
+    // one enters the home page, labelled as an illustration; the featured card
+    // stays beside it.
+    expect(html).toContain('<video');
+    expect(html).toContain('/brand/photo/hero-ridges.mp4');
     const hero = html.slice(
       html.indexOf('class="home-hero"'),
       html.indexOf('</section>', html.indexOf('class="home-hero"'))
     );
-    expect(hero).not.toContain(translate(locale, 'homeV2.illustration'));
-    // …and none further down either: the team and closing bands and the
-    // service tiles are plain since the same step (no scene photos at all).
-    // Erlan 11.12: the metal tiles carry Nano Banana 3 illustrations with the
-    // «Иллюстрация» label; still no old Higgsfield scenes on the home page.
-    expect(html).not.toMatch(/\/brand\/photo\/(?!nb3\/)/);
-    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+    expect(hero).toContain(`>${translate(locale, 'homeV2.illustration')}<`);
+    // Erlan 11.12: Nano Banana 3 illustrations with the «Иллюстрация» label on
+    // the metal tiles and the team and closing bands (no empty dark bands);
+    // no old Higgsfield scenes besides the hero loop and its still.
+    expect(html).not.toMatch(/\/brand\/photo\/(?!nb3\/|hero-ridges)/);
+    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3|hero-ridges)/);
     expect(html).toContain(encodeURIComponent('/brand/photo/nb3/specimen-'));
     expect(html).toContain(`>${translate(locale, 'homeV2.illustration')}<`);
-    expect(html.match(/photo-band-plain/g)).toHaveLength(2);
+    expect(html).not.toContain('photo-band-plain');
+    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/scene-crew'));
+    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/scene-steppe'));
     // Step 4: real photographs of published offers, linked to their pages,
     // with the sellers' credit — the same files the offer pages show.
     const field = html.slice(html.indexOf('data-section="field-photos"'));
@@ -149,7 +151,9 @@ it('a featured card without a scan: no image and no promise of a scan in the her
   const heroStart = html.indexOf('class="home-hero"');
   const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
   expect(hero).toContain('data-hero="specimen"');
-  expect(hero).not.toContain('<img');
+  // The loop's still is the hero's only picture; the specimen itself has none.
+  const specimen = hero.slice(hero.indexOf('data-hero="specimen"'));
+  expect(specimen).not.toContain('<img');
   expect(hero).toContain('<svg');
   expect(hero).toContain(translate('ru', 'homeV2.specimenNoteNoScan'));
   expect(hero).not.toContain(translate('ru', 'homeV2.specimenNote'));

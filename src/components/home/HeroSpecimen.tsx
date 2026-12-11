@@ -47,7 +47,7 @@ export default function HeroSpecimen({
   return (
     <figure
       data-hero="specimen"
-      className="m-0 border border-brand-line/60 bg-[#22333b] p-5 sm:p-6"
+      className="m-0 border border-brand-line/60 bg-[#22333b]/90 p-5 backdrop-blur-sm sm:p-6"
     >
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
         <span className="bg-brand-accent px-2 py-0.5 font-semibold tracking-wide text-brand-slate">

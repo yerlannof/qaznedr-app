@@ -549,6 +549,55 @@ body {
     --brand-muted: #cad2ca;
     --brand-line: #8fa19e;
   }
+  .home-hero-media,
+  .home-hero-video,
+  .home-hero-scrim {
+    position: absolute;
+    inset: 0;
+  }
+  .home-hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Left and bottom darkening keep the headline, figures and the specimen card
+     readable over any frame of the loop. */
+  .home-hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(20 31 37 / 0.86) 0%,
+        rgb(20 31 37 / 0.5) 48%,
+        rgb(20 31 37 / 0.35) 100%
+      ),
+      linear-gradient(0deg, rgb(20 31 37 / 0.9) 0%, rgb(20 31 37 / 0) 42%),
+      linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 22%);
+  }
+  .home-hero-credit {
+    position: absolute;
+    z-index: 1;
+    right: 20px;
+    bottom: 12px;
+    font-size: 11px;
+    color: rgb(233 236 230 / 0.6);
+  }
+  @media (max-width: 767px) {
+    .home-hero-scrim {
+      background:
+        linear-gradient(
+          0deg,
+          rgb(20 31 37 / 0.94) 0%,
+          rgb(20 31 37 / 0.7) 55%,
+          rgb(20 31 37 / 0.2) 85%
+        ),
+        linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 24%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero-video {
+      display: none;
+    }
+  }
   .home-hero-body {
     position: relative;
     z-index: 1;

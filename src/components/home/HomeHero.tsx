@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { keepWords } from '@/lib/i18n/keep-words';
 import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
@@ -10,10 +11,12 @@ import { getContactConfig, primaryContactCta } from '@/lib/config/contacts';
 import { REGISTRY_ORE_OBJECTS } from '@/lib/portal/registry-count';
 
 /**
- * Home hero. Since the design audit 10.12 п.5 the face is the product, not a
- * generated landscape: the headline on the left, one real featured card on the
- * right (HeroSpecimen, rendered on the server and passed in). Without a
- * featured card the hero is the headline alone on the dark ground.
+ * Home hero: the slow silent aerial loop is back under the headline (Erlan
+ * 11.12 via ЗАДАЧИ: «верни видео-пролёт при входе»), with one real featured
+ * card on the right (HeroSpecimen, rendered on the server and passed in).
+ * The footage is a generated illustration and carries that label. Reduced
+ * motion keeps the still; the video has no poster, so the optimised still
+ * shows through until the first frame without a second download.
  */
 export default function HomeHero({
   locale,
@@ -45,6 +48,32 @@ export default function HomeHero({
   ];
   return (
     <section className="home-hero" aria-labelledby="home-hero-title">
+      <div className="home-hero-media" aria-hidden="true">
+        <Image
+          src="/brand/photo/hero-ridges.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <video
+          className="home-hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        >
+          <source
+            src="/brand/photo/hero-ridges-960.mp4"
+            type="video/mp4"
+            media="(max-width: 760px)"
+          />
+          <source src="/brand/photo/hero-ridges.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div className="home-hero-scrim" aria-hidden="true" />
       <div className="brand-container home-hero-body">
         <div className="home-hero-grid">
           <div className="max-w-[820px]">
@@ -121,6 +150,7 @@ export default function HomeHero({
           ))}
         </dl>
       </div>
+      <span className="home-hero-credit">{t('homeV2.illustration')}</span>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { keepWords } from '@/lib/i18n/keep-words';
 import { ArrowUpRight, FileText } from 'lucide-react';
@@ -20,6 +21,7 @@ import { INSTAGRAM_URL, ORG_ID, ORG_LOGO, type Locale } from '@/lib/seo/site';
 import type { HomeSnapshot } from '@/lib/leads/home';
 import { formatCheckDate } from '@/lib/leads/check-date';
 import { parseShowcase } from '@/lib/leads/showcase';
+import { HEADERS, SPECIMENS } from '@/lib/brand/photos';
 import {
   OfferGridCard,
   ProspectingGridCard,
@@ -197,6 +199,20 @@ export default function HomePageContent({
                   href={`/${locale}/leads?commodity=coal`}
                   className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-brand-deep p-6 text-brand-chalk"
                 >
+                  <Image
+                    src={SPECIMENS.coal}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-[#141f25] via-[#141f25]/70 to-[#141f25]/10"
+                  />
+                  <span className="absolute left-3 top-3 bg-brand-slate/80 px-1.5 py-0.5 text-[10px] leading-none text-brand-chalk/85">
+                    {t('homeV2.illustration')}
+                  </span>
                   <span className="relative text-xs text-brand-chalk/70">
                     {t('catalog.kinds.find')}
                   </span>
@@ -208,6 +224,54 @@ export default function HomePageContent({
                   </span>
                   <span className="relative mt-6 inline-flex items-center gap-2 font-medium">
                     {t('portal.ctaLeads')}
+                    <ArrowUpRight
+                      aria-hidden
+                      className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </Link>
+              )}
+              {/* Only featured cards reach the home grid (geobase's written
+                  choice), so a free slot leads into the whole catalogue
+                  instead of staying empty (Erlan 11.12). */}
+              {offers.length +
+                featured.length +
+                plots.length +
+                legacyLeads.length +
+                (coalCount > 0 ? 1 : 0) <
+                3 && (
+                <Link
+                  href={`/${locale}/leads`}
+                  data-tile="catalogue"
+                  className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden bg-brand-deep p-6 text-brand-chalk"
+                >
+                  <Image
+                    src={HEADERS.catalog}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-[#141f25] via-[#141f25]/70 to-[#141f25]/10"
+                  />
+                  <span className="absolute left-3 top-3 bg-brand-slate/80 px-1.5 py-0.5 text-[10px] leading-none text-brand-chalk/85">
+                    {t('homeV2.illustration')}
+                  </span>
+                  <span className="relative text-xs text-brand-chalk/70">
+                    {t('homeV2.showcaseEyebrow')}
+                  </span>
+                  {snapshot.stats && snapshot.stats.total > 0 && (
+                    <span className="relative mt-3 font-serif text-[30px] leading-tight">
+                      {snapshot.stats.total}{' '}
+                      <span className="text-lg text-brand-chalk/80">
+                        {t('portal.statsLeadsLabel')}
+                      </span>
+                    </span>
+                  )}
+                  <span className="relative mt-6 inline-flex items-center gap-2 font-medium">
+                    {t('leadsHero.ctaBrowse')}
                     <ArrowUpRight
                       aria-hidden
                       className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -269,7 +333,11 @@ export default function HomePageContent({
         </div>
       </section>
       <HomeFieldPhotos offers={listPublishedOffers()} locale={locale} />
-      <PhotoBand labelledBy="home-team">
+      <PhotoBand
+        labelledBy="home-team"
+        src={HEADERS.crew}
+        label={t('homeV2.illustration')}
+      >
         <span className="holding-eyebrow">{t('navigation.about')}</span>
         <h2
           id="home-team"
@@ -324,7 +392,11 @@ export default function HomePageContent({
           </div>
         </div>
       </section>
-      <PhotoBand labelledBy="home-cta">
+      <PhotoBand
+        labelledBy="home-cta"
+        src={HEADERS.steppe}
+        label={t('homeV2.illustration')}
+      >
         <h2
           id="home-cta"
           className="font-serif font-light max-w-[16ch] text-[36px] md:text-[54px] lg:text-[68px] leading-[1.03] tracking-[-0.025em]"

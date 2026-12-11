@@ -165,5 +165,5 @@ it('report fragments: one per first commodity, the hero card out, at most three 
     'Cu',
     'coal',
   ]);
-  expect(snap.fragments![0].url).toBe(fakeShowcase.images[0].url);
+  expect(snap.fragments![0].url).toBe('/media/showcase/v1/img/QN-98_1.webp');
 });

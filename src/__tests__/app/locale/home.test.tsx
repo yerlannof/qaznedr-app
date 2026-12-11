@@ -3,6 +3,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Home from '@/app/[locale]/page';
 import { translate } from '@/lib/i18n/translations';
+import { showcaseMediaUrl } from '@/lib/media/showcase-url';
 jest.mock('@/lib/leads/home', () => ({
   loadHomeSnapshot: jest
     .fn()
@@ -106,7 +107,11 @@ it('puts the first featured card in the hero and links metals into the catalogue
   const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
   expect(hero).toContain('data-hero="specimen"');
   expect(hero).toContain(card.card_id);
-  expect(hero).toContain(`${card.images[0].url}?v=${card.images[0].v}`);
+  // The crop is linked through our domain, not supabase.co (CN/RU buyers).
+  expect(hero).toContain(
+    `${showcaseMediaUrl(card.images[0].url)}?v=${card.images[0].v}`
+  );
+  expect(hero).not.toContain('supabase.co');
   expect(hero).toContain(translate('ru', 'homeV2.specimenNote'));
   expect(hero).toContain('<svg');
   expect(hero).toContain(`href="/ru/leads/${card.card_id}"`);

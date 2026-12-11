@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { Locale } from '@/lib/seo/site';
 import { leadMineralName } from '@/lib/seo/lead-metadata';
+import { showcaseMediaUrl } from '@/lib/media/showcase-url';
 
 // Public showcase card (geobase package "qaznedr-showcase-v1"), stored in
 // leads.showcase. Russian is the source text; other locales are optional
@@ -73,10 +74,20 @@ export type HeadlineType = Showcase['headline_type'];
 export type Localized = z.infer<typeof localized>;
 export type LocalizedList = z.infer<typeof localizedList>;
 
-/** A card is shown only when the whole contract is present. */
+/**
+ * A card is shown only when the whole contract is present. Scan fragments
+ * are linked through our own domain (lib/media/showcase-url.ts).
+ */
 export function parseShowcase(raw: unknown): Showcase | null {
   const parsed = showcaseSchema.safeParse(raw);
-  return parsed.success ? parsed.data : null;
+  if (!parsed.success) return null;
+  return {
+    ...parsed.data,
+    images: parsed.data.images.map((img) => ({
+      ...img,
+      url: showcaseMediaUrl(img.url),
+    })),
+  };
 }
 
 /** Coal package card: its own disclaimer, catalogue group and stage. */

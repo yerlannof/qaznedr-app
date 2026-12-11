@@ -3,6 +3,8 @@ import { ArrowRight } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
 import type { ServiceTopic } from '@/lib/services/topics';
 import { guideContactHref } from '@/lib/insights/contact-context';
+import PhotoBand from '@/components/home/PhotoBand';
+import { HEADERS } from '@/lib/brand/photos';
 
 /** Closing dark band: view the areas or contact us. Hook-free (RSC-safe). */
 export default function ClosingCta({
@@ -19,34 +21,37 @@ export default function ClosingCta({
   const t = (key: string) => translate(locale, key);
   const isBrand = variant === 'brand';
   if (isBrand) {
-    // Dark closing band; the generated mountain photo is gone since the
-    // design audit 10.12 п.5.
+    // Closing band over the NB3 steppe illustration, the same as the home
+    // closing band (Erlan 11.12: documentary illustrations, labelled).
+    // One closing band per page, so a fixed heading id is enough.
     return (
-      <section className="photo-band photo-band-plain">
-        <div className="relative z-[1] brand-container py-16 lg:py-24">
-          <h2 className="font-serif font-light max-w-[16ch] text-[34px] md:text-[48px] lg:text-[60px] leading-[1.04] tracking-[-0.025em]">
-            {t('insights.ctaTitle')}
-          </h2>
-          <p className="mt-5 max-w-xl text-lg text-brand-chalk/85">
-            {t('insights.ctaText')}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link
-              href={`/${locale}/leads`}
-              className="brand-button brand-focus"
-            >
-              {t('insights.ctaLeads')}
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href={guideContactHref(locale, guideSlug, serviceTopic)}
-              className="brand-button-secondary home-hero-ghost brand-focus"
-            >
-              {t('insights.ctaContact')}
-            </Link>
-          </div>
+      <PhotoBand
+        labelledBy="closing-cta-title"
+        src={HEADERS.steppe}
+        label={t('homeV2.illustration')}
+      >
+        <h2
+          id="closing-cta-title"
+          className="font-serif font-light max-w-[16ch] text-[34px] md:text-[48px] lg:text-[60px] leading-[1.04] tracking-[-0.025em]"
+        >
+          {t('insights.ctaTitle')}
+        </h2>
+        <p className="mt-5 max-w-xl text-lg text-brand-chalk/85">
+          {t('insights.ctaText')}
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link href={`/${locale}/leads`} className="brand-button brand-focus">
+            {t('insights.ctaLeads')}
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href={guideContactHref(locale, guideSlug, serviceTopic)}
+            className="brand-button-secondary home-hero-ghost brand-focus"
+          >
+            {t('insights.ctaContact')}
+          </Link>
         </div>
-      </section>
+      </PhotoBand>
     );
   }
   return (

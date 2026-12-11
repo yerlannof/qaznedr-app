@@ -30,9 +30,22 @@ it('keeps the general closing contact action without a service topic', () => {
   );
 });
 
-it('draws the brand closing band without a generated picture (design audit 10.12 п.5)', () => {
+it('draws the brand closing band over the NB3 steppe illustration, labelled (Erlan 11.12)', () => {
   const { container } = render(<ClosingCta locale="ru" variant="brand" />);
-  expect(container.querySelector('img')).toBeNull();
-  expect(container.querySelector('section')).toHaveClass('photo-band-plain');
-  expect(container.textContent).not.toContain('Иллюстрация');
+  const img = container.querySelector('img');
+  expect(img).not.toBeNull();
+  expect(img!.getAttribute('src')).toContain(
+    encodeURIComponent('/brand/photo/nb3/scene-steppe')
+  );
+  expect(img).toHaveAttribute('alt', '');
+  expect(container.querySelector('section')).not.toHaveClass(
+    'photo-band-plain'
+  );
+  expect(container.textContent).toContain('Иллюстрация');
+  const h2 = container.querySelector('h2');
+  expect(h2?.id).toBeTruthy();
+  expect(container.querySelector('section')).toHaveAttribute(
+    'aria-labelledby',
+    h2!.id
+  );
 });

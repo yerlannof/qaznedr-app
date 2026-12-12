@@ -23,6 +23,10 @@ const MINERALS: Record<string, Record<Locale, string>> = {
   AG: { ru: 'Серебро', kz: 'Күміс', en: 'Silver', zh: '银' },
   MO: { ru: 'Молибден', kz: 'Молибден', en: 'Molybdenum', zh: '钼' },
   FE: { ru: 'Железо', kz: 'Темір', en: 'Iron', zh: '铁' },
+  // Titanium and zirconium (chemical symbols) from the placer cards of
+  // the showcase package qaznedr-showcase-bulk-v3.
+  TI: { ru: 'Титан', kz: 'Титан', en: 'Titanium', zh: '钛' },
+  ZR: { ru: 'Цирконий', kz: 'Цирконий', en: 'Zirconium', zh: '锆' },
   MN: { ru: 'Марганец', kz: 'Марганец', en: 'Manganese', zh: '锰' },
   CR: { ru: 'Хром', kz: 'Хром', en: 'Chromium', zh: '铬' },
   U: { ru: 'Уран', kz: 'Уран', en: 'Uranium', zh: '铀' },

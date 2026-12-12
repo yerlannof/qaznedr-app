@@ -95,7 +95,10 @@ export default function HomeHero({
               <p className="mt-6 max-w-[46ch] text-base lg:text-[19px] leading-relaxed text-brand-chalk/85">
                 {t('footer.company.description')}
               </p>
-              <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+              <div
+                data-inline-contact=""
+                className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3"
+              >
                 <Link href={`/${locale}/leads`} className="brand-button">
                   {t('portal.ctaLeads')}
                   <ArrowUpRight aria-hidden className="w-5 h-5 shrink-0" />

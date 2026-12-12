@@ -58,8 +58,41 @@ export function useHideOnScrollDown(): boolean {
   return hidden;
 }
 
+/**
+ * A page may show its own contact buttons (the home hero: «Смотреть участки» +
+ * «Обсудить участок»), marked `data-inline-contact`. While any of them is on
+ * screen the floating button would only lie over them (phone frame 12.12), so
+ * it steps aside and comes back once they scroll away. Re-checked per path:
+ * the bar outlives client-side navigation.
+ */
+export function useInlineContactInView(pathname: string): boolean {
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    setInView(false);
+    if (typeof IntersectionObserver === 'undefined') return;
+    const targets = Array.from(
+      document.querySelectorAll('[data-inline-contact]')
+    );
+    if (!targets.length) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      }
+      setInView(visible.size > 0);
+    });
+    targets.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, [pathname]);
+  return inView;
+}
+
 function ContactAction({ locale, href }: { locale: string; href: string }) {
-  const hidden = useHideOnScrollDown();
+  const pathname = usePathname() || '/';
+  const scrolledAway = useHideOnScrollDown();
+  const inlineInView = useInlineContactInView(pathname);
+  const hidden = scrolledAway || inlineInView;
   return (
     <div
       data-hidden={hidden ? 'true' : undefined}

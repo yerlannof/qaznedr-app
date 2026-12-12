@@ -227,4 +227,72 @@ describe('MobileTabBar', () => {
       expect(wrapper()).not.toHaveAttribute('data-hidden');
     });
   });
+  describe('steps aside while the page shows its own contact buttons', () => {
+    let fire: (hit: boolean) => void = () => {};
+    let observed: Element[] = [];
+    beforeEach(() => {
+      observed = [];
+      (global.IntersectionObserver as unknown as jest.Mock).mockImplementation(
+        (cb: IntersectionObserverCallback) => ({
+          observe: (el: Element) => {
+            // next/link observes its own anchors for prefetch: keep ours only.
+            if (!el.hasAttribute('data-inline-contact')) return;
+            observed.push(el);
+            fire = (hit) =>
+              act(() =>
+                cb(
+                  observed.map(
+                    (target) =>
+                      ({
+                        target,
+                        isIntersecting: hit,
+                      }) as IntersectionObserverEntry
+                  ),
+                  {} as IntersectionObserver
+                )
+              );
+          },
+          unobserve: jest.fn(),
+          disconnect: jest.fn(),
+        })
+      );
+    });
+
+    const renderWithHero = () => {
+      setPath('/ru');
+      render(
+        <>
+          <div data-inline-contact="">
+            <a href="/ru/leads">hero</a>
+          </div>
+          <MobileTabBar />
+        </>
+      );
+      return screen.getAllByRole('link').find((a) => a.textContent !== 'hero')!
+        .parentElement!;
+    };
+
+    it('hides while the hero buttons are on screen (QN phone overlap 12.12)', () => {
+      const wrapper = renderWithHero();
+      expect(observed).toHaveLength(1);
+      fire(true);
+      expect(wrapper).toHaveAttribute('data-hidden', 'true');
+    });
+
+    it('comes back once the hero buttons leave the screen', () => {
+      const wrapper = renderWithHero();
+      fire(true);
+      fire(false);
+      expect(wrapper).not.toHaveAttribute('data-hidden');
+    });
+
+    it('stays as before on a page without such buttons', () => {
+      setPath('/ru/leads');
+      render(<MobileTabBar />);
+      expect(observed).toHaveLength(0);
+      expect(screen.getByRole('link').parentElement).not.toHaveAttribute(
+        'data-hidden'
+      );
+    });
+  });
 });

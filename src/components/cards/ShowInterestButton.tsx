@@ -65,8 +65,8 @@ export default function ShowInterestButton({
         aria-label={isSent ? 'Интерес отправлен' : 'Заинтересоваться'}
         className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-colors ${
           isSent
-            ? 'border-[#0A84FF] bg-[#0A84FF]/10 text-[#0A84FF]'
-            : 'border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-900 dark:hover:border-gray-50 hover:text-gray-900 dark:hover:text-gray-50'
+            ? 'border-brand-focus bg-brand-accent-tint text-brand-accent'
+            : 'border-brand-hair text-brand-ink hover:border-brand-ink hover:text-brand-ink'
         }`}
       >
         {isSent ? <Check className="w-4 h-4" /> : <Heart className="w-4 h-4" />}
@@ -81,8 +81,8 @@ export default function ShowInterestButton({
       disabled={isLoading || isSent}
       className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
         isSent
-          ? 'border-[#0A84FF] bg-[#0A84FF]/10 text-[#0A84FF]'
-          : 'border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-900 dark:hover:border-gray-50 hover:text-gray-900 dark:hover:text-gray-50'
+          ? 'border-brand-focus bg-brand-accent-tint text-brand-accent'
+          : 'border-brand-hair text-brand-ink hover:border-brand-ink hover:text-brand-ink'
       }`}
     >
       {isSent ? (

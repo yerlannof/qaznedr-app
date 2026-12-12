@@ -211,7 +211,7 @@ export default function ListingsMap({
                   <MineralIcon className="w-5 h-5 text-white" />
                 </div>
                 {listing.verified && (
-                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white" />
+                  <div className="absolute -top-1 -right-1 w-4 h-4 bg-brand-ok rounded-full border-2 border-white" />
                 )}
               </div>
             </Marker>
@@ -230,30 +230,30 @@ export default function ListingsMap({
             className="map-popup"
           >
             <Card className="min-w-[250px]">
-              <h3 className="font-semibold text-gray-900 mb-2">
+              <h3 className="font-semibold text-brand-ink mb-2">
                 {selectedListing.title}
               </h3>
               <div className="space-y-1 text-sm">
-                <p className="text-gray-600">
+                <p className="text-brand-muted">
                   {selectedListing.region}, {selectedListing.city}
                 </p>
-                <p className="text-gray-600">
+                <p className="text-brand-muted">
                   Минерал:{' '}
                   <span className="font-medium">{selectedListing.mineral}</span>
                 </p>
-                <p className="text-gray-600">
+                <p className="text-brand-muted">
                   Площадь:{' '}
                   <span className="font-medium">
                     {selectedListing.area} км²
                   </span>
                 </p>
-                <p className="text-lg font-bold text-gray-900 dark:text-gray-50 mt-2">
+                <p className="text-lg font-bold text-brand-ink mt-2">
                   {formatPrice(selectedListing.price)}
                 </p>
               </div>
               <a
                 href={`/listings/${selectedListing.id}`}
-                className="mt-3 block w-full text-center px-3 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+                className="mt-3 block w-full text-center px-3 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors"
               >
                 Подробнее
               </a>
@@ -264,10 +264,10 @@ export default function ListingsMap({
 
       {/* Map Controls Overlay */}
       <div className="absolute top-4 left-4 z-10">
-        <Card className="bg-white/95 backdrop-blur-sm">
+        <Card className="bg-brand-surface-veil backdrop-blur-sm">
           <div className="flex items-center gap-2 mb-3">
-            <Layers className="w-4 h-4 text-gray-600" />
-            <span className="text-sm font-medium text-gray-700">
+            <Layers className="w-4 h-4 text-brand-muted" />
+            <span className="text-sm font-medium text-brand-ink">
               Стиль карты
             </span>
           </div>
@@ -278,8 +278,8 @@ export default function ListingsMap({
                 onClick={() => setMapStyle(style.value)}
                 className={`px-3 py-1 text-sm rounded transition-colors ${
                   mapStyle === style.value
-                    ? 'bg-gray-900 text-white'
-                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'bg-brand-hair text-brand-ink hover:bg-brand-hair'
                 }`}
               >
                 {style.name}
@@ -291,8 +291,8 @@ export default function ListingsMap({
 
       {/* Legend */}
       <div className="absolute bottom-8 left-4 z-10">
-        <Card className="bg-white/95 backdrop-blur-sm">
-          <h4 className="text-sm font-medium text-gray-700 mb-2">Легенда</h4>
+        <Card className="bg-brand-surface-veil backdrop-blur-sm">
+          <h4 className="text-sm font-medium text-brand-ink mb-2">Легенда</h4>
           <div className="space-y-1">
             {Object.entries(MINERAL_COLORS)
               .filter(([key]) => key !== 'default')
@@ -302,7 +302,7 @@ export default function ListingsMap({
                     className="w-4 h-4 rounded-full"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-xs text-gray-600">{mineral}</span>
+                  <span className="text-xs text-brand-muted">{mineral}</span>
                 </div>
               ))}
           </div>
@@ -311,12 +311,12 @@ export default function ListingsMap({
 
       {/* Stats Overlay */}
       <div className="absolute top-4 right-20 z-10">
-        <Card className="bg-white/95 backdrop-blur-sm">
+        <Card className="bg-brand-surface-veil backdrop-blur-sm">
           <div className="text-center">
-            <div className="text-2xl font-bold text-gray-900">
+            <div className="text-2xl font-bold text-brand-ink">
               {listings.length}
             </div>
-            <div className="text-xs text-gray-600">Объектов на карте</div>
+            <div className="text-xs text-brand-muted">Объектов на карте</div>
           </div>
         </Card>
       </div>

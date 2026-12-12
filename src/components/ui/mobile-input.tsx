@@ -50,14 +50,14 @@ const MobileInput = React.forwardRef<HTMLInputElement, MobileInputProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-brand-ink mb-1.5">
             {label}
           </label>
         )}
 
         <div className="relative">
           {icon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted">
               {icon}
             </div>
           )}
@@ -66,9 +66,9 @@ const MobileInput = React.forwardRef<HTMLInputElement, MobileInputProps>(
             type={type}
             className={cn(
               // Base styles
-              'touch-target w-full rounded-lg border bg-white dark:bg-gray-800',
-              'text-gray-900 dark:text-gray-100 placeholder:text-gray-500',
-              'focus:outline-none focus:ring-2 focus:ring-blue-600',
+              'touch-target w-full rounded-lg border bg-brand-surface',
+              'text-brand-ink placeholder:text-brand-muted',
+              'focus:outline-none focus:ring-2 focus:ring-brand-focus',
               'transition-colors duration-200',
 
               // Padding adjustments for icon/suffix
@@ -77,8 +77,8 @@ const MobileInput = React.forwardRef<HTMLInputElement, MobileInputProps>(
 
               // Error state
               error
-                ? 'border-red-500 focus:ring-red-500'
-                : 'border-gray-300 dark:border-gray-600',
+                ? 'border-brand-bad focus:ring-brand-bad'
+                : 'border-brand-line',
 
               // Disabled state
               'disabled:cursor-not-allowed disabled:opacity-50',
@@ -94,17 +94,13 @@ const MobileInput = React.forwardRef<HTMLInputElement, MobileInputProps>(
           />
 
           {suffix && (
-            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted">
               {suffix}
             </div>
           )}
         </div>
 
-        {error && (
-          <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
+        {error && <p className="mt-1.5 text-sm text-brand-bad">{error}</p>}
       </div>
     );
   }

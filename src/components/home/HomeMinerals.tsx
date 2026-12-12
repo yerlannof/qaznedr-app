@@ -141,7 +141,7 @@ export default function HomeMinerals({
                         unoptimized
                         loading="lazy"
                         sizes="(min-width: 1024px) 380px, (min-width: 640px) 30vw, 90vw"
-                        className="block h-auto w-full border border-brand-line/60 bg-white"
+                        className="block h-auto w-full border border-brand-line/60 bg-brand-surface"
                       />
                       <span className="mt-2 flex gap-1.5 text-xs leading-snug text-brand-muted">
                         <FileText

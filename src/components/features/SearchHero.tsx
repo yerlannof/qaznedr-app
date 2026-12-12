@@ -38,21 +38,21 @@ export default function SearchHero() {
   ];
 
   return (
-    <div className="bg-gray-50 dark:bg-[#141414] py-20">
+    <div className="bg-brand-bg py-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl font-bold text-brand-ink mb-4">
             Найдите идеальное месторождение
           </h2>
-          <p className="text-gray-600">
+          <p className="text-brand-muted">
             Используйте фильтры для поиска по региону, типу минерала и цене
           </p>
         </div>
 
         {/* Advanced Search Form */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-8">
+        <div className="bg-brand-surface rounded-2xl shadow-lg p-6 mb-8">
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-3">
+            <label className="block text-sm font-medium text-brand-ink mb-3">
               Умный поиск месторождений
             </label>
             <AdvancedSearch />
@@ -63,11 +63,11 @@ export default function SearchHero() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               {/* Region */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Регион
                 </label>
                 <select
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] focus:border-transparent"
+                  className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus focus:border-transparent"
                   value={searchData.region}
                   onChange={(e) =>
                     setSearchData({ ...searchData, region: e.target.value })
@@ -84,11 +84,11 @@ export default function SearchHero() {
 
               {/* Mineral */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Минерал
                 </label>
                 <select
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] focus:border-transparent"
+                  className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus focus:border-transparent"
                   value={searchData.mineral}
                   onChange={(e) =>
                     setSearchData({ ...searchData, mineral: e.target.value })
@@ -107,7 +107,7 @@ export default function SearchHero() {
               <div className="flex items-end">
                 <button
                   type="submit"
-                  className="w-full bg-gray-900 text-white py-3 px-6 rounded-lg font-medium hover:bg-gray-800 hover:shadow-lg transition-all flex items-center justify-center space-x-2"
+                  className="w-full bg-brand-pill text-brand-pill-ink py-3 px-6 rounded-lg font-medium hover:opacity-90 hover:shadow-lg transition-all flex items-center justify-center space-x-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>Поиск</span>
@@ -119,7 +119,7 @@ export default function SearchHero() {
 
         {/* Popular Searches */}
         <div className="text-center">
-          <p className="text-sm text-gray-600 mb-4">Популярные запросы:</p>
+          <p className="text-sm text-brand-muted mb-4">Популярные запросы:</p>
           <div className="flex flex-wrap justify-center gap-3">
             {popularSearches.map((search, index) => (
               <button
@@ -131,7 +131,7 @@ export default function SearchHero() {
                   params.set('q', search.query);
                   router.push(`/listings?${params.toString()}`);
                 }}
-                className="flex items-center space-x-2 bg-white text-gray-700 px-4 py-2 rounded-md hover:shadow-md hover:text-gray-900 transition-all border border-gray-200"
+                className="flex items-center space-x-2 bg-brand-surface text-brand-ink px-4 py-2 rounded-md hover:shadow-md hover:text-brand-ink transition-all border border-brand-hair"
               >
                 <search.icon className="w-4 h-4" />
                 <span className="text-sm">{search.query}</span>

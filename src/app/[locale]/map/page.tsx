@@ -12,10 +12,10 @@ const ListingsMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-full flex items-center justify-center bg-gray-100">
+      <div className="w-full h-full flex items-center justify-center bg-brand-hair">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 text-gray-400 animate-spin mx-auto mb-2" />
-          <p className="text-gray-600">Загрузка карты...</p>
+          <Loader2 className="w-8 h-8 text-brand-muted animate-spin mx-auto mb-2" />
+          <p className="text-brand-muted">Загрузка карты...</p>
         </div>
       </div>
     ),
@@ -30,16 +30,16 @@ export default function MapPage() {
       <Navigation />
 
       {/* Map Header */}
-      <div className="bg-white border-b border-gray-200 px-4 py-3 mt-16">
+      <div className="bg-brand-surface border-b border-brand-hair px-4 py-3 mt-16">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <MapIcon className="w-5 h-5 text-gray-600" />
-            <h1 className="text-lg font-semibold text-gray-900">
+            <MapIcon className="w-5 h-5 text-brand-muted" />
+            <h1 className="text-lg font-semibold text-brand-ink">
               {t('map.title')}
             </h1>
           </div>
 
-          <div className="text-sm text-gray-600">{t('map.subtitle')}</div>
+          <div className="text-sm text-brand-muted">{t('map.subtitle')}</div>
         </div>
       </div>
 
@@ -47,10 +47,10 @@ export default function MapPage() {
       <div className="flex-1 relative">
         <Suspense
           fallback={
-            <div className="w-full h-full flex items-center justify-center bg-gray-100">
+            <div className="w-full h-full flex items-center justify-center bg-brand-hair">
               <div className="text-center">
-                <Loader2 className="w-8 h-8 text-gray-400 animate-spin mx-auto mb-2" />
-                <p className="text-gray-600">{t('common.loading')}</p>
+                <Loader2 className="w-8 h-8 text-brand-muted animate-spin mx-auto mb-2" />
+                <p className="text-brand-muted">{t('common.loading')}</p>
               </div>
             </div>
           }

@@ -39,24 +39,24 @@ export default function ExplorationLicenseDetails({
   };
 
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-[#141414]">
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4 flex items-center gap-2">
-        <Search className="w-5 h-5 text-gray-400" />
+    <div className="border border-brand-hair rounded-xl p-6 bg-brand-surface">
+      <h2 className="text-lg font-semibold text-brand-ink mb-4 flex items-center gap-2">
+        <Search className="w-5 h-5 text-brand-muted" />
         Информация о лицензии на разведку
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Activity className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Activity className="w-3 h-3 text-brand-muted" />
             Стадия разведки
           </dt>
           <dd className="mt-1">
-            <div className="text-sm font-medium text-gray-900 dark:text-gray-50">
+            <div className="text-sm font-medium text-brand-ink">
               {getExplorationStageText(deposit.explorationStage)}
             </div>
             {getStageDescription(deposit.explorationStage) && (
-              <div className="text-xs text-gray-500 mt-0.5">
+              <div className="text-xs text-brand-muted mt-0.5">
                 {getStageDescription(deposit.explorationStage)}
               </div>
             )}
@@ -64,11 +64,11 @@ export default function ExplorationLicenseDetails({
         </div>
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Mountain className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Mountain className="w-3 h-3 text-brand-muted" />
             Полезное ископаемое
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {deposit.mineral}
           </dd>
         </div>
@@ -76,11 +76,11 @@ export default function ExplorationLicenseDetails({
         {deposit.explorationPeriod && (
           <>
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-gray-400" />
+              <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-brand-muted" />
                 Начало работ
               </dt>
-              <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+              <dd className="text-sm font-medium text-brand-ink mt-1">
                 {new Date(deposit.explorationPeriod.start).toLocaleDateString(
                   'ru-RU',
                   { year: 'numeric', month: 'long', day: 'numeric' }
@@ -89,11 +89,11 @@ export default function ExplorationLicenseDetails({
             </div>
 
             <div>
-              <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-                <Calendar className="w-3 h-3 text-gray-400" />
+              <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+                <Calendar className="w-3 h-3 text-brand-muted" />
                 Окончание работ
               </dt>
-              <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+              <dd className="text-sm font-medium text-brand-ink mt-1">
                 {new Date(deposit.explorationPeriod.end).toLocaleDateString(
                   'ru-RU',
                   { year: 'numeric', month: 'long', day: 'numeric' }
@@ -105,30 +105,30 @@ export default function ExplorationLicenseDetails({
 
         {deposit.explorationBudget && (
           <div>
-            <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-              <DollarSign className="w-3 h-3 text-gray-400" />
+            <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+              <DollarSign className="w-3 h-3 text-brand-muted" />
               Бюджет разведки
             </dt>
-            <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+            <dd className="text-sm font-medium text-brand-ink mt-1">
               {(deposit.explorationBudget / 1000000).toFixed(1)} млн ₸
             </dd>
           </div>
         )}
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Layers className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Layers className="w-3 h-3 text-brand-muted" />
             Площадь участка
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {deposit.area.toLocaleString()} км²
           </dd>
         </div>
       </div>
 
-      <div className="mt-6 pt-5 border-t border-gray-100 dark:border-gray-800">
-        <h3 className="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-1.5">
-          <CheckCircle className="w-3.5 h-3.5 text-gray-400" />
+      <div className="mt-6 pt-5 border-t border-brand-hair">
+        <h3 className="text-xs font-medium uppercase tracking-wider text-brand-muted mb-3 flex items-center gap-1.5">
+          <CheckCircle className="w-3.5 h-3.5 text-brand-muted" />
           Особенности разведочных работ
         </h3>
         <ul className="space-y-2">
@@ -141,9 +141,9 @@ export default function ExplorationLicenseDetails({
           ].map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"
+              className="flex items-start gap-2 text-sm text-brand-muted"
             >
-              <CheckCircle className="w-3.5 h-3.5 text-[#0A84FF] mt-0.5 shrink-0" />
+              <CheckCircle className="w-3.5 h-3.5 text-brand-accent mt-0.5 shrink-0" />
               {item}
             </li>
           ))}

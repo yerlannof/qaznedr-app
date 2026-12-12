@@ -124,7 +124,7 @@ export default function ListingFiltersSidebar({
             step={10000}
             className="w-full"
           />
-          <div className="flex justify-between mt-2 text-sm text-gray-600">
+          <div className="flex justify-between mt-2 text-sm text-brand-muted">
             <span>${filters.priceRange[0].toLocaleString()}</span>
             <span>${filters.priceRange[1].toLocaleString()}</span>
           </div>
@@ -200,7 +200,7 @@ export default function ListingFiltersSidebar({
         <Label className="text-base font-semibold">Area Range (hectares)</Label>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <Label htmlFor="area-min" className="text-xs text-gray-600">
+            <Label htmlFor="area-min" className="text-xs text-brand-muted">
               Min
             </Label>
             <Input
@@ -219,7 +219,7 @@ export default function ListingFiltersSidebar({
             />
           </div>
           <div>
-            <Label htmlFor="area-max" className="text-xs text-gray-600">
+            <Label htmlFor="area-max" className="text-xs text-brand-muted">
               Max
             </Label>
             <Input
@@ -263,7 +263,7 @@ export default function ListingFiltersSidebar({
 
       {/* Desktop Sidebar */}
       <aside className={`hidden lg:block w-64 shrink-0 ${className}`}>
-        <div className="sticky top-6 bg-white dark:bg-gray-950 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <div className="sticky top-6 bg-brand-surface rounded-lg border border-brand-hair p-6">
           <h2 className="text-lg font-semibold mb-6">Filters</h2>
           {filterContent}
         </div>
@@ -271,7 +271,7 @@ export default function ListingFiltersSidebar({
 
       {/* Mobile Filter Panel */}
       {showMobileFilters && (
-        <div className="lg:hidden mb-6 bg-white dark:bg-gray-950 rounded-lg border border-gray-200 dark:border-gray-800 p-6">
+        <div className="lg:hidden mb-6 bg-brand-surface rounded-lg border border-brand-hair p-6">
           <h2 className="text-lg font-semibold mb-6">Filters</h2>
           {filterContent}
         </div>

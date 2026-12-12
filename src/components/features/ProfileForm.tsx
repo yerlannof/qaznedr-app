@@ -233,16 +233,16 @@ export default function ProfileForm() {
   if (isLoading) {
     return (
       <div className="space-y-6">
-        <div className="h-8 w-48 bg-gray-200 dark:bg-gray-800 rounded animate-pulse" />
+        <div className="h-8 w-48 bg-brand-hair rounded animate-pulse" />
         <div className="space-y-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="space-y-2">
-              <div className="h-4 w-32 bg-gray-200 dark:bg-gray-800 rounded animate-pulse" />
-              <div className="h-10 bg-gray-200 dark:bg-gray-800 rounded-lg animate-pulse" />
+              <div className="h-4 w-32 bg-brand-hair rounded animate-pulse" />
+              <div className="h-10 bg-brand-hair rounded-lg animate-pulse" />
             </div>
           ))}
         </div>
-        <div className="h-10 w-32 bg-gray-200 dark:bg-gray-800 rounded-lg animate-pulse" />
+        <div className="h-10 w-32 bg-brand-hair rounded-lg animate-pulse" />
       </div>
     );
   }
@@ -251,10 +251,10 @@ export default function ProfileForm() {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-2xl font-bold text-brand-ink">
           {label('Редактировать профиль', 'Edit Profile', 'Профильді өңдеу')}
         </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        <p className="mt-1 text-sm text-brand-muted">
           {label(
             'Обновите информацию о себе и вашей компании',
             'Update your personal and company information',
@@ -268,8 +268,8 @@ export default function ProfileForm() {
         <div
           className={`p-4 rounded-lg text-sm font-medium ${
             toast.type === 'success'
-              ? 'bg-blue-50 dark:bg-blue-950/30 text-gray-900 dark:text-gray-100 border border-blue-200 dark:border-blue-800'
-              : 'bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800'
+              ? 'bg-brand-accent-tint text-brand-ink border border-brand-hair'
+              : 'bg-brand-bad-tint text-brand-bad border border-brand-bad'
           }`}
         >
           {toast.message}
@@ -280,7 +280,7 @@ export default function ProfileForm() {
       <div>
         <label
           htmlFor="full_name"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          className="block text-sm font-medium text-brand-ink mb-1"
         >
           {label('ФИО', 'Full Name', 'Толық аты-жөні')} *
         </label>
@@ -291,7 +291,7 @@ export default function ProfileForm() {
           required
           value={form.full_name}
           onChange={handleChange}
-          className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+          className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
           placeholder={label(
             'Иванов Иван Иванович',
             'John Doe',
@@ -304,7 +304,7 @@ export default function ProfileForm() {
       <div>
         <label
           htmlFor="company_name"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          className="block text-sm font-medium text-brand-ink mb-1"
         >
           {label('Название компании', 'Company Name', 'Компания атауы')}
         </label>
@@ -314,7 +314,7 @@ export default function ProfileForm() {
           type="text"
           value={form.company_name}
           onChange={handleChange}
-          className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+          className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
           placeholder={label('ТОО "Пример"', 'Example LLC', 'ЖШС "Мысал"')}
         />
       </div>
@@ -324,7 +324,7 @@ export default function ProfileForm() {
         <div>
           <label
             htmlFor="phone"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-sm font-medium text-brand-ink mb-1"
           >
             {label('Телефон', 'Phone', 'Телефон')}
           </label>
@@ -334,14 +334,14 @@ export default function ProfileForm() {
             type="text"
             value={form.phone}
             onChange={handleChange}
-            className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+            className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
             placeholder="+7 (7xx) xxx-xx-xx"
           />
         </div>
         <div>
           <label
             htmlFor="city"
-            className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+            className="block text-sm font-medium text-brand-ink mb-1"
           >
             {label('Город', 'City', 'Қала')}
           </label>
@@ -351,7 +351,7 @@ export default function ProfileForm() {
             type="text"
             value={form.city}
             onChange={handleChange}
-            className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+            className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
             placeholder={label('Алматы', 'Almaty', 'Алматы')}
           />
         </div>
@@ -361,7 +361,7 @@ export default function ProfileForm() {
       <div>
         <label
           htmlFor="country"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          className="block text-sm font-medium text-brand-ink mb-1"
         >
           {label('Страна', 'Country', 'Ел')}
         </label>
@@ -371,7 +371,7 @@ export default function ProfileForm() {
           type="text"
           value={form.country}
           onChange={handleChange}
-          className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+          className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
           placeholder="Kazakhstan"
         />
       </div>
@@ -380,7 +380,7 @@ export default function ProfileForm() {
       <div>
         <label
           htmlFor="website"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          className="block text-sm font-medium text-brand-ink mb-1"
         >
           {label('Веб-сайт', 'Website', 'Веб-сайт')}
         </label>
@@ -390,7 +390,7 @@ export default function ProfileForm() {
           type="text"
           value={form.website}
           onChange={handleChange}
-          className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors"
+          className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors"
           placeholder="https://example.kz"
         />
       </div>
@@ -399,7 +399,7 @@ export default function ProfileForm() {
       <div>
         <label
           htmlFor="description"
-          className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
+          className="block text-sm font-medium text-brand-ink mb-1"
         >
           {label('Описание', 'Description', 'Сипаттама')}
         </label>
@@ -409,7 +409,7 @@ export default function ProfileForm() {
           rows={4}
           value={form.description}
           onChange={handleChange}
-          className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white rounded-lg px-4 py-2.5 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-colors resize-none"
+          className="w-full border border-brand-line bg-brand-surface text-brand-ink rounded-lg px-4 py-2.5 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-colors resize-none"
           placeholder={label(
             'Расскажите о себе или вашей компании...',
             'Tell us about yourself or your company...',
@@ -420,7 +420,7 @@ export default function ProfileForm() {
 
       {/* Profile Type */}
       <div>
-        <span className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+        <span className="block text-sm font-medium text-brand-ink mb-3">
           {label('Тип профиля', 'Profile Type', 'Профиль түрі')}
         </span>
         <div className="space-y-2">
@@ -429,8 +429,8 @@ export default function ProfileForm() {
               key={pt.value}
               className={`flex items-center p-3 rounded-lg border cursor-pointer transition-all ${
                 form.profile_type === pt.value
-                  ? 'border-[#0A84FF] bg-gray-50 dark:bg-gray-800'
-                  : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                  ? 'border-brand-focus bg-brand-bg'
+                  : 'border-brand-hair hover:border-brand-line'
               }`}
             >
               <input
@@ -439,13 +439,13 @@ export default function ProfileForm() {
                 value={pt.value}
                 checked={form.profile_type === pt.value}
                 onChange={() => handleProfileTypeChange(pt.value)}
-                className="w-4 h-4 text-[#0A84FF] border-gray-300 focus:ring-[#0A84FF]"
+                className="w-4 h-4 text-brand-accent border-brand-line focus:ring-brand-focus"
               />
               <span
                 className={`ml-3 text-sm font-medium ${
                   form.profile_type === pt.value
-                    ? 'text-gray-900 dark:text-gray-100'
-                    : 'text-gray-700 dark:text-gray-300'
+                    ? 'text-brand-ink'
+                    : 'text-brand-ink'
                 }`}
               >
                 {label(pt.labelRu, pt.labelEn, pt.labelKz)}
@@ -458,7 +458,7 @@ export default function ProfileForm() {
       {/* Service Types (conditional) */}
       {form.profile_type === 'service_provider' && (
         <div>
-          <span className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+          <span className="block text-sm font-medium text-brand-ink mb-3">
             {label('Виды услуг', 'Service Types', 'Қызмет түрлері')}
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -467,21 +467,21 @@ export default function ProfileForm() {
                 key={st.value}
                 className={`flex items-center p-3 rounded-lg border cursor-pointer transition-all ${
                   form.service_types.includes(st.value)
-                    ? 'border-[#0A84FF] bg-gray-50 dark:bg-gray-800'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    ? 'border-brand-focus bg-brand-bg'
+                    : 'border-brand-hair hover:border-brand-line'
                 }`}
               >
                 <input
                   type="checkbox"
                   checked={form.service_types.includes(st.value)}
                   onChange={() => handleServiceTypeToggle(st.value)}
-                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                  className="w-4 h-4 text-brand-accent border-brand-line rounded focus:ring-brand-focus"
                 />
                 <span
                   className={`ml-3 text-sm font-medium ${
                     form.service_types.includes(st.value)
-                      ? 'text-gray-900 dark:text-gray-100'
-                      : 'text-gray-700 dark:text-gray-300'
+                      ? 'text-brand-ink'
+                      : 'text-brand-ink'
                   }`}
                 >
                   {label(st.labelRu, st.labelEn, st.labelKz)}
@@ -499,8 +499,8 @@ export default function ProfileForm() {
           disabled={isSaving}
           className={`px-6 py-2.5 rounded-lg font-medium text-white transition-all ${
             isSaving
-              ? 'bg-gray-400 dark:bg-gray-600 cursor-not-allowed'
-              : 'bg-gray-900 hover:bg-gray-800 hover:shadow-md cursor-pointer'
+              ? 'bg-brand-line cursor-not-allowed'
+              : 'bg-brand-pill hover:opacity-90 hover:shadow-md cursor-pointer'
           }`}
         >
           {isSaving

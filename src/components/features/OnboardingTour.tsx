@@ -66,26 +66,26 @@ export default function OnboardingTour() {
       onClick={close}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-gray-700 shadow-medium p-6 relative"
+        className="w-full max-w-md rounded-2xl bg-brand-surface border border-brand-hair shadow-medium p-6 relative"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={close}
           aria-label="Пропустить"
-          className="absolute top-4 right-4 p-1 rounded-md text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 transition-colors"
+          className="absolute top-4 right-4 p-1 rounded-md text-brand-muted hover:text-brand-ink transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        <div className="w-12 h-12 rounded-xl bg-[#0A84FF]/10 flex items-center justify-center">
-          <Step.icon className="w-6 h-6 text-[#0A84FF]" />
+        <div className="w-12 h-12 rounded-xl bg-brand-accent-tint flex items-center justify-center">
+          <Step.icon className="w-6 h-6 text-brand-accent" />
         </div>
 
-        <h2 className="mt-5 text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+        <h2 className="mt-5 text-xl font-semibold tracking-tight text-brand-ink">
           {Step.title}
         </h2>
-        <p className="mt-2 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+        <p className="mt-2 text-sm text-brand-muted leading-relaxed">
           {Step.body}
         </p>
 
@@ -94,9 +94,7 @@ export default function OnboardingTour() {
             <span
               key={i}
               className={`h-1 rounded-full transition-all ${
-                i === step
-                  ? 'w-8 bg-gray-900 dark:bg-gray-50'
-                  : 'w-1.5 bg-gray-200 dark:bg-gray-700'
+                i === step ? 'w-8 bg-brand-pill' : 'w-1.5 bg-brand-hair'
               }`}
             />
           ))}
@@ -107,7 +105,7 @@ export default function OnboardingTour() {
             <button
               type="button"
               onClick={() => setStep((s) => Math.max(0, s - 1))}
-              className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-brand-ink hover:text-brand-ink transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
               Назад
@@ -116,7 +114,7 @@ export default function OnboardingTour() {
             <button
               type="button"
               onClick={close}
-              className="px-3 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50 transition-colors"
+              className="px-3 py-2 text-sm text-brand-muted hover:text-brand-ink transition-colors"
             >
               Пропустить
             </button>
@@ -127,7 +125,7 @@ export default function OnboardingTour() {
               if (isLast) close();
               else setStep((s) => s + 1);
             }}
-            className="inline-flex items-center gap-1 px-4 py-2 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors"
+            className="inline-flex items-center gap-1 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg font-medium text-sm hover:opacity-90 transition-colors"
           >
             {isLast ? 'Начать' : 'Далее'}
             {!isLast && <ChevronRight className="w-4 h-4" />}

@@ -12,7 +12,9 @@ const tokensCss = readFileSync(
   'utf8'
 );
 const darkBlock =
-  tokensCss.match(/:root,\s*\.dark,\s*\[data-theme="dark"\]\s*\{([^}]*)\}/)?.[1] ?? '';
+  tokensCss.match(
+    /:root,\s*\.dark,\s*\[data-theme="dark"\]\s*\{([^}]*)\}/
+  )?.[1] ?? '';
 function darkToken(name: string): string {
   const m = darkBlock.match(new RegExp(`--qn-${name}:\\s*(#[0-9A-Fa-f]{6})`));
   if (!m) throw new Error(`tokens.css: no dark --qn-${name}`);
@@ -48,6 +50,16 @@ const config: Config = {
           ok: 'var(--brand-ok)',
           warn: 'var(--brand-warn)',
           bad: 'var(--brand-bad)',
+          // Style v2: the kit's focus colour and tints. Tailwind drops the
+          // /NN opacity modifier on var() colours, so tints are color-mix.
+          focus: 'var(--qn-focus)',
+          'accent-tint':
+            'color-mix(in srgb, var(--qn-accent) 14%, transparent)',
+          'ok-tint': 'color-mix(in srgb, var(--brand-ok) 14%, transparent)',
+          'warn-tint': 'color-mix(in srgb, var(--brand-warn) 14%, transparent)',
+          'bad-tint': 'color-mix(in srgb, var(--brand-bad) 14%, transparent)',
+          'surface-veil':
+            'color-mix(in srgb, var(--brand-surface) 92%, transparent)',
         },
         primary: '#0A84FF',
         secondary: '#6B7280',

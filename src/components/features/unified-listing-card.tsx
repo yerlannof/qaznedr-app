@@ -55,7 +55,7 @@ export function UnifiedListingCard({ listing }: UnifiedListingCardProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="absolute top-2 right-2 bg-white/80 backdrop-blur-sm hover:bg-white/90 transition-all duration-200"
+          className="absolute top-2 right-2 bg-brand-surface-veil backdrop-blur-sm hover:bg-brand-surface-veil transition-all duration-200"
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -63,7 +63,7 @@ export function UnifiedListingCard({ listing }: UnifiedListingCardProps) {
           }}
         >
           <Heart
-            className={`h-4 w-4 transition-all duration-200 ${isFavorite(listing.id) ? 'fill-red-500 text-red-500' : 'hover:text-red-500'}`}
+            className={`h-4 w-4 transition-all duration-200 ${isFavorite(listing.id) ? 'fill-red-500 text-brand-bad' : 'hover:text-brand-bad'}`}
           />
         </Button>
       </div>

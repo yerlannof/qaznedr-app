@@ -134,24 +134,22 @@ export default function GoldShowcase({
   return (
     <div>
       <section className="mt-6">
-        <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-200">
-          {t.mapTitle}
-        </h2>
+        <h2 className="text-sm font-semibold text-brand-ink">{t.mapTitle}</h2>
         <div
           ref={box}
-          className="mt-2 h-[380px] w-full rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700"
+          className="mt-2 h-[380px] w-full rounded-xl overflow-hidden border border-brand-hair"
         />
-        <p className="mt-1 text-xs text-gray-500">{t.mapNote}</p>
+        <p className="mt-1 text-xs text-brand-muted">{t.mapNote}</p>
       </section>
 
       <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-gray-500">{t.level}:</span>
+        <span className="text-brand-muted">{t.level}:</span>
         {[null, ...levels].map((l) => (
           <button
             key={String(l)}
             type="button"
             onClick={() => setLevel(l)}
-            className={`px-2.5 py-1 rounded-full border ${level === l ? 'bg-[#16202b] text-white border-[#16202b]' : 'border-gray-300 dark:border-gray-600'}`}
+            className={`px-2.5 py-1 rounded-full border ${level === l ? 'bg-[#16202b] text-white border-[#16202b]' : 'border-brand-line'}`}
           >
             {l === null ? t.all : l}
           </button>
@@ -160,19 +158,21 @@ export default function GoldShowcase({
           <button
             type="button"
             onClick={() => setSquare(null)}
-            className="ml-2 text-[#0A84FF] hover:underline"
+            className="ml-2 text-brand-accent hover:underline"
           >
             {t.inSquare} · {t.clear}
           </button>
         )}
-        <span className="ml-auto text-gray-500">{t.cards(shown.length)}</span>
+        <span className="ml-auto text-brand-muted">
+          {t.cards(shown.length)}
+        </span>
       </div>
 
-      <p className="mt-2 text-xs text-gray-500">{rightsCaption}</p>
+      <p className="mt-2 text-xs text-brand-muted">{rightsCaption}</p>
 
-      <div className="mt-2 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+      <div className="mt-2 overflow-x-auto rounded-xl border border-brand-hair">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 dark:bg-[#141414] text-left text-xs uppercase tracking-wider text-gray-500">
+          <thead className="bg-brand-bg text-left text-xs uppercase tracking-wider text-brand-muted">
             <tr>
               <th className="p-2">{t.code}</th>
               <th className="p-2">{t.region}</th>
@@ -185,14 +185,11 @@ export default function GoldShowcase({
           </thead>
           <tbody>
             {shown.map((r) => (
-              <tr
-                key={r.code}
-                className="border-t border-gray-100 dark:border-gray-800 align-top"
-              >
+              <tr key={r.code} className="border-t border-brand-hair align-top">
                 <td className="p-2 font-mono whitespace-nowrap">
                   <Link
                     href={`/${locale}/gold/${r.code}`}
-                    className="text-[#0A84FF] hover:underline"
+                    className="text-brand-accent hover:underline"
                   >
                     {r.code}
                   </Link>
@@ -200,7 +197,7 @@ export default function GoldShowcase({
                 <td className="p-2">
                   {r.region}
                   {!r.square && (
-                    <div className="text-xs text-gray-400">{t.noSquare}</div>
+                    <div className="text-xs text-brand-muted">{t.noSquare}</div>
                   )}
                 </td>
                 <td className="p-2">{r.type}</td>
@@ -211,9 +208,11 @@ export default function GoldShowcase({
                 <td className="p-2 text-center">{r.level}</td>
                 <td className="p-2 whitespace-nowrap">
                   {usd(r.price_usd)}
-                  <div className="text-xs text-gray-400">{t.preliminary}</div>
+                  <div className="text-xs text-brand-muted">
+                    {t.preliminary}
+                  </div>
                   {r.sold > 0 && (
-                    <div className="text-xs text-amber-700">
+                    <div className="text-xs text-brand-warn">
                       {t.sold(r.sold)}
                     </div>
                   )}

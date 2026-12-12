@@ -118,10 +118,10 @@ export default function AdminInquiriesPage() {
     return (
       <>
         <Navigation />
-        <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0A0A0A] pt-16">
+        <main className="min-h-screen flex items-center justify-center bg-brand-surface pt-16">
           <div className="text-center">
-            <Shield className="w-10 h-10 mx-auto text-gray-300" />
-            <p className="mt-3 text-gray-500">
+            <Shield className="w-10 h-10 mx-auto text-brand-line" />
+            <p className="mt-3 text-brand-muted">
               Доступ только для администраторов
             </p>
           </div>
@@ -133,18 +133,18 @@ export default function AdminInquiriesPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link
             href={`/${locale}/admin`}
-            className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4"
+            className="inline-flex items-center gap-1 text-sm text-brand-muted hover:text-brand-ink mb-4"
           >
             <ArrowLeft className="w-4 h-4" /> Админка
           </Link>
-          <h1 className="text-2xl font-bold flex items-center gap-2 text-gray-900 dark:text-gray-50 mb-6">
+          <h1 className="text-2xl font-bold flex items-center gap-2 text-brand-ink mb-6">
             <Inbox className="w-6 h-6" /> Входящие заявки
           </h1>
-          <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-xs text-brand-muted">
             Последние 200 заявок выбранного статуса; не отчёт за всё время.
           </p>
 
@@ -155,8 +155,8 @@ export default function AdminInquiriesPage() {
                 onClick={() => setTab(key)}
                 className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                   tab === key
-                    ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
-                    : 'text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'text-brand-muted border border-brand-hair hover:bg-brand-bg'
                 }`}
               >
                 {STATUS_LABELS[key]}
@@ -166,10 +166,10 @@ export default function AdminInquiriesPage() {
 
           {loading ? (
             <div className="py-24 text-center">
-              <Loader2 className="w-8 h-8 mx-auto animate-spin text-gray-300" />
+              <Loader2 className="w-8 h-8 mx-auto animate-spin text-brand-line" />
             </div>
           ) : rows.length === 0 ? (
-            <div className="py-24 text-center text-gray-500 border border-dashed border-gray-200 dark:border-gray-700 rounded-xl">
+            <div className="py-24 text-center text-brand-muted border border-dashed border-brand-hair rounded-xl">
               Заявок нет
             </div>
           ) : (
@@ -177,51 +177,51 @@ export default function AdminInquiriesPage() {
               {rows.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
+                  className="rounded-xl border border-brand-hair p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3"
                 >
                   <div className="min-w-0 text-sm">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-semibold text-gray-900 dark:text-gray-100">
+                      <span className="font-semibold text-brand-ink">
                         {r.name}
                       </span>
                       {r.company && (
-                        <span className="text-gray-500">· {r.company}</span>
+                        <span className="text-brand-muted">· {r.company}</span>
                       )}
                       {r.country && (
-                        <span className="text-gray-500">· {r.country}</span>
+                        <span className="text-brand-muted">· {r.country}</span>
                       )}
-                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] bg-gray-100 dark:bg-gray-800 uppercase">
+                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] bg-brand-hair uppercase">
                         {r.locale}
                       </span>
                     </div>
-                    <p className="mt-1 font-mono text-gray-700 dark:text-gray-300">
+                    <p className="mt-1 font-mono text-brand-ink">
                       {r.channel}: {r.contact}
                     </p>
                     {r.lead_code && (
                       <Link
                         href={`/${locale}/leads/${r.lead_code}`}
-                        className="mt-1 inline-block font-mono text-[#0060DF] hover:underline"
+                        className="mt-1 inline-block font-mono text-brand-accent hover:underline"
                       >
                         {r.lead_code}
                       </Link>
                     )}
                     {r.message && (
-                      <p className="mt-1 text-gray-600 dark:text-gray-400 whitespace-pre-line">
+                      <p className="mt-1 text-brand-muted whitespace-pre-line">
                         {r.message}
                       </p>
                     )}
-                    <p className="mt-1 text-[11px] text-gray-400">
+                    <p className="mt-1 text-[11px] text-brand-muted">
                       {new Date(r.created_at).toLocaleString('ru-RU')}
                     </p>
                     {r.source_path && (
-                      <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                      <p className="mt-1 text-[11px] text-brand-muted">
                         Страница формы: {r.source_path}
                       </p>
                     )}
                     {attributionFields(r.utm).map(([label, value]) => (
                       <p
                         key={label}
-                        className="mt-1 break-all text-[11px] text-gray-500 dark:text-gray-400"
+                        className="mt-1 break-all text-[11px] text-brand-muted"
                       >
                         {label}: {value}
                       </p>
@@ -229,7 +229,7 @@ export default function AdminInquiriesPage() {
                   </div>
                   <div className="shrink-0">
                     {busy === r.id ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+                      <Loader2 className="w-4 h-4 animate-spin text-brand-muted" />
                     ) : (
                       <select
                         aria-label="Статус заявки"
@@ -237,7 +237,7 @@ export default function AdminInquiriesPage() {
                         onChange={(e) =>
                           setStatus(r.id, e.target.value as InquiryStatus)
                         }
-                        className="min-h-[36px] rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] px-2 text-sm"
+                        className="min-h-[36px] rounded-lg border border-brand-hair bg-brand-surface px-2 text-sm"
                       >
                         {INQUIRY_STATUSES.map((s) => (
                           <option key={s} value={s}>

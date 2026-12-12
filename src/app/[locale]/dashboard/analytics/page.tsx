@@ -196,19 +196,19 @@ export default function AnalyticsDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="max-w-7xl mx-auto px-4 py-8 pt-24">
           <div className="animate-pulse">
-            <div className="h-8 bg-gray-200 dark:bg-gray-800 rounded w-1/4 mb-6" />
+            <div className="h-8 bg-brand-hair rounded w-1/4 mb-6" />
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
               {[...Array(4)].map((_, i) => (
                 <div
                   key={i}
-                  className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6"
+                  className="border border-brand-hair rounded-xl bg-brand-surface p-6"
                 >
-                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-3" />
-                  <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4" />
+                  <div className="h-4 bg-brand-hair rounded w-1/2 mb-3" />
+                  <div className="h-8 bg-brand-hair rounded w-3/4" />
                 </div>
               ))}
             </div>
@@ -219,17 +219,17 @@ export default function AnalyticsDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="max-w-7xl mx-auto px-4 py-8 pt-24">
         {/* Header */}
         <div className="mb-8 flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
               Аналитика платформы
             </h1>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-brand-muted mt-1">
               Мониторинг активности и статистика месторождений
             </p>
           </div>
@@ -256,8 +256,8 @@ export default function AnalyticsDashboard() {
                 onClick={() => setDateRange(period.value)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                   dateRange === period.value
-                    ? 'bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 border-gray-900 dark:border-gray-50'
-                    : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 bg-white dark:bg-[#141414]'
+                    ? 'bg-brand-pill text-brand-pill-ink border-brand-ink'
+                    : 'border-brand-hair text-brand-muted hover:bg-brand-bg bg-brand-surface'
                 }`}
               >
                 <Calendar className="w-3 h-3" />
@@ -267,9 +267,9 @@ export default function AnalyticsDashboard() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Filter className="w-3.5 h-3.5 text-gray-400" />
+            <Filter className="w-3.5 h-3.5 text-brand-muted" />
             <select
-              className="px-3 py-1.5 border border-gray-200 dark:border-gray-700 rounded-lg text-xs bg-white dark:bg-[#141414] text-gray-600 dark:text-gray-300 focus:outline-none"
+              className="px-3 py-1.5 border border-brand-hair rounded-lg text-xs bg-brand-surface text-brand-muted focus:outline-none"
               value={selectedMineral || ''}
               onChange={(e) => setSelectedMineral(e.target.value || null)}
             >
@@ -286,66 +286,66 @@ export default function AnalyticsDashboard() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                 Всего объявлений
               </span>
-              <Layers className="w-4 h-4 text-gray-400" />
+              <Layers className="w-4 h-4 text-brand-muted" />
             </div>
-            <p className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+            <p className="text-3xl font-bold text-brand-ink">
               {analyticsData?.totalListings || 0}
             </p>
-            <p className="text-xs text-[#0A84FF] mt-1 flex items-center gap-1">
+            <p className="text-xs text-brand-accent mt-1 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               +12% за период
             </p>
           </div>
 
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                 Активные
               </span>
-              <Activity className="w-4 h-4 text-gray-400" />
+              <Activity className="w-4 h-4 text-brand-muted" />
             </div>
-            <p className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+            <p className="text-3xl font-bold text-brand-ink">
               {analyticsData?.activeListings || 0}
             </p>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-brand-muted mt-1">
               {analyticsData && analyticsData.totalListings > 0
                 ? `${((analyticsData.activeListings / analyticsData.totalListings) * 100).toFixed(0)}% от общего`
                 : '0% от общего'}
             </p>
           </div>
 
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                 Общая стоимость
               </span>
-              <DollarSign className="w-4 h-4 text-gray-400" />
+              <DollarSign className="w-4 h-4 text-brand-muted" />
             </div>
-            <p className="text-2xl font-bold text-gray-900 dark:text-gray-50">
+            <p className="text-2xl font-bold text-brand-ink">
               {formatPrice(analyticsData?.totalValue || 0)}
             </p>
-            <p className="text-xs text-[#0A84FF] mt-1 flex items-center gap-1">
+            <p className="text-xs text-brand-accent mt-1 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               +8.5% за период
             </p>
           </div>
 
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                 Просмотры
               </span>
-              <Users className="w-4 h-4 text-gray-400" />
+              <Users className="w-4 h-4 text-brand-muted" />
             </div>
-            <p className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+            <p className="text-3xl font-bold text-brand-ink">
               {analyticsData?.totalViews?.toLocaleString() || 0}
             </p>
-            <p className="text-xs text-[#0A84FF] mt-1 flex items-center gap-1">
+            <p className="text-xs text-brand-accent mt-1 flex items-center gap-1">
               <TrendingUp className="w-3 h-3" />
               +24% за период
             </p>
@@ -355,8 +355,8 @@ export default function AnalyticsDashboard() {
         {/* Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Price History Chart */}
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-50 mb-4">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
+            <h2 className="text-sm font-semibold text-brand-ink mb-4">
               История цен
             </h2>
             <ResponsiveContainer width="100%" height={280}>
@@ -395,8 +395,8 @@ export default function AnalyticsDashboard() {
           </div>
 
           {/* Mineral Distribution */}
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-50 mb-4">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
+            <h2 className="text-sm font-semibold text-brand-ink mb-4">
               Распределение по минералам
             </h2>
             <ResponsiveContainer width="100%" height={280}>
@@ -424,8 +424,8 @@ export default function AnalyticsDashboard() {
           </div>
 
           {/* Monthly Activity */}
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-50 mb-4">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
+            <h2 className="text-sm font-semibold text-brand-ink mb-4">
               Активность по месяцам
             </h2>
             <ResponsiveContainer width="100%" height={280}>
@@ -459,21 +459,21 @@ export default function AnalyticsDashboard() {
           </div>
 
           {/* Top Regions Table */}
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-50 mb-4">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
+            <h2 className="text-sm font-semibold text-brand-ink mb-4">
               Топ регионов
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="border-b border-gray-200 dark:border-gray-700">
-                    <th className="text-left py-2 px-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <tr className="border-b border-brand-hair">
+                    <th className="text-left py-2 px-2 text-xs font-medium uppercase tracking-wider text-brand-muted">
                       Регион
                     </th>
-                    <th className="text-center py-2 px-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <th className="text-center py-2 px-2 text-xs font-medium uppercase tracking-wider text-brand-muted">
                       Объявлений
                     </th>
-                    <th className="text-right py-2 px-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <th className="text-right py-2 px-2 text-xs font-medium uppercase tracking-wider text-brand-muted">
                       Стоимость
                     </th>
                   </tr>
@@ -482,20 +482,20 @@ export default function AnalyticsDashboard() {
                   {analyticsData?.topRegions?.map((region, index) => (
                     <tr
                       key={region.region}
-                      className="border-b border-gray-100 dark:border-gray-800"
+                      className="border-b border-brand-hair"
                     >
                       <td className="py-3 px-2">
                         <div className="flex items-center gap-2">
-                          <div className="w-6 h-6 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-md flex items-center justify-center text-xs font-medium">
+                          <div className="w-6 h-6 bg-brand-hair text-brand-muted rounded-md flex items-center justify-center text-xs font-medium">
                             {index + 1}
                           </div>
                           <div>
-                            <p className="text-sm font-medium text-gray-900 dark:text-gray-50">
+                            <p className="text-sm font-medium text-brand-ink">
                               {region.region}
                             </p>
                             <div className="flex items-center gap-1 mt-0.5">
-                              <MapPin className="w-3 h-3 text-gray-400" />
-                              <span className="text-xs text-gray-400">
+                              <MapPin className="w-3 h-3 text-brand-muted" />
+                              <span className="text-xs text-brand-muted">
                                 Казахстан
                               </span>
                             </div>
@@ -503,15 +503,15 @@ export default function AnalyticsDashboard() {
                         </div>
                       </td>
                       <td className="text-center py-3 px-2">
-                        <span className="text-sm font-medium text-gray-900 dark:text-gray-50">
+                        <span className="text-sm font-medium text-brand-ink">
                           {region.count}
                         </span>
                       </td>
                       <td className="text-right py-3 px-2">
-                        <p className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+                        <p className="text-sm font-semibold text-brand-ink">
                           {formatPrice(region.value)}
                         </p>
-                        <p className="text-xs text-gray-400">
+                        <p className="text-xs text-brand-muted">
                           сред.: {formatPrice(region.value / region.count)}
                         </p>
                       </td>

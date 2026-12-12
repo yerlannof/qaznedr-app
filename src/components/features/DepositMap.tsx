@@ -107,9 +107,9 @@ export function DepositMap({
       // Create inner circle
       const inner = document.createElement('div');
       inner.className = cn(
-        'absolute inset-0 bg-gray-900 rounded-full border-2 border-white shadow-lg',
+        'absolute inset-0 bg-brand-pill rounded-full border-2 border-white shadow-lg',
         'hover:scale-110 transition-transform',
-        selectedDeposit?.id === deposit.id && 'bg-gray-900 scale-110'
+        selectedDeposit?.id === deposit.id && 'bg-brand-pill scale-110'
       );
       el.appendChild(inner);
 
@@ -117,13 +117,13 @@ export function DepositMap({
       const popup = new maplibregl.Popup({ offset: 25 }).setHTML(`
         <div class="p-3 max-w-xs">
           <h3 class="font-semibold text-sm mb-1">${deposit.title}</h3>
-          <p class="text-xs text-gray-600 mb-2">${deposit.region}, ${deposit.city}</p>
+          <p class="text-xs text-brand-muted mb-2">${deposit.region}, ${deposit.city}</p>
           ${deposit.price ? `<p class="text-sm font-medium">${formatPrice(deposit.price)}</p>` : ''}
           <div class="mt-2 flex gap-1">
-            <span class="inline-block px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded">
+            <span class="inline-block px-2 py-1 bg-brand-hair text-brand-ink text-xs rounded">
               ${deposit.mineral}
             </span>
-            <span class="inline-block px-2 py-1 bg-gray-100 text-gray-800 text-xs rounded">
+            <span class="inline-block px-2 py-1 bg-brand-hair text-brand-ink text-xs rounded">
               ${deposit.area} км²
             </span>
           </div>
@@ -253,8 +253,10 @@ export function DepositMap({
           )}
         />
         {deposits.length === 0 && (
-          <div className="absolute inset-0 flex items-center justify-center bg-gray-50/80">
-            <p className="text-gray-500">Нет месторождений для отображения</p>
+          <div className="absolute inset-0 flex items-center justify-center bg-brand-surface-veil">
+            <p className="text-brand-muted">
+              Нет месторождений для отображения
+            </p>
           </div>
         )}
       </CardContent>

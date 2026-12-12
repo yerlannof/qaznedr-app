@@ -307,7 +307,7 @@ export function ChatWindow({
     return (
       <Card className="flex flex-col h-full">
         <div className="flex items-center justify-center h-full">
-          <p className="text-gray-500">Загрузка чата...</p>
+          <p className="text-brand-muted">Загрузка чата...</p>
         </div>
       </Card>
     );
@@ -318,7 +318,7 @@ export function ChatWindow({
   return (
     <Card className="flex flex-col h-full">
       {/* Chat Header */}
-      <div className="flex items-center justify-between p-4 border-b border-gray-200">
+      <div className="flex items-center justify-between p-4 border-b border-brand-hair">
         <div className="flex items-center gap-3">
           {onClose && (
             <Button
@@ -331,7 +331,7 @@ export function ChatWindow({
             </Button>
           )}
 
-          <div className="relative w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+          <div className="relative w-10 h-10 rounded-full bg-brand-hair flex items-center justify-center overflow-hidden">
             {otherUser?.avatar_url ? (
               <NextImage
                 src={otherUser.avatar_url}
@@ -341,18 +341,18 @@ export function ChatWindow({
                 sizes="40px"
               />
             ) : (
-              <span className="text-gray-600 font-medium">
+              <span className="text-brand-muted font-medium">
                 {otherUser?.name?.charAt(0).toUpperCase()}
               </span>
             )}
           </div>
 
           <div>
-            <h3 className="font-semibold text-gray-900">
+            <h3 className="font-semibold text-brand-ink">
               {conversation?.title || otherUser?.name || 'Чат'}
             </h3>
             {conversation?.deposit && (
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-brand-muted">
                 {conversation.deposit.title}
               </p>
             )}
@@ -388,11 +388,11 @@ export function ChatWindow({
               <div className={`max-w-[70%] ${isOwn ? 'order-2' : 'order-1'}`}>
                 {/* Reply Preview */}
                 {message.reply_to && (
-                  <div className="mb-1 px-3 py-2 bg-gray-100 rounded-lg border-l-4 border-gray-900">
-                    <p className="text-xs text-gray-500">
+                  <div className="mb-1 px-3 py-2 bg-brand-hair rounded-lg border-l-4 border-brand-ink">
+                    <p className="text-xs text-brand-muted">
                       {message.reply_to.sender?.name}
                     </p>
-                    <p className="text-sm text-gray-700 line-clamp-2">
+                    <p className="text-sm text-brand-ink line-clamp-2">
                       {message.reply_to.content}
                     </p>
                   </div>
@@ -402,8 +402,8 @@ export function ChatWindow({
                 <div
                   className={`px-4 py-2 rounded-2xl ${
                     isOwn
-                      ? 'bg-gray-900 text-white'
-                      : 'bg-gray-100 text-gray-900'
+                      ? 'bg-brand-pill text-brand-pill-ink'
+                      : 'bg-brand-hair text-brand-ink'
                   }`}
                 >
                   <p className="whitespace-pre-wrap break-words">
@@ -417,14 +417,14 @@ export function ChatWindow({
                   >
                     <span
                       className={`text-xs ${
-                        isOwn ? 'text-gray-300' : 'text-gray-500'
+                        isOwn ? 'text-brand-line' : 'text-brand-muted'
                       }`}
                     >
                       {formatTime(message.created_at)}
                     </span>
 
                     {isOwn && (
-                      <span className="text-gray-300">
+                      <span className="text-brand-line">
                         {message.read_receipts &&
                         message.read_receipts.length > 0 ? (
                           <CheckCheck className="w-4 h-4" />
@@ -444,13 +444,13 @@ export function ChatWindow({
 
       {/* Reply Preview */}
       {replyTo && (
-        <div className="px-4 py-2 bg-gray-50 border-t border-gray-200">
+        <div className="px-4 py-2 bg-brand-bg border-t border-brand-hair">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Reply className="w-4 h-4 text-gray-500" />
+              <Reply className="w-4 h-4 text-brand-muted" />
               <div>
-                <p className="text-xs text-gray-500">Ответ на сообщение</p>
-                <p className="text-sm text-gray-700 line-clamp-1">
+                <p className="text-xs text-brand-muted">Ответ на сообщение</p>
+                <p className="text-sm text-brand-ink line-clamp-1">
                   {replyTo.content}
                 </p>
               </div>
@@ -467,7 +467,7 @@ export function ChatWindow({
       )}
 
       {/* Input Area */}
-      <div className="p-4 border-t border-gray-200">
+      <div className="p-4 border-t border-brand-hair">
         <div className="flex items-end gap-2">
           <Button variant="ghost" size="icon">
             <Paperclip className="w-5 h-5" />
@@ -484,7 +484,7 @@ export function ChatWindow({
               onChange={(e) => setNewMessage(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Введите сообщение..."
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg resize-none focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+              className="w-full px-4 py-2 border border-brand-line rounded-lg resize-none focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
               rows={1}
               disabled={sending}
             />
@@ -507,7 +507,7 @@ export function ChatWindow({
               variant="ghost"
               size="icon"
               onClick={() => setIsRecording(!isRecording)}
-              className={isRecording ? 'text-red-600' : ''}
+              className={isRecording ? 'text-brand-bad' : ''}
             >
               <Mic className="w-5 h-5" />
             </Button>

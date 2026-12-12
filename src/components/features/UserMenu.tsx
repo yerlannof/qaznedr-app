@@ -21,9 +21,7 @@ export default function UserMenu() {
   }, []);
 
   if (status === 'loading') {
-    return (
-      <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 animate-pulse" />
-    );
+    return <div className="w-8 h-8 rounded-full bg-brand-hair animate-pulse" />;
   }
 
   if (!session) {
@@ -31,13 +29,13 @@ export default function UserMenu() {
       <div className="flex items-center gap-2">
         <Link
           href={`/${locale}/auth/login`}
-          className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+          className="text-sm text-brand-muted hover:text-brand-ink transition-colors"
         >
           {t('common.login') || 'Log in'}
         </Link>
         <Link
           href={`/${locale}/auth/register`}
-          className="text-sm px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+          className="text-sm px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors"
         >
           {t('common.register') || 'Register'}
         </Link>
@@ -49,35 +47,35 @@ export default function UserMenu() {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-brand-hair transition-colors"
       >
-        <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-300 text-sm font-medium">
+        <div className="w-8 h-8 rounded-full bg-brand-hair flex items-center justify-center text-brand-muted text-sm font-medium">
           {session.user?.name?.[0]?.toUpperCase() || '?'}
         </div>
-        <span className="text-sm text-gray-700 dark:text-gray-300 hidden sm:block">
+        <span className="text-sm text-brand-ink hidden sm:block">
           {session.user?.name}
         </span>
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
+        <div className="absolute right-0 mt-2 w-48 bg-brand-surface rounded-lg shadow-lg border border-brand-hair py-1 z-50">
           <Link
             href={`/${locale}/dashboard`}
             onClick={() => setOpen(false)}
-            className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="block px-4 py-2 text-sm text-brand-ink hover:bg-brand-hair"
           >
             {t('common.dashboard') || 'Dashboard'}
           </Link>
           <Link
             href={`/${locale}/dashboard/profile`}
             onClick={() => setOpen(false)}
-            className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="block px-4 py-2 text-sm text-brand-ink hover:bg-brand-hair"
           >
             {t('common.profile') || 'Profile'}
           </Link>
-          <hr className="my-1 border-gray-200 dark:border-gray-700" />
+          <hr className="my-1 border-brand-hair" />
           <button
             onClick={() => signOut({ callbackUrl: `/${locale}` })}
-            className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700"
+            className="block w-full text-left px-4 py-2 text-sm text-brand-bad hover:bg-brand-hair"
           >
             {t('common.logout') || 'Log out'}
           </button>

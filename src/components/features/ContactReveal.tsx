@@ -45,19 +45,17 @@ export default function ContactReveal({
   // Not logged in — show login prompt
   if (!session) {
     return (
-      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-brand-bg rounded-lg p-6 border border-brand-hair">
         <div className="flex items-center gap-2 mb-3">
-          <Lock className="w-5 h-5 text-gray-400" />
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            Контактные данные
-          </h3>
+          <Lock className="w-5 h-5 text-brand-muted" />
+          <h3 className="font-semibold text-brand-ink">Контактные данные</h3>
         </div>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+        <p className="text-sm text-brand-muted mb-4">
           Войдите или зарегистрируйтесь чтобы увидеть контакты продавца
         </p>
         <Link
           href={`/${locale}/auth/login`}
-          className="inline-flex items-center px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors text-sm dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200"
+          className="inline-flex items-center px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors text-sm"
         >
           Войти для просмотра контактов
         </Link>
@@ -68,22 +66,18 @@ export default function ContactReveal({
   // Logged in but not yet revealed
   if (!revealed) {
     return (
-      <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
+      <div className="bg-brand-bg rounded-lg p-6 border border-brand-hair">
         <div className="flex items-center gap-2 mb-3">
-          <Eye className="w-5 h-5 text-[#0A84FF]" />
-          <h3 className="font-semibold text-gray-900 dark:text-gray-100">
-            Контактные данные
-          </h3>
+          <Eye className="w-5 h-5 text-brand-accent" />
+          <h3 className="font-semibold text-brand-ink">Контактные данные</h3>
         </div>
         {ownerName && (
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-            Продавец: {ownerName}
-          </p>
+          <p className="text-sm text-brand-muted mb-4">Продавец: {ownerName}</p>
         )}
         <button
           onClick={handleReveal}
           disabled={loading}
-          className="inline-flex items-center px-4 py-2 bg-[#0A84FF] text-white rounded-lg hover:bg-[#0070E0] transition-colors text-sm disabled:opacity-50"
+          className="inline-flex items-center px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors text-sm disabled:opacity-50"
         >
           {loading ? 'Загрузка...' : 'Показать контакты'}
         </button>
@@ -93,19 +87,15 @@ export default function ContactReveal({
 
   // Revealed
   return (
-    <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-      <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-4">
-        Контактные данные
-      </h3>
+    <div className="bg-brand-bg rounded-lg p-6 border border-brand-hair">
+      <h3 className="font-semibold text-brand-ink mb-4">Контактные данные</h3>
       {ownerName && (
-        <p className="text-gray-700 dark:text-gray-300 mb-2 font-medium">
-          {ownerName}
-        </p>
+        <p className="text-brand-ink mb-2 font-medium">{ownerName}</p>
       )}
       {ownerPhone && (
         <a
           href={`tel:+${ownerPhone}`}
-          className="flex items-center gap-2 text-[#0A84FF] hover:text-blue-700 mb-2"
+          className="flex items-center gap-2 text-brand-accent hover:text-brand-accent mb-2"
         >
           <Phone className="w-4 h-4" /> +{ownerPhone}
         </a>
@@ -113,13 +103,13 @@ export default function ContactReveal({
       {ownerEmail && (
         <a
           href={`mailto:${ownerEmail}`}
-          className="flex items-center gap-2 text-[#0A84FF] hover:text-blue-700"
+          className="flex items-center gap-2 text-brand-accent hover:text-brand-accent"
         >
           <Mail className="w-4 h-4" /> {ownerEmail}
         </a>
       )}
       {!ownerPhone && !ownerEmail && (
-        <p className="text-gray-500 text-sm">Контактные данные не указаны</p>
+        <p className="text-brand-muted text-sm">Контактные данные не указаны</p>
       )}
     </div>
   );

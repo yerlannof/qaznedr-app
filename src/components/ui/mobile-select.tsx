@@ -18,7 +18,7 @@ const MobileSelect = React.forwardRef<HTMLSelectElement, MobileSelectProps>(
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-brand-ink mb-1.5">
             {label}
           </label>
         )}
@@ -27,17 +27,17 @@ const MobileSelect = React.forwardRef<HTMLSelectElement, MobileSelectProps>(
           <select
             className={cn(
               // Base styles
-              'touch-target w-full rounded-lg border bg-white dark:bg-gray-800',
-              'text-gray-900 dark:text-gray-100',
-              'focus:outline-none focus:ring-2 focus:ring-blue-600',
+              'touch-target w-full rounded-lg border bg-brand-surface',
+              'text-brand-ink',
+              'focus:outline-none focus:ring-2 focus:ring-brand-focus',
               'transition-colors duration-200',
               'px-4 pr-10', // Extra padding for chevron
               'appearance-none', // Remove default arrow
 
               // Error state
               error
-                ? 'border-red-500 focus:ring-red-500'
-                : 'border-gray-300 dark:border-gray-600',
+                ? 'border-brand-bad focus:ring-brand-bad'
+                : 'border-brand-line',
 
               // Disabled state
               'disabled:cursor-not-allowed disabled:opacity-50',
@@ -59,14 +59,10 @@ const MobileSelect = React.forwardRef<HTMLSelectElement, MobileSelectProps>(
             ))}
           </select>
 
-          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+          <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-muted pointer-events-none" />
         </div>
 
-        {error && (
-          <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
+        {error && <p className="mt-1.5 text-sm text-brand-bad">{error}</p>}
       </div>
     );
   }
@@ -111,7 +107,7 @@ const MobileTextarea = React.forwardRef<
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+          <label className="block text-sm font-medium text-brand-ink mb-1.5">
             {label}
           </label>
         )}
@@ -120,9 +116,9 @@ const MobileTextarea = React.forwardRef<
           <textarea
             className={cn(
               // Base styles
-              'w-full rounded-lg border bg-white dark:bg-gray-800',
-              'text-gray-900 dark:text-gray-100 placeholder:text-gray-500',
-              'focus:outline-none focus:ring-2 focus:ring-blue-600',
+              'w-full rounded-lg border bg-brand-surface',
+              'text-brand-ink placeholder:text-brand-muted',
+              'focus:outline-none focus:ring-2 focus:ring-brand-focus',
               'transition-colors duration-200',
               'px-4 py-3',
               'min-h-[100px] resize-y',
@@ -130,8 +126,8 @@ const MobileTextarea = React.forwardRef<
 
               // Error state
               error
-                ? 'border-red-500 focus:ring-red-500'
-                : 'border-gray-300 dark:border-gray-600',
+                ? 'border-brand-bad focus:ring-brand-bad'
+                : 'border-brand-line',
 
               // Disabled state
               'disabled:cursor-not-allowed disabled:opacity-50',
@@ -146,17 +142,13 @@ const MobileTextarea = React.forwardRef<
           />
 
           {showCount && maxLength && (
-            <div className="absolute bottom-2 right-2 text-xs text-gray-500">
+            <div className="absolute bottom-2 right-2 text-xs text-brand-muted">
               {count}/{maxLength}
             </div>
           )}
         </div>
 
-        {error && (
-          <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">
-            {error}
-          </p>
-        )}
+        {error && <p className="mt-1.5 text-sm text-brand-bad">{error}</p>}
       </div>
     );
   }
@@ -193,7 +185,7 @@ export const MobileRadioGroup: React.FC<MobileRadioGroupProps> = ({
   return (
     <div className={cn('w-full', className)}>
       {label && (
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+        <label className="block text-sm font-medium text-brand-ink mb-3">
           {label}
         </label>
       )}
@@ -202,7 +194,7 @@ export const MobileRadioGroup: React.FC<MobileRadioGroupProps> = ({
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex items-start gap-3 p-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer transition-colors touch-target"
+            className="flex items-start gap-3 p-3 rounded-lg border border-brand-hair hover:bg-brand-bg cursor-pointer transition-colors touch-target"
           >
             <input
               type="radio"
@@ -210,14 +202,12 @@ export const MobileRadioGroup: React.FC<MobileRadioGroupProps> = ({
               value={option.value}
               checked={value === option.value}
               onChange={() => onChange?.(option.value)}
-              className="mt-0.5 w-5 h-5 text-blue-600 border-gray-300 focus:ring-blue-600"
+              className="mt-0.5 w-5 h-5 text-brand-accent border-brand-line focus:ring-brand-focus"
             />
             <div className="flex-1">
-              <div className="font-medium text-gray-900 dark:text-gray-100">
-                {option.label}
-              </div>
+              <div className="font-medium text-brand-ink">{option.label}</div>
               {option.description && (
-                <div className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                <div className="text-sm text-brand-muted mt-0.5">
                   {option.description}
                 </div>
               )}
@@ -226,9 +216,7 @@ export const MobileRadioGroup: React.FC<MobileRadioGroupProps> = ({
         ))}
       </div>
 
-      {error && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
-      )}
+      {error && <p className="mt-2 text-sm text-brand-bad">{error}</p>}
     </div>
   );
 };
@@ -251,24 +239,18 @@ export const MobileCheckbox = React.forwardRef<
         <input
           type="checkbox"
           ref={ref}
-          className="mt-0.5 w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-600"
+          className="mt-0.5 w-5 h-5 text-brand-accent border-brand-line rounded focus:ring-brand-focus"
           {...props}
         />
         <div className="flex-1">
-          <div className="font-medium text-gray-900 dark:text-gray-100">
-            {label}
-          </div>
+          <div className="font-medium text-brand-ink">{label}</div>
           {description && (
-            <div className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-              {description}
-            </div>
+            <div className="text-sm text-brand-muted mt-0.5">{description}</div>
           )}
         </div>
       </label>
 
-      {error && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
-      )}
+      {error && <p className="mt-2 text-sm text-brand-bad">{error}</p>}
     </div>
   );
 });

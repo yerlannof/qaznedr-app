@@ -135,12 +135,10 @@ export default function PriceTrendAnalytics() {
   const customTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white dark:bg-gray-800 p-3 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
-          <p className="font-semibold text-gray-900 dark:text-gray-100">
-            {label}
-          </p>
+        <div className="bg-brand-surface p-3 rounded-lg shadow-lg border border-brand-hair">
+          <p className="font-semibold text-brand-ink">{label}</p>
           {payload.map((entry: any, index: number) => (
-            <p key={index} className="text-sm text-gray-600 dark:text-gray-400">
+            <p key={index} className="text-sm text-brand-muted">
               {entry.name}: {formatPrice(entry.value)}
             </p>
           ))}
@@ -154,36 +152,32 @@ export default function PriceTrendAnalytics() {
     <div className="space-y-6">
       {/* Header Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+        <div className="bg-brand-surface rounded-lg p-4 border border-brand-hair">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Средняя цена
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+              <p className="text-sm text-brand-muted">Средняя цена</p>
+              <p className="text-2xl font-bold text-brand-ink">
                 {formatPrice(avgPrice)}
               </p>
             </div>
-            <div className="p-2 bg-blue-100 dark:bg-blue-900/20 rounded-lg">
-              <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <div className="p-2 bg-brand-accent-tint rounded-lg">
+              <TrendingUp className="w-5 h-5 text-brand-accent" />
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+        <div className="bg-brand-surface rounded-lg p-4 border border-brand-hair">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Изменение цены
-              </p>
+              <p className="text-sm text-brand-muted">Изменение цены</p>
               <p className="text-2xl font-bold">
                 <span
                   className={
                     priceChange > 0
-                      ? 'text-gray-900 dark:text-gray-50'
+                      ? 'text-brand-ink'
                       : priceChange < 0
-                        ? 'text-gray-600'
-                        : 'text-gray-500'
+                        ? 'text-brand-muted'
+                        : 'text-brand-muted'
                   }
                 >
                   {priceChange > 0 ? '+' : ''}
@@ -192,44 +186,38 @@ export default function PriceTrendAnalytics() {
               </p>
             </div>
             <div
-              className={`p-2 rounded-lg ${priceChange > 0 ? 'bg-blue-100 dark:bg-blue-900/20' : 'bg-gray-100 dark:bg-gray-800'}`}
+              className={`p-2 rounded-lg ${priceChange > 0 ? 'bg-brand-accent-tint' : 'bg-brand-hair'}`}
             >
               {priceChange > 0 ? (
-                <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <TrendingUp className="w-5 h-5 text-brand-accent" />
               ) : priceChange < 0 ? (
-                <TrendingDown className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                <TrendingDown className="w-5 h-5 text-brand-muted" />
               ) : (
-                <Minus className="w-5 h-5 text-gray-500" />
+                <Minus className="w-5 h-5 text-brand-muted" />
               )}
             </div>
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+        <div className="bg-brand-surface rounded-lg p-4 border border-brand-hair">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                Объем сделок
-              </p>
-              <p className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                {totalVolume}
-              </p>
+              <p className="text-sm text-brand-muted">Объем сделок</p>
+              <p className="text-2xl font-bold text-brand-ink">{totalVolume}</p>
             </div>
-            <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
-              <Calendar className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+            <div className="p-2 bg-brand-hair rounded-lg">
+              <Calendar className="w-5 h-5 text-brand-muted" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+      <div className="bg-brand-surface rounded-lg p-4 border border-brand-hair">
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-500" />
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Период:
-            </span>
+            <Filter className="w-4 h-4 text-brand-muted" />
+            <span className="text-sm font-medium text-brand-ink">Период:</span>
             <div className="flex gap-2">
               {(['6m', '1y', 'all'] as const).map((period) => (
                 <button
@@ -237,8 +225,8 @@ export default function PriceTrendAnalytics() {
                   onClick={() => setSelectedPeriod(period)}
                   className={`px-3 py-1 rounded-lg text-sm font-medium transition-colors ${
                     selectedPeriod === period
-                      ? 'bg-gray-900 text-white'
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                      ? 'bg-brand-pill text-brand-pill-ink'
+                      : 'bg-brand-hair text-brand-ink hover:bg-brand-hair'
                   }`}
                 >
                   {period === '6m'
@@ -252,13 +240,11 @@ export default function PriceTrendAnalytics() {
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              Минерал:
-            </span>
+            <span className="text-sm font-medium text-brand-ink">Минерал:</span>
             <select
               value={selectedMineral}
               onChange={(e) => setSelectedMineral(e.target.value)}
-              className="px-3 py-1 rounded-lg text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-0 focus:ring-1 focus:ring-[#0A84FF]"
+              className="px-3 py-1 rounded-lg text-sm bg-brand-hair text-brand-ink border-0 focus:ring-1 focus:ring-brand-focus"
             >
               <option value="all">Все</option>
               <option value="oil">Нефть</option>
@@ -271,8 +257,8 @@ export default function PriceTrendAnalytics() {
       </div>
 
       {/* Price Trend Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+      <div className="bg-brand-surface rounded-lg p-6 border border-brand-hair">
+        <h3 className="text-lg font-semibold text-brand-ink mb-4">
           Динамика цен
         </h3>
         <ResponsiveContainer width="100%" height={300}>
@@ -318,8 +304,8 @@ export default function PriceTrendAnalytics() {
       </div>
 
       {/* Volume Chart */}
-      <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+      <div className="bg-brand-surface rounded-lg p-6 border border-brand-hair">
+        <h3 className="text-lg font-semibold text-brand-ink mb-4">
           Объем сделок
         </h3>
         <ResponsiveContainer width="100%" height={200}>
@@ -340,8 +326,8 @@ export default function PriceTrendAnalytics() {
 
       {/* Mineral Distribution */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="bg-brand-surface rounded-lg p-6 border border-brand-hair">
+          <h3 className="text-lg font-semibold text-brand-ink mb-4">
             Распределение по минералам
           </h3>
           <ResponsiveContainer width="100%" height={250}>
@@ -368,8 +354,8 @@ export default function PriceTrendAnalytics() {
           </ResponsiveContainer>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">
+        <div className="bg-brand-surface rounded-lg p-6 border border-brand-hair">
+          <h3 className="text-lg font-semibold text-brand-ink mb-4">
             Топ минералов
           </h3>
           <div className="space-y-3">
@@ -383,12 +369,12 @@ export default function PriceTrendAnalytics() {
                     className="w-3 h-3 rounded-full"
                     style={{ backgroundColor: COLORS[index] }}
                   />
-                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                  <span className="text-sm font-medium text-brand-ink">
                     {mineral.name}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="w-24 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                  <div className="w-24 bg-brand-hair rounded-full h-2">
                     <div
                       className="h-2 rounded-full"
                       style={{
@@ -397,7 +383,7 @@ export default function PriceTrendAnalytics() {
                       }}
                     />
                   </div>
-                  <span className="text-sm text-gray-600 dark:text-gray-400 w-10 text-right">
+                  <span className="text-sm text-brand-muted w-10 text-right">
                     {mineral.percentage}%
                   </span>
                 </div>

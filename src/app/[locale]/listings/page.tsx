@@ -71,7 +71,7 @@ export default async function ListingsPage({
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -81,7 +81,7 @@ export default async function ListingsPage({
       <Navigation />
 
       {/* Header */}
-      <div className="bg-white dark:bg-[#141414] border-b border-gray-200 dark:border-gray-800 pt-20 lg:pt-24">
+      <div className="bg-brand-surface border-b border-brand-hair pt-20 lg:pt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-start">
             <div>
@@ -89,10 +89,10 @@ export default async function ListingsPage({
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {t('navigation.listings')}
               </div>
-              <h1 className="font-serif font-light text-4xl lg:text-5xl tracking-tight text-gray-900 dark:text-gray-50">
+              <h1 className="font-serif font-light text-4xl lg:text-5xl tracking-tight text-brand-ink">
                 {t('listings.title')}
               </h1>
-              <p className="text-sm text-gray-500 mt-2">
+              <p className="text-sm text-brand-muted mt-2">
                 {`${total} ${t('listings.foundDeposits', { count: total })}`}
               </p>
             </div>
@@ -125,11 +125,11 @@ export default async function ListingsPage({
             ) : (
               /* No Results */
               <div className="text-center py-16">
-                <Search className="w-10 h-10 text-gray-300 mx-auto" />
-                <h3 className="text-base font-semibold text-gray-900 dark:text-gray-50 mt-4">
+                <Search className="w-10 h-10 text-brand-line mx-auto" />
+                <h3 className="text-base font-semibold text-brand-ink mt-4">
                   {t('listings.noResultsTitle')}
                 </h3>
-                <p className="text-sm text-gray-500 mt-1">
+                <p className="text-sm text-brand-muted mt-1">
                   {t('listings.noResultsDesc')}
                 </p>
                 <Button asChild className="mt-4">

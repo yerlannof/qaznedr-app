@@ -13,13 +13,13 @@ export default function ListingCard({ deposit }: ListingCardProps) {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'ACTIVE':
-        return 'bg-blue-100 text-blue-800';
+        return 'bg-brand-accent-tint text-brand-accent';
       case 'PENDING':
-        return 'bg-gray-100 text-gray-700';
+        return 'bg-brand-hair text-brand-ink';
       case 'SOLD':
-        return 'bg-gray-200 text-gray-800';
+        return 'bg-brand-hair text-brand-ink';
       default:
-        return 'bg-gray-100 text-gray-800';
+        return 'bg-brand-hair text-brand-ink';
     }
   };
 

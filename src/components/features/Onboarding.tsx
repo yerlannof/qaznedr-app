@@ -95,9 +95,9 @@ export default function Onboarding() {
   return (
     <AnimatePresence>
       <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
+        <div className="bg-brand-surface rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
           {/* Header */}
-          <div className="relative bg-gray-900 p-6 text-white">
+          <div className="relative bg-brand-pill p-6 text-brand-pill-ink">
             <button
               onClick={handleSkip}
               className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/20 transition-colors"
@@ -112,7 +112,7 @@ export default function Onboarding() {
               <h2 className="text-2xl font-bold mb-2">
                 {onboardingSteps[currentStep].title}
               </h2>
-              <p className="text-gray-300">
+              <p className="text-brand-line">
                 {onboardingSteps[currentStep].description}
               </p>
             </div>
@@ -126,10 +126,10 @@ export default function Onboarding() {
                 onClick={() => setCurrentStep(index)}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   index === currentStep
-                    ? 'w-8 bg-gray-900'
+                    ? 'w-8 bg-brand-pill'
                     : index < currentStep
-                      ? 'w-2 bg-gray-400'
-                      : 'w-2 bg-gray-300 dark:bg-gray-700'
+                      ? 'w-2 bg-brand-line'
+                      : 'w-2 bg-brand-hair'
                 }`}
               />
             ))}
@@ -140,7 +140,7 @@ export default function Onboarding() {
             {currentStep > 0 && (
               <button
                 onClick={handlePrevious}
-                className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 text-brand-muted hover:text-brand-ink transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Назад
@@ -149,7 +149,7 @@ export default function Onboarding() {
 
             <button
               onClick={handleNext}
-              className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors font-medium"
+              className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors font-medium"
             >
               {currentStep === onboardingSteps.length - 1 ? (
                 <>
@@ -167,7 +167,7 @@ export default function Onboarding() {
             {currentStep < onboardingSteps.length - 1 && (
               <button
                 onClick={handleSkip}
-                className="px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+                className="px-4 py-2 text-brand-muted hover:text-brand-ink transition-colors"
               >
                 Пропустить
               </button>
@@ -223,7 +223,7 @@ export function TutorialTooltip({
   return (
     <AnimatePresence>
       <div className={`absolute ${positionClasses[position]} z-50 w-64`}>
-        <div className="bg-gray-900 text-white rounded-lg shadow-lg p-3">
+        <div className="bg-brand-pill text-brand-pill-ink rounded-lg shadow-lg p-3">
           <div className="flex items-start justify-between mb-1">
             <h4 className="font-semibold">{title}</h4>
             <button
@@ -233,8 +233,8 @@ export function TutorialTooltip({
               <X className="w-3 h-3" />
             </button>
           </div>
-          <p className="text-sm text-gray-300">{description}</p>
-          <div className="absolute w-3 h-3 bg-gray-900 transform rotate-45 -bottom-1.5 left-6" />
+          <p className="text-sm text-brand-line">{description}</p>
+          <div className="absolute w-3 h-3 bg-brand-pill transform rotate-45 -bottom-1.5 left-6" />
         </div>
       </div>
     </AnimatePresence>

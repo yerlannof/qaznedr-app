@@ -14,10 +14,10 @@ export default function CreateListingPage() {
   // Loading state
   if (status === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-16 flex items-center justify-center min-h-screen">
-          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-400"></div>
+          <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-brand-line"></div>
         </div>
       </div>
     );
@@ -26,20 +26,20 @@ export default function CreateListingPage() {
   // Authentication check
   if (!session) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-16 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <Lock className="w-12 h-12 text-gray-300 mb-4 mx-auto" />
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            <Lock className="w-12 h-12 text-brand-line mb-4 mx-auto" />
+            <h1 className="text-2xl font-bold text-brand-ink mb-4">
               Необходима авторизация
             </h1>
-            <p className="text-gray-600 mb-6">
+            <p className="text-brand-muted mb-6">
               Войдите в систему, чтобы создавать объявления.
             </p>
             <Link
               href="/auth/login"
-              className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              className="bg-brand-pill text-brand-pill-ink px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-colors"
             >
               Войти в систему
             </Link>
@@ -50,7 +50,7 @@ export default function CreateListingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       {/* Main content with wizard */}

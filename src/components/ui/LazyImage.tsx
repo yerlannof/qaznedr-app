@@ -88,7 +88,7 @@ export function LazyImage({
     <div
       ref={imgRef}
       className={cn(
-        'relative overflow-hidden bg-gray-100',
+        'relative overflow-hidden bg-brand-hair',
         fill ? 'w-full h-full' : '',
         className
       )}
@@ -96,15 +96,15 @@ export function LazyImage({
     >
       {/* Loading placeholder */}
       {isLoading && !hasError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-          <div className="animate-pulse bg-gray-200 w-full h-full" />
+        <div className="absolute inset-0 flex items-center justify-center bg-brand-hair">
+          <div className="animate-pulse bg-brand-hair w-full h-full" />
         </div>
       )}
 
       {/* Error placeholder */}
       {hasError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100">
-          <div className="text-gray-400 text-sm">
+        <div className="absolute inset-0 flex items-center justify-center bg-brand-hair">
+          <div className="text-brand-muted text-sm">
             <svg
               className="w-8 h-8 mx-auto mb-2"
               fill="none"

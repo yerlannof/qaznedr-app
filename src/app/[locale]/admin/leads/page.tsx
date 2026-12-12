@@ -77,10 +77,10 @@ export default function AdminLeadsPage() {
     return (
       <>
         <Navigation />
-        <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0A0A0A] pt-16">
+        <main className="min-h-screen flex items-center justify-center bg-brand-surface pt-16">
           <div className="text-center">
-            <Shield className="w-10 h-10 mx-auto text-gray-300" />
-            <p className="mt-3 text-gray-500">
+            <Shield className="w-10 h-10 mx-auto text-brand-line" />
+            <p className="mt-3 text-brand-muted">
               Доступ только для администраторов
             </p>
           </div>
@@ -92,15 +92,15 @@ export default function AdminLeadsPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-bold flex items-center gap-2 text-gray-900 dark:text-gray-50">
+            <h1 className="text-2xl font-bold flex items-center gap-2 text-brand-ink">
               <Shield className="w-6 h-6" /> Управление находками
             </h1>
             <Link
               href={`/${locale}/admin/lead-requests`}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-brand-hair hover:bg-brand-bg"
             >
               <Inbox className="w-4 h-4" /> Заявки на доступ
             </Link>
@@ -113,8 +113,8 @@ export default function AdminLeadsPage() {
                 onClick={() => setTab(t.key)}
                 className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                   tab === t.key
-                    ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
-                    : 'text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'text-brand-muted border border-brand-hair hover:bg-brand-bg'
                 }`}
               >
                 {t.label}
@@ -124,16 +124,16 @@ export default function AdminLeadsPage() {
 
           {loading ? (
             <div className="py-24 text-center">
-              <Loader2 className="w-8 h-8 mx-auto animate-spin text-gray-300" />
+              <Loader2 className="w-8 h-8 mx-auto animate-spin text-brand-line" />
             </div>
           ) : rows.length === 0 ? (
-            <div className="py-24 text-center text-gray-500 border border-dashed border-gray-200 dark:border-gray-700 rounded-xl">
+            <div className="py-24 text-center text-brand-muted border border-dashed border-brand-hair rounded-xl">
               Нет находок в этой категории
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+            <div className="overflow-x-auto rounded-xl border border-brand-hair">
               <table className="w-full text-sm">
-                <thead className="bg-gray-50 dark:bg-gray-900 text-left text-xs uppercase tracking-wider text-gray-400">
+                <thead className="bg-brand-bg text-left text-xs uppercase tracking-wider text-brand-muted">
                   <tr>
                     <th className="px-4 py-3">Код</th>
                     <th className="px-4 py-3">Название</th>
@@ -143,7 +143,7 @@ export default function AdminLeadsPage() {
                     <th className="px-4 py-3 text-right">Действия</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                <tbody className="divide-y divide-brand-hair">
                   {rows.map((r) => (
                     <tr key={r.id}>
                       <td className="px-4 py-3 font-mono text-xs">
@@ -153,34 +153,34 @@ export default function AdminLeadsPage() {
                               ? `/${locale}/gold/${r.code}`
                               : `/${locale}/leads/${r.code}`
                           }
-                          className="text-[#0A84FF] hover:underline"
+                          className="text-brand-accent hover:underline"
                         >
                           {r.code}
                         </Link>
                       </td>
                       <td className="px-4 py-3">{r.teaser_title || '—'}</td>
-                      <td className="px-4 py-3 text-gray-500">
+                      <td className="px-4 py-3 text-brand-muted">
                         {r.region || '—'}
                       </td>
                       <td className="px-4 py-3">
-                        <span className="inline-flex px-2 py-0.5 rounded text-xs bg-gray-100 dark:bg-gray-800">
+                        <span className="inline-flex px-2 py-0.5 rounded text-xs bg-brand-hair">
                           {r.status}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-gray-500">
+                      <td className="px-4 py-3 text-brand-muted">
                         {r.price_display || '—'}
                       </td>
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-end gap-2">
                           {busy === r.id ? (
-                            <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+                            <Loader2 className="w-4 h-4 animate-spin text-brand-muted" />
                           ) : (
                             <>
                               {r.status !== 'PUBLISHED' &&
                                 r.tier !== 'GOLD_V1' && (
                                   <button
                                     onClick={() => setStatus(r.id, 'PUBLISHED')}
-                                    className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded bg-green-600 text-white hover:bg-green-700"
+                                    className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded bg-brand-ok text-brand-bg hover:opacity-90"
                                   >
                                     <Eye className="w-3 h-3" /> Опубликовать
                                   </button>
@@ -188,7 +188,7 @@ export default function AdminLeadsPage() {
                               {r.status === 'PUBLISHED' && (
                                 <button
                                   onClick={() => setStatus(r.id, 'DRAFT')}
-                                  className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+                                  className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded border border-brand-hair hover:bg-brand-bg"
                                 >
                                   <EyeOff className="w-3 h-3" /> Снять
                                 </button>
@@ -196,7 +196,7 @@ export default function AdminLeadsPage() {
                               {r.status !== 'ARCHIVED' && (
                                 <button
                                   onClick={() => setStatus(r.id, 'ARCHIVED')}
-                                  className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-500"
+                                  className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded border border-brand-hair hover:bg-brand-bg text-brand-muted"
                                 >
                                   <Archive className="w-3 h-3" /> Архив
                                 </button>

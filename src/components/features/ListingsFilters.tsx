@@ -140,8 +140,8 @@ function FiltersContent() {
       {/* Header with clear all */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4 text-gray-400" />
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+          <Filter className="w-4 h-4 text-brand-muted" />
+          <h2 className="text-sm font-semibold text-brand-ink">
             {t('listings.filters')}
           </h2>
           {activeFiltersCount > 0 && (
@@ -160,7 +160,7 @@ function FiltersContent() {
 
       {/* Smart Search */}
       <div className="mb-6">
-        <label className="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">
+        <label className="block text-xs font-medium uppercase tracking-wider text-brand-muted mb-2">
           {t('listings.smartSearch')}
         </label>
         <AdvancedSearch />
@@ -169,49 +169,49 @@ function FiltersContent() {
       {/* Filter Sections */}
       <div className="space-y-4">
         {/* Type Filter */}
-        <div className="border-b border-gray-100 dark:border-gray-700 pb-4">
+        <div className="border-b border-brand-hair pb-4">
           <button
             onClick={() => toggleSection('type')}
             className="flex items-center justify-between w-full text-left py-1"
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
               {t('listings.listingType')}
             </span>
             {expandedSections.type ? (
-              <ChevronUp className="w-4 h-4 text-gray-400" />
+              <ChevronUp className="w-4 h-4 text-brand-muted" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-brand-muted" />
             )}
           </button>
           {expandedSections.type && (
             <div className="mt-3 space-y-1">
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="type"
                   value=""
                   checked={!currentFilters.type}
                   onChange={() => handleFilterChange('type', '')}
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listings.allTypes')}
                 </span>
               </label>
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="type"
                   value="MINING_LICENSE"
                   checked={currentFilters.type === 'MINING_LICENSE'}
                   onChange={() => handleFilterChange('type', 'MINING_LICENSE')}
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listings.miningLicenses')}
                 </span>
               </label>
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="type"
@@ -220,13 +220,13 @@ function FiltersContent() {
                   onChange={() =>
                     handleFilterChange('type', 'EXPLORATION_LICENSE')
                   }
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listings.explorationLicenses')}
                 </span>
               </label>
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="type"
@@ -235,9 +235,9 @@ function FiltersContent() {
                   onChange={() =>
                     handleFilterChange('type', 'MINERAL_OCCURRENCE')
                   }
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listings.mineralOccurrences')}
                 </span>
               </label>
@@ -246,26 +246,28 @@ function FiltersContent() {
         </div>
 
         {/* Price Range Filter */}
-        <div className="border-b border-gray-100 dark:border-gray-700 pb-4">
+        <div className="border-b border-brand-hair pb-4">
           <button
             onClick={() => toggleSection('price')}
             className="flex items-center justify-between w-full text-left py-1"
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-2">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-2">
               <DollarSign className="w-3.5 h-3.5" />
               {t('listings.priceRange')}
             </span>
             {expandedSections.price ? (
-              <ChevronUp className="w-4 h-4 text-gray-400" />
+              <ChevronUp className="w-4 h-4 text-brand-muted" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-brand-muted" />
             )}
           </button>
           {expandedSections.price && (
             <div className="mt-4 px-1">
               <div className="flex items-center justify-between mb-4">
-                <span className="text-sm text-gray-500">{priceRange[0]}</span>
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-brand-muted">
+                  {priceRange[0]}
+                </span>
+                <span className="text-sm text-brand-muted">
                   {priceRange[1] === 10000 ? '10000+' : priceRange[1]}
                 </span>
               </div>
@@ -283,17 +285,17 @@ function FiltersContent() {
                   onChange={(e) =>
                     setPriceRange([Number(e.target.value), priceRange[1]])
                   }
-                  className="flex-1 px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-[#141414] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent"
+                  className="flex-1 px-3 py-1.5 text-sm border border-brand-hair rounded-lg bg-brand-surface text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent"
                   placeholder={t('listingsFilters.minPlaceholder')}
                 />
-                <span className="self-center text-gray-400">—</span>
+                <span className="self-center text-brand-muted">—</span>
                 <input
                   type="number"
                   value={priceRange[1]}
                   onChange={(e) =>
                     setPriceRange([priceRange[0], Number(e.target.value)])
                   }
-                  className="flex-1 px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-[#141414] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent"
+                  className="flex-1 px-3 py-1.5 text-sm border border-brand-hair rounded-lg bg-brand-surface text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent"
                   placeholder={t('listingsFilters.maxPlaceholder')}
                 />
               </div>
@@ -310,40 +312,40 @@ function FiltersContent() {
         </div>
 
         {/* Region Filter */}
-        <div className="border-b border-gray-100 dark:border-gray-700 pb-4">
+        <div className="border-b border-brand-hair pb-4">
           <button
             onClick={() => toggleSection('region')}
             className="flex items-center justify-between w-full text-left py-1"
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-2">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-2">
               <MapPin className="w-3.5 h-3.5" />
               {t('listingsFilters.region')}
             </span>
             {expandedSections.region ? (
-              <ChevronUp className="w-4 h-4 text-gray-400" />
+              <ChevronUp className="w-4 h-4 text-brand-muted" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-brand-muted" />
             )}
           </button>
           {expandedSections.region && (
             <div className="mt-3 max-h-60 overflow-y-auto space-y-1">
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="region"
                   value=""
                   checked={!currentFilters.region}
                   onChange={() => handleFilterChange('region', '')}
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listingsFilters.allRegions')}
                 </span>
               </label>
               {REGIONS.map((region) => (
                 <label
                   key={region}
-                  className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors"
+                  className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors"
                 >
                   <input
                     type="radio"
@@ -351,11 +353,9 @@ function FiltersContent() {
                     value={region}
                     checked={currentFilters.region === region}
                     onChange={() => handleFilterChange('region', region)}
-                    className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                    className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                   />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
-                    {region}
-                  </span>
+                  <span className="text-sm text-brand-ink">{region}</span>
                 </label>
               ))}
             </div>
@@ -363,40 +363,40 @@ function FiltersContent() {
         </div>
 
         {/* Mineral Filter */}
-        <div className="border-b border-gray-100 dark:border-gray-700 pb-4">
+        <div className="border-b border-brand-hair pb-4">
           <button
             onClick={() => toggleSection('mineral')}
             className="flex items-center justify-between w-full text-left py-1"
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-2">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-2">
               <Gem className="w-3.5 h-3.5" />
               {t('listingsFilters.mineral')}
             </span>
             {expandedSections.mineral ? (
-              <ChevronUp className="w-4 h-4 text-gray-400" />
+              <ChevronUp className="w-4 h-4 text-brand-muted" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-brand-muted" />
             )}
           </button>
           {expandedSections.mineral && (
             <div className="mt-3 space-y-1">
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="radio"
                   name="mineral"
                   value=""
                   checked={!currentFilters.mineral}
                   onChange={() => handleFilterChange('mineral', '')}
-                  className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                  className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('listingsFilters.allMinerals')}
                 </span>
               </label>
               {MINERALS.map((mineral) => (
                 <label
                   key={mineral}
-                  className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors"
+                  className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors"
                 >
                   <input
                     type="radio"
@@ -404,11 +404,9 @@ function FiltersContent() {
                     value={mineral}
                     checked={currentFilters.mineral === mineral}
                     onChange={() => handleFilterChange('mineral', mineral)}
-                    className="mr-3 text-blue-600 focus:ring-blue-500 w-4 h-4"
+                    className="mr-3 text-brand-accent focus:ring-brand-focus w-4 h-4"
                   />
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
-                    {mineral}
-                  </span>
+                  <span className="text-sm text-brand-ink">{mineral}</span>
                 </label>
               ))}
             </div>
@@ -421,27 +419,27 @@ function FiltersContent() {
             onClick={() => toggleSection('other')}
             className="flex items-center justify-between w-full text-left py-1"
           >
-            <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
               {t('listingsFilters.additionalFilters')}
             </span>
             {expandedSections.other ? (
-              <ChevronUp className="w-4 h-4 text-gray-400" />
+              <ChevronUp className="w-4 h-4 text-brand-muted" />
             ) : (
-              <ChevronDown className="w-4 h-4 text-gray-400" />
+              <ChevronDown className="w-4 h-4 text-brand-muted" />
             )}
           </button>
           {expandedSections.other && (
             <div className="mt-3 space-y-3">
-              <label className="flex items-center cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 p-2 rounded-lg transition-colors">
+              <label className="flex items-center cursor-pointer hover:bg-brand-bg p-2 rounded-lg transition-colors">
                 <input
                   type="checkbox"
-                  className="mr-3 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="mr-3 rounded border-brand-line text-brand-accent focus:ring-brand-focus"
                   checked={currentFilters.verified}
                   onChange={(e) =>
                     handleFilterChange('verified', e.target.checked)
                   }
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                <span className="text-sm text-brand-ink flex items-center gap-2">
                   <Shield className="w-4 h-4" />
                   {t('listingsFilters.verifiedOnly')}
                 </span>
@@ -452,13 +450,13 @@ function FiltersContent() {
       </div>
 
       {/* Sorting */}
-      <div className="border-t border-gray-100 dark:border-gray-700 pt-4">
-        <label className="text-xs font-medium uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-2">
+      <div className="border-t border-brand-hair pt-4">
+        <label className="text-xs font-medium uppercase tracking-wider text-brand-muted mb-2 flex items-center gap-2">
           <TrendingUp className="w-3.5 h-3.5" />
           {t('listingsFilters.sorting')}
         </label>
         <select
-          className="w-full mt-2 border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-[#141414] text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent"
+          className="w-full mt-2 border border-brand-hair rounded-lg px-3 py-2 text-sm bg-brand-surface text-brand-ink focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent"
           value={currentFilters.sort}
           onChange={(e) => handleFilterChange('sort', e.target.value)}
         >
@@ -477,8 +475,8 @@ function FiltersContent() {
       </div>
 
       {/* Quick Filter Tags */}
-      <div className="border-t border-gray-100 dark:border-gray-700 pt-4 mt-4">
-        <label className="block text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">
+      <div className="border-t border-brand-hair pt-4 mt-4">
+        <label className="block text-xs font-medium uppercase tracking-wider text-brand-muted mb-2">
           {t('listingsFilters.quickFilters')}
         </label>
         <div className="flex flex-wrap gap-2">
@@ -529,7 +527,7 @@ function FiltersContent() {
       <div className="hidden lg:block">
         <div
           className={cn(
-            'bg-white dark:bg-[#141414] rounded-xl border border-gray-200 dark:border-gray-700 shadow-subtle p-5 transition-all',
+            'bg-brand-surface rounded-xl border border-brand-hair shadow-subtle p-5 transition-all',
             isSticky && 'sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto'
           )}
         >
@@ -567,14 +565,14 @@ function FiltersContent() {
 
 function FiltersFallback() {
   return (
-    <div className="bg-white dark:bg-[#141414] rounded-xl border border-gray-200 dark:border-gray-700 shadow-subtle p-5">
+    <div className="bg-brand-surface rounded-xl border border-brand-hair shadow-subtle p-5">
       <div className="animate-pulse">
-        <div className="h-5 bg-gray-200 dark:bg-gray-800 rounded w-32 mb-6" />
+        <div className="h-5 bg-brand-hair rounded w-32 mb-6" />
         <div className="space-y-4">
           {[1, 2, 3, 4].map((i) => (
             <div key={i}>
-              <div className="h-3 bg-gray-200 dark:bg-gray-800 rounded w-24 mb-2" />
-              <div className="h-9 bg-gray-200 dark:bg-gray-800 rounded-lg" />
+              <div className="h-3 bg-brand-hair rounded w-24 mb-2" />
+              <div className="h-9 bg-brand-hair rounded-lg" />
             </div>
           ))}
         </div>

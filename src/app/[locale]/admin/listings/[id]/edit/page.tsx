@@ -57,30 +57,30 @@ export default function AdminEditListingPage() {
   }, [id, locale, router]);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
       <div className="pt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link
             href={`/${locale}/admin/listings`}
-            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 dark:hover:text-gray-50 mb-4"
+            className="inline-flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-ink mb-4"
           >
             <ArrowLeft className="w-4 h-4" />К модерации
           </Link>
 
-          <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
             Редактировать объявление
           </h1>
-          <p className="mt-1 text-sm text-gray-500 mb-8">
+          <p className="mt-1 text-sm text-brand-muted mb-8">
             Любые изменения сохранятся в БД немедленно.
           </p>
 
-          <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] p-6">
+          <div className="rounded-xl border border-brand-hair bg-brand-surface p-6">
             {error ? (
-              <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+              <p className="text-sm text-brand-bad">{error}</p>
             ) : !initial ? (
               <div className="flex items-center justify-center py-12">
-                <Loader2 className="w-5 h-5 animate-spin text-gray-400" />
+                <Loader2 className="w-5 h-5 animate-spin text-brand-muted" />
               </div>
             ) : (
               <AdminListingForm

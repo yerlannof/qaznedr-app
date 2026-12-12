@@ -274,30 +274,30 @@ export default function AdminListingForm({
       </Field>
 
       <div className="flex items-center gap-6">
-        <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <label className="flex items-center gap-2 text-sm text-brand-ink">
           <input
             type="checkbox"
             checked={values.verified}
             onChange={(e) => update('verified', e.target.checked)}
-            className="rounded border-gray-300"
+            className="rounded border-brand-line"
           />
           Verified
         </label>
-        <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+        <label className="flex items-center gap-2 text-sm text-brand-ink">
           <input
             type="checkbox"
             checked={values.featured}
             onChange={(e) => update('featured', e.target.checked)}
-            className="rounded border-gray-300"
+            className="rounded border-brand-line"
           />
           Featured
         </label>
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20">
-          <AlertCircle className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
-          <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
+        <div className="flex items-start gap-2 p-3 rounded-lg bg-brand-bad-tint border border-brand-bad">
+          <AlertCircle className="w-4 h-4 text-brand-bad flex-shrink-0 mt-0.5" />
+          <p className="text-sm text-brand-bad">{error}</p>
         </div>
       )}
 
@@ -305,7 +305,7 @@ export default function AdminListingForm({
         <button
           type="submit"
           disabled={isLoading}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-200 disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-pill text-brand-pill-ink rounded-lg font-medium text-sm hover:opacity-90 disabled:opacity-50"
         >
           {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
           {mode === 'create' ? 'Создать объявление' : 'Сохранить'}
@@ -313,7 +313,7 @@ export default function AdminListingForm({
         <button
           type="button"
           onClick={() => router.push(`/${locale}/admin/listings`)}
-          className="px-5 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-50"
+          className="px-5 py-2.5 text-sm font-medium text-brand-ink hover:text-brand-ink"
         >
           Отмена
         </button>
@@ -323,7 +323,7 @@ export default function AdminListingForm({
 }
 
 const inputCls =
-  'w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-900 dark:text-gray-50 bg-white dark:bg-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent';
+  'w-full px-3 py-2.5 border border-brand-hair rounded-lg text-sm text-brand-ink bg-brand-surface focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent';
 
 function Field({
   label,
@@ -334,7 +334,7 @@ function Field({
 }) {
   return (
     <label className="flex flex-col gap-1.5">
-      <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+      <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
         {label}
       </span>
       {children}

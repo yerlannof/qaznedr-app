@@ -51,14 +51,12 @@ export default async function GoldPage({
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="text-2xl lg:text-3xl font-bold text-gray-900 dark:text-gray-50">
+          <h1 className="text-2xl lg:text-3xl font-bold text-brand-ink">
             {t.title}
           </h1>
-          <p className="mt-2 text-gray-600 dark:text-gray-300 max-w-3xl">
-            {t.lead}
-          </p>
+          <p className="mt-2 text-brand-muted max-w-3xl">{t.lead}</p>
           <GoldShowcase
             rows={rows}
             locale={locale}

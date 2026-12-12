@@ -9,7 +9,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 export default function NotFoundContent() {
   const { t, locale } = useTranslation();
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0a0a0a] flex flex-col">
+    <div className="min-h-screen bg-brand-surface flex flex-col">
       <Navigation />
 
       <div className="flex-1 flex items-center justify-center px-6 pt-20 lg:pt-24 pb-24">
@@ -33,12 +33,12 @@ export default function NotFoundContent() {
           </p>
 
           {/* Headline */}
-          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-gray-900 dark:text-gray-50 -mt-6">
+          <h1 className="font-serif text-4xl sm:text-5xl font-medium tracking-tight text-brand-ink -mt-6">
             {t('notFound.title')}
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-4 text-base text-gray-500 dark:text-gray-400 font-sans">
+          <p className="mt-4 text-base text-brand-muted font-sans">
             {t('notFound.text')}
           </p>
 
@@ -46,7 +46,7 @@ export default function NotFoundContent() {
           <div className="mt-10">
             <Link
               href={`/${locale}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-gray-900 px-6 py-3 text-sm font-medium text-white shadow-subtle transition-all duration-200 hover:shadow-medium hover:-translate-y-0.5 dark:bg-gray-50 dark:text-gray-900"
+              className="inline-flex items-center gap-2 rounded-xl bg-brand-pill px-6 py-3 text-sm font-medium text-brand-pill-ink shadow-subtle transition-all duration-200 hover:shadow-medium hover:-translate-y-0.5"
             >
               <Home className="h-4 w-4" strokeWidth={1.75} />
               {t('notFound.home')}

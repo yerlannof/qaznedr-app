@@ -85,14 +85,14 @@ function formatDate(dateStr: string): string {
 
 function SkeletonCard() {
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-5 animate-pulse">
+    <div className="border border-brand-hair rounded-xl bg-brand-surface p-5 animate-pulse">
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded w-2/3 mb-3" />
-          <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3 mb-2" />
-          <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+          <div className="h-5 bg-brand-hair rounded w-2/3 mb-3" />
+          <div className="h-4 bg-brand-hair rounded w-1/3 mb-2" />
+          <div className="h-3 bg-brand-hair rounded w-1/2" />
         </div>
-        <div className="w-24 h-6 bg-gray-200 dark:bg-gray-700 rounded" />
+        <div className="w-24 h-6 bg-brand-hair rounded" />
       </div>
     </div>
   );
@@ -102,7 +102,7 @@ export default function MyListingsPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+        <div className="min-h-screen bg-brand-bg">
           <Navigation />
         </div>
       }
@@ -177,11 +177,11 @@ function MyListingsContent() {
 
   if (authStatus === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-48 mb-6 animate-pulse" />
+            <div className="h-8 bg-brand-hair rounded w-48 mb-6 animate-pulse" />
             <div className="space-y-4">
               <SkeletonCard />
               <SkeletonCard />
@@ -195,20 +195,20 @@ function MyListingsContent() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-20 flex items-center justify-center min-h-[60vh]">
           <div className="text-center px-4">
-            <FileText className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-            <h1 className="text-xl font-semibold tracking-tight text-gray-900 dark:text-gray-50 mb-2">
+            <FileText className="w-12 h-12 text-brand-line mx-auto mb-4" />
+            <h1 className="text-xl font-semibold tracking-tight text-brand-ink mb-2">
               Необходима авторизация
             </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+            <p className="text-sm text-brand-muted mb-6">
               Войдите, чтобы управлять своими объявлениями.
             </p>
             <Link
               href="/auth/login"
-              className="inline-flex items-center px-5 py-2.5 bg-[#0A84FF] text-white rounded-lg font-medium hover:bg-[#0070E0] transition-colors text-sm"
+              className="inline-flex items-center px-5 py-2.5 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors text-sm"
             >
               Войти
             </Link>
@@ -219,19 +219,19 @@ function MyListingsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="pt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
               Мои объявления
             </h1>
             <Link
               href={`/${locale}/listings/create`}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#0A84FF] text-white rounded-lg font-medium hover:bg-[#0070E0] transition-colors text-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors text-sm"
             >
               <Plus className="w-4 h-4" />
               Создать объявление
@@ -239,7 +239,7 @@ function MyListingsContent() {
           </div>
 
           {/* Tabs */}
-          <div className="flex items-center gap-1 mb-8 border-b border-gray-200 dark:border-gray-700 -mx-4 px-4 overflow-x-auto">
+          <div className="flex items-center gap-1 mb-8 border-b border-brand-hair -mx-4 px-4 overflow-x-auto">
             {TABS.map((tab) => {
               const isActive = activeTab === tab.key;
               return (
@@ -249,13 +249,13 @@ function MyListingsContent() {
                   onClick={() => setTab(tab.key)}
                   className={`relative px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-gray-900 dark:text-gray-50'
-                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50'
+                      ? 'text-brand-ink'
+                      : 'text-brand-muted hover:text-brand-ink'
                   }`}
                 >
                   {tab.label}
                   {isActive && (
-                    <span className="absolute -bottom-px left-0 right-0 h-0.5 bg-gray-900 dark:bg-gray-50" />
+                    <span className="absolute -bottom-px left-0 right-0 h-0.5 bg-brand-pill" />
                   )}
                 </button>
               );
@@ -264,13 +264,11 @@ function MyListingsContent() {
 
           {/* Error state */}
           {error && (
-            <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6 text-center mb-6">
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                {error}
-              </p>
+            <div className="border border-brand-hair rounded-xl bg-brand-surface p-6 text-center mb-6">
+              <p className="text-sm text-brand-muted mb-4">{error}</p>
               <button
                 onClick={fetchListings}
-                className="px-4 py-2 bg-[#0A84FF] text-white rounded-lg hover:bg-[#0070E0] transition-colors text-sm font-medium"
+                className="px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors text-sm font-medium"
               >
                 Попробовать снова
               </button>
@@ -288,17 +286,17 @@ function MyListingsContent() {
 
           {/* Empty state */}
           {!loading && !error && listings.length === 0 && (
-            <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-12 text-center">
-              <FileText className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-              <h2 className="text-base font-semibold text-gray-900 dark:text-gray-50 mb-2">
+            <div className="border border-brand-hair rounded-xl bg-brand-surface p-12 text-center">
+              <FileText className="w-12 h-12 text-brand-line mx-auto mb-4" />
+              <h2 className="text-base font-semibold text-brand-ink mb-2">
                 У вас пока нет объявлений
               </h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-6 max-w-sm mx-auto">
+              <p className="text-sm text-brand-muted mb-6 max-w-sm mx-auto">
                 Создайте первое объявление о продаже месторождения или лицензии
               </p>
               <Link
                 href={`/${locale}/listings/create`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0A84FF] text-white rounded-lg font-medium hover:bg-[#0070E0] transition-colors text-sm"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors text-sm"
               >
                 <Plus className="w-4 h-4" />
                 Создать объявление
@@ -313,22 +311,22 @@ function MyListingsContent() {
                 <Link
                   key={listing.id}
                   href={`/${locale}/listings/${listing.id}`}
-                  className="block border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-5 hover:shadow-md transition-all group"
+                  className="block border border-brand-hair rounded-xl bg-brand-surface p-5 hover:shadow-md transition-all group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2">
-                        <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-50 group-hover:text-[#0A84FF] transition-colors truncate">
+                        <h3 className="text-sm font-semibold text-brand-ink group-hover:text-brand-accent transition-colors truncate">
                           {listing.title}
                         </h3>
                         <StatusBadge status={listing.status} />
                       </div>
 
-                      <p className="text-xs text-gray-400 mb-3">
+                      <p className="text-xs text-brand-muted mb-3">
                         {TYPE_LABELS[listing.type] || listing.type}
                       </p>
 
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-400">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-brand-muted">
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="w-3 h-3" />
                           {listing.region}
@@ -358,13 +356,13 @@ function MyListingsContent() {
                 disabled={!pagination.hasPrev}
                 className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                   pagination.hasPrev
-                    ? 'border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed'
+                    ? 'border border-brand-hair bg-brand-surface text-brand-ink hover:bg-brand-bg'
+                    : 'bg-brand-hair text-brand-muted cursor-not-allowed'
                 }`}
               >
                 Назад
               </button>
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-brand-muted">
                 {pagination.page} / {pagination.totalPages}
               </span>
               <button
@@ -374,8 +372,8 @@ function MyListingsContent() {
                 disabled={!pagination.hasNext}
                 className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
                   pagination.hasNext
-                    ? 'border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600 cursor-not-allowed'
+                    ? 'border border-brand-hair bg-brand-surface text-brand-ink hover:bg-brand-bg'
+                    : 'bg-brand-hair text-brand-muted cursor-not-allowed'
                 }`}
               >
                 Далее

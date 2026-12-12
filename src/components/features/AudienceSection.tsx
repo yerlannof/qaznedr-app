@@ -28,7 +28,7 @@ export default function AudienceSection({ locale }: { locale: string }) {
   ] as const;
 
   return (
-    <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0A0A0A]">
+    <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-brand-surface">
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
@@ -37,10 +37,10 @@ export default function AudienceSection({ locale }: { locale: string }) {
               {t('audience.eyebrow')}
             </span>
           </div>
-          <h2 className="font-serif text-3xl lg:text-5xl font-light tracking-tight text-gray-900 dark:text-gray-50 leading-[1.05]">
+          <h2 className="font-serif text-3xl lg:text-5xl font-light tracking-tight text-brand-ink leading-[1.05]">
             {t('audience.title')}
           </h2>
-          <p className="mt-4 text-base text-gray-600 dark:text-gray-400">
+          <p className="mt-4 text-base text-brand-muted">
             {t('audience.subtitle')}
           </p>
         </div>
@@ -50,10 +50,10 @@ export default function AudienceSection({ locale }: { locale: string }) {
             <Link
               key={key}
               href={href}
-              className="group relative rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-[#141414] p-7 transition-all hover:border-gold/50 hover:shadow-[0_8px_30px_rgba(200,162,75,0.12)] dark:hover:shadow-[0_8px_30px_rgba(200,162,75,0.18)]"
+              className="group relative rounded-2xl border border-brand-hair bg-brand-surface p-7 transition-all hover:border-gold/50 hover:shadow-[0_8px_30px_rgba(200,162,75,0.12)] dark:hover:shadow-[0_8px_30px_rgba(200,162,75,0.18)]"
             >
               {/* corner arrow */}
-              <ArrowUpRight className="absolute top-6 right-6 w-4 h-4 text-gray-300 dark:text-gray-700 transition-all group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="absolute top-6 right-6 w-4 h-4 text-brand-line transition-all group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 
               <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[rgba(200,162,75,0.10)] text-gold-dark dark:text-gold-light mb-5">
                 <Icon className="w-5 h-5" />
@@ -62,14 +62,14 @@ export default function AudienceSection({ locale }: { locale: string }) {
               <div className="text-[11px] uppercase tracking-[0.18em] text-gold-dark dark:text-gold-light mb-2">
                 {t(`audience.${key}.tag`)}
               </div>
-              <h3 className="font-serif text-2xl lg:text-[28px] text-gray-900 dark:text-gray-50 leading-tight mb-3">
+              <h3 className="font-serif text-2xl lg:text-[28px] text-brand-ink leading-tight mb-3">
                 {t(`audience.${key}.title`)}
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5">
+              <p className="text-sm text-brand-muted leading-relaxed mb-5">
                 {t(`audience.${key}.desc`)}
               </p>
 
-              <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-gray-50 group-hover:text-gold-dark dark:group-hover:text-gold-light transition-colors">
+              <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink group-hover:text-gold-dark dark:group-hover:text-gold-light transition-colors">
                 {t(`audience.${key}.cta`)}
                 <span className="transition-transform group-hover:translate-x-1">
                   →

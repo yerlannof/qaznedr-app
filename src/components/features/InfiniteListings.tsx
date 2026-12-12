@@ -88,16 +88,16 @@ export default function InfiniteListings({
   if (status === 'error') {
     return (
       <div className="flex flex-col items-center justify-center py-16">
-        <AlertCircle className="w-16 h-16 text-gray-400 mb-4" />
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        <AlertCircle className="w-16 h-16 text-brand-muted mb-4" />
+        <h3 className="text-lg font-semibold text-brand-ink mb-2">
           Произошла ошибка при загрузке
         </h3>
-        <p className="text-gray-600 mb-4">
+        <p className="text-brand-muted mb-4">
           {error?.message || 'Не удалось загрузить объявления'}
         </p>
         <button
           onClick={() => window.location.reload()}
-          className="px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+          className="px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors"
         >
           Попробовать снова
         </button>
@@ -112,13 +112,13 @@ export default function InfiniteListings({
   if (allDeposits.length === 0 && !isFetching) {
     return (
       <div className="flex flex-col items-center justify-center py-16">
-        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-          <AlertCircle className="w-10 h-10 text-gray-400" />
+        <div className="w-20 h-20 bg-brand-hair rounded-full flex items-center justify-center mb-4">
+          <AlertCircle className="w-10 h-10 text-brand-muted" />
         </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        <h3 className="text-lg font-semibold text-brand-ink mb-2">
           Объявления не найдены
         </h3>
-        <p className="text-gray-600 text-center max-w-md">
+        <p className="text-brand-muted text-center max-w-md">
           Попробуйте изменить параметры поиска или фильтры для получения
           результатов
         </p>
@@ -131,15 +131,15 @@ export default function InfiniteListings({
       {/* Results count */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <p className="text-gray-900 font-medium">
+          <p className="text-brand-ink font-medium">
             Найдено {totalCount} месторождений
           </p>
-          <p className="text-sm text-gray-600">
+          <p className="text-sm text-brand-muted">
             Загружено {totalLoaded} из {totalCount}
           </p>
         </div>
         {isFetching && !isFetchingNextPage && (
-          <div className="flex items-center gap-2 text-sm text-gray-400">
+          <div className="flex items-center gap-2 text-sm text-brand-muted">
             <Loader2 className="w-4 h-4 animate-spin" />
             <span>Обновление...</span>
           </div>
@@ -161,15 +161,15 @@ export default function InfiniteListings({
       <div ref={ref} className="mt-8 flex justify-center">
         {isFetchingNextPage && (
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
-            <p className="text-sm text-gray-600">Загрузка объявлений...</p>
+            <Loader2 className="w-8 h-8 animate-spin text-brand-muted" />
+            <p className="text-sm text-brand-muted">Загрузка объявлений...</p>
           </div>
         )}
 
         {!hasNextPage && allDeposits.length > 0 && (
-          <div className="flex items-center gap-2 px-4 py-2 bg-gray-100 rounded-lg">
-            <CheckCircle className="w-5 h-5 text-gray-600" />
-            <p className="text-sm text-gray-600">
+          <div className="flex items-center gap-2 px-4 py-2 bg-brand-hair rounded-lg">
+            <CheckCircle className="w-5 h-5 text-brand-muted" />
+            <p className="text-sm text-brand-muted">
               Все {totalCount} объявлений загружены
             </p>
           </div>

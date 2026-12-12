@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 };
 
 const MD =
-  'gold-md text-sm text-gray-800 dark:text-gray-200 [&_table]:w-full [&_table]:my-3 [&_td]:border [&_td]:border-gray-200 ' +
-  'dark:[&_td]:border-gray-700 [&_td]:p-2 [&_td]:align-top [&_th]:border [&_th]:border-gray-200 dark:[&_th]:border-gray-700 ' +
+  'gold-md text-sm text-brand-ink [&_table]:w-full [&_table]:my-3 [&_td]:border [&_td]:border-brand-hair ' +
+  '[&_td]:p-2 [&_td]:align-top [&_th]:border [&_th]:border-brand-hair ' +
   '[&_th]:p-2 [&_th]:text-left [&_p]:my-2 [&_img]:my-3 [&_img]:max-w-full [&_img]:rounded-lg [&_img]:border [&_ul]:list-disc [&_ul]:pl-5';
 
 export default async function GoldCardPage({
@@ -57,7 +57,7 @@ export default async function GoldCardPage({
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative">
           {paid && (
             <LeadWatermark
@@ -67,18 +67,18 @@ export default async function GoldCardPage({
           <div className="relative z-10">
             <Link
               href={`/${locale}/gold`}
-              className="text-sm text-[#0A84FF] hover:underline"
+              className="text-sm text-brand-accent hover:underline"
             >
               {t.back}
             </Link>
-            <h1 className="mt-3 text-2xl font-bold font-mono text-gray-900 dark:text-gray-50">
+            <h1 className="mt-3 text-2xl font-bold font-mono text-brand-ink">
               {card.code}
             </h1>
             <div
               className={MD}
               dangerouslySetInnerHTML={{ __html: openHtml }}
             />
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-brand-muted">
               {fresh
                 ? t.rightsAsOf(dmy(card.rights_date))
                 : t.rightsStale(dmy(card.rights_date))}
@@ -96,10 +96,8 @@ export default async function GoldCardPage({
                 />
               </section>
             ) : (
-              <section className="mt-8 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">
-                  {t.paidLocked}
-                </p>
+              <section className="mt-8 rounded-xl border border-brand-hair p-5">
+                <p className="text-sm text-brand-muted mb-4">{t.paidLocked}</p>
                 <GoldRequestForm code={card.code} locale={locale} />
               </section>
             )}

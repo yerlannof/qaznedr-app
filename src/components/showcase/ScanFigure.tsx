@@ -40,7 +40,7 @@ export default function ScanFigure({
         rel="noopener"
         aria-label={openLabel}
         tabIndex={-1}
-        className="brand-focus block overflow-hidden border border-brand-line bg-white"
+        className="brand-focus block overflow-hidden border border-brand-line bg-brand-surface"
         style={{ maxWidth: `min(100%, ${width * 2}px)` }}
       >
         <Image

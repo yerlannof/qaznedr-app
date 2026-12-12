@@ -108,23 +108,21 @@ export default function ServicesCatalogPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-surface">
       <Navigation />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100">
-              Каталог услуг
-            </h1>
-            <p className="mt-1 text-gray-600 dark:text-gray-400">
+            <h1 className="text-3xl font-bold text-brand-ink">Каталог услуг</h1>
+            <p className="mt-1 text-brand-muted">
               Профессиональные услуги в области недропользования Казахстана
             </p>
           </div>
           <Link
             href={`/${locale}/services`}
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-sm text-brand-accent hover:underline"
           >
             &larr; Назад к услугам
           </Link>
@@ -138,9 +136,9 @@ export default function ServicesCatalogPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по названию или провайдеру..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] text-sm"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-brand-line bg-brand-surface text-brand-ink focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus text-sm"
             />
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" />
           </div>
         </form>
 
@@ -154,8 +152,8 @@ export default function ServicesCatalogPage() {
                 onClick={() => handleTypeChange(st.key)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   selectedType === st.key
-                    ? 'bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'bg-brand-surface text-brand-ink border border-brand-hair hover:bg-brand-hair'
                 }`}
               >
                 {st.label}
@@ -168,7 +166,7 @@ export default function ServicesCatalogPage() {
             <select
               value={selectedRegion || 'Все регионы'}
               onChange={handleRegionChange}
-              className="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 text-sm focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+              className="px-3 py-2 rounded-lg border border-brand-line bg-brand-surface text-brand-ink text-sm focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
             >
               {REGIONS.map((r) => (
                 <option key={r} value={r}>
@@ -181,17 +179,15 @@ export default function ServicesCatalogPage() {
 
         {/* Results */}
         {loading ? (
-          <div className="text-center py-20 text-gray-500 dark:text-gray-400">
-            Загрузка...
-          </div>
+          <div className="text-center py-20 text-brand-muted">Загрузка...</div>
         ) : services.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-lg text-gray-500 dark:text-gray-400 mb-4">
+            <p className="text-lg text-brand-muted mb-4">
               Услуг пока нет. Станьте первым поставщиком!
             </p>
             <Link
               href={`/${locale}/dashboard`}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors text-sm font-medium"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors text-sm font-medium"
             >
               <Plus className="w-4 h-4" />
               Добавить услугу
@@ -201,7 +197,7 @@ export default function ServicesCatalogPage() {
           <>
             {/* Count */}
             {pagination && (
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+              <p className="text-sm text-brand-muted mb-4">
                 Найдено: {pagination.total}
               </p>
             )}
@@ -223,18 +219,18 @@ export default function ServicesCatalogPage() {
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={!pagination.hasPrev}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-2 text-sm rounded-lg border border-brand-line bg-brand-surface text-brand-ink disabled:opacity-40 hover:bg-brand-bg transition-colors"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   Назад
                 </button>
-                <span className="text-sm text-gray-600 dark:text-gray-400">
+                <span className="text-sm text-brand-muted">
                   {pagination.page} / {pagination.totalPages}
                 </span>
                 <button
                   onClick={() => setPage((p) => p + 1)}
                   disabled={!pagination.hasNext}
-                  className="inline-flex items-center gap-1 px-3 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="inline-flex items-center gap-1 px-3 py-2 text-sm rounded-lg border border-brand-line bg-brand-surface text-brand-ink disabled:opacity-40 hover:bg-brand-bg transition-colors"
                 >
                   Далее
                   <ChevronRight className="w-4 h-4" />

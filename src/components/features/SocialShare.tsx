@@ -29,25 +29,25 @@ export default function SocialShare({
       name: 'WhatsApp',
       icon: MessageCircle,
       url: `https://wa.me/?text=${encodedTitle}%20${encodedUrl}`,
-      color: 'hover:bg-gray-100 dark:hover:bg-gray-800',
+      color: 'hover:bg-brand-hair',
     },
     {
       name: 'Telegram',
       icon: Send,
       url: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
-      color: 'hover:bg-gray-100 dark:hover:bg-gray-800',
+      color: 'hover:bg-brand-hair',
     },
     {
       name: 'Twitter',
       icon: MessageCircle,
       url: `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`,
-      color: 'hover:bg-gray-100 dark:hover:bg-gray-800',
+      color: 'hover:bg-brand-hair',
     },
     {
       name: 'LinkedIn',
       icon: Link2,
       url: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
-      color: 'hover:bg-gray-100 dark:hover:bg-gray-800',
+      color: 'hover:bg-brand-hair',
     },
   ];
 
@@ -80,7 +80,7 @@ export default function SocialShare({
     <div className="relative">
       <button
         onClick={handleNativeShare}
-        className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+        className="flex items-center gap-2 px-4 py-2 bg-brand-hair text-brand-ink rounded-lg hover:bg-brand-hair transition-colors"
       >
         <Share2 className="w-4 h-4" />
         <span className="text-sm font-medium">Поделиться</span>
@@ -88,9 +88,9 @@ export default function SocialShare({
 
       <AnimatePresence>
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-800 z-50">
+          <div className="absolute right-0 mt-2 w-64 bg-brand-surface rounded-lg shadow-lg border border-brand-hair z-50">
             <div className="p-4">
-              <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">
+              <h3 className="text-sm font-semibold text-brand-ink mb-3">
                 Поделиться объявлением
               </h3>
 
@@ -103,23 +103,21 @@ export default function SocialShare({
                     rel="noopener noreferrer"
                     className={`flex items-center gap-3 px-3 py-2 rounded-lg transition-colors ${link.color}`}
                   >
-                    <link.icon className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">
-                      {link.name}
-                    </span>
+                    <link.icon className="w-4 h-4 text-brand-muted" />
+                    <span className="text-sm text-brand-ink">{link.name}</span>
                   </a>
                 ))}
 
                 <button
                   onClick={copyToClipboard}
-                  className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-brand-hair transition-colors"
                 >
                   {copied ? (
-                    <Check className="w-4 h-4 text-[#0A84FF]" />
+                    <Check className="w-4 h-4 text-brand-accent" />
                   ) : (
-                    <Copy className="w-4 h-4 text-gray-600 dark:text-gray-400" />
+                    <Copy className="w-4 h-4 text-brand-muted" />
                   )}
-                  <span className="text-sm text-gray-700 dark:text-gray-300">
+                  <span className="text-sm text-brand-ink">
                     {copied ? 'Скопировано!' : 'Копировать ссылку'}
                   </span>
                 </button>

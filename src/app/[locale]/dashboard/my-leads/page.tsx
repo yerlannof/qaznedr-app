@@ -66,22 +66,22 @@ export default function MyLeadsPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-6">
+          <h1 className="text-2xl font-bold text-brand-ink mb-6">
             Мои находки
           </h1>
 
           <div className="flex gap-2 mb-6">
             <button
               onClick={() => setTab('leads')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-lg ${tab === 'leads' ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900' : 'border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400'}`}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-lg ${tab === 'leads' ? 'bg-brand-pill text-brand-pill-ink' : 'border border-brand-hair text-brand-muted'}`}
             >
               <KeyRound className="w-4 h-4" /> Открытые находки
             </button>
             <button
               onClick={() => setTab('requests')}
-              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-lg ${tab === 'requests' ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900' : 'border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400'}`}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm rounded-lg ${tab === 'requests' ? 'bg-brand-pill text-brand-pill-ink' : 'border border-brand-hair text-brand-muted'}`}
             >
               <Inbox className="w-4 h-4" /> Мои заявки
             </button>
@@ -89,7 +89,7 @@ export default function MyLeadsPage() {
 
           {loading ? (
             <div className="py-24 text-center">
-              <Loader2 className="w-8 h-8 mx-auto animate-spin text-gray-300" />
+              <Loader2 className="w-8 h-8 mx-auto animate-spin text-brand-line" />
             </div>
           ) : tab === 'leads' ? (
             ents.length === 0 ? (
@@ -99,19 +99,19 @@ export default function MyLeadsPage() {
                 {ents.map((e) => (
                   <div
                     key={e.id}
-                    className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between"
+                    className="rounded-xl border border-brand-hair p-4 flex items-center justify-between"
                   >
                     <div>
-                      <div className="font-mono text-sm text-gray-900 dark:text-gray-100">
+                      <div className="font-mono text-sm text-brand-ink">
                         {e.leads?.code}
                       </div>
-                      <div className="text-sm text-gray-500">
+                      <div className="text-sm text-brand-muted">
                         {e.leads?.teaser_title} · {e.leads?.region}
                       </div>
                     </div>
                     <Link
                       href={`/${locale}/leads/${e.leads?.code}/full`}
-                      className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-lg bg-gray-900 dark:bg-gray-100 dark:text-gray-900 text-white hover:bg-gray-800"
+                      className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium rounded-lg bg-brand-pill text-brand-pill-ink hover:opacity-90"
                     >
                       Открыть пакет <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -126,17 +126,17 @@ export default function MyLeadsPage() {
               {reqs.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 flex items-center justify-between"
+                  className="rounded-xl border border-brand-hair p-4 flex items-center justify-between"
                 >
                   <div>
-                    <div className="font-mono text-sm text-gray-900 dark:text-gray-100">
+                    <div className="font-mono text-sm text-brand-ink">
                       {r.leads?.code}
                     </div>
-                    <div className="text-sm text-gray-500">
+                    <div className="text-sm text-brand-muted">
                       {r.leads?.teaser_title}
                     </div>
                   </div>
-                  <span className="inline-flex px-2 py-1 rounded text-xs bg-gray-100 dark:bg-gray-800">
+                  <span className="inline-flex px-2 py-1 rounded text-xs bg-brand-hair">
                     {r.status}
                   </span>
                 </div>
@@ -151,11 +151,11 @@ export default function MyLeadsPage() {
 
 function Empty({ text, locale }: { text: string; locale: string }) {
   return (
-    <div className="py-20 text-center border border-dashed border-gray-200 dark:border-gray-700 rounded-xl">
-      <p className="text-gray-500">{text}</p>
+    <div className="py-20 text-center border border-dashed border-brand-hair rounded-xl">
+      <p className="text-brand-muted">{text}</p>
       <Link
         href={`/${locale}/leads`}
-        className="inline-block mt-3 text-sm text-[#0A84FF] hover:underline"
+        className="inline-block mt-3 text-sm text-brand-accent hover:underline"
       >
         Смотреть каталог находок →
       </Link>

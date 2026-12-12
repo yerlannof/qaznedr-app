@@ -28,37 +28,37 @@ export default function MiningLicenseDetails({
   };
 
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-[#141414]">
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4 flex items-center gap-2">
-        <FileText className="w-5 h-5 text-gray-400" />
+    <div className="border border-brand-hair rounded-xl p-6 bg-brand-surface">
+      <h2 className="text-lg font-semibold text-brand-ink mb-4 flex items-center gap-2">
+        <FileText className="w-5 h-5 text-brand-muted" />
         Информация о лицензии на добычу
       </h2>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
             Номер лицензии
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1 font-mono">
+          <dd className="text-sm font-medium text-brand-ink mt-1 font-mono">
             {deposit.licenseNumber || 'Не указан'}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
             Подтип лицензии
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {getLicenseSubtypeText(deposit.licenseSubtype)}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Calendar className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Calendar className="w-3 h-3 text-brand-muted" />
             Срок действия
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {deposit.licenseExpiry
               ? new Date(deposit.licenseExpiry).toLocaleDateString('ru-RU', {
                   year: 'numeric',
@@ -70,41 +70,41 @@ export default function MiningLicenseDetails({
         </div>
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Mountain className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Mountain className="w-3 h-3 text-brand-muted" />
             Полезное ископаемое
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {deposit.mineral}
           </dd>
         </div>
 
         {deposit.annualProductionLimit && (
           <div>
-            <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-              <Gauge className="w-3 h-3 text-gray-400" />
+            <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+              <Gauge className="w-3 h-3 text-brand-muted" />
               Годовой лимит добычи
             </dt>
-            <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+            <dd className="text-sm font-medium text-brand-ink mt-1">
               {deposit.annualProductionLimit.toLocaleString()} т/год
             </dd>
           </div>
         )}
 
         <div>
-          <dt className="text-xs font-medium uppercase tracking-wider text-gray-400 flex items-center gap-1">
-            <Layers className="w-3 h-3 text-gray-400" />
+          <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted flex items-center gap-1">
+            <Layers className="w-3 h-3 text-brand-muted" />
             Площадь участка
           </dt>
-          <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+          <dd className="text-sm font-medium text-brand-ink mt-1">
             {deposit.area.toLocaleString()} км²
           </dd>
         </div>
       </div>
 
-      <div className="mt-6 pt-5 border-t border-gray-100 dark:border-gray-800">
-        <h3 className="text-xs font-medium uppercase tracking-wider text-gray-400 mb-3 flex items-center gap-1.5">
-          <CheckCircle className="w-3.5 h-3.5 text-gray-400" />
+      <div className="mt-6 pt-5 border-t border-brand-hair">
+        <h3 className="text-xs font-medium uppercase tracking-wider text-brand-muted mb-3 flex items-center gap-1.5">
+          <CheckCircle className="w-3.5 h-3.5 text-brand-muted" />
           Особенности лицензии на добычу
         </h3>
         <ul className="space-y-2">
@@ -117,9 +117,9 @@ export default function MiningLicenseDetails({
           ].map((item) => (
             <li
               key={item}
-              className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400"
+              className="flex items-start gap-2 text-sm text-brand-muted"
             >
-              <CheckCircle className="w-3.5 h-3.5 text-[#0A84FF] mt-0.5 shrink-0" />
+              <CheckCircle className="w-3.5 h-3.5 text-brand-accent mt-0.5 shrink-0" />
               {item}
             </li>
           ))}

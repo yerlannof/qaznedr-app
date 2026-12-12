@@ -25,15 +25,15 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 mt-16">
-        <div className="bg-white rounded-lg shadow-sm h-[calc(100vh-120px)]">
+        <div className="bg-brand-surface rounded-lg shadow-sm h-[calc(100vh-120px)]">
           <div className="grid grid-cols-1 md:grid-cols-3 h-full">
             {/* Conversations List */}
             <div
-              className={`md:col-span-1 border-r border-gray-200 ${
+              className={`md:col-span-1 border-r border-brand-hair ${
                 isMobileView ? 'hidden md:block' : 'block'
               }`}
             >
@@ -57,11 +57,11 @@ export default function MessagesPage() {
               ) : (
                 <div className="flex items-center justify-center h-full">
                   <div className="text-center">
-                    <MessageCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-medium text-gray-900 mb-2">
+                    <MessageCircle className="w-16 h-16 text-brand-muted mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-brand-ink mb-2">
                       Выберите чат
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-brand-muted">
                       Выберите существующий чат или начните новый разговор
                     </p>
                   </div>

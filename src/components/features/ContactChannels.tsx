@@ -134,7 +134,7 @@ export default function ContactChannels({
             alt={t('contact.wechatQrAlt')}
             width={176}
             height={176}
-            className={`mt-3 border border-brand-line bg-white${leadCode && config.wechatId ? ' hidden md:block' : ''}`}
+            className={`mt-3 border border-brand-line bg-brand-surface${leadCode && config.wechatId ? ' hidden md:block' : ''}`}
           />
         )}
         {leadCode && config.wechatId && (

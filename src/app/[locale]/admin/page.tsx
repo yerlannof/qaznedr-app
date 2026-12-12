@@ -52,19 +52,19 @@ export default function AdminHome() {
 
   if (forbidden) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-32 text-center px-4">
-          <ShieldCheck className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
+          <ShieldCheck className="w-12 h-12 mx-auto text-brand-line mb-4" />
+          <h1 className="text-xl font-semibold text-brand-ink">
             Доступ запрещён
           </h1>
-          <p className="text-sm text-gray-500 mt-2">
+          <p className="text-sm text-brand-muted mt-2">
             У вас нет прав администратора.
           </p>
           <Link
             href={`/${locale}`}
-            className="inline-block mt-6 px-5 py-2 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg text-sm font-medium"
+            className="inline-block mt-6 px-5 py-2 bg-brand-pill text-brand-pill-ink rounded-lg text-sm font-medium"
           >
             На главную
           </Link>
@@ -76,13 +76,13 @@ export default function AdminHome() {
   const isSuperAdmin = role === 'super_admin';
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
       <div className="pt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+              <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
                 Админ-панель
               </h1>
               <div className="mt-2">
@@ -91,7 +91,7 @@ export default function AdminHome() {
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${
                       isSuperAdmin
                         ? 'bg-purple-100 dark:bg-purple-900/20 text-purple-700 dark:text-purple-400'
-                        : 'bg-[#0A84FF]/10 text-[#0A84FF]'
+                        : 'bg-brand-accent-tint text-brand-accent'
                     }`}
                   >
                     {isSuperAdmin ? (
@@ -106,7 +106,7 @@ export default function AdminHome() {
             </div>
             <Link
               href={`/${locale}/admin/listings/new`}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-200"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg font-medium text-sm hover:opacity-90"
             >
               <Plus className="w-4 h-4" />
               Создать объявление
@@ -196,22 +196,22 @@ function StatCard({
   accent?: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] p-4">
+    <div className="rounded-xl border border-brand-hair bg-brand-surface p-4">
       <div className="flex items-center gap-2">
         <div
           className={`w-8 h-8 rounded-lg flex items-center justify-center ${
             accent
-              ? 'bg-amber-100 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400'
-              : 'bg-[#0A84FF]/10 text-[#0A84FF]'
+              ? 'bg-brand-warn-tint text-brand-warn'
+              : 'bg-brand-accent-tint text-brand-accent'
           }`}
         >
           <Icon className="w-4 h-4" />
         </div>
       </div>
-      <div className="mt-3 text-2xl font-semibold text-gray-900 dark:text-gray-50">
+      <div className="mt-3 text-2xl font-semibold text-brand-ink">
         {value ?? '—'}
       </div>
-      <div className="text-xs text-gray-500 mt-0.5">{label}</div>
+      <div className="text-xs text-brand-muted mt-0.5">{label}</div>
     </div>
   );
 }
@@ -232,23 +232,21 @@ function SectionTile({
   return (
     <Link
       href={href}
-      className="group flex items-start gap-4 p-5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] hover:border-gray-900 dark:hover:border-gray-50 hover:shadow-medium transition-all"
+      className="group flex items-start gap-4 p-5 rounded-xl border border-brand-hair bg-brand-surface hover:border-brand-ink hover:shadow-medium transition-all"
     >
-      <div className="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-700 dark:text-gray-300 group-hover:bg-gray-900 dark:group-hover:bg-gray-50 group-hover:text-white dark:group-hover:text-gray-900 transition-colors shrink-0">
+      <div className="w-10 h-10 rounded-lg bg-brand-hair flex items-center justify-center text-brand-ink group-hover:bg-brand-pill group-hover:text-brand-pill-ink transition-colors shrink-0">
         <Icon className="w-5 h-5" />
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-gray-50">
-            {title}
-          </h3>
+          <h3 className="text-base font-semibold text-brand-ink">{title}</h3>
           {badge && (
-            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400">
+            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-brand-warn-tint text-brand-warn">
               {badge}
             </span>
           )}
         </div>
-        <p className="text-sm text-gray-500 mt-1">{description}</p>
+        <p className="text-sm text-brand-muted mt-1">{description}</p>
       </div>
     </Link>
   );

@@ -107,10 +107,10 @@ export default function AdminLeadRequestsPage() {
     return (
       <>
         <Navigation />
-        <main className="min-h-screen flex items-center justify-center bg-white dark:bg-[#0A0A0A] pt-16">
+        <main className="min-h-screen flex items-center justify-center bg-brand-surface pt-16">
           <div className="text-center">
-            <Shield className="w-10 h-10 mx-auto text-gray-300" />
-            <p className="mt-3 text-gray-500">
+            <Shield className="w-10 h-10 mx-auto text-brand-line" />
+            <p className="mt-3 text-brand-muted">
               Доступ только для администраторов
             </p>
           </div>
@@ -122,15 +122,15 @@ export default function AdminLeadRequestsPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-white dark:bg-[#0A0A0A] pt-16 lg:pt-20">
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link
             href={`/${locale}/admin/leads`}
-            className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 mb-4"
+            className="inline-flex items-center gap-1 text-sm text-brand-muted hover:text-brand-ink mb-4"
           >
             <ArrowLeft className="w-4 h-4" /> К находкам
           </Link>
-          <h1 className="text-2xl font-bold flex items-center gap-2 text-gray-900 dark:text-gray-50 mb-6">
+          <h1 className="text-2xl font-bold flex items-center gap-2 text-brand-ink mb-6">
             <Shield className="w-6 h-6" /> Заявки на доступ
           </h1>
 
@@ -141,8 +141,8 @@ export default function AdminLeadRequestsPage() {
                 onClick={() => setTab(t.key)}
                 className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
                   tab === t.key
-                    ? 'bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900'
-                    : 'text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'text-brand-muted border border-brand-hair hover:bg-brand-bg'
                 }`}
               >
                 {t.label}
@@ -152,10 +152,10 @@ export default function AdminLeadRequestsPage() {
 
           {loading ? (
             <div className="py-24 text-center">
-              <Loader2 className="w-8 h-8 mx-auto animate-spin text-gray-300" />
+              <Loader2 className="w-8 h-8 mx-auto animate-spin text-brand-line" />
             </div>
           ) : rows.length === 0 ? (
-            <div className="py-24 text-center text-gray-500 border border-dashed border-gray-200 dark:border-gray-700 rounded-xl">
+            <div className="py-24 text-center text-brand-muted border border-dashed border-brand-hair rounded-xl">
               Заявок нет
             </div>
           ) : (
@@ -163,7 +163,7 @@ export default function AdminLeadRequestsPage() {
               {rows.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-xl border border-gray-200 dark:border-gray-700 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                  className="rounded-xl border border-brand-hair p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-sm">
@@ -173,33 +173,35 @@ export default function AdminLeadRequestsPage() {
                             ? `/${locale}/gold/${r.leads?.code}`
                             : `/${locale}/leads/${r.leads?.code ?? ''}`
                         }
-                        className="font-mono text-[#0A84FF] hover:underline"
+                        className="font-mono text-brand-accent hover:underline"
                       >
                         {r.leads?.code ?? r.lead_id.slice(0, 8)}
                       </Link>
-                      <span className="text-gray-400">·</span>
-                      <span className="text-gray-700 dark:text-gray-300 truncate">
+                      <span className="text-brand-muted">·</span>
+                      <span className="text-brand-ink truncate">
                         {r.leads?.teaser_title ?? ''}
                       </span>
-                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] bg-gray-100 dark:bg-gray-800">
+                      <span className="inline-flex px-2 py-0.5 rounded text-[11px] bg-brand-hair">
                         {r.status}
                       </span>
                     </div>
                     {r.contact_phone && (
-                      <p className="text-sm text-gray-600 dark:text-gray-300 mt-1 inline-flex items-center gap-1">
+                      <p className="text-sm text-brand-muted mt-1 inline-flex items-center gap-1">
                         <Phone className="w-3.5 h-3.5" /> {r.contact_phone}
                       </p>
                     )}
                     {r.message && (
-                      <p className="text-xs text-gray-500 mt-1">{r.message}</p>
+                      <p className="text-xs text-brand-muted mt-1">
+                        {r.message}
+                      </p>
                     )}
-                    <p className="text-[11px] text-gray-400 mt-1">
+                    <p className="text-[11px] text-brand-muted mt-1">
                       user: {r.user_id}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     {busy === r.id ? (
-                      <Loader2 className="w-4 h-4 animate-spin text-gray-400" />
+                      <Loader2 className="w-4 h-4 animate-spin text-brand-muted" />
                     ) : (
                       <>
                         <button
@@ -211,14 +213,14 @@ export default function AdminLeadRequestsPage() {
                         {r.status === 'NEW' && (
                           <button
                             onClick={() => setReqStatus(r.id, 'CONTACTED')}
-                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+                            className="inline-flex items-center gap-1 px-2 py-1.5 text-xs rounded border border-brand-hair hover:bg-brand-bg"
                           >
                             <Check className="w-3.5 h-3.5" /> В работу
                           </button>
                         )}
                         <button
                           onClick={() => setReqStatus(r.id, 'REJECTED')}
-                          className="inline-flex items-center gap-1 px-2 py-1.5 text-xs rounded border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-500"
+                          className="inline-flex items-center gap-1 px-2 py-1.5 text-xs rounded border border-brand-hair hover:bg-brand-bg text-brand-muted"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>

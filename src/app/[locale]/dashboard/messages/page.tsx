@@ -71,19 +71,19 @@ export default function MessagesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="pt-20">
         {/* Header */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
               Сообщения
             </h1>
             <button
               onClick={() => setShowMessaging(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-[#0A84FF] text-white rounded-lg font-medium hover:bg-[#0070E0] transition-colors text-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors text-sm"
             >
               <MessageSquare className="w-4 h-4" />
               Открыть чат
@@ -97,15 +97,15 @@ export default function MessagesPage() {
               return (
                 <div
                   key={index}
-                  className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6"
+                  className="border border-brand-hair rounded-xl bg-brand-surface p-6"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <Icon className="w-4 h-4 text-gray-400" />
-                    <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <Icon className="w-4 h-4 text-brand-muted" />
+                    <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                       {stat.title}
                     </span>
                   </div>
-                  <p className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+                  <p className="text-3xl font-bold text-brand-ink">
                     {stat.value}
                   </p>
                 </div>
@@ -114,8 +114,8 @@ export default function MessagesPage() {
           </div>
 
           {/* Conversations */}
-          <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-50 mb-4">
+          <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
+            <h2 className="text-sm font-semibold text-brand-ink mb-4">
               Последние диалоги
             </h2>
 
@@ -123,52 +123,52 @@ export default function MessagesPage() {
               {conversations.map((conversation) => (
                 <div
                   key={conversation.id}
-                  className={`flex items-start gap-3 p-4 rounded-lg cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-800 ${
+                  className={`flex items-start gap-3 p-4 rounded-lg cursor-pointer transition-colors hover:bg-brand-bg ${
                     conversation.unread
-                      ? 'border-l-2 border-[#0A84FF] pl-3'
+                      ? 'border-l-2 border-brand-focus pl-3'
                       : ''
                   }`}
                   onClick={() => setShowMessaging(true)}
                 >
-                  <div className="w-9 h-9 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center flex-shrink-0">
-                    <User className="w-4 h-4 text-gray-400" />
+                  <div className="w-9 h-9 bg-brand-hair rounded-full flex items-center justify-center flex-shrink-0">
+                    <User className="w-4 h-4 text-brand-muted" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
                       <h3
                         className={`text-sm truncate ${
                           conversation.unread
-                            ? 'font-semibold text-gray-900 dark:text-gray-50'
-                            : 'font-medium text-gray-700 dark:text-gray-300'
+                            ? 'font-semibold text-brand-ink'
+                            : 'font-medium text-brand-ink'
                         }`}
                       >
                         {conversation.title}
                       </h3>
-                      <span className="text-xs text-gray-400 ml-2 flex-shrink-0">
+                      <span className="text-xs text-brand-muted ml-2 flex-shrink-0">
                         {conversation.time}
                       </span>
                     </div>
                     <p
                       className={`text-xs truncate ${
                         conversation.unread
-                          ? 'text-gray-700 dark:text-gray-300 font-medium'
-                          : 'text-gray-400'
+                          ? 'text-brand-ink font-medium'
+                          : 'text-brand-muted'
                       }`}
                     >
                       {conversation.lastMessage}
                     </p>
                   </div>
                   {conversation.unread && (
-                    <div className="w-2 h-2 bg-[#0A84FF] rounded-full flex-shrink-0 mt-1.5" />
+                    <div className="w-2 h-2 bg-brand-pill rounded-full flex-shrink-0 mt-1.5" />
                   )}
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800 text-center">
+            <div className="mt-4 pt-4 border-t border-brand-hair text-center">
               <button
                 onClick={() => setShowMessaging(true)}
-                className="text-xs text-[#0A84FF] hover:underline font-medium"
+                className="text-xs text-brand-accent hover:underline font-medium"
               >
                 Показать все диалоги
               </button>
@@ -184,16 +184,16 @@ export default function MessagesPage() {
             className="absolute inset-0 bg-black/50"
             onClick={() => setShowMessaging(false)}
           />
-          <div className="absolute right-0 top-0 h-full w-full max-w-4xl bg-white dark:bg-[#141414] shadow-elevated">
-            <div className="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-base font-semibold text-gray-900 dark:text-gray-50">
+          <div className="absolute right-0 top-0 h-full w-full max-w-4xl bg-brand-surface shadow-elevated">
+            <div className="flex items-center justify-between p-4 border-b border-brand-hair">
+              <h2 className="text-base font-semibold text-brand-ink">
                 Сообщения
               </h2>
               <button
                 onClick={() => setShowMessaging(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                className="p-2 hover:bg-brand-hair rounded-lg transition-colors"
               >
-                <X className="w-4 h-4 text-gray-500" />
+                <X className="w-4 h-4 text-brand-muted" />
               </button>
             </div>
             <MessagingSystem />

@@ -35,9 +35,7 @@ export default function GoldRequestForm({
   }
 
   if (state === 'done') {
-    return (
-      <p className="text-sm text-emerald-700 dark:text-emerald-400">{t.sent}</p>
-    );
+    return <p className="text-sm text-brand-ok">{t.sent}</p>;
   }
   return (
     <form onSubmit={submit} className="space-y-3">
@@ -47,13 +45,13 @@ export default function GoldRequestForm({
             key={k}
             type="button"
             onClick={() => setKind(k)}
-            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold border ${kind === k ? 'bg-[#c8962e] text-white border-[#c8962e]' : 'border-gray-300 dark:border-gray-600'}`}
+            className={`flex-1 rounded-lg px-3 py-2 text-sm font-semibold border ${kind === k ? 'bg-[#c8962e] text-white border-[#c8962e]' : 'border-brand-line'}`}
           >
             {k === 'buy' ? t.buy : t.exclusive}
           </button>
         ))}
       </div>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-brand-muted">
         {kind === 'buy' ? t.buyHint : t.exclusiveHint}
       </p>
       <input
@@ -62,7 +60,7 @@ export default function GoldRequestForm({
         placeholder={t.phone}
         required
         maxLength={40}
-        className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent px-3 py-2 text-sm"
+        className="w-full rounded-lg border border-brand-line bg-transparent px-3 py-2 text-sm"
       />
       <textarea
         value={message}
@@ -70,7 +68,7 @@ export default function GoldRequestForm({
         placeholder={t.message}
         maxLength={1500}
         rows={2}
-        className="w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-transparent px-3 py-2 text-sm"
+        className="w-full rounded-lg border border-brand-line bg-transparent px-3 py-2 text-sm"
       />
       <button
         type="submit"
@@ -79,7 +77,9 @@ export default function GoldRequestForm({
       >
         {t.send}
       </button>
-      {state === 'error' && <p className="text-sm text-red-600">{t.failed}</p>}
+      {state === 'error' && (
+        <p className="text-sm text-brand-bad">{t.failed}</p>
+      )}
     </form>
   );
 }

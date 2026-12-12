@@ -164,7 +164,7 @@ export default function OfferCard({
             sizes="(max-width: 768px) 100vw, 340px"
             className="block aspect-[16/10] h-auto w-full object-cover"
           />
-          <span className="absolute bottom-0 left-0 flex items-center gap-1.5 bg-brand-slate/90 px-2 py-1 text-xs text-[#E9ECE6]">
+          <span className="absolute bottom-0 left-0 flex items-center gap-1.5 bg-brand-slate/90 px-2 py-1 text-xs text-brand-chalk">
             {offer.video && <Video aria-hidden className="size-3.5" />}
             {offer.video
               ? `${t('offer.videoBadge', { duration: formatDuration(offer.video.duration_s) })} · ${t('offer.photoCredit')}`

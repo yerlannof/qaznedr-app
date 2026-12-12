@@ -15,8 +15,8 @@ const DepositMap = dynamic(
     })),
   {
     loading: () => (
-      <div className="h-[600px] bg-gray-100 dark:bg-gray-800 rounded-xl animate-pulse flex items-center justify-center">
-        <span className="text-sm text-gray-400">Loading map...</span>
+      <div className="h-[600px] bg-brand-hair rounded-xl animate-pulse flex items-center justify-center">
+        <span className="text-sm text-brand-muted">Loading map...</span>
       </div>
     ),
     ssr: false,
@@ -46,21 +46,21 @@ export default function ListingsResults({
     <>
       {/* Results Count and View Options */}
       <div className="flex justify-between items-center mb-4">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-brand-muted">
           {t('listings.showingResults', { count: deposits.length })}
           {currentPage > 1 &&
             ` (${t('listings.pageInfo', { current: currentPage, total: totalPages })})`}
         </p>
 
         {/* View Toggle */}
-        <div className="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-brand-hair rounded-lg p-1">
           <button
             onClick={() => setViewMode('list')}
             aria-pressed={viewMode === 'list'}
             className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
               viewMode === 'list'
-                ? 'bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900 shadow-sm'
-                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                ? 'bg-brand-pill text-brand-pill-ink shadow-sm'
+                : 'text-brand-muted hover:text-brand-ink'
             }`}
           >
             <List className="w-4 h-4" />
@@ -71,8 +71,8 @@ export default function ListingsResults({
             aria-pressed={viewMode === 'map'}
             className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
               viewMode === 'map'
-                ? 'bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900 shadow-sm'
-                : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300'
+                ? 'bg-brand-pill text-brand-pill-ink shadow-sm'
+                : 'text-brand-muted hover:text-brand-ink'
             }`}
           >
             <Map className="w-4 h-4" />
@@ -95,19 +95,19 @@ export default function ListingsResults({
             selectedDeposit={selectedDeposit}
             onDepositClick={setSelectedDeposit}
             height="600px"
-            className="rounded-xl border border-gray-200 dark:border-gray-700"
+            className="rounded-xl border border-brand-hair"
           />
 
           {/* Selected Deposit Card */}
           {selectedDeposit && (
             <div className="mt-6">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-base font-semibold text-gray-900 dark:text-gray-50">
+                <h3 className="text-base font-semibold text-brand-ink">
                   {t('listings.selectedDeposit')}
                 </h3>
                 <button
                   onClick={() => setSelectedDeposit(null)}
-                  className="p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                  className="p-1 text-brand-muted hover:text-brand-muted transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>

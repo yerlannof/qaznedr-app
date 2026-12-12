@@ -30,16 +30,16 @@ export default function LeadsHomeHero({ locale }: { locale: string }) {
             <ShieldCheck className="w-3.5 h-3.5" />
             {t('leadsHero.eyebrow')}
           </div>
-          <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-50 max-w-3xl">
+          <h2 className="text-3xl lg:text-5xl font-bold tracking-tight text-brand-ink max-w-3xl">
             {t('leadsHero.title')}
           </h2>
-          <p className="mt-4 text-base lg:text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
+          <p className="mt-4 text-base lg:text-lg text-brand-muted max-w-2xl">
             {t('leadsHero.subtitle')}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link
               href={`/${locale}/leads`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-900 dark:bg-gray-100 dark:text-gray-900 text-white text-sm font-semibold hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-brand-pill text-brand-pill-ink text-sm font-semibold hover:opacity-90 transition-colors"
             >
               {t('leadsHero.ctaBrowse')}
               <ArrowRight className="w-4 h-4" />
@@ -57,12 +57,12 @@ export default function LeadsHomeHero({ locale }: { locale: string }) {
         {leads.length > 0 && (
           <div className="mt-8">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
+              <h3 className="text-lg font-semibold text-brand-ink">
                 {t('leadsHero.freshHeading')}
               </h3>
               <Link
                 href={`/${locale}/leads`}
-                className="text-sm text-[#0A84FF] hover:underline inline-flex items-center gap-1"
+                className="text-sm text-brand-accent hover:underline inline-flex items-center gap-1"
               >
                 {t('leadsHero.freshAll')} <ArrowRight className="w-3.5 h-3.5" />
               </Link>

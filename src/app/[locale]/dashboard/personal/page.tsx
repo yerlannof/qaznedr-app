@@ -66,20 +66,18 @@ function StatsCard({
   icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+    <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-medium uppercase tracking-wider text-gray-400">
+        <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
           {title}
         </span>
-        <Icon className="w-4 h-4 text-gray-400" />
+        <Icon className="w-4 h-4 text-brand-muted" />
       </div>
-      <p className="text-3xl font-bold text-gray-900 dark:text-gray-50">
-        {value}
-      </p>
+      <p className="text-3xl font-bold text-brand-ink">{value}</p>
       {change !== undefined && (
         <p
           className={`flex items-center gap-1 text-xs mt-1 ${
-            change >= 0 ? 'text-[#0A84FF]' : 'text-red-500'
+            change >= 0 ? 'text-brand-accent' : 'text-brand-bad'
           }`}
         >
           <TrendingUp className={`w-3 h-3 ${change < 0 ? 'rotate-180' : ''}`} />
@@ -92,24 +90,22 @@ function StatsCard({
 
 function TrendingSearches({ searches }: { searches: string[] }) {
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+    <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+        <h3 className="text-sm font-semibold text-brand-ink">
           Популярные поиски
         </h3>
-        <Filter className="w-4 h-4 text-gray-400" />
+        <Filter className="w-4 h-4 text-brand-muted" />
       </div>
 
       <div className="space-y-2">
         {searches.map((search, index) => (
           <div
             key={search}
-            className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
+            className="flex items-center justify-between p-3 bg-brand-bg rounded-lg"
           >
-            <span className="text-sm font-medium text-gray-900 dark:text-gray-50">
-              {search}
-            </span>
-            <div className="flex items-center gap-1 text-xs text-gray-400">
+            <span className="text-sm font-medium text-brand-ink">{search}</span>
+            <div className="flex items-center gap-1 text-xs text-brand-muted">
               <TrendingUp className="w-3 h-3" />#{index + 1}
             </div>
           </div>
@@ -151,12 +147,12 @@ function RecentActivity({
   };
 
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] p-6">
+    <div className="border border-brand-hair rounded-xl bg-brand-surface p-6">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+        <h3 className="text-sm font-semibold text-brand-ink">
           Недавняя активность
         </h3>
-        <Calendar className="w-4 h-4 text-gray-400" />
+        <Calendar className="w-4 h-4 text-brand-muted" />
       </div>
 
       <div className="space-y-4">
@@ -165,17 +161,17 @@ function RecentActivity({
 
           return (
             <div key={activity.id} className="flex items-start gap-3">
-              <div className="w-7 h-7 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center flex-shrink-0">
-                <Icon className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400" />
+              <div className="w-7 h-7 rounded-lg bg-brand-hair flex items-center justify-center flex-shrink-0">
+                <Icon className="w-3.5 h-3.5 text-brand-muted" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-gray-900 dark:text-gray-50">
+                <p className="text-xs font-medium text-brand-ink">
                   {getActivityLabel(activity.type)}
                 </p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs text-brand-muted truncate">
                   {activity.depositTitle}
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-brand-muted mt-0.5">
                   {activity.timestamp}
                 </p>
               </div>
@@ -184,8 +180,8 @@ function RecentActivity({
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
-        <button className="text-xs text-[#0A84FF] hover:underline font-medium">
+      <div className="mt-4 pt-4 border-t border-brand-hair">
+        <button className="text-xs text-brand-accent hover:underline font-medium">
           Посмотреть всю активность
         </button>
       </div>
@@ -210,23 +206,23 @@ export default function PersonalDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-20 px-4 sm:px-6 lg:px-8 py-8">
           <div className="max-w-7xl mx-auto">
             <div className="mb-8">
-              <div className="h-7 bg-gray-200 dark:bg-gray-800 rounded w-56 mb-2 animate-pulse" />
-              <div className="h-4 bg-gray-200 dark:bg-gray-800 rounded w-80 animate-pulse" />
+              <div className="h-7 bg-brand-hair rounded w-56 mb-2 animate-pulse" />
+              <div className="h-4 bg-brand-hair rounded w-80 animate-pulse" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] h-28 animate-pulse"
+                  className="border border-brand-hair rounded-xl bg-brand-surface h-28 animate-pulse"
                 />
               ))}
             </div>
-            <div className="border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-[#141414] h-80 animate-pulse" />
+            <div className="border border-brand-hair rounded-xl bg-brand-surface h-80 animate-pulse" />
           </div>
         </div>
       </div>
@@ -234,16 +230,16 @@ export default function PersonalDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="pt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="mb-8">
-            <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+            <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
               Персональная панель
             </h1>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="text-sm text-brand-muted mt-1">
               Управляйте вашими месторождениями и отслеживайте активность
             </p>
           </div>

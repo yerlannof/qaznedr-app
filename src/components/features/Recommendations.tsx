@@ -195,7 +195,7 @@ export function RecommendationCard({
 
   return (
     <div
-      className="group bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden cursor-pointer"
+      className="group bg-brand-surface rounded-xl border border-brand-hair overflow-hidden cursor-pointer"
       onClick={() => onView?.(deposit.id)}
     >
       {/* Header with Recommendation Reason */}
@@ -204,14 +204,14 @@ export function RecommendationCard({
           <div
             className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-medium ${
               reason.color === 'blue'
-                ? 'bg-gray-100 text-gray-700'
+                ? 'bg-brand-hair text-brand-ink'
                 : reason.color === 'red'
-                  ? 'bg-red-50 text-red-700'
+                  ? 'bg-brand-bad-tint text-brand-bad'
                   : reason.color === 'purple'
-                    ? 'bg-gray-50 text-gray-700'
+                    ? 'bg-brand-bg text-brand-ink'
                     : reason.color === 'green'
-                      ? 'bg-green-50 text-green-700'
-                      : 'bg-yellow-50 text-yellow-700'
+                      ? 'bg-brand-ok-tint text-brand-ok'
+                      : 'bg-brand-warn-tint text-brand-warn'
             }`}
           >
             <Icon className="w-3 h-3" />
@@ -219,25 +219,25 @@ export function RecommendationCard({
           </div>
 
           {/* Match Score */}
-          <div className="flex items-center space-x-1 text-xs text-gray-500">
+          <div className="flex items-center space-x-1 text-xs text-brand-muted">
             <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
             <span>{Math.round(score * 100)}% совпадение</span>
           </div>
         </div>
 
         {/* Mineral Icon */}
-        <div className="flex items-center justify-center w-12 h-12 bg-gray-50 rounded-lg mb-3">
-          <MineralIcon className="w-6 h-6 text-gray-600" />
+        <div className="flex items-center justify-center w-12 h-12 bg-brand-bg rounded-lg mb-3">
+          <MineralIcon className="w-6 h-6 text-brand-muted" />
         </div>
       </div>
 
       {/* Content */}
       <div className="px-4 pb-4">
-        <h3 className="font-semibold text-gray-900 mb-2 line-clamp-1 group-hover:text-gray-600 transition-colors">
+        <h3 className="font-semibold text-brand-ink mb-2 line-clamp-1 group-hover:text-brand-muted transition-colors">
           {deposit.title}
         </h3>
 
-        <div className="flex items-center gap-3 text-xs text-gray-600 mb-3">
+        <div className="flex items-center gap-3 text-xs text-brand-muted mb-3">
           <span className="flex items-center gap-1">
             <MapPin className="w-3 h-3" />
             {deposit.city}
@@ -248,22 +248,22 @@ export function RecommendationCard({
           </span>
         </div>
 
-        <p className="text-gray-600 text-sm mb-3 line-clamp-2">
+        <p className="text-brand-muted text-sm mb-3 line-clamp-2">
           {deposit.description}
         </p>
 
         {/* Price & Stats */}
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-lg font-bold text-gray-900">
+            <div className="text-lg font-bold text-brand-ink">
               {formatPrice(deposit.price)}
             </div>
-            <div className="text-xs text-gray-500">
+            <div className="text-xs text-brand-muted">
               {deposit.area.toLocaleString()} км²
             </div>
           </div>
 
-          <div className="flex items-center text-xs text-gray-500">
+          <div className="flex items-center text-xs text-brand-muted">
             <Eye className="w-3 h-3 mr-1" />
             {deposit.views}
           </div>
@@ -342,11 +342,11 @@ export function RecentlyViewed({
 
   return (
     <div
-      className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-4 ${className}`}
+      className={`bg-brand-surface rounded-xl border border-brand-hair p-4 ${className}`}
     >
       <div className="flex items-center space-x-2 mb-4">
-        <History className="w-5 h-5 text-gray-600" />
-        <h3 className="font-semibold text-gray-900">Недавно просмотренные</h3>
+        <History className="w-5 h-5 text-brand-muted" />
+        <h3 className="font-semibold text-brand-ink">Недавно просмотренные</h3>
       </div>
 
       <div className="space-y-3">
@@ -357,19 +357,19 @@ export function RecentlyViewed({
             <div key={deposit.id}>
               <Link
                 href={`/listings/${deposit.id}`}
-                className="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 transition-colors group"
+                className="flex items-center space-x-3 p-3 rounded-lg hover:bg-brand-bg transition-colors group"
               >
                 <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
-                    <MineralIcon className="w-5 h-5 text-gray-600" />
+                  <div className="w-10 h-10 bg-brand-hair rounded-lg flex items-center justify-center">
+                    <MineralIcon className="w-5 h-5 text-brand-muted" />
                   </div>
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-medium text-gray-900 text-sm group-hover:text-gray-600 transition-colors line-clamp-1">
+                  <h4 className="font-medium text-brand-ink text-sm group-hover:text-brand-muted transition-colors line-clamp-1">
                     {deposit.title}
                   </h4>
-                  <div className="flex items-center text-xs text-gray-500 mt-1">
+                  <div className="flex items-center text-xs text-brand-muted mt-1">
                     <MapPin className="w-3 h-3 mr-1" />
                     {deposit.city}
                     <span className="mx-2">•</span>
@@ -379,7 +379,7 @@ export function RecentlyViewed({
                 </div>
 
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-gray-900">
+                  <div className="text-sm font-semibold text-brand-ink">
                     {new Intl.NumberFormat('ru-KZ', {
                       style: 'currency',
                       currency: 'KZT',
@@ -387,7 +387,7 @@ export function RecentlyViewed({
                       maximumFractionDigits: 1,
                     }).format(deposit.price || 0)}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs text-brand-muted">
                     {deposit.area} км²
                   </div>
                 </div>
@@ -397,10 +397,10 @@ export function RecentlyViewed({
         })}
       </div>
 
-      <div className="mt-4 pt-3 border-t border-gray-100">
+      <div className="mt-4 pt-3 border-t border-brand-hair">
         <Link
           href="/dashboard/history"
-          className="text-sm text-[#0A84FF] hover:text-[#0070E0] font-medium"
+          className="text-sm text-brand-accent hover:text-brand-accent font-medium"
         >
           Посмотреть всю историю →
         </Link>
@@ -443,8 +443,8 @@ export default function Recommendations({
     return (
       <div className={`space-y-6 ${className}`}>
         <div className="flex items-center space-x-2">
-          <Sparkles className="w-5 h-5 text-gray-400" />
-          <h2 className="text-xl font-semibold text-gray-900">
+          <Sparkles className="w-5 h-5 text-brand-muted" />
+          <h2 className="text-xl font-semibold text-brand-ink">
             Рекомендации для вас
           </h2>
         </div>
@@ -453,7 +453,7 @@ export default function Recommendations({
           {Array.from({ length: 3 }).map((_, i) => (
             <div
               key={i}
-              className="bg-gray-100 rounded-xl h-64 animate-pulse"
+              className="bg-brand-hair rounded-xl h-64 animate-pulse"
             />
           ))}
         </div>
@@ -466,12 +466,12 @@ export default function Recommendations({
       {/* Header */}
       <div className="flex items-center space-x-2">
         <div>
-          <Sparkles className="w-5 h-5 text-gray-600" />
+          <Sparkles className="w-5 h-5 text-brand-muted" />
         </div>
-        <h2 className="text-xl font-semibold text-gray-900">
+        <h2 className="text-xl font-semibold text-brand-ink">
           Рекомендации для вас
         </h2>
-        <div className="text-sm text-gray-500">
+        <div className="text-sm text-brand-muted">
           • На основе ваших предпочтений
         </div>
       </div>
@@ -498,7 +498,7 @@ export default function Recommendations({
 
       {/* Load More */}
       <div className="text-center">
-        <button className="px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors">
+        <button className="px-6 py-3 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors">
           Показать больше рекомендаций
         </button>
       </div>

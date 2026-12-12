@@ -59,7 +59,7 @@ export default function ClosingCta({
       className={
         isBrand
           ? 'border-t border-brand-line bg-brand-surface text-brand-ink'
-          : 'bg-[#0A0A0A] text-white border-t border-gray-100 dark:border-gray-800'
+          : 'bg-brand-deep text-brand-chalk border-t border-brand-chalk/15'
       }
     >
       <div
@@ -82,7 +82,7 @@ export default function ClosingCta({
           className={
             isBrand
               ? 'mt-4 text-brand-muted max-w-xl'
-              : 'mt-4 text-gray-400 max-w-xl'
+              : 'mt-4 text-brand-muted max-w-xl'
           }
         >
           {t('insights.ctaText')}
@@ -93,7 +93,7 @@ export default function ClosingCta({
             className={
               isBrand
                 ? 'brand-button brand-focus'
-                : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gray-50 text-gray-900 text-sm font-semibold shadow-subtle hover:shadow-medium hover:-translate-y-0.5 transition-all duration-200'
+                : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-bg text-brand-ink text-sm font-semibold shadow-subtle hover:shadow-medium hover:-translate-y-0.5 transition-all duration-200'
             }
           >
             {t('insights.ctaLeads')}

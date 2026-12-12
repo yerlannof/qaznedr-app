@@ -59,17 +59,17 @@ export function LiveActivityIndicator({
     <AnimatePresence>
       {isVisible && (
         <div
-          className={`fixed bottom-4 left-4 bg-white border border-gray-200 rounded-lg shadow-lg p-3 max-w-sm z-50 ${className}`}
+          className={`fixed bottom-4 left-4 bg-brand-surface border border-brand-hair rounded-lg shadow-lg p-3 max-w-sm z-50 ${className}`}
         >
           <div className="flex items-start space-x-3">
             <div className="flex-shrink-0">
-              <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+              <div className="w-2 h-2 bg-brand-ok rounded-full animate-pulse"></div>
             </div>
             <div className="flex-1">
-              <p className="text-sm text-gray-800 font-medium">
+              <p className="text-sm text-brand-ink font-medium">
                 {ACTIVITY_MESSAGES[currentMessage]}
               </p>
-              <p className="text-xs text-gray-500 mt-1 flex items-center">
+              <p className="text-xs text-brand-muted mt-1 flex items-center">
                 <Clock className="w-3 h-3 mr-1" />
                 только что
               </p>
@@ -108,7 +108,7 @@ export function ViewingNowIndicator({
 
   return (
     <div
-      className={`inline-flex items-center space-x-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-full text-xs font-medium ${className}`}
+      className={`inline-flex items-center space-x-1 bg-brand-hair text-brand-ink px-2 py-1 rounded-full text-xs font-medium ${className}`}
     >
       <Eye className="w-3 h-3" />
       <span>{viewingCount} человек смотрят сейчас</span>
@@ -160,10 +160,10 @@ export function InterestLevelIndicator({
     >
       <span className="text-lg">{interest.icon}</span>
       <div className="text-sm">
-        <div className="font-medium text-gray-800">
+        <div className="font-medium text-brand-ink">
           Интерес: {interest.level}
         </div>
-        <div className="text-gray-600">
+        <div className="text-brand-muted">
           {interestedCount} человек заинтересованы
         </div>
       </div>
@@ -225,25 +225,25 @@ export function TrustBadge({
 
   return (
     <div
-      className={`inline-flex items-center space-x-2 px-3 py-2 rounded-lg border bg-white shadow-sm ${className}`}
+      className={`inline-flex items-center space-x-2 px-3 py-2 rounded-lg border bg-brand-surface shadow-sm ${className}`}
     >
       <Icon
         className={`w-4 h-4 ${
           badge.color === 'green'
-            ? 'text-green-600'
+            ? 'text-brand-ok'
             : badge.color === 'blue'
-              ? 'text-blue-600'
+              ? 'text-brand-accent'
               : badge.color === 'gold'
-                ? 'text-yellow-500'
+                ? 'text-brand-warn'
                 : badge.color === 'yellow'
-                  ? 'text-yellow-600'
-                  : 'text-gray-500'
+                  ? 'text-brand-warn'
+                  : 'text-brand-muted'
         }`}
       />
       <div className="text-sm">
-        <div className="font-medium text-gray-800">{badge.title}</div>
+        <div className="font-medium text-brand-ink">{badge.title}</div>
         {badge.description && (
-          <div className="text-gray-600 text-xs">{badge.description}</div>
+          <div className="text-brand-muted text-xs">{badge.description}</div>
         )}
       </div>
       {rating && type === 'company' && (
@@ -254,7 +254,7 @@ export function TrustBadge({
               className={`w-3 h-3 ${
                 i < Math.floor(rating)
                   ? 'text-yellow-400 fill-current'
-                  : 'text-gray-300'
+                  : 'text-brand-line'
               }`}
             />
           ))}
@@ -309,9 +309,9 @@ export function RecentActivityFeed({
 
   return (
     <div
-      className={`bg-white rounded-lg border border-gray-200 p-4 ${className}`}
+      className={`bg-brand-surface rounded-lg border border-brand-hair p-4 ${className}`}
     >
-      <h4 className="font-semibold text-gray-900 mb-3 flex items-center space-x-2">
+      <h4 className="font-semibold text-brand-ink mb-3 flex items-center space-x-2">
         <Users className="w-4 h-4" />
         <span>Недавняя активность</span>
       </h4>
@@ -325,15 +325,15 @@ export function RecentActivityFeed({
               className="flex items-center space-x-3 text-sm"
             >
               <div className="flex-shrink-0">
-                <Icon className="w-4 h-4 text-gray-500" />
+                <Icon className="w-4 h-4 text-brand-muted" />
               </div>
               <div className="flex-1">
-                <span className="font-medium text-gray-900">
+                <span className="font-medium text-brand-ink">
                   {activity.user}
                 </span>
-                <span className="text-gray-600 ml-1">{activity.action}</span>
+                <span className="text-brand-muted ml-1">{activity.action}</span>
               </div>
-              <div className="text-gray-500 text-xs">{activity.time}</div>
+              <div className="text-brand-muted text-xs">{activity.time}</div>
             </div>
           );
         })}

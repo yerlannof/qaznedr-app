@@ -36,8 +36,8 @@ const ROLE_LABEL: Record<Role, string> = {
 };
 
 const ROLE_PALETTE: Record<Role, string> = {
-  user: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400',
-  admin: 'bg-[#0A84FF]/10 text-[#0A84FF]',
+  user: 'bg-brand-hair text-brand-muted',
+  admin: 'bg-brand-accent-tint text-brand-accent',
   super_admin:
     'bg-purple-100 dark:bg-purple-900/20 text-purple-700 dark:text-purple-400',
 };
@@ -110,11 +110,11 @@ export default function AdminUsersPage() {
 
   if (forbidden) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-32 text-center">
-          <ShieldCheck className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
+          <ShieldCheck className="w-12 h-12 mx-auto text-brand-line mb-4" />
+          <h1 className="text-xl font-semibold text-brand-ink">
             Доступ запрещён
           </h1>
         </div>
@@ -125,41 +125,41 @@ export default function AdminUsersPage() {
   const isSuperAdmin = currentRole === 'super_admin';
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
       <div className="pt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Link
             href={`/${locale}/admin`}
-            className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-900 dark:hover:text-gray-50 mb-4"
+            className="inline-flex items-center gap-1.5 text-sm text-brand-muted hover:text-brand-ink mb-4"
           >
             <ArrowLeft className="w-4 h-4" />В админку
           </Link>
 
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+              <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
                 Пользователи
               </h1>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-brand-muted">
                 {isSuperAdmin
                   ? 'Управление ролями и верификацией'
                   : 'Просмотр пользователей и верификация'}
               </p>
             </div>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-brand-muted">
               Всего: <span className="font-semibold">{users.length}</span>
             </div>
           </div>
 
           <div className="relative max-w-md mb-6">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Поиск по имени, email или компании"
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-gray-50 bg-white dark:bg-[#141414] focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-brand-hair text-sm text-brand-ink bg-brand-surface focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent"
             />
           </div>
 
@@ -168,20 +168,20 @@ export default function AdminUsersPage() {
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-16 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] animate-pulse"
+                  className="h-16 rounded-xl border border-brand-hair bg-brand-surface animate-pulse"
                 />
               ))}
             </div>
           ) : filtered.length === 0 ? (
-            <div className="border border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-10 text-center">
-              <UserIcon className="w-10 h-10 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
-              <p className="text-sm text-gray-500">Никого не найдено</p>
+            <div className="border border-dashed border-brand-hair rounded-xl p-10 text-center">
+              <UserIcon className="w-10 h-10 mx-auto text-brand-line mb-3" />
+              <p className="text-sm text-brand-muted">Никого не найдено</p>
             </div>
           ) : (
-            <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] overflow-hidden">
+            <div className="rounded-xl border border-brand-hair bg-brand-surface overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-gray-50 dark:bg-gray-800/50 text-left text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <thead className="bg-brand-bg text-left text-xs font-medium uppercase tracking-wider text-brand-muted">
                     <tr>
                       <th className="px-4 py-3">Пользователь</th>
                       <th className="px-4 py-3">Тип</th>
@@ -191,7 +191,7 @@ export default function AdminUsersPage() {
                       <th className="px-4 py-3 text-right">Действия</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
+                  <tbody className="divide-y divide-brand-hair">
                     {filtered.map((u) => {
                       const isBusy = busyId === u.id;
                       const RoleIcon =
@@ -201,19 +201,16 @@ export default function AdminUsersPage() {
                             ? ShieldCheck
                             : UserIcon;
                       return (
-                        <tr
-                          key={u.id}
-                          className="text-gray-700 dark:text-gray-300"
-                        >
+                        <tr key={u.id} className="text-brand-ink">
                           <td className="px-4 py-3">
-                            <div className="font-medium text-gray-900 dark:text-gray-50">
+                            <div className="font-medium text-brand-ink">
                               {u.full_name || '—'}
                             </div>
-                            <div className="text-xs text-gray-500">
+                            <div className="text-xs text-brand-muted">
                               {u.email}
                             </div>
                             {u.company_name && (
-                              <div className="text-xs text-gray-400 mt-0.5">
+                              <div className="text-xs text-brand-muted mt-0.5">
                                 {u.company_name}
                               </div>
                             )}
@@ -256,10 +253,12 @@ export default function AdminUsersPage() {
                                 onChange={(role) => updateUser(u.id, { role })}
                               />
                             ) : (
-                              <span className="text-xs text-gray-400">—</span>
+                              <span className="text-xs text-brand-muted">
+                                —
+                              </span>
                             )}
                             {isBusy && (
-                              <Loader2 className="w-3 h-3 animate-spin inline-block ml-2 text-gray-400" />
+                              <Loader2 className="w-3 h-3 animate-spin inline-block ml-2 text-brand-muted" />
                             )}
                           </td>
                         </tr>
@@ -272,7 +271,7 @@ export default function AdminUsersPage() {
           )}
 
           {!isSuperAdmin && (
-            <p className="mt-6 text-xs text-gray-400 text-center">
+            <p className="mt-6 text-xs text-brand-muted text-center">
               Изменение ролей доступно только super_admin
             </p>
           )}
@@ -297,11 +296,11 @@ function Toggle({
       onClick={() => onChange(!checked)}
       disabled={disabled}
       className={`relative inline-flex items-center w-9 h-5 rounded-full transition-colors disabled:opacity-50 ${
-        checked ? 'bg-[#0A84FF]' : 'bg-gray-200 dark:bg-gray-700'
+        checked ? 'bg-brand-pill' : 'bg-brand-hair'
       }`}
     >
       <span
-        className={`inline-block w-4 h-4 bg-white rounded-full transform transition-transform ${
+        className={`inline-block w-4 h-4 bg-brand-surface rounded-full transform transition-transform ${
           checked ? 'translate-x-4' : 'translate-x-0.5'
         }`}
       />
@@ -323,7 +322,7 @@ function RoleSelector({
       value={currentRole}
       onChange={(e) => onChange(e.target.value as Role)}
       disabled={disabled}
-      className="px-2 py-1 rounded-md text-xs border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#0A0A0A] text-gray-700 dark:text-gray-300 disabled:opacity-50"
+      className="px-2 py-1 rounded-md text-xs border border-brand-hair bg-brand-surface text-brand-ink disabled:opacity-50"
     >
       <option value="user">User</option>
       <option value="admin">Admin</option>

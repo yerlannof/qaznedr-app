@@ -10,7 +10,7 @@ export default function LeadWatermark({ label }: { label: string }) {
         {tiles.map((_, i) => (
           <span
             key={i}
-            className="whitespace-nowrap text-[11px] font-mono text-gray-900 dark:text-gray-100"
+            className="whitespace-nowrap text-[11px] font-mono text-brand-ink"
           >
             {label}
           </span>

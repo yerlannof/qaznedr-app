@@ -250,10 +250,10 @@ export function ConversationsList({
           {[...Array(5)].map((_, i) => (
             <div key={i} className="animate-pulse">
               <div className="flex items-start gap-3">
-                <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+                <div className="w-12 h-12 bg-brand-hair rounded-full"></div>
                 <div className="flex-1">
-                  <div className="h-4 bg-gray-200 rounded w-1/3 mb-2"></div>
-                  <div className="h-3 bg-gray-200 rounded w-2/3"></div>
+                  <div className="h-4 bg-brand-hair rounded w-1/3 mb-2"></div>
+                  <div className="h-3 bg-brand-hair rounded w-2/3"></div>
                 </div>
               </div>
             </div>
@@ -266,9 +266,9 @@ export function ConversationsList({
   return (
     <Card className="h-full flex flex-col">
       {/* Header */}
-      <div className="p-4 border-b border-gray-200">
+      <div className="p-4 border-b border-brand-hair">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900">Сообщения</h2>
+          <h2 className="text-xl font-semibold text-brand-ink">Сообщения</h2>
           <Button
             variant="outline"
             size="sm"
@@ -285,9 +285,9 @@ export function ConversationsList({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Поиск по чатам..."
-            className="w-full px-10 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+            className="w-full px-10 py-2 border border-brand-line rounded-lg focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
           />
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-muted" />
         </div>
 
         {/* Filters */}
@@ -321,9 +321,9 @@ export function ConversationsList({
       <div className="flex-1 overflow-y-auto">
         {sortedConversations.length === 0 ? (
           <div className="p-8 text-center">
-            <MessageCircle className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <p className="text-gray-600">Нет сообщений</p>
-            <p className="text-sm text-gray-500 mt-1">
+            <MessageCircle className="w-12 h-12 text-brand-muted mx-auto mb-3" />
+            <p className="text-brand-muted">Нет сообщений</p>
+            <p className="text-sm text-brand-muted mt-1">
               Начните новый чат, чтобы общаться с другими пользователями
             </p>
           </div>
@@ -340,14 +340,14 @@ export function ConversationsList({
               <div
                 key={conversation.id}
                 onClick={() => onSelectConversation(conversation.id)}
-                className={`p-4 hover:bg-gray-50 cursor-pointer transition-colors border-b border-gray-100 ${
-                  isSelected ? 'bg-gray-100' : ''
+                className={`p-4 hover:bg-brand-bg cursor-pointer transition-colors border-b border-brand-hair ${
+                  isSelected ? 'bg-brand-hair' : ''
                 }`}
               >
                 <div className="flex items-start gap-3">
                   {/* Avatar */}
                   <div className="relative">
-                    <div className="relative w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden">
+                    <div className="relative w-12 h-12 rounded-full bg-brand-hair flex items-center justify-center overflow-hidden">
                       {avatar ? (
                         <Image
                           src={avatar}
@@ -357,14 +357,14 @@ export function ConversationsList({
                           sizes="48px"
                         />
                       ) : (
-                        <span className="text-gray-600 font-medium">
+                        <span className="text-brand-muted font-medium">
                           {getAvatarInitial(conversation)}
                         </span>
                       )}
                     </div>
                     {/* Online indicator */}
                     {conversation.type === 'direct' && (
-                      <Circle className="absolute bottom-0 right-0 w-3 h-3 fill-green-500 text-green-500" />
+                      <Circle className="absolute bottom-0 right-0 w-3 h-3 fill-green-500 text-brand-ok" />
                     )}
                   </div>
 
@@ -372,26 +372,28 @@ export function ConversationsList({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-medium text-gray-900 truncate">
+                        <h3 className="font-medium text-brand-ink truncate">
                           {getConversationTitle(conversation)}
                         </h3>
-                        {isPinned && <Pin className="w-3 h-3 text-gray-400" />}
+                        {isPinned && (
+                          <Pin className="w-3 h-3 text-brand-muted" />
+                        )}
                         {isMuted && (
-                          <BellOff className="w-3 h-3 text-gray-400" />
+                          <BellOff className="w-3 h-3 text-brand-muted" />
                         )}
                       </div>
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-brand-muted">
                         {formatTime(conversation.last_message_at)}
                       </span>
                     </div>
 
                     {/* Last message */}
                     <div className="flex items-center justify-between">
-                      <p className="text-sm text-gray-600 truncate">
+                      <p className="text-sm text-brand-muted truncate">
                         {conversation.last_message_text || 'Нет сообщений'}
                       </p>
                       {unreadCount > 0 && (
-                        <span className="ml-2 px-2 py-0.5 bg-gray-900 text-white text-xs rounded-md">
+                        <span className="ml-2 px-2 py-0.5 bg-brand-pill text-brand-pill-ink text-xs rounded-md">
                           {unreadCount > 99 ? '99+' : unreadCount}
                         </span>
                       )}
@@ -399,7 +401,7 @@ export function ConversationsList({
 
                     {/* Deposit info */}
                     {conversation.deposit && (
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-xs text-brand-muted mt-1">
                         {conversation.deposit.title}
                       </p>
                     )}

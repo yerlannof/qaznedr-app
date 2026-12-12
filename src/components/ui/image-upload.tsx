@@ -163,10 +163,12 @@ export function ImageUpload({
       <div
         className={cn(
           'relative rounded-lg border-2 border-dashed transition-all',
-          dragActive ? 'border-blue-500 bg-blue-50' : 'border-gray-300',
+          dragActive
+            ? 'border-brand-focus bg-brand-accent-tint'
+            : 'border-brand-line',
           disabled
             ? 'opacity-50 cursor-not-allowed'
-            : 'cursor-pointer hover:border-gray-400',
+            : 'cursor-pointer hover:border-brand-line',
           'p-6'
         )}
         onDragEnter={handleDrag}
@@ -187,18 +189,18 @@ export function ImageUpload({
 
         <div className="flex flex-col items-center justify-center space-y-3">
           {uploading ? (
-            <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+            <Loader2 className="w-10 h-10 text-brand-accent animate-spin" />
           ) : (
-            <Upload className="w-10 h-10 text-gray-400" />
+            <Upload className="w-10 h-10 text-brand-muted" />
           )}
 
           <div className="text-center">
-            <p className="text-sm font-medium text-gray-700">
+            <p className="text-sm font-medium text-brand-ink">
               {uploading
                 ? 'Uploading...'
                 : 'Drop images here or click to upload'}
             </p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-brand-muted mt-1">
               {multiple ? `Up to ${maxFiles} images` : 'Single image'}, max{' '}
               {maxSize}MB each
             </p>
@@ -212,7 +214,7 @@ export function ImageUpload({
           {images.map((image, index) => (
             <div
               key={index}
-              className="relative group aspect-square rounded-lg overflow-hidden bg-gray-100"
+              className="relative group aspect-square rounded-lg overflow-hidden bg-brand-hair"
             >
               {image.url ? (
                 <Image
@@ -224,7 +226,7 @@ export function ImageUpload({
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
-                  <ImageIcon className="w-8 h-8 text-gray-400" />
+                  <ImageIcon className="w-8 h-8 text-brand-muted" />
                 </div>
               )}
 
@@ -235,7 +237,7 @@ export function ImageUpload({
                     e.stopPropagation();
                     removeImage(index);
                   }}
-                  className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+                  className="absolute top-1 right-1 p-1 bg-brand-bad text-brand-bg rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -243,17 +245,17 @@ export function ImageUpload({
 
               {/* Loading overlay */}
               {image.loading && (
-                <div className="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center">
-                  <Loader2 className="w-6 h-6 text-blue-500 animate-spin" />
+                <div className="absolute inset-0 bg-brand-surface bg-opacity-75 flex items-center justify-center">
+                  <Loader2 className="w-6 h-6 text-brand-accent animate-spin" />
                 </div>
               )}
 
               {/* Error overlay */}
               {image.error && (
-                <div className="absolute inset-0 bg-red-50 bg-opacity-90 flex items-center justify-center p-2">
+                <div className="absolute inset-0 bg-brand-bad-tint bg-opacity-90 flex items-center justify-center p-2">
                   <div className="text-center">
-                    <AlertCircle className="w-6 h-6 text-red-500 mx-auto mb-1" />
-                    <p className="text-xs text-red-600">{image.error}</p>
+                    <AlertCircle className="w-6 h-6 text-brand-bad mx-auto mb-1" />
+                    <p className="text-xs text-brand-bad">{image.error}</p>
                   </div>
                 </div>
               )}
@@ -264,7 +266,7 @@ export function ImageUpload({
 
       {/* Image count */}
       {images.length > 0 && (
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-brand-muted">
           {images.length} of {maxFiles} images uploaded
         </p>
       )}

@@ -95,7 +95,7 @@ export function ComparisonBadge({
   return (
     <button
       onClick={onClick}
-      className={`fixed bottom-6 right-6 bg-gray-900 text-white rounded-full shadow-md hover:shadow-lg z-50 ${className}`}
+      className={`fixed bottom-6 right-6 bg-brand-pill text-brand-pill-ink rounded-full shadow-md hover:shadow-lg z-50 ${className}`}
     >
       <div className="flex items-center space-x-3 px-4 py-3">
         <Scale className="w-5 h-5" />
@@ -106,7 +106,7 @@ export function ComparisonBadge({
       </div>
 
       {/* Notification dot */}
-      <div className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-xs font-bold">
+      <div className="absolute -top-1 -right-1 w-6 h-6 bg-brand-bad rounded-full flex items-center justify-center text-xs font-bold">
         {count}
       </div>
     </button>
@@ -235,32 +235,32 @@ export function ComparisonModal({
 
           {/* Modal */}
           <div
-            className={`fixed inset-4 bg-white rounded-2xl shadow-2xl z-50 overflow-hidden ${className}`}
+            className={`fixed inset-4 bg-brand-surface rounded-2xl shadow-2xl z-50 overflow-hidden ${className}`}
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 bg-gray-50 dark:bg-[#141414]">
+            <div className="flex items-center justify-between p-6 border-b border-brand-hair bg-brand-bg">
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-bold text-brand-ink">
                   Сравнение месторождений
                 </h2>
-                <p className="text-gray-600 mt-1">
+                <p className="text-brand-muted mt-1">
                   Сравните до {deposits.length} месторождений по ключевым
                   параметрам
                 </p>
               </div>
 
               <div className="flex items-center space-x-3">
-                <button className="flex items-center space-x-2 px-4 py-2 text-gray-700 bg-white rounded-lg border hover:bg-gray-50 transition-colors">
+                <button className="flex items-center space-x-2 px-4 py-2 text-brand-ink bg-brand-surface rounded-lg border hover:bg-brand-bg transition-colors">
                   <Download className="w-4 h-4" />
                   <span>Экспорт PDF</span>
                 </button>
-                <button className="flex items-center space-x-2 px-4 py-2 text-gray-700 bg-white rounded-lg border hover:bg-gray-50 transition-colors">
+                <button className="flex items-center space-x-2 px-4 py-2 text-brand-ink bg-brand-surface rounded-lg border hover:bg-brand-bg transition-colors">
                   <Share2 className="w-4 h-4" />
                   <span>Поделиться</span>
                 </button>
                 <button
                   onClick={onClose}
-                  className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="p-2 text-brand-muted hover:text-brand-ink hover:bg-brand-hair rounded-lg transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -270,7 +270,7 @@ export function ComparisonModal({
             {/* Content */}
             <div className="flex-1 overflow-auto">
               {deposits.length === 0 ? (
-                <div className="flex items-center justify-center h-64 text-gray-500">
+                <div className="flex items-center justify-center h-64 text-brand-muted">
                   <div className="text-center">
                     <Scale className="w-12 h-12 mx-auto mb-4 opacity-50" />
                     <p>Добавьте месторождения для сравнения</p>
@@ -289,11 +289,11 @@ export function ComparisonModal({
                     {deposits.map((deposit) => (
                       <div
                         key={deposit.id}
-                        className="bg-white border rounded-xl p-4 relative"
+                        className="bg-brand-surface border rounded-xl p-4 relative"
                       >
                         <button
                           onClick={() => onRemove(deposit.id)}
-                          className="absolute top-2 right-2 p-1 text-gray-400 hover:text-red-500 rounded-full hover:bg-red-50 transition-colors"
+                          className="absolute top-2 right-2 p-1 text-brand-muted hover:text-brand-bad rounded-full hover:bg-brand-bad-tint transition-colors"
                         >
                           <X className="w-4 h-4" />
                         </button>
@@ -301,14 +301,16 @@ export function ComparisonModal({
                         <div className="mb-3">
                           {(() => {
                             const Icon = getMineralIcon(deposit.mineral);
-                            return <Icon className="w-8 h-8 text-gray-600" />;
+                            return (
+                              <Icon className="w-8 h-8 text-brand-muted" />
+                            );
                           })()}
                         </div>
 
-                        <h3 className="font-semibold text-gray-900 text-sm mb-1 line-clamp-2">
+                        <h3 className="font-semibold text-brand-ink text-sm mb-1 line-clamp-2">
                           {deposit.title}
                         </h3>
-                        <p className="text-xs text-gray-600 flex items-center">
+                        <p className="text-xs text-brand-muted flex items-center">
                           <MapPin className="w-3 h-3 mr-1" />
                           {deposit.city}
                         </p>
@@ -326,12 +328,12 @@ export function ComparisonModal({
                       return (
                         <div
                           key={row.label}
-                          className="grid gap-4 py-3 px-4 rounded-lg hover:bg-gray-50 transition-colors"
+                          className="grid gap-4 py-3 px-4 rounded-lg hover:bg-brand-bg transition-colors"
                           style={{
                             gridTemplateColumns: `200px repeat(${deposits.length}, 1fr)`,
                           }}
                         >
-                          <div className="font-medium text-gray-700 text-sm flex items-center">
+                          <div className="font-medium text-brand-ink text-sm flex items-center">
                             {row.label}
                           </div>
                           {deposits.map((deposit) => {
@@ -351,16 +353,16 @@ export function ComparisonModal({
                                 key={deposit.id}
                                 className={`text-sm p-2 rounded-md ${
                                   isBest
-                                    ? 'bg-green-100 text-green-800 font-semibold border border-green-200'
-                                    : 'text-gray-800'
+                                    ? 'bg-brand-ok-tint text-brand-ok font-semibold border border-brand-ok'
+                                    : 'text-brand-ink'
                                 }`}
                               >
                                 {row.type === 'status' && (
                                   <div className="flex items-center space-x-1">
                                     {deposit.verified ? (
-                                      <CheckCircle className="w-4 h-4 text-green-600" />
+                                      <CheckCircle className="w-4 h-4 text-brand-ok" />
                                     ) : (
-                                      <AlertCircle className="w-4 h-4 text-yellow-600" />
+                                      <AlertCircle className="w-4 h-4 text-brand-warn" />
                                     )}
                                     <span>{value}</span>
                                   </div>
@@ -372,7 +374,7 @@ export function ComparisonModal({
                                         deposit.mineral
                                       );
                                       return (
-                                        <Icon className="w-4 h-4 text-gray-600" />
+                                        <Icon className="w-4 h-4 text-brand-muted" />
                                       );
                                     })()}
                                     <span>{value}</span>
@@ -383,7 +385,7 @@ export function ComparisonModal({
                                 )}
                                 {isBest && (
                                   <div className="inline-flex items-center ml-2">
-                                    <TrendingUp className="w-3 h-3 text-green-600" />
+                                    <TrendingUp className="w-3 h-3 text-brand-ok" />
                                   </div>
                                 )}
                               </div>
@@ -400,7 +402,7 @@ export function ComparisonModal({
                       <Link
                         key={deposit.id}
                         href={`/listings/${deposit.id}`}
-                        className="px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors"
+                        className="px-6 py-3 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors"
                       >
                         Подробнее о {deposit.mineral.toLowerCase()}
                       </Link>
@@ -443,8 +445,8 @@ export function AddToComparisonButton({
       onClick={handleClick}
       className={`flex items-center justify-center p-2 rounded-lg border transition-all ${
         isAdded
-          ? 'bg-gray-200 border-gray-400 text-gray-700'
-          : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
+          ? 'bg-brand-hair border-brand-line text-brand-ink'
+          : 'bg-brand-surface border-brand-hair text-brand-muted hover:bg-brand-bg'
       } ${className}`}
     >
       {isAdded ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}

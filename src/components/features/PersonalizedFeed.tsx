@@ -74,20 +74,20 @@ function UserProfileCard({
 }) {
   return (
     <div
-      className={`bg-gray-50 dark:bg-[#141414] rounded-xl p-6 border border-gray-100 ${className}`}
+      className={`bg-brand-bg rounded-xl p-6 border border-brand-hair ${className}`}
     >
       <div className="flex items-center space-x-4 mb-4">
-        <div className="w-12 h-12 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center">
-          <User className="w-6 h-6 text-gray-600 dark:text-gray-300" />
+        <div className="w-12 h-12 bg-brand-hair rounded-full flex items-center justify-center">
+          <User className="w-6 h-6 text-brand-muted" />
         </div>
         <div>
-          <h3 className="font-semibold text-gray-900">{profile.name}</h3>
-          <p className="text-sm text-gray-600">{profile.email}</p>
+          <h3 className="font-semibold text-brand-ink">{profile.name}</h3>
+          <p className="text-sm text-brand-muted">{profile.email}</p>
         </div>
         <div className="ml-auto">
           <Link
             href="/profile/settings"
-            className="p-2 text-gray-500 hover:text-gray-700 hover:bg-white rounded-lg transition-colors"
+            className="p-2 text-brand-muted hover:text-brand-ink hover:bg-brand-surface rounded-lg transition-colors"
           >
             <Settings className="w-4 h-4" />
           </Link>
@@ -97,16 +97,16 @@ function UserProfileCard({
       {/* Profile Completeness */}
       <div className="mb-4">
         <div className="flex justify-between items-center mb-2">
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-sm font-medium text-brand-ink">
             Завершенность профиля
           </span>
-          <span className="text-sm text-gray-600">
+          <span className="text-sm text-brand-muted">
             {profile.stats.completeness}%
           </span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-2">
+        <div className="w-full bg-brand-hair rounded-full h-2">
           <div
-            className="bg-gray-900 dark:bg-gray-50 h-2 rounded-full transition-all duration-1000 ease-out"
+            className="bg-brand-pill h-2 rounded-full transition-all duration-1000 ease-out"
             style={{ width: `${profile.stats.completeness}%` }}
           />
         </div>
@@ -115,28 +115,28 @@ function UserProfileCard({
       {/* Quick Stats */}
       <div className="grid grid-cols-3 gap-4">
         <div className="text-center">
-          <div className="text-lg font-semibold text-gray-900">
+          <div className="text-lg font-semibold text-brand-ink">
             {profile.stats.viewedCount}
           </div>
-          <div className="text-xs text-gray-600 flex items-center justify-center">
+          <div className="text-xs text-brand-muted flex items-center justify-center">
             <Eye className="w-3 h-3 mr-1" />
             Просмотрено
           </div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-semibold text-gray-900">
+          <div className="text-lg font-semibold text-brand-ink">
             {profile.stats.savedCount}
           </div>
-          <div className="text-xs text-gray-600 flex items-center justify-center">
+          <div className="text-xs text-brand-muted flex items-center justify-center">
             <Heart className="w-3 h-3 mr-1" />
             Сохранено
           </div>
         </div>
         <div className="text-center">
-          <div className="text-lg font-semibold text-gray-900">
+          <div className="text-lg font-semibold text-brand-ink">
             {profile.stats.comparisonsCount}
           </div>
-          <div className="text-xs text-gray-600 flex items-center justify-center">
+          <div className="text-xs text-brand-muted flex items-center justify-center">
             <TrendingUp className="w-3 h-3 mr-1" />
             Сравнений
           </div>
@@ -176,16 +176,16 @@ function SavedSearches({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-100 p-4 ${className}`}
+      className={`bg-brand-surface rounded-xl border border-brand-hair p-4 ${className}`}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
-          <Bookmark className="w-5 h-5 text-gray-600" />
-          <h3 className="font-semibold text-gray-900">Сохраненные поиски</h3>
+          <Bookmark className="w-5 h-5 text-brand-muted" />
+          <h3 className="font-semibold text-brand-ink">Сохраненные поиски</h3>
         </div>
         <Link
           href="/dashboard/searches"
-          className="text-sm text-[#0A84FF] hover:text-[#0070E0]"
+          className="text-sm text-brand-accent hover:text-brand-accent"
         >
           Все поиски
         </Link>
@@ -195,25 +195,25 @@ function SavedSearches({ className = '' }: { className?: string }) {
         {savedSearches.map((search, index) => (
           <div
             key={search.id}
-            className="p-3 border border-gray-100 rounded-lg hover:bg-gray-50 transition-colors group"
+            className="p-3 border border-brand-hair rounded-lg hover:bg-brand-bg transition-colors group"
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <div className="flex items-center space-x-2 mb-1">
-                  <Search className="w-4 h-4 text-gray-500" />
-                  <span className="font-medium text-gray-900 group-hover:text-gray-900 transition-colors">
+                  <Search className="w-4 h-4 text-brand-muted" />
+                  <span className="font-medium text-brand-ink group-hover:text-brand-ink transition-colors">
                     {search.query}
                   </span>
                   {search.hasNewResults && (
-                    <div className="w-2 h-2 bg-red-500 rounded-full" />
+                    <div className="w-2 h-2 bg-brand-bad rounded-full" />
                   )}
                 </div>
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-brand-muted">
                   {search.results} результатов • {search.lastUpdated}
                 </div>
               </div>
 
-              <button className="p-1 text-gray-400 hover:text-gray-600">
+              <button className="p-1 text-brand-muted hover:text-brand-muted">
                 <Bell className="w-4 h-4" />
               </button>
             </div>
@@ -255,28 +255,31 @@ function PriceAlerts({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`bg-white rounded-xl border border-gray-100 p-4 ${className}`}
+      className={`bg-brand-surface rounded-xl border border-brand-hair p-4 ${className}`}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
-          <Target className="w-5 h-5 text-gray-600" />
-          <h3 className="font-semibold text-gray-900">Ценовые уведомления</h3>
+          <Target className="w-5 h-5 text-brand-muted" />
+          <h3 className="font-semibold text-brand-ink">Ценовые уведомления</h3>
         </div>
-        <button className="text-sm text-[#0A84FF] hover:text-[#0070E0]">
+        <button className="text-sm text-brand-accent hover:text-brand-accent">
           + Добавить
         </button>
       </div>
 
       <div className="space-y-3">
         {alerts.map((alert, index) => (
-          <div key={alert.id} className="p-3 border border-gray-100 rounded-lg">
+          <div
+            key={alert.id}
+            className="p-3 border border-brand-hair rounded-lg"
+          >
             <div className="flex items-center justify-between mb-2">
-              <span className="font-medium text-gray-900 text-sm">
+              <span className="font-medium text-brand-ink text-sm">
                 {alert.deposit}
               </span>
               <div
                 className={`flex items-center space-x-1 text-xs ${
-                  alert.change > 0 ? 'text-green-600' : 'text-red-600'
+                  alert.change > 0 ? 'text-brand-ok' : 'text-brand-bad'
                 }`}
               >
                 <TrendingUp
@@ -286,7 +289,7 @@ function PriceAlerts({ className = '' }: { className?: string }) {
               </div>
             </div>
 
-            <div className="text-sm text-gray-600">
+            <div className="text-sm text-brand-muted">
               Текущая: {formatPrice(alert.currentPrice)} • Цель:{' '}
               {formatPrice(alert.targetPrice)}
             </div>
@@ -338,30 +341,30 @@ function QuickActions({ className = '' }: { className?: string }) {
           <div key={action.id}>
             <Link
               href={action.href}
-              className={`block p-4 bg-white border border-gray-100 rounded-xl hover:shadow-md transition-all group ${
+              className={`block p-4 bg-brand-surface border border-brand-hair rounded-xl hover:shadow-md transition-all group ${
                 action.color === 'blue'
-                  ? 'hover:border-blue-200'
+                  ? 'hover:border-brand-hair'
                   : action.color === 'red'
-                    ? 'hover:border-red-200'
+                    ? 'hover:border-brand-bad'
                     : action.color === 'green'
-                      ? 'hover:border-green-200'
-                      : 'hover:border-gray-200'
+                      ? 'hover:border-brand-ok'
+                      : 'hover:border-brand-hair'
               }`}
             >
               <div
                 className={`w-8 h-8 rounded-lg flex items-center justify-center mb-3 ${
                   action.color === 'blue'
-                    ? 'bg-blue-50 text-blue-600'
+                    ? 'bg-brand-accent-tint text-brand-accent'
                     : action.color === 'red'
-                      ? 'bg-red-50 text-red-600'
+                      ? 'bg-brand-bad-tint text-brand-bad'
                       : action.color === 'green'
-                        ? 'bg-green-50 text-green-600'
-                        : 'bg-gray-50 text-gray-600'
+                        ? 'bg-brand-ok-tint text-brand-ok'
+                        : 'bg-brand-bg text-brand-muted'
                 }`}
               >
                 <Icon className="w-4 h-4" />
               </div>
-              <span className="text-sm font-medium text-gray-900 group-hover:text-gray-900 transition-colors">
+              <span className="text-sm font-medium text-brand-ink group-hover:text-brand-ink transition-colors">
                 {action.label}
               </span>
             </Link>
@@ -394,11 +397,11 @@ export default function PersonalizedFeed({
   if (isLoading || !userProfile) {
     return (
       <div className={`space-y-6 ${className}`}>
-        <div className="bg-gray-100 rounded-xl h-32 animate-pulse" />
+        <div className="bg-brand-hair rounded-xl h-32 animate-pulse" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="bg-gray-100 rounded-xl h-64 animate-pulse" />
-          <div className="bg-gray-100 rounded-xl h-64 animate-pulse" />
-          <div className="bg-gray-100 rounded-xl h-64 animate-pulse" />
+          <div className="bg-brand-hair rounded-xl h-64 animate-pulse" />
+          <div className="bg-brand-hair rounded-xl h-64 animate-pulse" />
+          <div className="bg-brand-hair rounded-xl h-64 animate-pulse" />
         </div>
       </div>
     );

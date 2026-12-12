@@ -8,7 +8,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-gray-200 bg-white shadow-subtle transition-all duration-200 dark:border-gray-700 dark:bg-[#141414]',
+      'rounded-xl border border-brand-hair bg-brand-surface shadow-subtle transition-all duration-200',
       interactive &&
         'cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-medium active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
       className
@@ -37,7 +37,7 @@ const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      'text-base font-semibold tracking-tight text-gray-900 dark:text-gray-50',
+      'text-base font-semibold tracking-tight text-brand-ink',
       className
     )}
     {...props}
@@ -49,7 +49,11 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn('text-sm text-gray-500', className)} {...props} />
+  <p
+    ref={ref}
+    className={cn('text-sm text-brand-muted', className)}
+    {...props}
+  />
 ));
 CardDescription.displayName = 'CardDescription';
 
@@ -80,13 +84,11 @@ const CardBadge = React.forwardRef<
   }
 >(({ className, variant = 'default', ...props }, ref) => {
   const variantClasses = {
-    default: 'bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200',
-    success:
-      'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400',
-    warning:
-      'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-400',
-    error: 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400',
-    info: 'bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-400',
+    default: 'bg-brand-hair text-brand-ink',
+    success: 'bg-brand-ok-tint text-brand-ok',
+    warning: 'bg-brand-warn-tint text-brand-warn',
+    error: 'bg-brand-bad-tint text-brand-bad',
+    info: 'bg-brand-accent-tint text-brand-accent',
   }[variant];
 
   return (

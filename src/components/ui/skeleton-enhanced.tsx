@@ -17,7 +17,7 @@ function SkeletonEnhanced({
   animation = 'shimmer',
   ...props
 }: SkeletonProps) {
-  const baseClasses = 'relative overflow-hidden bg-gray-200 dark:bg-gray-800';
+  const baseClasses = 'relative overflow-hidden bg-brand-hair';
 
   const variantClasses = {
     default: 'rounded-md',
@@ -43,7 +43,7 @@ function SkeletonEnhanced({
 // Skeleton Card Component
 function SkeletonCard() {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl shadow-sm p-6 space-y-4">
+    <div className="bg-brand-surface rounded-xl shadow-sm p-6 space-y-4">
       <div className="flex items-center space-x-4">
         <SkeletonEnhanced variant="circular" width={48} height={48} />
         <div className="flex-1 space-y-2">
@@ -67,7 +67,7 @@ function SkeletonList({ count = 3 }: { count?: number }) {
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
-          className="flex items-center space-x-4 p-4 bg-white dark:bg-gray-900 rounded-lg"
+          className="flex items-center space-x-4 p-4 bg-brand-surface rounded-lg"
         >
           <SkeletonEnhanced variant="circular" width={40} height={40} />
           <div className="flex-1 space-y-2">

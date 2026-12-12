@@ -183,20 +183,20 @@ export default function AdminListingsPage() {
 
   if (forbidden) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-32 flex items-center justify-center">
           <div className="text-center">
-            <Shield className="w-12 h-12 mx-auto text-gray-300 dark:text-gray-600 mb-4" />
-            <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
+            <Shield className="w-12 h-12 mx-auto text-brand-line mb-4" />
+            <h1 className="text-xl font-semibold text-brand-ink">
               Доступ запрещён
             </h1>
-            <p className="text-sm text-gray-500 mt-2">
+            <p className="text-sm text-brand-muted mt-2">
               У вашей учётной записи нет роли администратора.
             </p>
             <button
               onClick={() => router.push(`/${locale}`)}
-              className="mt-6 px-5 py-2 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg text-sm font-medium"
+              className="mt-6 px-5 py-2 bg-brand-pill text-brand-pill-ink rounded-lg text-sm font-medium"
             >
               На главную
             </button>
@@ -207,7 +207,7 @@ export default function AdminListingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       <div className="pt-20">
@@ -215,16 +215,16 @@ export default function AdminListingsPage() {
           {/* Header */}
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+              <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
                 Модерация объявлений
               </h1>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-brand-muted">
                 Полный доступ: одобрение, редактирование, статусы, удаление.
               </p>
             </div>
             <Link
               href={`/${locale}/admin/listings/new`}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 rounded-lg font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-200"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg font-medium text-sm hover:opacity-90"
             >
               <Plus className="w-4 h-4" />
               Создать объявление
@@ -232,7 +232,7 @@ export default function AdminListingsPage() {
           </div>
 
           {/* Tabs */}
-          <div className="flex items-center gap-1 mb-6 border-b border-gray-200 dark:border-gray-700 -mx-4 px-4 overflow-x-auto">
+          <div className="flex items-center gap-1 mb-6 border-b border-brand-hair -mx-4 px-4 overflow-x-auto">
             {TABS.map((tab) => {
               const isActive = activeTab === tab.key;
               return (
@@ -242,13 +242,13 @@ export default function AdminListingsPage() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`relative px-4 py-3 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-gray-900 dark:text-gray-50'
-                      : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-50'
+                      ? 'text-brand-ink'
+                      : 'text-brand-muted hover:text-brand-ink'
                   }`}
                 >
                   {tab.label}
                   {isActive && (
-                    <span className="absolute -bottom-px left-0 right-0 h-0.5 bg-gray-900 dark:bg-gray-50" />
+                    <span className="absolute -bottom-px left-0 right-0 h-0.5 bg-brand-pill" />
                   )}
                 </button>
               );
@@ -261,14 +261,14 @@ export default function AdminListingsPage() {
               {[0, 1, 2].map((i) => (
                 <div
                   key={i}
-                  className="h-28 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] animate-pulse"
+                  className="h-28 rounded-xl border border-brand-hair bg-brand-surface animate-pulse"
                 />
               ))}
             </div>
           ) : listings.length === 0 ? (
-            <div className="border border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-12 text-center">
-              <FileText className="w-10 h-10 mx-auto text-gray-300 dark:text-gray-600 mb-3" />
-              <p className="text-sm text-gray-500">
+            <div className="border border-dashed border-brand-hair rounded-xl p-12 text-center">
+              <FileText className="w-10 h-10 mx-auto text-brand-line mb-3" />
+              <p className="text-sm text-brand-muted">
                 Нет объявлений в этой категории
               </p>
             </div>
@@ -279,30 +279,30 @@ export default function AdminListingsPage() {
                 return (
                   <div
                     key={listing.id}
-                    className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] p-5"
+                    className="rounded-xl border border-brand-hair bg-brand-surface p-5"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center flex-wrap gap-2">
-                          <h3 className="text-base font-semibold text-gray-900 dark:text-gray-50">
+                          <h3 className="text-base font-semibold text-brand-ink">
                             {listing.title}
                           </h3>
                           <StatusPill status={listing.status} />
                           {listing.featured && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-[#0A84FF]/10 text-[#0A84FF]">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-accent-tint text-brand-accent">
                               <Star className="w-3 h-3" />
                               Featured
                             </span>
                           )}
                           {listing.verified && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-ok-tint text-brand-ok">
                               <Shield className="w-3 h-3" />
                               Verified
                             </span>
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-gray-500">
+                        <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-brand-muted">
                           <span className="inline-flex items-center gap-1">
                             <Tag className="w-3 h-3" />
                             {TYPE_LABELS[listing.type] || listing.type}
@@ -318,12 +318,12 @@ export default function AdminListingsPage() {
                         </div>
 
                         {listing.description && (
-                          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+                          <p className="text-sm text-brand-muted mt-2">
                             {truncate(listing.description, 200)}
                           </p>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-gray-400">
+                        <div className="flex flex-wrap items-center gap-3 mt-3 text-xs text-brand-muted">
                           <span className="inline-flex items-center gap-1">
                             <Shield className="w-3 h-3" />
                             {listing.owner_name}
@@ -409,7 +409,7 @@ export default function AdminListingsPage() {
                             />
                             <Link
                               href={`/${locale}/admin/listings/${listing.id}/edit`}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-brand-hair text-sm font-medium text-brand-ink hover:border-brand-line transition-colors"
                             >
                               <Pencil className="w-4 h-4" />
                               Редактировать
@@ -439,18 +439,14 @@ export default function AdminListingsPage() {
 function StatusPill({ status }: { status: string }) {
   const label = STATUS_LABELS[status] || status;
   const palette: Record<string, string> = {
-    ACTIVE:
-      'bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400',
-    PENDING_MODERATION:
-      'bg-amber-100 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400',
-    REJECTED: 'bg-red-100 dark:bg-red-900/20 text-red-700 dark:text-red-400',
-    DRAFT: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400',
-    SOLD: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400',
-    DELETED: 'bg-gray-100 dark:bg-gray-800 text-gray-500',
+    ACTIVE: 'bg-brand-ok-tint text-brand-ok',
+    PENDING_MODERATION: 'bg-brand-warn-tint text-brand-warn',
+    REJECTED: 'bg-brand-bad-tint text-brand-bad',
+    DRAFT: 'bg-brand-hair text-brand-muted',
+    SOLD: 'bg-brand-hair text-brand-muted',
+    DELETED: 'bg-brand-hair text-brand-muted',
   };
-  const cls =
-    palette[status] ||
-    'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
+  const cls = palette[status] || 'bg-brand-hair text-brand-ink';
   return (
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${cls}`}
@@ -474,13 +470,11 @@ function ActionButton({
   label: string;
 }) {
   const palette: Record<typeof variant, string> = {
-    primary:
-      'bg-gray-900 dark:bg-gray-50 text-white dark:text-gray-900 hover:bg-gray-800 dark:hover:bg-gray-200',
-    danger: 'bg-red-600 text-white hover:bg-red-700',
-    ghost:
-      'border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600',
+    primary: 'bg-brand-pill text-brand-pill-ink hover:opacity-90',
+    danger: 'bg-brand-bad text-brand-bg hover:opacity-90',
+    ghost: 'border border-brand-hair text-brand-ink hover:border-brand-line',
     'danger-ghost':
-      'border border-red-200 dark:border-red-900/40 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/10',
+      'border border-brand-bad text-brand-bad hover:bg-brand-bad-tint',
   } as const;
 
   return (

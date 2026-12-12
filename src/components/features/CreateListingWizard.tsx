@@ -179,10 +179,10 @@ const StepIndicator = () => {
                 <div
                   className={`w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
                     isCompleted
-                      ? 'bg-green-500 border-green-500 text-white'
+                      ? 'bg-brand-ok border-brand-ok text-brand-bg'
                       : isActive
-                        ? 'bg-gray-900 border-gray-900 text-white'
-                        : 'bg-white border-gray-300 text-gray-400'
+                        ? 'bg-brand-pill border-brand-ink text-brand-pill-ink'
+                        : 'bg-brand-surface border-brand-line text-brand-muted'
                   }`}
                 >
                   {isCompleted ? (
@@ -194,10 +194,10 @@ const StepIndicator = () => {
                 <span
                   className={`text-sm mt-2 font-medium ${
                     isActive
-                      ? 'text-gray-900 dark:text-gray-50'
+                      ? 'text-brand-ink'
                       : isCompleted
-                        ? 'text-green-600'
-                        : 'text-gray-500'
+                        ? 'text-brand-ok'
+                        : 'text-brand-muted'
                   }`}
                 >
                   {step.title}
@@ -206,7 +206,7 @@ const StepIndicator = () => {
               {index < steps.length - 1 && (
                 <div
                   className={`flex-1 h-0.5 mx-4 ${
-                    isCompleted ? 'bg-green-500' : 'bg-gray-200'
+                    isCompleted ? 'bg-brand-ok' : 'bg-brand-hair'
                   } transition-colors duration-300`}
                 />
               )}
@@ -216,9 +216,9 @@ const StepIndicator = () => {
       </div>
 
       {/* Progress bar */}
-      <div className="mt-6 bg-gray-200 rounded-full h-2 overflow-hidden">
+      <div className="mt-6 bg-brand-hair rounded-full h-2 overflow-hidden">
         <div
-          className="h-full bg-gray-900 dark:bg-gray-50 transition-all duration-500 ease-out"
+          className="h-full bg-brand-pill transition-all duration-500 ease-out"
           style={{ width: `${((activeStep + 1) / stepCount) * 100}%` }}
         />
       </div>
@@ -241,15 +241,15 @@ const StepNavigation = ({
     useWizard();
 
   return (
-    <div className="flex flex-wrap justify-between items-center gap-3 pt-8 border-t border-gray-200">
+    <div className="flex flex-wrap justify-between items-center gap-3 pt-8 border-t border-brand-hair">
       <button
         type="button"
         onClick={previousStep}
         disabled={isFirstStep}
         className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all ${
           isFirstStep
-            ? 'text-gray-400 cursor-not-allowed'
-            : 'text-gray-700 border border-gray-300 hover:bg-gray-50 hover:shadow-md'
+            ? 'text-brand-muted cursor-not-allowed'
+            : 'text-brand-ink border border-brand-line hover:bg-brand-bg hover:shadow-md'
         }`}
       >
         <ArrowLeft className="w-4 h-4" />
@@ -257,7 +257,7 @@ const StepNavigation = ({
       </button>
 
       <div className="flex items-center gap-3">
-        <span className="hidden sm:inline text-sm text-gray-500">
+        <span className="hidden sm:inline text-sm text-brand-muted">
           Шаг {activeStep + 1} из 4
         </span>
 
@@ -265,7 +265,7 @@ const StepNavigation = ({
           type="button"
           onClick={onSaveDraft}
           disabled={isSavingDraft || isLoading}
-          className="px-5 py-3 rounded-lg font-medium text-sm text-gray-700 border border-gray-300 hover:bg-gray-50 transition-colors disabled:opacity-50"
+          className="px-5 py-3 rounded-lg font-medium text-sm text-brand-ink border border-brand-line hover:bg-brand-bg transition-colors disabled:opacity-50"
         >
           {isSavingDraft ? 'Сохранение...' : 'Сохранить черновик'}
         </button>
@@ -274,7 +274,7 @@ const StepNavigation = ({
           type={isLastStep ? 'submit' : 'button'}
           onClick={isLastStep ? onSubmit : nextStep}
           disabled={isLoading || isSavingDraft}
-          className={`flex items-center space-x-2 px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-all ${
+          className={`flex items-center space-x-2 px-6 py-3 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-all ${
             isLoading ? 'opacity-50 cursor-not-allowed' : ''
           }`}
         >
@@ -302,10 +302,10 @@ const LocationStep = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        <h2 className="text-2xl font-bold text-brand-ink mb-2">
           Местоположение
         </h2>
-        <p className="text-gray-600">
+        <p className="text-brand-muted">
           Укажите географическое расположение месторождения
         </p>
       </div>
@@ -313,13 +313,15 @@ const LocationStep = () => {
       <div className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-brand-ink mb-2">
               Регион *
             </label>
             <select
               {...register('region')}
-              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-                errors.region ? 'border-red-500 bg-red-50' : 'border-gray-300'
+              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+                errors.region
+                  ? 'border-brand-bad bg-brand-bad-tint'
+                  : 'border-brand-line'
               }`}
             >
               <option value="">Выберите регион</option>
@@ -330,7 +332,7 @@ const LocationStep = () => {
               ))}
             </select>
             {errors.region && (
-              <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+              <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>{errors.region.message}</span>
               </p>
@@ -338,19 +340,21 @@ const LocationStep = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-brand-ink mb-2">
               Город *
             </label>
             <input
               type="text"
               {...register('city')}
-              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-                errors.city ? 'border-red-500 bg-red-50' : 'border-gray-300'
+              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+                errors.city
+                  ? 'border-brand-bad bg-brand-bad-tint'
+                  : 'border-brand-line'
               }`}
               placeholder="Город или населенный пункт"
             />
             {errors.city && (
-              <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+              <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>{errors.city.message}</span>
               </p>
@@ -359,52 +363,54 @@ const LocationStep = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-brand-ink mb-2">
             Площадь (км²) *
           </label>
           <input
             type="number"
             {...register('area', { valueAsNumber: true })}
-            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-              errors.area ? 'border-red-500 bg-red-50' : 'border-gray-300'
+            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+              errors.area
+                ? 'border-brand-bad bg-brand-bad-tint'
+                : 'border-brand-line'
             }`}
             placeholder="Площадь в квадратных километрах"
             min="0"
             step="0.01"
           />
           {errors.area && (
-            <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+            <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
               <AlertTriangle className="w-4 h-4" />
               <span>{errors.area.message}</span>
             </p>
           )}
         </div>
 
-        <div className="bg-gray-100 dark:bg-gray-800 p-4 rounded-lg">
-          <h4 className="text-sm font-medium text-gray-900 dark:text-gray-100 mb-3">
+        <div className="bg-brand-hair p-4 rounded-lg">
+          <h4 className="text-sm font-medium text-brand-ink mb-3">
             Координаты (необязательно)
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-xs font-medium text-brand-ink mb-1">
                 Широта
               </label>
               <input
                 type="number"
                 {...register('coordinates.0', { valueAsNumber: true })}
-                className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                className="w-full border border-brand-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                 placeholder="Например: 43.238949"
                 step="any"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
+              <label className="block text-xs font-medium text-brand-ink mb-1">
                 Долгота
               </label>
               <input
                 type="number"
                 {...register('coordinates.1', { valueAsNumber: true })}
-                className="w-full border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                className="w-full border border-brand-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                 placeholder="Например: 76.889709"
                 step="any"
               />
@@ -432,12 +438,12 @@ const TypeSpecificStep = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Подтип лицензии
                 </label>
                 <select
                   {...register('licenseSubtype')}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                 >
                   <option value="">Выберите подтип</option>
                   <option value="Добычная">Добычная</option>
@@ -446,37 +452,41 @@ const TypeSpecificStep = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Номер лицензии *
                 </label>
                 <input
                   type="text"
                   {...register('licenseNumber')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.licenseNumber ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.licenseNumber
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                   placeholder="Например: KZ1234567890"
                 />
                 {errors.licenseNumber && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.licenseNumber.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Срок действия лицензии *
                 </label>
                 <input
                   type="date"
                   {...register('licenseExpiry')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.licenseExpiry ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.licenseExpiry
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 />
                 {errors.licenseExpiry && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.licenseExpiry.message}
                   </p>
                 )}
@@ -490,15 +500,15 @@ const TypeSpecificStep = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Стадия разведки *
                 </label>
                 <select
                   {...register('explorationStage')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.explorationStage
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 >
                   <option value="">Выберите стадию</option>
@@ -509,41 +519,41 @@ const TypeSpecificStep = () => {
                   <option value="Доразведка">Доразведка</option>
                 </select>
                 {errors.explorationStage && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.explorationStage.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Период разведки *
                 </label>
                 <input
                   type="text"
                   {...register('explorationStart')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.explorationStart
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                   placeholder="Например: 3 года"
                 />
                 {errors.explorationStart && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.explorationStart.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Бюджет разведки (₸)
                 </label>
                 <input
                   type="number"
                   {...register('explorationBudget', { valueAsNumber: true })}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                   placeholder="Сумма в тенге"
                   min="0"
                 />
@@ -557,33 +567,35 @@ const TypeSpecificStep = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Дата обнаружения *
                 </label>
                 <input
                   type="date"
                   {...register('discoveryDate')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.discoveryDate ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.discoveryDate
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 />
                 {errors.discoveryDate && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.discoveryDate.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Геологическая достоверность *
                 </label>
                 <select
                   {...register('geologicalConfidence')}
-                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.geologicalConfidence
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 >
                   <option value="">Выберите уровень</option>
@@ -592,20 +604,20 @@ const TypeSpecificStep = () => {
                   <option value="Низкая">Низкая</option>
                 </select>
                 {errors.geologicalConfidence && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.geologicalConfidence.message}
                   </p>
                 )}
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-brand-ink mb-2">
                   Оценочные запасы
                 </label>
                 <textarea
                   {...register('estimatedReserves')}
                   rows={3}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] resize-none"
+                  className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus resize-none"
                   placeholder="Описание оценочных запасов полезного ископаемого"
                 />
               </div>
@@ -615,7 +627,7 @@ const TypeSpecificStep = () => {
 
       default:
         return (
-          <div className="text-center py-12 text-gray-500">
+          <div className="text-center py-12 text-brand-muted">
             <Settings className="w-12 h-12 mx-auto mb-4 opacity-50" />
             <p>Сначала выберите тип объявления на первом шаге</p>
           </div>
@@ -626,10 +638,10 @@ const TypeSpecificStep = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        <h2 className="text-2xl font-bold text-brand-ink mb-2">
           Дополнительная информация
         </h2>
-        <p className="text-gray-600">
+        <p className="text-brand-muted">
           Укажите специфические данные в зависимости от типа объявления
         </p>
       </div>
@@ -647,20 +659,20 @@ const ImagesStep = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        <h2 className="text-2xl font-bold text-brand-ink mb-2">
           Изображения месторождения
         </h2>
-        <p className="text-gray-600">
+        <p className="text-brand-muted">
           Добавьте фотографии, карты, схемы и другие визуальные материалы
         </p>
       </div>
 
-      <div className="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg">
-        <h4 className="font-medium text-gray-900 dark:text-gray-100 mb-3 flex items-center space-x-2">
+      <div className="bg-brand-hair p-6 rounded-lg">
+        <h4 className="font-medium text-brand-ink mb-3 flex items-center space-x-2">
           <ImageIcon className="w-5 h-5" />
           <span>Загрузка изображений</span>
         </h4>
-        <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+        <p className="text-sm text-brand-ink mb-4">
           Хорошие изображения повышают интерес к объявлению. Рекомендуется
           добавить минимум 3-5 фотографий.
         </p>
@@ -676,14 +688,14 @@ const ImagesStep = () => {
       </div>
 
       {images.length > 0 && (
-        <div className="bg-green-50 p-4 rounded-lg">
-          <div className="flex items-center space-x-2 text-green-800">
+        <div className="bg-brand-ok-tint p-4 rounded-lg">
+          <div className="flex items-center space-x-2 text-brand-ok">
             <CheckCircle className="w-5 h-5" />
             <span className="font-medium">
               Загружено {images.length} изображений
             </span>
           </div>
-          <p className="text-sm text-green-700 mt-1">
+          <p className="text-sm text-brand-ok mt-1">
             Ваше объявление готово к публикации!
           </p>
         </div>
@@ -704,29 +716,31 @@ const BasicInfoStep = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">
+        <h2 className="text-2xl font-bold text-brand-ink mb-2">
           Основная информация
         </h2>
-        <p className="text-gray-600">
+        <p className="text-brand-muted">
           Укажите основные данные о вашем месторождении
         </p>
       </div>
 
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-brand-ink mb-2">
             Название объявления *
           </label>
           <input
             type="text"
             {...register('title')}
-            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-              errors.title ? 'border-red-500 bg-red-50' : 'border-gray-300'
+            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+              errors.title
+                ? 'border-brand-bad bg-brand-bad-tint'
+                : 'border-brand-line'
             }`}
             placeholder="Например: Месторождение нефти в Мангистауской области"
           />
           {errors.title && (
-            <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+            <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
               <AlertTriangle className="w-4 h-4" />
               <span>{errors.title.message}</span>
             </p>
@@ -734,21 +748,21 @@ const BasicInfoStep = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-brand-ink mb-2">
             Описание *
           </label>
           <textarea
             {...register('description')}
             rows={4}
-            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all resize-none ${
+            className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all resize-none ${
               errors.description
-                ? 'border-red-500 bg-red-50'
-                : 'border-gray-300'
+                ? 'border-brand-bad bg-brand-bad-tint'
+                : 'border-brand-line'
             }`}
             placeholder="Подробное описание месторождения, его характеристик и особенностей"
           />
           {errors.description && (
-            <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+            <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
               <AlertTriangle className="w-4 h-4" />
               <span>{errors.description.message}</span>
             </p>
@@ -757,13 +771,15 @@ const BasicInfoStep = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-brand-ink mb-2">
               Тип объявления *
             </label>
             <select
               {...register('type')}
-              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-                errors.type ? 'border-red-500 bg-red-50' : 'border-gray-300'
+              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+                errors.type
+                  ? 'border-brand-bad bg-brand-bad-tint'
+                  : 'border-brand-line'
               }`}
             >
               <option value="">Выберите тип</option>
@@ -772,7 +788,7 @@ const BasicInfoStep = () => {
               <option value="MINERAL_OCCURRENCE">Рудопроявление</option>
             </select>
             {errors.type && (
-              <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+              <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>{errors.type.message}</span>
               </p>
@@ -780,13 +796,15 @@ const BasicInfoStep = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-brand-ink mb-2">
               Полезное ископаемое *
             </label>
             <select
               {...register('mineral')}
-              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all ${
-                errors.mineral ? 'border-red-500 bg-red-50' : 'border-gray-300'
+              className={`w-full border rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all ${
+                errors.mineral
+                  ? 'border-brand-bad bg-brand-bad-tint'
+                  : 'border-brand-line'
               }`}
             >
               <option value="">Выберите ископаемое</option>
@@ -797,7 +815,7 @@ const BasicInfoStep = () => {
               ))}
             </select>
             {errors.mineral && (
-              <p className="text-red-500 text-sm mt-2 flex items-center space-x-1">
+              <p className="text-brand-bad text-sm mt-2 flex items-center space-x-1">
                 <AlertTriangle className="w-4 h-4" />
                 <span>{errors.mineral.message}</span>
               </p>
@@ -806,17 +824,17 @@ const BasicInfoStep = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
+          <label className="block text-sm font-medium text-brand-ink mb-2">
             Цена (₸)
           </label>
           <input
             type="number"
             {...register('price', { valueAsNumber: true })}
-            className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] transition-all"
+            className="w-full border border-brand-line rounded-lg px-4 py-3 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus transition-all"
             placeholder="Укажите цену"
             min="0"
           />
-          <p className="text-xs text-gray-500 mt-2">
+          <p className="text-xs text-brand-muted mt-2">
             Оставьте пустым для &ldquo;По запросу&rdquo;
           </p>
         </div>
@@ -920,13 +938,13 @@ export default function CreateListingWizard({
   return (
     <FormProvider {...methods}>
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <div className="bg-brand-surface rounded-2xl shadow-xl border border-brand-hair overflow-hidden">
           {/* Header */}
-          <div className="bg-gray-50 dark:bg-[#141414] px-8 py-6 border-b border-gray-100">
-            <h1 className="text-3xl font-bold text-gray-900">
+          <div className="bg-brand-bg px-8 py-6 border-b border-brand-hair">
+            <h1 className="text-3xl font-bold text-brand-ink">
               Создать объявление
             </h1>
-            <p className="text-gray-600 mt-2">
+            <p className="text-brand-muted mt-2">
               Пошаговое создание объявления о продаже месторождения
             </p>
           </div>
@@ -993,7 +1011,7 @@ export default function CreateListingWizard({
         <div className="text-center mt-6">
           <button
             onClick={onCancel}
-            className="text-gray-500 hover:text-gray-700 font-medium transition-colors"
+            className="text-brand-muted hover:text-brand-ink font-medium transition-colors"
           >
             Отменить создание объявления
           </button>

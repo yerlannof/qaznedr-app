@@ -77,47 +77,47 @@ export default function InvestorsPage() {
   }, [investors, searchQuery, verifiedOnly]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-surface">
       <Navigation />
 
       <section className="pt-24 lg:pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <p className="text-xs font-medium uppercase tracking-wider text-gray-400">
+        <p className="text-xs font-medium uppercase tracking-wider text-brand-muted">
           Инвестиции
         </p>
-        <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 dark:text-gray-50">
+        <h1 className="mt-3 text-4xl lg:text-5xl font-bold tracking-tight text-brand-ink">
           Инвесторы и фонды
         </h1>
-        <p className="mt-4 text-base lg:text-lg text-gray-500 max-w-xl">
+        <p className="mt-4 text-base lg:text-lg text-brand-muted max-w-xl">
           Каталог инвесторов и финансовых организаций, готовых вкладываться в
           проекты недропользования Казахстана.
         </p>
 
         <div className="mt-6 flex flex-col sm:flex-row gap-3 max-w-2xl">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-muted" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Поиск по имени, компании или сфере"
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-900 dark:text-gray-50 bg-white dark:bg-[#141414] focus:outline-none focus:ring-2 focus:ring-[#0A84FF] focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-brand-hair text-sm text-brand-ink bg-brand-surface focus:outline-none focus:ring-2 focus:ring-brand-focus focus:border-transparent"
             />
           </div>
-          <label className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] cursor-pointer text-sm text-gray-700 dark:text-gray-300">
+          <label className="inline-flex items-center gap-2 px-3 py-2.5 rounded-lg border border-brand-hair bg-brand-surface cursor-pointer text-sm text-brand-ink">
             <input
               type="checkbox"
               checked={verifiedOnly}
               onChange={(e) => setVerifiedOnly(e.target.checked)}
-              className="rounded border-gray-300"
+              className="rounded border-brand-line"
             />
-            <ShieldCheck className="w-4 h-4 text-[#0A84FF]" />
+            <ShieldCheck className="w-4 h-4 text-brand-accent" />
             Только верифицированные
           </label>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <div className="text-sm text-gray-500 mb-6">
+        <div className="text-sm text-brand-muted mb-6">
           {isLoading
             ? 'Загрузка…'
             : `Найдено ${filtered.length} ${pluralize(filtered.length, [
@@ -150,11 +150,11 @@ export default function InvestorsPage() {
           </div>
         )}
 
-        <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-8 bg-gray-50 dark:bg-[#141414] mt-16">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-50">
+        <div className="border border-brand-hair rounded-xl p-8 bg-brand-bg mt-16">
+          <h2 className="text-xl font-semibold text-brand-ink">
             Хотите попасть в этот список?
           </h2>
-          <p className="text-sm text-gray-500 mt-2 max-w-lg">
+          <p className="text-sm text-brand-muted mt-2 max-w-lg">
             Зарегистрируйтесь как инвестор — продавцы лицензий и геологи смогут
             находить вас по сфере интересов и регионам.
           </p>
@@ -182,22 +182,22 @@ export default function InvestorsPage() {
 
 function InvestorSkeleton() {
   return (
-    <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] p-5 animate-pulse">
+    <div className="rounded-xl border border-brand-hair bg-brand-surface p-5 animate-pulse">
       <div className="flex items-start gap-4">
-        <div className="w-14 h-14 rounded-full bg-gray-200 dark:bg-gray-700" />
+        <div className="w-14 h-14 rounded-full bg-brand-hair" />
         <div className="flex-1 space-y-2">
-          <div className="h-4 w-2/3 bg-gray-200 dark:bg-gray-700 rounded" />
-          <div className="h-3 w-1/2 bg-gray-200 dark:bg-gray-700 rounded" />
+          <div className="h-4 w-2/3 bg-brand-hair rounded" />
+          <div className="h-3 w-1/2 bg-brand-hair rounded" />
         </div>
       </div>
       <div className="mt-4 space-y-2">
-        <div className="h-3 w-full bg-gray-200 dark:bg-gray-700 rounded" />
-        <div className="h-3 w-5/6 bg-gray-200 dark:bg-gray-700 rounded" />
-        <div className="h-3 w-4/6 bg-gray-200 dark:bg-gray-700 rounded" />
+        <div className="h-3 w-full bg-brand-hair rounded" />
+        <div className="h-3 w-5/6 bg-brand-hair rounded" />
+        <div className="h-3 w-4/6 bg-brand-hair rounded" />
       </div>
       <div className="mt-4 flex gap-2">
-        <div className="h-5 w-16 bg-gray-200 dark:bg-gray-700 rounded-full" />
-        <div className="h-5 w-20 bg-gray-200 dark:bg-gray-700 rounded-full" />
+        <div className="h-5 w-16 bg-brand-hair rounded-full" />
+        <div className="h-5 w-20 bg-brand-hair rounded-full" />
       </div>
     </div>
   );
@@ -207,9 +207,9 @@ function InvestorCard({ investor }: { investor: Investor }) {
   const location = [investor.city, investor.country].filter(Boolean).join(', ');
 
   return (
-    <article className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-[#141414] shadow-subtle hover:border-gray-300 hover:shadow-medium hover:-translate-y-0.5 transition-all duration-200 p-5">
+    <article className="rounded-xl border border-brand-hair bg-brand-surface shadow-subtle hover:border-brand-line hover:shadow-medium hover:-translate-y-0.5 transition-all duration-200 p-5">
       <div className="flex items-start gap-4">
-        <div className="relative w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 flex-shrink-0 overflow-hidden">
+        <div className="relative w-14 h-14 rounded-full bg-brand-hair flex-shrink-0 overflow-hidden">
           {investor.avatar_url ? (
             <Image
               src={investor.avatar_url}
@@ -218,22 +218,22 @@ function InvestorCard({ investor }: { investor: Investor }) {
               className="object-cover"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-400 font-semibold text-lg">
+            <div className="w-full h-full flex items-center justify-center text-brand-muted font-semibold text-lg">
               {investor.full_name.charAt(0).toUpperCase()}
             </div>
           )}
           {investor.is_verified && (
-            <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-[#0A84FF] rounded-full flex items-center justify-center border-2 border-white dark:border-[#141414]">
-              <ShieldCheck className="w-3 h-3 text-white" />
+            <div className="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-brand-pill rounded-full flex items-center justify-center border-2 border-brand-surface">
+              <ShieldCheck className="w-3 h-3 text-brand-pill-ink" />
             </div>
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <h3 className="text-base font-semibold text-gray-900 dark:text-gray-50 truncate">
+          <h3 className="text-base font-semibold text-brand-ink truncate">
             {investor.full_name}
           </h3>
           {investor.company_name && (
-            <p className="text-sm text-gray-500 truncate">
+            <p className="text-sm text-brand-muted truncate">
               {investor.company_name}
             </p>
           )}
@@ -241,12 +241,12 @@ function InvestorCard({ investor }: { investor: Investor }) {
       </div>
 
       {investor.description && (
-        <p className="mt-4 text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
+        <p className="mt-4 text-sm text-brand-muted line-clamp-3">
           {investor.description}
         </p>
       )}
 
-      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-gray-400">
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-brand-muted">
         {location && (
           <span className="flex items-center gap-1">
             <MapPin className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ function InvestorCard({ investor }: { investor: Investor }) {
             href={investor.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 hover:text-gray-900 dark:hover:text-gray-50"
+            className="flex items-center gap-1 hover:text-brand-ink"
             onClick={(e) => e.stopPropagation()}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -272,7 +272,7 @@ function InvestorCard({ investor }: { investor: Investor }) {
           {investor.service_types.slice(0, 4).map((tag) => (
             <span
               key={tag}
-              className="px-2 py-0.5 rounded-full text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"
+              className="px-2 py-0.5 rounded-full text-xs bg-brand-hair text-brand-muted"
             >
               {tag}
             </span>
@@ -291,14 +291,14 @@ function EmptyState({
   hasFilters: boolean;
 }) {
   return (
-    <div className="border border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-10 text-center">
-      <Briefcase className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto" />
-      <h3 className="mt-4 text-lg font-semibold text-gray-900 dark:text-gray-50">
+    <div className="border border-dashed border-brand-hair rounded-xl p-10 text-center">
+      <Briefcase className="w-10 h-10 text-brand-line mx-auto" />
+      <h3 className="mt-4 text-lg font-semibold text-brand-ink">
         {hasFilters
           ? 'По вашему запросу никого не найдено'
           : 'Пока нет зарегистрированных инвесторов'}
       </h3>
-      <p className="mt-2 text-sm text-gray-500 max-w-md mx-auto">
+      <p className="mt-2 text-sm text-brand-muted max-w-md mx-auto">
         {hasFilters
           ? 'Попробуйте смягчить фильтры или поиск.'
           : 'Будьте первым в каталоге инвесторов QAZNEDR — продавцы лицензий смогут находить вас напрямую.'}

@@ -17,7 +17,7 @@ export function LoadingSpinner({
 
   return (
     <div className={`${sizes[size]} ${className} animate-spin`}>
-      <Loader2 className="w-full h-full text-gray-400" />
+      <Loader2 className="w-full h-full text-brand-muted" />
     </div>
   );
 }
@@ -28,7 +28,7 @@ export function LoadingDots({ className = '' }: { className?: string }) {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="w-2 h-2 bg-gray-400 rounded-full animate-pulse"
+          className="w-2 h-2 bg-brand-line rounded-full animate-pulse"
           style={{ animationDelay: `${i * 200}ms` }}
         />
       ))}
@@ -39,7 +39,7 @@ export function LoadingDots({ className = '' }: { className?: string }) {
 export function LoadingPulse({ className = '' }: { className?: string }) {
   return (
     <div className={`relative ${className}`}>
-      <div className="bg-white dark:bg-gray-900 p-8 rounded-2xl border border-gray-200 dark:border-gray-800">
+      <div className="bg-brand-surface p-8 rounded-2xl border border-brand-hair">
         <LoadingDots className="justify-center" />
       </div>
     </div>
@@ -53,9 +53,9 @@ export function LoadingOverlay({
 }) {
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center">
-      <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800">
+      <div className="bg-brand-surface p-6 rounded-2xl shadow-2xl border border-brand-hair">
         <LoadingSpinner size="lg" className="mx-auto mb-4" />
-        <p className="text-gray-700 dark:text-gray-300">{message}</p>
+        <p className="text-brand-ink">{message}</p>
       </div>
     </div>
   );
@@ -71,7 +71,7 @@ export function PageLoader() {
 
 export function InlineLoader({ text = 'Загрузка' }: { text?: string }) {
   return (
-    <div className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400">
+    <div className="inline-flex items-center gap-2 text-brand-muted">
       <LoadingSpinner size="sm" />
       <span>{text}</span>
       <LoadingDots />

@@ -135,19 +135,19 @@ export default function CompaniesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#0A0A0A]">
+    <div className="min-h-screen bg-brand-surface">
       <Navigation />
 
       {/* Hero Section */}
-      <div className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 pt-20 pb-16">
+      <div className="bg-brand-surface border-b border-brand-hair pt-20 pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
-            <Building2 className="w-8 h-8 text-gray-700 dark:text-gray-300" />
-            <h1 className="text-4xl font-bold text-gray-900 dark:text-gray-100">
+            <Building2 className="w-8 h-8 text-brand-ink" />
+            <h1 className="text-4xl font-bold text-brand-ink">
               {t('companies.title')}
             </h1>
           </div>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
+          <p className="text-xl text-brand-muted mb-8">
             {t('companies.description')}
           </p>
 
@@ -159,35 +159,35 @@ export default function CompaniesPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={t('companies.searchPlaceholder')}
-                className="w-full px-4 py-3 pl-12 pr-4 rounded-lg text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-800 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                className="w-full px-4 py-3 pl-12 pr-4 rounded-lg text-brand-ink bg-brand-surface placeholder-brand-line focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
               />
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-brand-muted" />
             </div>
           </div>
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-6 max-w-2xl mt-8">
             <div>
-              <div className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+              <div className="text-3xl font-bold text-brand-ink">
                 {companies.length}
               </div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-brand-muted">
                 {t('companies.stats.companies')}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+              <div className="text-3xl font-bold text-brand-ink">
                 {companies.filter((c) => c.verified).length}
               </div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-brand-muted">
                 {t('companies.stats.verified')}
               </div>
             </div>
             <div>
-              <div className="text-3xl font-bold text-gray-900 dark:text-gray-50">
+              <div className="text-3xl font-bold text-brand-ink">
                 {companies.reduce((sum, c) => sum + (c.services_count || 0), 0)}
               </div>
-              <div className="text-gray-600 dark:text-gray-400">
+              <div className="text-brand-muted">
                 {t('companies.stats.services')}
               </div>
             </div>
@@ -200,7 +200,7 @@ export default function CompaniesPage() {
         {/* Category Filter */}
         <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
+            <h3 className="text-sm font-semibold text-brand-ink">
               {t('companies.filters.categories')}
             </h3>
             <div className="flex items-center gap-4">
@@ -209,9 +209,9 @@ export default function CompaniesPage() {
                   type="checkbox"
                   checked={onlyVerified}
                   onChange={(e) => setOnlyVerified(e.target.checked)}
-                  className="mr-2 rounded border-gray-300 text-[#0A84FF] focus:ring-[#0A84FF]"
+                  className="mr-2 rounded border-brand-line text-brand-accent focus:ring-brand-focus"
                 />
-                <span className="text-sm text-gray-700 dark:text-gray-300">
+                <span className="text-sm text-brand-ink">
                   {t('companies.filters.verifiedOnly')}
                 </span>
               </label>
@@ -233,8 +233,8 @@ export default function CompaniesPage() {
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-full text-sm transition-colors ${
                 !selectedCategory
-                  ? 'bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900'
-                  : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                  ? 'bg-brand-pill text-brand-pill-ink'
+                  : 'bg-brand-surface text-brand-ink border border-brand-line hover:bg-brand-bg'
               }`}
             >
               {t('companies.filters.allCategories')}
@@ -245,8 +245,8 @@ export default function CompaniesPage() {
                 onClick={() => setSelectedCategory(category.value)}
                 className={`px-4 py-2 rounded-full text-sm transition-colors ${
                   selectedCategory === category.value
-                    ? 'bg-gray-900 text-white dark:bg-gray-50 dark:text-gray-900'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    ? 'bg-brand-pill text-brand-pill-ink'
+                    : 'bg-brand-surface text-brand-ink border border-brand-line hover:bg-brand-bg'
                 }`}
               >
                 {category.label}
@@ -261,16 +261,16 @@ export default function CompaniesPage() {
             {[...Array(6)].map((_, i) => (
               <div
                 key={i}
-                className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6 animate-pulse"
+                className="bg-brand-surface rounded-lg shadow-sm p-6 animate-pulse"
               >
                 <div className="flex items-center mb-4">
-                  <div className="w-16 h-16 bg-gray-200 dark:bg-gray-700 rounded-lg mr-4"></div>
+                  <div className="w-16 h-16 bg-brand-hair rounded-lg mr-4"></div>
                   <div className="flex-1">
-                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded mb-2"></div>
-                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-2/3"></div>
+                    <div className="h-4 bg-brand-hair rounded mb-2"></div>
+                    <div className="h-3 bg-brand-hair rounded w-2/3"></div>
                   </div>
                 </div>
-                <div className="h-20 bg-gray-200 dark:bg-gray-700 rounded"></div>
+                <div className="h-20 bg-brand-hair rounded"></div>
               </div>
             ))}
           </div>
@@ -288,11 +288,11 @@ export default function CompaniesPage() {
         {/* Empty State */}
         {!loading && filteredCompanies.length === 0 && (
           <div className="text-center py-12">
-            <Building2 className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">
+            <Building2 className="w-16 h-16 text-brand-muted mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-brand-ink mb-2">
               {t('companies.noResults.title')}
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
+            <p className="text-brand-muted mb-6">
               {t('companies.noResults.description')}
             </p>
             <Link href={`/${locale}/companies/register`}>

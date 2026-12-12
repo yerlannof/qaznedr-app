@@ -46,28 +46,28 @@ export default class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center px-4">
-          <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+        <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4">
+          <div className="max-w-md w-full bg-brand-surface rounded-lg shadow-lg p-6">
             <div className="flex flex-col items-center text-center">
-              <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mb-4">
-                <AlertTriangle className="w-8 h-8 text-red-600 dark:text-red-400" />
+              <div className="w-16 h-16 bg-brand-bad-tint rounded-full flex items-center justify-center mb-4">
+                <AlertTriangle className="w-8 h-8 text-brand-bad" />
               </div>
 
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-2">
+              <h1 className="text-2xl font-bold text-brand-ink mb-2">
                 Что-то пошло не так
               </h1>
 
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-brand-muted mb-6">
                 Произошла непредвиденная ошибка. Мы уже работаем над ее
                 устранением.
               </p>
 
               {process.env.NODE_ENV === 'development' && this.state.error && (
                 <details className="w-full mb-6 text-left">
-                  <summary className="cursor-pointer text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                  <summary className="cursor-pointer text-sm text-brand-muted hover:text-brand-ink">
                     Подробности ошибки
                   </summary>
-                  <pre className="mt-2 text-xs bg-gray-100 dark:bg-gray-900 p-3 rounded overflow-auto">
+                  <pre className="mt-2 text-xs bg-brand-hair p-3 rounded overflow-auto">
                     {this.state.error.stack}
                   </pre>
                 </details>
@@ -76,7 +76,7 @@ export default class ErrorBoundary extends Component<Props, State> {
               <div className="flex gap-3 w-full">
                 <button
                   onClick={this.handleReset}
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors"
                 >
                   <RefreshCw className="w-4 h-4" />
                   Перезагрузить
@@ -84,7 +84,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
                 <Link
                   href="/"
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-900 dark:text-gray-100 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-brand-hair text-brand-ink rounded-lg hover:bg-brand-hair transition-colors"
                 >
                   <Home className="w-4 h-4" />
                   На главную
@@ -107,15 +107,13 @@ export function AsyncErrorBoundary({ children }: { children: ReactNode }) {
       fallback={
         <div className="flex items-center justify-center min-h-[400px]">
           <div className="text-center">
-            <AlertTriangle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-            <p className="text-gray-600 dark:text-gray-400">
-              Не удалось загрузить данные
-            </p>
+            <AlertTriangle className="w-12 h-12 text-brand-muted mx-auto mb-4" />
+            <p className="text-brand-muted">Не удалось загрузить данные</p>
             <button
               onClick={() =>
                 typeof window !== 'undefined' && window.location.reload()
               }
-              className="mt-4 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+              className="mt-4 px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 transition-colors"
             >
               Попробовать снова
             </button>

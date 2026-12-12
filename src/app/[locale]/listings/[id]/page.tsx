@@ -190,12 +190,12 @@ export default function DepositDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
+      <div className="min-h-screen bg-brand-surface">
         <Navigation />
         <div className="pt-20 lg:pt-24 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-10 w-10 border-2 border-gray-200 border-t-gold mx-auto mb-4" />
-            <p className="text-sm text-gray-500">Загрузка...</p>
+            <div className="animate-spin rounded-full h-10 w-10 border-2 border-brand-hair border-t-gold mx-auto mb-4" />
+            <p className="text-sm text-brand-muted">Загрузка...</p>
           </div>
         </div>
       </div>
@@ -204,21 +204,21 @@ export default function DepositDetailPage() {
 
   if (error || !deposit) {
     return (
-      <div className="min-h-screen bg-white dark:bg-[#0a0a0a] flex items-center justify-center">
+      <div className="min-h-screen bg-brand-surface flex items-center justify-center">
         <div className="text-center px-4">
           <AlertTriangle
             aria-hidden
-            className="w-12 h-12 text-gray-300 mx-auto mb-4"
+            className="w-12 h-12 text-brand-line mx-auto mb-4"
           />
-          <h1 className="text-xl font-semibold text-gray-900 dark:text-gray-50 mb-2">
+          <h1 className="text-xl font-semibold text-brand-ink mb-2">
             {error || 'Объявление не найдено'}
           </h1>
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-brand-muted mb-6">
             Возможно, объявление было удалено или перемещено
           </p>
           <Link
             href={`/${locale}/listings`}
-            className="inline-flex items-center px-4 py-2 bg-gray-900 text-white hover:bg-gray-800 dark:bg-gray-50 dark:text-gray-900 dark:hover:bg-gray-200 rounded-lg text-sm font-medium transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-brand-pill text-brand-pill-ink hover:opacity-90 rounded-lg text-sm font-medium transition-colors"
           >
             Вернуться к каталогу
           </Link>
@@ -245,33 +245,33 @@ export default function DepositDetailPage() {
           }}
         />
       )}
-      <div className="min-h-screen bg-white dark:bg-[#0a0a0a]">
+      <div className="min-h-screen bg-brand-surface">
         <Navigation />
 
         {/* Breadcrumb */}
-        <div className="border-b border-gray-100 dark:border-gray-800 pt-20 lg:pt-24">
+        <div className="border-b border-brand-hair pt-20 lg:pt-24">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
             <nav className="flex" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-gray-500">
+              <ol className="flex items-center gap-2 text-sm text-brand-muted">
                 <li>
                   <Link
                     href={`/${locale}`}
-                    className="hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                    className="hover:text-brand-ink transition-colors"
                   >
                     Главная
                   </Link>
                 </li>
-                <li className="text-gray-300 dark:text-gray-600">/</li>
+                <li className="text-brand-line">/</li>
                 <li>
                   <Link
                     href={`/${locale}/listings`}
-                    className="hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                    className="hover:text-brand-ink transition-colors"
                   >
                     Объявления
                   </Link>
                 </li>
-                <li className="text-gray-300 dark:text-gray-600">/</li>
-                <li className="text-gray-900 dark:text-gray-100 font-medium truncate max-w-xs">
+                <li className="text-brand-line">/</li>
+                <li className="text-brand-ink font-medium truncate max-w-xs">
                   {deposit.title}
                 </li>
               </ol>
@@ -285,11 +285,11 @@ export default function DepositDetailPage() {
             <div className="lg:col-span-2 space-y-6">
               {/* Title section */}
               <div>
-                <div className="text-xs font-medium uppercase tracking-wider text-gray-400 mb-2">
+                <div className="text-xs font-medium uppercase tracking-wider text-brand-muted mb-2">
                   {getTypeLabel(deposit.type)}
                 </div>
                 <div className="flex items-start justify-between gap-4">
-                  <h1 className="font-serif font-light text-3xl lg:text-4xl tracking-tight text-gray-900 dark:text-gray-50">
+                  <h1 className="font-serif font-light text-3xl lg:text-4xl tracking-tight text-brand-ink">
                     {deposit.title}
                   </h1>
                   <div className="flex flex-col items-end gap-2 shrink-0">
@@ -304,7 +304,7 @@ export default function DepositDetailPage() {
                     )}
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 mt-2 text-sm text-gray-500">
+                <div className="flex items-center gap-1.5 mt-2 text-sm text-brand-muted">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>
                     {deposit.region}, {deposit.city}
@@ -313,36 +313,36 @@ export default function DepositDetailPage() {
               </div>
 
               {/* Quick stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-b border-gray-100 dark:border-gray-800 py-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-b border-brand-hair py-4">
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                     Просмотры
                   </dt>
-                  <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+                  <dd className="text-sm font-medium text-brand-ink mt-1">
                     {deposit.views}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                     Площадь
                   </dt>
-                  <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+                  <dd className="text-sm font-medium text-brand-ink mt-1">
                     {formatArea(deposit.area)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                     Ископаемое
                   </dt>
-                  <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+                  <dd className="text-sm font-medium text-brand-ink mt-1">
                     {deposit.mineral}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                     Регион
                   </dt>
-                  <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+                  <dd className="text-sm font-medium text-brand-ink mt-1">
                     {deposit.region}
                   </dd>
                 </div>
@@ -350,10 +350,10 @@ export default function DepositDetailPage() {
 
               {/* Description */}
               <div>
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-3">
+                <h2 className="text-lg font-semibold text-brand-ink mb-3">
                   Описание объекта
                 </h2>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-sm text-brand-muted leading-relaxed">
                   {deposit.description}
                 </p>
               </div>
@@ -371,23 +371,23 @@ export default function DepositDetailPage() {
 
               {/* Location */}
               <div>
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4">
+                <h2 className="text-lg font-semibold text-brand-ink mb-4">
                   Местоположение
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                       Адрес
                     </dt>
-                    <dd className="text-sm font-medium text-gray-900 dark:text-gray-50 mt-1">
+                    <dd className="text-sm font-medium text-brand-ink mt-1">
                       {deposit.region}, {deposit.city}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-medium uppercase tracking-wider text-gray-400">
+                    <dt className="text-xs font-medium uppercase tracking-wider text-brand-muted">
                       Координаты
                     </dt>
-                    <dd className="text-sm font-mono text-gray-900 dark:text-gray-50 mt-1">
+                    <dd className="text-sm font-mono text-brand-ink mt-1">
                       {deposit.coordinates[0].toFixed(6)},{' '}
                       {deposit.coordinates[1].toFixed(6)}
                     </dd>
@@ -398,22 +398,20 @@ export default function DepositDetailPage() {
               {/* Documents */}
               {deposit.documents.length > 0 && (
                 <div>
-                  <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50 mb-4">
+                  <h2 className="text-lg font-semibold text-brand-ink mb-4">
                     Документы
                   </h2>
                   <div className="space-y-2">
                     {deposit.documents.map((doc, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-[#141414]"
+                        className="flex items-center justify-between px-4 py-3 border border-brand-hair rounded-lg bg-brand-bg"
                       >
                         <div className="flex items-center gap-3">
-                          <FileText className="w-4 h-4 text-gray-400" />
-                          <span className="text-sm text-gray-900 dark:text-gray-100">
-                            {doc}
-                          </span>
+                          <FileText className="w-4 h-4 text-brand-muted" />
+                          <span className="text-sm text-brand-ink">{doc}</span>
                         </div>
-                        <button className="text-xs text-[#0A84FF] hover:text-[#0070e0] font-medium transition-colors">
+                        <button className="text-xs text-brand-accent hover:text-brand-accent font-medium transition-colors">
                           Скачать
                         </button>
                       </div>
@@ -423,8 +421,8 @@ export default function DepositDetailPage() {
               )}
 
               {/* Listing info */}
-              <div className="pt-4 border-t border-gray-100 dark:border-gray-800">
-                <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-gray-400">
+              <div className="pt-4 border-t border-brand-hair">
+                <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-brand-muted">
                   <span>ID: #{deposit.id}</span>
                   <span>Размещено: {formatShortDate(deposit.createdAt)}</span>
                   <span>Обновлено: {formatShortDate(deposit.updatedAt)}</span>
@@ -436,12 +434,12 @@ export default function DepositDetailPage() {
             <div className="lg:col-span-1 mt-8 lg:mt-0">
               <div className="sticky top-20 space-y-4">
                 {/* Price card */}
-                <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-6 bg-white dark:bg-[#141414] shadow-sm">
+                <div className="border border-brand-hair rounded-xl p-6 bg-brand-surface shadow-sm">
                   <div className="font-serif text-3xl text-gold-dark dark:text-gold-light tabular-nums mb-1">
                     {formatPrice(deposit.price)}
                   </div>
                   {deposit.price && (
-                    <div className="text-xs text-gray-400 mb-5">
+                    <div className="text-xs text-brand-muted mb-5">
                       Цена в тенге (₸)
                     </div>
                   )}
@@ -450,7 +448,7 @@ export default function DepositDetailPage() {
                     <button
                       onClick={() => setShowMessaging(true)}
                       aria-label="Написать сообщение продавцу"
-                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-[#0A84FF] text-white rounded-lg text-sm font-medium hover:bg-[#0070e0] transition-colors"
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-pill text-brand-pill-ink rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
                     >
                       <MessageSquare aria-hidden className="w-4 h-4" />
                       Написать сообщение
@@ -464,8 +462,8 @@ export default function DepositDetailPage() {
                         aria-label={isFavorite ? 'В избранном' : 'Сохранить'}
                         className={`flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium border transition-colors disabled:opacity-50 ${
                           isFavorite
-                            ? 'border-[#0A84FF] text-[#0A84FF] bg-[rgba(10,132,255,0.05)]'
-                            : 'border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
+                            ? 'border-brand-focus text-brand-accent bg-brand-accent-tint'
+                            : 'border-brand-hair text-brand-ink hover:border-brand-line'
                         }`}
                       >
                         {isFavorite ? (
@@ -479,7 +477,7 @@ export default function DepositDetailPage() {
                       <button
                         onClick={handleShare}
                         aria-label="Поделиться"
-                        className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+                        className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium border border-brand-hair text-brand-ink hover:border-brand-line transition-colors"
                         title="Поделиться"
                       >
                         <Share2 aria-hidden className="w-4 h-4" />
@@ -501,20 +499,20 @@ export default function DepositDetailPage() {
                 {!showContactForm ? (
                   <button
                     onClick={() => setShowContactForm(true)}
-                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:border-gray-300 dark:hover:border-gray-600 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 px-4 py-2.5 border border-brand-hair text-brand-ink rounded-lg text-sm font-medium hover:border-brand-line transition-colors"
                   >
                     <FileText className="w-4 h-4" />
                     Форма обратной связи
                   </button>
                 ) : (
-                  <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 bg-white dark:bg-[#141414]">
+                  <div className="border border-brand-hair rounded-xl p-5 bg-brand-surface">
                     <div className="flex items-center justify-between mb-4">
-                      <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                      <h3 className="text-sm font-semibold text-brand-ink">
                         Обратная связь
                       </h3>
                       <button
                         onClick={() => setShowContactForm(false)}
-                        className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+                        className="text-brand-muted hover:text-brand-muted transition-colors"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -523,7 +521,7 @@ export default function DepositDetailPage() {
                       <div>
                         <label
                           htmlFor="contact-name"
-                          className="block text-xs font-medium text-gray-500 mb-1"
+                          className="block text-xs font-medium text-brand-muted mb-1"
                         >
                           Имя *
                         </label>
@@ -531,7 +529,7 @@ export default function DepositDetailPage() {
                           id="contact-name"
                           type="text"
                           required
-                          className="w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#0A84FF] transition-colors"
+                          className="w-full border border-brand-hair rounded-lg px-3 py-2 text-sm bg-brand-surface text-brand-ink focus:outline-none focus:border-brand-focus transition-colors"
                           value={contactData.name}
                           onChange={(e) =>
                             setContactData({
@@ -544,7 +542,7 @@ export default function DepositDetailPage() {
                       <div>
                         <label
                           htmlFor="contact-email"
-                          className="block text-xs font-medium text-gray-500 mb-1"
+                          className="block text-xs font-medium text-brand-muted mb-1"
                         >
                           Email *
                         </label>
@@ -552,7 +550,7 @@ export default function DepositDetailPage() {
                           id="contact-email"
                           type="email"
                           required
-                          className="w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#0A84FF] transition-colors"
+                          className="w-full border border-brand-hair rounded-lg px-3 py-2 text-sm bg-brand-surface text-brand-ink focus:outline-none focus:border-brand-focus transition-colors"
                           value={contactData.email}
                           onChange={(e) =>
                             setContactData({
@@ -565,7 +563,7 @@ export default function DepositDetailPage() {
                       <div>
                         <label
                           htmlFor="contact-message"
-                          className="block text-xs font-medium text-gray-500 mb-1"
+                          className="block text-xs font-medium text-brand-muted mb-1"
                         >
                           Сообщение *
                         </label>
@@ -573,7 +571,7 @@ export default function DepositDetailPage() {
                           id="contact-message"
                           required
                           rows={3}
-                          className="w-full border border-gray-200 dark:border-gray-700 rounded-lg px-3 py-2 text-sm bg-white dark:bg-[#0a0a0a] text-gray-900 dark:text-gray-100 focus:outline-none focus:border-[#0A84FF] transition-colors resize-none"
+                          className="w-full border border-brand-hair rounded-lg px-3 py-2 text-sm bg-brand-surface text-brand-ink focus:outline-none focus:border-brand-focus transition-colors resize-none"
                           value={contactData.message}
                           onChange={(e) =>
                             setContactData({
@@ -586,7 +584,7 @@ export default function DepositDetailPage() {
                       </div>
                       <button
                         type="submit"
-                        className="w-full px-4 py-2 bg-[#0A84FF] text-white rounded-lg text-sm font-medium hover:bg-[#0070e0] transition-colors"
+                        className="w-full px-4 py-2 bg-brand-pill text-brand-pill-ink rounded-lg text-sm font-medium hover:opacity-90 transition-colors"
                       >
                         Отправить
                       </button>
@@ -595,9 +593,9 @@ export default function DepositDetailPage() {
                 )}
 
                 {/* Warning */}
-                <div className="flex items-start gap-3 p-4 rounded-lg bg-gray-50 dark:bg-[#141414] border border-gray-100 dark:border-gray-800">
-                  <AlertTriangle className="w-4 h-4 text-gray-400 mt-0.5 shrink-0" />
-                  <p className="text-xs text-gray-500 leading-relaxed">
+                <div className="flex items-start gap-3 p-4 rounded-lg bg-brand-bg border border-brand-hair">
+                  <AlertTriangle className="w-4 h-4 text-brand-muted mt-0.5 shrink-0" />
+                  <p className="text-xs text-brand-muted leading-relaxed">
                     Проверяйте документы и лицензии перед сделкой. QAZNEDR.KZ не
                     несёт ответственности за достоверность информации.
                   </p>
@@ -614,22 +612,22 @@ export default function DepositDetailPage() {
               className="absolute inset-0 bg-black/50"
               onClick={() => setShowMessaging(false)}
             />
-            <div className="absolute right-0 top-0 h-full w-full max-w-4xl bg-white dark:bg-[#0a0a0a] shadow-elevated">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
-                <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+            <div className="absolute right-0 top-0 h-full w-full max-w-4xl bg-brand-surface shadow-elevated">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-brand-hair">
+                <h2 className="text-base font-semibold text-brand-ink">
                   Связаться с продавцом
                 </h2>
                 <button
                   onClick={() => setShowMessaging(false)}
-                  className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                  className="p-1.5 hover:bg-brand-hair rounded-lg transition-colors"
                 >
-                  <X className="w-4 h-4 text-gray-500" />
+                  <X className="w-4 h-4 text-brand-muted" />
                 </button>
               </div>
               <div className="p-5 space-y-4">
-                <div className="bg-gray-50 dark:bg-[#141414] px-4 py-3 rounded-lg border border-gray-100 dark:border-gray-800">
-                  <p className="text-xs text-gray-400 mb-0.5">Объявление</p>
-                  <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                <div className="bg-brand-bg px-4 py-3 rounded-lg border border-brand-hair">
+                  <p className="text-xs text-brand-muted mb-0.5">Объявление</p>
+                  <p className="text-sm font-medium text-brand-ink">
                     {deposit.title}
                   </p>
                 </div>

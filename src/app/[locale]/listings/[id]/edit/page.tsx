@@ -155,12 +155,12 @@ export default function EditListingPage() {
   // Проверка авторизации
   if (status === 'loading' || loadingData) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-16 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-gray-400 mx-auto mb-4"></div>
-            <p className="text-gray-600">Загрузка данных...</p>
+            <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-brand-line mx-auto mb-4"></div>
+            <p className="text-brand-muted">Загрузка данных...</p>
           </div>
         </div>
       </div>
@@ -169,20 +169,20 @@ export default function EditListingPage() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-16 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <Lock className="w-12 h-12 text-gray-300 mb-4 mx-auto" />
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            <Lock className="w-12 h-12 text-brand-line mb-4 mx-auto" />
+            <h1 className="text-2xl font-bold text-brand-ink mb-4">
               Необходима авторизация
             </h1>
-            <p className="text-gray-600 mb-6">
+            <p className="text-brand-muted mb-6">
               Войдите в систему, чтобы редактировать объявления.
             </p>
             <Link
               href="/auth/login"
-              className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              className="bg-brand-pill text-brand-pill-ink px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-colors"
             >
               Войти в систему
             </Link>
@@ -194,21 +194,21 @@ export default function EditListingPage() {
 
   if (error || !originalListing) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-brand-bg">
         <Navigation />
         <div className="pt-16 flex items-center justify-center min-h-screen">
           <div className="text-center">
-            <X className="w-12 h-12 text-gray-300 mb-4 mx-auto" />
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">
+            <X className="w-12 h-12 text-brand-line mb-4 mx-auto" />
+            <h1 className="text-2xl font-bold text-brand-ink mb-4">
               {error || 'Объявление не найдено'}
             </h1>
-            <p className="text-gray-600 mb-6">
+            <p className="text-brand-muted mb-6">
               Возможно, объявление было удалено или вы не имеете прав на его
               редактирование.
             </p>
             <Link
               href="/dashboard/my-listings"
-              className="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition-colors"
+              className="bg-brand-pill text-brand-pill-ink px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-colors"
             >
               Вернуться к моим объявлениям
             </Link>
@@ -368,20 +368,20 @@ export default function EditListingPage() {
       case 'MINING_LICENSE':
         return (
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-900">
+            <h3 className="text-lg font-medium text-brand-ink">
               Данные лицензии на добычу
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Подтип лицензии
                 </label>
                 <select
                   name="licenseSubtype"
                   value={formData.licenseSubtype || ''}
                   onChange={handleInputChange}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                 >
                   <option value="">Выберите подтип</option>
                   <option value="Добычная">Добычная</option>
@@ -390,7 +390,7 @@ export default function EditListingPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Номер лицензии *
                 </label>
                 <input
@@ -398,20 +398,22 @@ export default function EditListingPage() {
                   name="licenseNumber"
                   value={formData.licenseNumber || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.licenseNumber ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.licenseNumber
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                   placeholder="Например: KZ1234567890"
                 />
                 {errors.licenseNumber && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.licenseNumber}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Срок действия лицензии *
                 </label>
                 <input
@@ -419,12 +421,14 @@ export default function EditListingPage() {
                   name="licenseExpiry"
                   value={formData.licenseExpiry || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.licenseExpiry ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.licenseExpiry
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 />
                 {errors.licenseExpiry && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.licenseExpiry}
                   </p>
                 )}
@@ -436,23 +440,23 @@ export default function EditListingPage() {
       case 'EXPLORATION_LICENSE':
         return (
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-900">
+            <h3 className="text-lg font-medium text-brand-ink">
               Данные лицензии на разведку
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Стадия разведки *
                 </label>
                 <select
                   name="explorationStage"
                   value={formData.explorationStage || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.explorationStage
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 >
                   <option value="">Выберите стадию</option>
@@ -463,14 +467,14 @@ export default function EditListingPage() {
                   <option value="Доразведка">Доразведка</option>
                 </select>
                 {errors.explorationStage && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.explorationStage}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Период разведки *
                 </label>
                 <input
@@ -478,22 +482,22 @@ export default function EditListingPage() {
                   name="explorationStart"
                   value={formData.explorationStart || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.explorationStart
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                   placeholder="Например: 3 года"
                 />
                 {errors.explorationStart && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.explorationStart}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Бюджет разведки (₸)
                 </label>
                 <input
@@ -501,7 +505,7 @@ export default function EditListingPage() {
                   name="explorationBudget"
                   value={formData.explorationBudget || ''}
                   onChange={handleInputChange}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                   placeholder="Сумма в тенге"
                   min="0"
                 />
@@ -513,13 +517,13 @@ export default function EditListingPage() {
       case 'MINERAL_OCCURRENCE':
         return (
           <div className="space-y-4">
-            <h3 className="text-lg font-medium text-gray-900">
+            <h3 className="text-lg font-medium text-brand-ink">
               Данные рудопроявления
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Дата обнаружения *
                 </label>
                 <input
@@ -527,29 +531,31 @@ export default function EditListingPage() {
                   name="discoveryDate"
                   value={formData.discoveryDate || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.discoveryDate ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.discoveryDate
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 />
                 {errors.discoveryDate && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.discoveryDate}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Геологическая достоверность *
                 </label>
                 <select
                   name="geologicalConfidence"
                   value={formData.geologicalConfidence || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
                     errors.geologicalConfidence
-                      ? 'border-red-500'
-                      : 'border-gray-300'
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                 >
                   <option value="">Выберите уровень</option>
@@ -558,14 +564,14 @@ export default function EditListingPage() {
                   <option value="Низкая">Низкая</option>
                 </select>
                 {errors.geologicalConfidence && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.geologicalConfidence}
                   </p>
                 )}
               </div>
 
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Оценочные запасы
                 </label>
                 <textarea
@@ -573,7 +579,7 @@ export default function EditListingPage() {
                   value={formData.estimatedReserves || ''}
                   onChange={handleInputChange}
                   rows={3}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                   placeholder="Описание оценочных запасов полезного ископаемого"
                 />
               </div>
@@ -587,24 +593,24 @@ export default function EditListingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-brand-bg">
       <Navigation />
 
       {/* Header */}
-      <div className="bg-white border-b border-gray-200 pt-16">
+      <div className="bg-brand-surface border-b border-brand-hair pt-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center space-x-4 mb-4">
             <Link
               href={`/listings/${listingId}`}
-              className="text-gray-500 hover:text-gray-700"
+              className="text-brand-muted hover:text-brand-ink"
             >
               ← Назад к объявлению
             </Link>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900">
+          <h1 className="text-3xl font-bold text-brand-ink">
             Редактировать объявление
           </h1>
-          <p className="text-gray-600 mt-2">
+          <p className="text-brand-muted mt-2">
             Внесите изменения в данные о месторождении
           </p>
         </div>
@@ -614,14 +620,14 @@ export default function EditListingPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <form onSubmit={handleSubmit} className="space-y-8">
           {/* Basic Information */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+          <div className="bg-brand-surface rounded-lg shadow-sm border border-brand-hair p-6">
+            <h2 className="text-xl font-semibold text-brand-ink mb-6">
               Основная информация
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Название объявления *
                 </label>
                 <input
@@ -629,18 +635,18 @@ export default function EditListingPage() {
                   name="title"
                   value={formData.title}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.title ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.title ? 'border-brand-bad' : 'border-brand-line'
                   }`}
                   placeholder="Например: Месторождение нефти в Мангистауской области"
                 />
                 {errors.title && (
-                  <p className="text-red-500 text-sm mt-1">{errors.title}</p>
+                  <p className="text-brand-bad text-sm mt-1">{errors.title}</p>
                 )}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Описание *
                 </label>
                 <textarea
@@ -648,13 +654,15 @@ export default function EditListingPage() {
                   value={formData.description}
                   onChange={handleInputChange}
                   rows={4}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.description ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.description
+                      ? 'border-brand-bad'
+                      : 'border-brand-line'
                   }`}
                   placeholder="Подробное описание месторождения, его характеристик и особенностей"
                 />
                 {errors.description && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p className="text-brand-bad text-sm mt-1">
                     {errors.description}
                   </p>
                 )}
@@ -662,15 +670,15 @@ export default function EditListingPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Тип объявления *
                   </label>
                   <select
                     name="type"
                     value={formData.type}
                     onChange={handleInputChange}
-                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                      errors.type ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                      errors.type ? 'border-brand-bad' : 'border-brand-line'
                     }`}
                   >
                     <option value="">Выберите тип</option>
@@ -681,20 +689,20 @@ export default function EditListingPage() {
                     <option value="MINERAL_OCCURRENCE">Рудопроявление</option>
                   </select>
                   {errors.type && (
-                    <p className="text-red-500 text-sm mt-1">{errors.type}</p>
+                    <p className="text-brand-bad text-sm mt-1">{errors.type}</p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Полезное ископаемое *
                   </label>
                   <select
                     name="mineral"
                     value={formData.mineral}
                     onChange={handleInputChange}
-                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                      errors.mineral ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                      errors.mineral ? 'border-brand-bad' : 'border-brand-line'
                     }`}
                   >
                     <option value="">Выберите ископаемое</option>
@@ -705,14 +713,14 @@ export default function EditListingPage() {
                     ))}
                   </select>
                   {errors.mineral && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p className="text-brand-bad text-sm mt-1">
                       {errors.mineral}
                     </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Цена (₸)
                   </label>
                   <input
@@ -720,11 +728,11 @@ export default function EditListingPage() {
                     name="price"
                     value={formData.price || ''}
                     onChange={handleInputChange}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                    className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                     placeholder="Укажите цену"
                     min="0"
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-brand-muted mt-1">
                     Оставьте пустым для &ldquo;По запросу&rdquo;
                   </p>
                 </div>
@@ -733,23 +741,23 @@ export default function EditListingPage() {
           </div>
 
           {/* Location */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-6">
+          <div className="bg-brand-surface rounded-lg shadow-sm border border-brand-hair p-6">
+            <h2 className="text-xl font-semibold text-brand-ink mb-6">
               Местоположение
             </h2>
 
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Регион *
                   </label>
                   <select
                     name="region"
                     value={formData.region}
                     onChange={handleInputChange}
-                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                      errors.region ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                      errors.region ? 'border-brand-bad' : 'border-brand-line'
                     }`}
                   >
                     <option value="">Выберите регион</option>
@@ -760,12 +768,14 @@ export default function EditListingPage() {
                     ))}
                   </select>
                   {errors.region && (
-                    <p className="text-red-500 text-sm mt-1">{errors.region}</p>
+                    <p className="text-brand-bad text-sm mt-1">
+                      {errors.region}
+                    </p>
                   )}
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Город *
                   </label>
                   <input
@@ -773,19 +783,19 @@ export default function EditListingPage() {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                      errors.city ? 'border-red-500' : 'border-gray-300'
+                    className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                      errors.city ? 'border-brand-bad' : 'border-brand-line'
                     }`}
                     placeholder="Город или населенный пункт"
                   />
                   {errors.city && (
-                    <p className="text-red-500 text-sm mt-1">{errors.city}</p>
+                    <p className="text-brand-bad text-sm mt-1">{errors.city}</p>
                   )}
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-brand-ink mb-1">
                   Площадь (км²) *
                 </label>
                 <input
@@ -793,42 +803,42 @@ export default function EditListingPage() {
                   name="area"
                   value={formData.area || ''}
                   onChange={handleInputChange}
-                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF] ${
-                    errors.area ? 'border-red-500' : 'border-gray-300'
+                  className={`w-full border rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus ${
+                    errors.area ? 'border-brand-bad' : 'border-brand-line'
                   }`}
                   placeholder="Площадь в квадратных километрах"
                   min="0"
                   step="0.01"
                 />
                 {errors.area && (
-                  <p className="text-red-500 text-sm mt-1">{errors.area}</p>
+                  <p className="text-brand-bad text-sm mt-1">{errors.area}</p>
                 )}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Широта
                   </label>
                   <input
                     type="number"
                     value={formData.coordinates[0] || ''}
                     onChange={(e) => handleCoordinateChange(0, e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                    className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                     placeholder="Например: 43.238949"
                     step="any"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-brand-ink mb-1">
                     Долгота
                   </label>
                   <input
                     type="number"
                     value={formData.coordinates[1] || ''}
                     onChange={(e) => handleCoordinateChange(1, e.target.value)}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                    className="w-full border border-brand-line rounded-lg px-3 py-2 focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                     placeholder="Например: 76.889709"
                     step="any"
                   />
@@ -839,7 +849,7 @@ export default function EditListingPage() {
 
           {/* Type-specific fields */}
           {formData.type && (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="bg-brand-surface rounded-lg shadow-sm border border-brand-hair p-6">
               {renderTypeSpecificFields()}
             </div>
           )}
@@ -848,14 +858,14 @@ export default function EditListingPage() {
           <div className="flex justify-end space-x-4">
             <Link
               href={`/listings/${listingId}`}
-              className="px-6 py-3 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+              className="px-6 py-3 border border-brand-line rounded-lg font-medium text-brand-ink hover:bg-brand-bg transition-colors"
             >
               Отмена
             </Link>
             <button
               type="submit"
               disabled={loading}
-              className={`px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors ${
+              className={`px-6 py-3 bg-brand-pill text-brand-pill-ink rounded-lg font-medium hover:opacity-90 transition-colors ${
                 loading ? 'opacity-50 cursor-not-allowed' : ''
               }`}
             >

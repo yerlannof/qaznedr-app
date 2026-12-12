@@ -90,7 +90,7 @@ export default function HeroSpecimen({
               alt={caption!.text}
               unoptimized
               sizes="(min-width: 1024px) 260px, (min-width: 640px) 60vw, 90vw"
-              className="block h-auto w-full border border-brand-line/60 bg-white"
+              className="block h-auto w-full border border-brand-line/60 bg-brand-surface"
             />
             <p
               lang={caption!.lang}

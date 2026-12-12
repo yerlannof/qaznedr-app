@@ -327,25 +327,25 @@ export default function MessagingSystem() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-400"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-line"></div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[calc(100vh-200px)] bg-white rounded-lg shadow-sm border">
+    <div className="flex h-[calc(100vh-200px)] bg-brand-surface rounded-lg shadow-sm border">
       {/* Conversations List */}
       <div className="w-1/3 border-r">
         {/* Search */}
         <div className="p-4 border-b">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-brand-muted w-4 h-4" />
             <input
               type="text"
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+              className="w-full pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
             />
           </div>
         </div>
@@ -353,7 +353,7 @@ export default function MessagingSystem() {
         {/* Conversation List */}
         <div className="overflow-y-auto h-full">
           {filteredConversations.length === 0 ? (
-            <div className="p-4 text-center text-gray-500">
+            <div className="p-4 text-center text-brand-muted">
               No conversations yet
             </div>
           ) : (
@@ -361,13 +361,13 @@ export default function MessagingSystem() {
               <div
                 key={conv.id}
                 onClick={() => setSelectedConversation(conv)}
-                className={`p-4 border-b cursor-pointer hover:bg-gray-50 ${
-                  selectedConversation?.id === conv.id ? 'bg-gray-100' : ''
+                className={`p-4 border-b cursor-pointer hover:bg-brand-bg ${
+                  selectedConversation?.id === conv.id ? 'bg-brand-hair' : ''
                 }`}
               >
                 <div className="flex items-start">
                   <div className="relative">
-                    <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                    <div className="w-10 h-10 bg-brand-hair rounded-full flex items-center justify-center">
                       {conv.otherUser.avatar ? (
                         <img
                           src={conv.otherUser.avatar}
@@ -375,22 +375,22 @@ export default function MessagingSystem() {
                           className="w-full h-full rounded-full object-cover"
                         />
                       ) : (
-                        <span className="text-gray-600 text-sm">
+                        <span className="text-brand-muted text-sm">
                           {conv.otherUser.name.charAt(0).toUpperCase()}
                         </span>
                       )}
                     </div>
                     {conv.otherUser.isOnline && (
-                      <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                      <div className="absolute bottom-0 right-0 w-3 h-3 bg-brand-ok rounded-full border-2 border-white"></div>
                     )}
                   </div>
                   <div className="ml-3 flex-1 min-w-0">
                     <div className="flex justify-between items-start">
-                      <p className="font-medium text-gray-900 truncate">
+                      <p className="font-medium text-brand-ink truncate">
                         {conv.otherUser.name}
                       </p>
                       {conv.lastMessage && (
-                        <span className="text-xs text-gray-500">
+                        <span className="text-xs text-brand-muted">
                           {formatDistanceToNow(
                             new Date(conv.lastMessage.createdAt),
                             { addSuffix: true }
@@ -399,18 +399,18 @@ export default function MessagingSystem() {
                       )}
                     </div>
                     {conv.listingTitle && (
-                      <p className="text-xs text-[#0A84FF] mt-1">
+                      <p className="text-xs text-brand-accent mt-1">
                         Re: {conv.listingTitle}
                       </p>
                     )}
                     {conv.lastMessage && (
-                      <p className="text-sm text-gray-600 truncate mt-1">
+                      <p className="text-sm text-brand-muted truncate mt-1">
                         {conv.lastMessage.senderId === user?.id && 'You: '}
                         {conv.lastMessage.content}
                       </p>
                     )}
                     {conv.unreadCount > 0 && (
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-900 text-white mt-1">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-brand-pill text-brand-pill-ink mt-1">
                         {conv.unreadCount}
                       </span>
                     )}
@@ -429,7 +429,7 @@ export default function MessagingSystem() {
             {/* Header */}
             <div className="p-4 border-b flex items-center justify-between">
               <div className="flex items-center">
-                <div className="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                <div className="w-10 h-10 bg-brand-hair rounded-full flex items-center justify-center">
                   {selectedConversation.otherUser.avatar ? (
                     <img
                       src={selectedConversation.otherUser.avatar}
@@ -437,7 +437,7 @@ export default function MessagingSystem() {
                       className="w-full h-full rounded-full object-cover"
                     />
                   ) : (
-                    <span className="text-gray-600">
+                    <span className="text-brand-muted">
                       {selectedConversation.otherUser.name
                         .charAt(0)
                         .toUpperCase()}
@@ -445,15 +445,15 @@ export default function MessagingSystem() {
                   )}
                 </div>
                 <div className="ml-3">
-                  <p className="font-medium text-gray-900">
+                  <p className="font-medium text-brand-ink">
                     {selectedConversation.otherUser.name}
                   </p>
                   {otherUserTyping ? (
-                    <p className="text-sm text-green-600">Typing...</p>
+                    <p className="text-sm text-brand-ok">Typing...</p>
                   ) : selectedConversation.otherUser.isOnline ? (
-                    <p className="text-sm text-green-600">Online</p>
+                    <p className="text-sm text-brand-ok">Online</p>
                   ) : selectedConversation.otherUser.lastSeen ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-brand-muted">
                       Last seen{' '}
                       {formatDistanceToNow(
                         new Date(selectedConversation.otherUser.lastSeen),
@@ -464,20 +464,20 @@ export default function MessagingSystem() {
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <button className="p-2 hover:bg-gray-100 rounded-lg">
-                  <Phone className="w-5 h-5 text-gray-600" />
+                <button className="p-2 hover:bg-brand-hair rounded-lg">
+                  <Phone className="w-5 h-5 text-brand-muted" />
                 </button>
-                <button className="p-2 hover:bg-gray-100 rounded-lg">
-                  <Video className="w-5 h-5 text-gray-600" />
+                <button className="p-2 hover:bg-brand-hair rounded-lg">
+                  <Video className="w-5 h-5 text-brand-muted" />
                 </button>
-                <button className="p-2 hover:bg-gray-100 rounded-lg">
-                  <Info className="w-5 h-5 text-gray-600" />
+                <button className="p-2 hover:bg-brand-hair rounded-lg">
+                  <Info className="w-5 h-5 text-brand-muted" />
                 </button>
                 <button
                   onClick={() => deleteConversation(selectedConversation.id)}
-                  className="p-2 hover:bg-gray-100 rounded-lg"
+                  className="p-2 hover:bg-brand-hair rounded-lg"
                 >
-                  <Trash2 className="w-5 h-5 text-gray-600" />
+                  <Trash2 className="w-5 h-5 text-brand-muted" />
                 </button>
               </div>
             </div>
@@ -492,16 +492,16 @@ export default function MessagingSystem() {
                   <div
                     className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
                       message.senderId === user?.id
-                        ? 'bg-gray-900 text-white'
-                        : 'bg-gray-100 text-gray-900'
+                        ? 'bg-brand-pill text-brand-pill-ink'
+                        : 'bg-brand-hair text-brand-ink'
                     }`}
                   >
                     <p className="text-sm">{message.content}</p>
                     <div
                       className={`flex items-center justify-end mt-1 space-x-1 ${
                         message.senderId === user?.id
-                          ? 'text-gray-300'
-                          : 'text-gray-500'
+                          ? 'text-brand-line'
+                          : 'text-brand-muted'
                       }`}
                     >
                       <span className="text-xs">
@@ -529,8 +529,8 @@ export default function MessagingSystem() {
             {/* Input */}
             <div className="p-4 border-t">
               <div className="flex items-center space-x-2">
-                <button className="p-2 hover:bg-gray-100 rounded-lg">
-                  <Paperclip className="w-5 h-5 text-gray-600" />
+                <button className="p-2 hover:bg-brand-hair rounded-lg">
+                  <Paperclip className="w-5 h-5 text-brand-muted" />
                 </button>
                 <input
                   type="text"
@@ -541,12 +541,12 @@ export default function MessagingSystem() {
                   }}
                   onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
                   placeholder="Type a message..."
-                  className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-[#0A84FF] focus:ring-1 focus:ring-[#0A84FF]"
+                  className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:border-brand-focus focus:ring-1 focus:ring-brand-focus"
                 />
                 <button
                   onClick={sendMessage}
                   disabled={!messageText.trim()}
-                  className="p-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 disabled:bg-gray-300 disabled:cursor-not-allowed"
+                  className="p-2 bg-brand-pill text-brand-pill-ink rounded-lg hover:opacity-90 disabled:bg-brand-hair disabled:cursor-not-allowed"
                 >
                   <Send className="w-5 h-5" />
                 </button>
@@ -554,7 +554,7 @@ export default function MessagingSystem() {
             </div>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-gray-500">
+          <div className="flex-1 flex items-center justify-center text-brand-muted">
             Select a conversation to start messaging
           </div>
         )}

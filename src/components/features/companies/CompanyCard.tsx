@@ -77,13 +77,15 @@ export function CompanyCard({ company }: CompanyCardProps) {
 
     const emptyStars = 5 - Math.ceil(rating);
     for (let i = 0; i < emptyStars; i++) {
-      stars.push(<Star key={`empty-${i}`} className="w-4 h-4 text-gray-300" />);
+      stars.push(
+        <Star key={`empty-${i}`} className="w-4 h-4 text-brand-line" />
+      );
     }
 
     return (
       <div className="flex items-center gap-1">
         {stars}
-        <span className="text-sm text-gray-600 ml-1">
+        <span className="text-sm text-brand-muted ml-1">
           {rating.toFixed(1)} ({company.reviews_count})
         </span>
       </div>
@@ -100,7 +102,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-start gap-4">
           {/* Logo */}
-          <div className="relative w-16 h-16 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0 overflow-hidden">
+          <div className="relative w-16 h-16 rounded-lg bg-brand-hair flex items-center justify-center flex-shrink-0 overflow-hidden">
             {company.logo ? (
               <Image
                 src={company.logo}
@@ -110,18 +112,18 @@ export function CompanyCard({ company }: CompanyCardProps) {
                 sizes="64px"
               />
             ) : (
-              <Building2 className="w-8 h-8 text-gray-400" />
+              <Building2 className="w-8 h-8 text-brand-muted" />
             )}
           </div>
 
           {/* Company Info */}
           <div className="flex-1">
             <div className="flex items-start gap-2 mb-1">
-              <h3 className="text-lg font-semibold text-gray-900 line-clamp-1">
+              <h3 className="text-lg font-semibold text-brand-ink line-clamp-1">
                 {company.name}
               </h3>
               {company.verified && (
-                <Shield className="w-5 h-5 text-green-600 flex-shrink-0" />
+                <Shield className="w-5 h-5 text-brand-ok flex-shrink-0" />
               )}
             </div>
 
@@ -130,7 +132,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
 
             {/* Location */}
             {company.region && (
-              <p className="text-sm text-gray-600 flex items-center gap-1 mt-1">
+              <p className="text-sm text-brand-muted flex items-center gap-1 mt-1">
                 <MapPin className="w-3 h-3" />
                 {company.region}
               </p>
@@ -141,7 +143,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
 
       {/* Description */}
       {company.description && (
-        <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+        <p className="text-brand-muted text-sm mb-4 line-clamp-3">
           {company.description}
         </p>
       )}
@@ -161,35 +163,35 @@ export function CompanyCard({ company }: CompanyCardProps) {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-3 mb-4 py-3 border-t border-b border-gray-100">
+      <div className="grid grid-cols-3 gap-3 mb-4 py-3 border-t border-b border-brand-hair">
         <div className="text-center">
-          <div className="flex items-center justify-center gap-1 text-gray-500 mb-1">
+          <div className="flex items-center justify-center gap-1 text-brand-muted mb-1">
             <Briefcase className="w-4 h-4" />
           </div>
-          <div className="text-sm font-semibold text-gray-900">
+          <div className="text-sm font-semibold text-brand-ink">
             {company.services_count || 0}
           </div>
-          <div className="text-xs text-gray-500">Услуг</div>
+          <div className="text-xs text-brand-muted">Услуг</div>
         </div>
 
         <div className="text-center">
-          <div className="flex items-center justify-center gap-1 text-gray-500 mb-1">
+          <div className="flex items-center justify-center gap-1 text-brand-muted mb-1">
             <Award className="w-4 h-4" />
           </div>
-          <div className="text-sm font-semibold text-gray-900">
+          <div className="text-sm font-semibold text-brand-ink">
             {certificationCount}
           </div>
-          <div className="text-xs text-gray-500">Сертификатов</div>
+          <div className="text-xs text-brand-muted">Сертификатов</div>
         </div>
 
         <div className="text-center">
-          <div className="flex items-center justify-center gap-1 text-gray-500 mb-1">
+          <div className="flex items-center justify-center gap-1 text-brand-muted mb-1">
             <Building2 className="w-4 h-4" />
           </div>
-          <div className="text-sm font-semibold text-gray-900">
+          <div className="text-sm font-semibold text-brand-ink">
             {company.projects_count || 0}
           </div>
-          <div className="text-xs text-gray-500">Проектов</div>
+          <div className="text-xs text-brand-muted">Проектов</div>
         </div>
       </div>
 
@@ -200,7 +202,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
             href={company.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors"
+            className="flex items-center gap-2 text-sm text-brand-muted hover:text-brand-accent transition-colors"
           >
             <Globe className="w-4 h-4" />
             <span className="truncate">
@@ -212,7 +214,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
         {company.phone && (
           <a
             href={`tel:${company.phone}`}
-            className="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors"
+            className="flex items-center gap-2 text-sm text-brand-muted hover:text-brand-accent transition-colors"
           >
             <Phone className="w-4 h-4" />
             <span>{company.phone}</span>
@@ -221,7 +223,7 @@ export function CompanyCard({ company }: CompanyCardProps) {
 
         <a
           href={`mailto:${company.email}`}
-          className="flex items-center gap-2 text-sm text-gray-600 hover:text-blue-600 transition-colors"
+          className="flex items-center gap-2 text-sm text-brand-muted hover:text-brand-accent transition-colors"
         >
           <Mail className="w-4 h-4" />
           <span className="truncate">{company.email}</span>

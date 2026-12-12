@@ -27,8 +27,9 @@ export const HERO_ART = {
 
 /**
  * Slow 3D turn of the hero block over the still (ЗАДАЧИ 12.12, БРЕНД spin of
- * hero a: 8 s seamless loop, first frame ≈ the still). Desk/tablet only: the
- * loop is 16:9, the phone keeps its 9:16 still. null = the still everywhere.
+ * hero a: 8 s seamless loops, first frame ≈ the still): 16:9 on desk from
+ * 1280px, 9:16 of hero_phone_a on phone; tablets keep the still (HeroMotion).
+ * null = the still everywhere.
  */
 export const HERO_MOTION: HeroMotionSpec | null = {
   kind: 'video',
@@ -38,6 +39,13 @@ export const HERO_MOTION: HeroMotionSpec | null = {
       { src: `${SITE}/hero/hero_a_spin_1920.mp4`, type: 'video/mp4' },
     ],
     poster: HERO_ART.wide,
+  },
+  tall: {
+    sources: [
+      { src: `${SITE}/hero/hero_phone_a_spin_720.webm`, type: 'video/webm' },
+      { src: `${SITE}/hero/hero_phone_a_spin_720.mp4`, type: 'video/mp4' },
+    ],
+    poster: HERO_ART.tall,
   },
 };
 

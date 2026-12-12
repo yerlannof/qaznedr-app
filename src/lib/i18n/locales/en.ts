@@ -1326,6 +1326,7 @@ export const en = {
     othersAll: 'All objects of this region in the catalogue',
     scansHeading: 'Report fragments',
     openScan: 'Open the fragment at full size',
+    scanDocLabel: 'Report scan ✓',
     rightsHeading: 'Rights status',
     contactHeading: 'Discuss the area',
     contactNote:

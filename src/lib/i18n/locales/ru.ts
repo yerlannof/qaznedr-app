@@ -1330,6 +1330,7 @@ export const ru = {
     othersAll: 'Все объекты области в каталоге',
     scansHeading: 'Фрагменты отчёта',
     openScan: 'Открыть фрагмент в полном размере',
+    scanDocLabel: 'Скан отчёта ✓',
     rightsHeading: 'Статус прав',
     contactHeading: 'Обсудить участок',
     contactNote:

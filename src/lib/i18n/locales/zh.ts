@@ -1250,6 +1250,7 @@ export const zh = {
     othersAll: '目录中本州全部对象',
     scansHeading: '报告片段',
     openScan: '查看原尺寸片段',
+    scanDocLabel: '报告扫描件 ✓',
     rightsHeading: '权属状态',
     contactHeading: '咨询该矿区',
     contactNote:

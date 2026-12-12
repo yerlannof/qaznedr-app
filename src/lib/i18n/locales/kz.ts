@@ -1349,6 +1349,7 @@ export const kz = {
     othersAll: 'Каталогтағы облыстың барлық нысандары',
     scansHeading: 'Есеп үзінділері',
     openScan: 'Үзіндіні толық өлшемде ашу',
+    scanDocLabel: 'Есеп сканы ✓',
     rightsHeading: 'Құқық мәртебесі',
     contactHeading: 'Учаскені талқылау',
     contactNote:

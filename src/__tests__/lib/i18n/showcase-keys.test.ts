@@ -18,6 +18,7 @@ const KEYS = [
   'showcase.detailMapCaption',
   'showcase.scansHeading',
   'showcase.openScan',
+  'showcase.scanDocLabel',
   'showcase.rightsHeading',
   'showcase.contactHeading',
   'showcase.contactNote',

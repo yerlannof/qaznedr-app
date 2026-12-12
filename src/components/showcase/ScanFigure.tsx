@@ -7,6 +7,9 @@ import { ArrowUpRight, FileText } from 'lucide-react';
  * Small type in a narrow column reads badly, so the full-size link is printed
  * as text under the scan (design audit 10.12 п.4); the image stays a link for
  * the mouse but out of the tab order, so the keyboard meets one link.
+ * Style v2 «Глубина» (docs/brand/BRAND_V2.md п.5): a document is never
+ * restyled — it lies on --qn-bg2 in a frame with the kit's `.qn-doc` label
+ * («Скан отчёта ✓»); the scan itself keeps its own white paper.
  */
 export default function ScanFigure({
   url,
@@ -16,6 +19,7 @@ export default function ScanFigure({
   caption,
   captionLang,
   openLabel,
+  docLabel,
 }: {
   url: string;
   v: string;
@@ -24,10 +28,12 @@ export default function ScanFigure({
   caption: string;
   captionLang?: string;
   openLabel: string;
+  docLabel?: string;
 }) {
   const src = `${url}?v=${v}`;
   return (
-    <figure className="m-0">
+    <figure className="m-0 rounded-[var(--qn-r-field)] border border-brand-hair bg-brand-surface p-3 sm:p-4">
+      {docLabel && <span className="qn-doc mb-3">{docLabel}</span>}
       <a
         href={src}
         target="_blank"

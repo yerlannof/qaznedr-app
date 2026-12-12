@@ -89,6 +89,7 @@ export default function ShowcaseDetail({
         {commodityLabel(card.commodity, locale, card.commodity_ru)} —{' '}
         <span lang={oblast.lang}>{oblast.text}</span>
       </h1>
+      <hr aria-hidden="true" className="qn-depth mt-6 w-full max-w-[420px]" />
       <div className="mt-8 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0">
           <HeadlineBlock
@@ -159,6 +160,7 @@ export default function ShowcaseDetail({
                   caption={caption.text}
                   captionLang={caption.lang}
                   openLabel={t('showcase.openScan')}
+                  docLabel={t('showcase.scanDocLabel')}
                 />
               );
             })}

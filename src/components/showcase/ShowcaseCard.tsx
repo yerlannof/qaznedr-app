@@ -168,6 +168,7 @@ export default function ShowcaseCard({
             caption={pickText(scan.caption, locale).text}
             captionLang={pickText(scan.caption, locale).lang}
             openLabel={t('showcase.openScan')}
+            docLabel={t('showcase.scanDocLabel')}
           />
         </div>
       )}

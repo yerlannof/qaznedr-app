@@ -169,6 +169,10 @@ export default async function LeadTeaserPage({
             <h1 className="holding-title mt-5 max-w-4xl">
               {leadSeoText(lead, locale).title}
             </h1>
+            <hr
+              aria-hidden="true"
+              className="qn-depth mt-6 w-full max-w-[420px]"
+            />
             <p className="mt-5 flex items-center gap-2 text-brand-muted">
               <MapPin aria-hidden className="size-4" />
               {region}

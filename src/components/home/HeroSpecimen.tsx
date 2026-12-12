@@ -33,7 +33,7 @@ export default function HeroSpecimen({
   const headline = pickText(card.headline, locale);
   const parts = splitHeadline(headline.text);
   // Large: the main metal only; by-products in a small line under it.
-  const figure = splitByproducts(parts.value);
+  const figure = splitByproducts(parts.value, locale);
   const label = commodityLabel(card.commodity, locale, card.commodity_ru);
   const scan = card.images[0];
   const caption = scan ? pickText(scan.caption, locale) : null;

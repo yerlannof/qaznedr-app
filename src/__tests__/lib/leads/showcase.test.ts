@@ -207,24 +207,37 @@ describe('glueCjkNames', () => {
 describe('splitByproducts', () => {
   const { splitByproducts } = jest.requireActual('@/lib/leads/showcase');
   it('keeps the main metal large and the by-products as written', () => {
-    expect(splitByproducts('свинец 2,6 %, цинк 0,09 %, серебро 3 г/т')).toEqual({
+    expect(splitByproducts('свинец 2,6 %, цинк 0,09 %, серебро 3 г/т', 'ru')).toEqual({
       main: 'свинец 2,6 %',
       rest: 'цинк 0,09 %, серебро 3 г/т',
     });
+    expect(splitByproducts('lead 4.05%, zinc 2.55%, gold about 1 g/t', 'en').rest).toBe(
+      'zinc 2.55%, gold about 1 g/t'
+    );
+    expect(splitByproducts('қорғасын 4,05 %, мырыш 2,55 %, алтын шамамен 1 г/т', 'kz').main).toBe(
+      'қорғасын 4,05 %'
+    );
   });
   it('cuts at the Chinese list comma', () => {
-    expect(splitByproducts('铅 2.6%，锌 0.09%，银 3 g/t')).toEqual({
-      main: '铅 2.6%',
-      rest: '锌 0.09%，银 3 g/t',
+    expect(splitByproducts('铅 2.6 %，锌 0.09 %，银 3 g/t', 'zh')).toEqual({
+      main: '铅 2.6 %',
+      rest: '锌 0.09 %，银 3 g/t',
     });
+    expect(splitByproducts('铅 4.05 %，锌 2.55 %，金约 1 g/t', 'zh').rest).toBe('锌 2.55 %，金约 1 g/t');
   });
-  it('leaves a qualifier without a figure with its number', () => {
-    expect(splitByproducts('золото 5,0 г/т, одна проба')).toEqual({
-      main: 'золото 5,0 г/т, одна проба',
-      rest: '',
-    });
-  });
-  it('does not treat a decimal comma as a separator', () => {
-    expect(splitByproducts('медь 0,45 %')).toEqual({ main: 'медь 0,45 %', rest: '' });
+  // ПОРЯДОЧЕК 12.12: qualifiers with a figure stay with the main number.
+  it.each([
+    ['ru', 'золото 5,0 г/т, одна проба'],
+    ['ru', 'медь 0,45 %'],
+    ['ru', 'углерод 32,53 %, зола 63,67 %'],
+    ['kz', 'мыс 4,73 %, орташа қалыңдығы 2,53 м'],
+    ['kz', 'вольфрам үш сынамада 0,01–0,02 %, біреуінде 0,005 %'],
+    ['zh', '铜 4.73 %，平均厚度 2.53 m'],
+    ['zh', '钼 0.105 %，21 m'],
+    ['zh', '三件样品钨 0.01–0.02 %，一件 0.005 %'],
+    ['zh', '钼 0.2 % 区段 2–5 m，0.1 % 区段至多 17 m'],
+    ['en', 'Copper up to 1% — spectral analysis, a group of 2 points (not an average)'],
+  ])('%s «%s» is not cut', (locale, value) => {
+    expect(splitByproducts(value, locale)).toEqual({ main: value, rest: '' });
   });
 });

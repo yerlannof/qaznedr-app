@@ -150,21 +150,45 @@ export function splitHeadline(text: string): { type: string; value: string } {
     : { type: '', value: glue(text) };
 }
 
+/** Metal codes whose names may open a by-product part (no coal, stone, tuff,
+ * graphite or phosphorite: those are not by-product metals). */
+const BYPRODUCT_METALS = [
+  'AU', 'AG', 'CU', 'ZN', 'PB', 'MO', 'W', 'SN', 'NI', 'CO', 'SB', 'BI', 'BE',
+  'FE', 'MN', 'CR', 'U',
+];
+const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 /**
  * Main figure and by-products of a headline value (ЗАДАЧИ 12.12, as in the
  * brand posts): "свинец 2,6 %, цинк 0,09 %, серебро 3 г/т" → main
  * "свинец 2,6 %", rest "цинк 0,09 %, серебро 3 г/т". The approved text is
- * only cut at its own list separator, never reworded or reordered. It is cut
- * only when every part carries a figure, so a qualifier such as
- * "5,0 г/т, одна проба" stays with its number; decimal commas ("2,6") are
- * not separators.
+ * only cut at its own list separator, never reworded or reordered, and only
+ * when EVERY later part is a metal with its figure: it opens with a metal
+ * name from the site dictionary followed by a number (or «около / до /
+ * about / up to / шамамен / 约 / 最高» and a number). Qualifiers stay with the
+ * main number — «одна проба», «орташа қалыңдығы 2,53 м», «一件 0.005 %»,
+ * «зола 63,67 %» (ash is not a metal); decimal commas are never cut
+ * (ПОРЯДОЧЕК 12.12: census over every published headline, 4 languages).
  */
-export function splitByproducts(value: string): { main: string; rest: string } {
+export function splitByproducts(
+  value: string,
+  locale: Locale
+): { main: string; rest: string } {
+  const whole = { main: value, rest: '' };
   const pieces = value.split(/(,\s+|，|；|;\s*)/);
-  const parts = pieces.filter((_, i) => i % 2 === 0);
-  if (parts.length < 2 || !parts.every((part) => /\d/.test(part))) {
-    return { main: value, rest: '' };
-  }
+  if (pieces.length < 3) return whole;
+  const names = BYPRODUCT_METALS.map((code) =>
+    escapeRe(leadMineralName(code, locale).toLowerCase())
+  ).join('|');
+  const hedge = '(?:около|до|about|up to|шамамен|约|最高)?';
+  const metal = new RegExp(
+    locale === 'zh'
+      ? `^(?:${names})[ \u00a0]*${hedge}[ \u00a0]*\\d`
+      : `^(?:${names})[ \u00a0]+(?:${hedge}[ \u00a0]+)?\\d`,
+    'u'
+  );
+  const later = pieces.filter((_, i) => i % 2 === 0).slice(1);
+  if (!later.every((part) => metal.test(part.trim().toLowerCase()))) return whole;
   return { main: pieces[0], rest: pieces.slice(2).join('') };
 }
 

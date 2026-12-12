@@ -224,3 +224,42 @@ it('joins the Chinese contact note and reply time without a space after «。» 
     )!.parentElement!;
   expect(ru.textContent).toMatch(/\. Ответим|\S \S/);
 });
+
+describe('hero figure: main metal large, by-products small (ЗАДАЧИ 12.12)', () => {
+  const withHeadline = (ru: string, zh?: string) => ({
+    ...fakeShowcase,
+    headline: { ...fakeShowcase.headline, ru, ...(zh ? { zh } : {}) },
+  });
+  // glueUnits keeps a number with its unit by a no-break space.
+  const plain = (el: Element | null) =>
+    el!.textContent!.replace(/\u00a0/g, ' ');
+  const renderWith = (card: typeof fakeShowcase, locale: 'ru' | 'zh') =>
+    render(
+      <ShowcaseDetail showcase={card} locale={locale} contacts={contacts} />
+    );
+
+  it('puts only the main metal in the large line', () => {
+    const { container } = renderWith(
+      withHeadline('Среднее по зоне: свинец 2,6 %, цинк 0,09 %, серебро 3 г/т'),
+      'ru'
+    );
+    const small = container.querySelector('[data-byproducts]')!;
+    expect(plain(small)).toBe('цинк 0,09 %, серебро 3 г/т');
+    expect(plain(small.previousElementSibling)).toBe('свинец 2,6 %');
+  });
+
+  it('splits by the language of the text: Russian fallback on a Chinese page', () => {
+    const { container } = renderWith(
+      withHeadline('Среднее: свинец 2,6 %, цинк 0,09 %'),
+      'zh'
+    );
+    expect(plain(container.querySelector('[data-byproducts]'))).toBe(
+      'цинк 0,09 %'
+    );
+  });
+
+  it('keeps a qualifier with the main number (no small line)', () => {
+    const { container } = renderWith(fakeShowcase, 'ru');
+    expect(container.querySelector('[data-byproducts]')).toBeNull();
+  });
+});

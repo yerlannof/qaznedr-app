@@ -97,6 +97,7 @@ export default function ShowcaseDetail({
             lang={headline.lang}
             type={card.headline_type}
             size="lg"
+            byproductsOf={headline.lang ?? locale}
           />
           <h2 className={`${h2} mt-10`}>{t('showcase.factsHeading')}</h2>
           <table lang={facts.lang} className="mt-4 w-full border-collapse">

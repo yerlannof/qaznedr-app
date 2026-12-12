@@ -150,6 +150,24 @@ export function splitHeadline(text: string): { type: string; value: string } {
     : { type: '', value: glue(text) };
 }
 
+/**
+ * Main figure and by-products of a headline value (ЗАДАЧИ 12.12, as in the
+ * brand posts): "свинец 2,6 %, цинк 0,09 %, серебро 3 г/т" → main
+ * "свинец 2,6 %", rest "цинк 0,09 %, серебро 3 г/т". The approved text is
+ * only cut at its own list separator, never reworded or reordered. It is cut
+ * only when every part carries a figure, so a qualifier such as
+ * "5,0 г/т, одна проба" stays with its number; decimal commas ("2,6") are
+ * not separators.
+ */
+export function splitByproducts(value: string): { main: string; rest: string } {
+  const pieces = value.split(/(,\s+|，|；|;\s*)/);
+  const parts = pieces.filter((_, i) => i % 2 === 0);
+  if (parts.length < 2 || !parts.every((part) => /\d/.test(part))) {
+    return { main: value, rest: '' };
+  }
+  return { main: pieces[0], rest: pieces.slice(2).join('') };
+}
+
 /** The card prints a rights block (text + check date) only when it has rights text. */
 export function hasRightsText(card: Pick<Showcase, 'rights'>): boolean {
   return Boolean(card.rights.status);

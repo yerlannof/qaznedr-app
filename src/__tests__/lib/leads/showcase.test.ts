@@ -203,3 +203,28 @@ describe('glueCjkNames', () => {
     );
   });
 });
+
+describe('splitByproducts', () => {
+  const { splitByproducts } = jest.requireActual('@/lib/leads/showcase');
+  it('keeps the main metal large and the by-products as written', () => {
+    expect(splitByproducts('свинец 2,6 %, цинк 0,09 %, серебро 3 г/т')).toEqual({
+      main: 'свинец 2,6 %',
+      rest: 'цинк 0,09 %, серебро 3 г/т',
+    });
+  });
+  it('cuts at the Chinese list comma', () => {
+    expect(splitByproducts('铅 2.6%，锌 0.09%，银 3 g/t')).toEqual({
+      main: '铅 2.6%',
+      rest: '锌 0.09%，银 3 g/t',
+    });
+  });
+  it('leaves a qualifier without a figure with its number', () => {
+    expect(splitByproducts('золото 5,0 г/т, одна проба')).toEqual({
+      main: 'золото 5,0 г/т, одна проба',
+      rest: '',
+    });
+  });
+  it('does not treat a decimal comma as a separator', () => {
+    expect(splitByproducts('медь 0,45 %')).toEqual({ main: 'медь 0,45 %', rest: '' });
+  });
+});

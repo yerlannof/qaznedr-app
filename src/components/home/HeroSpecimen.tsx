@@ -6,6 +6,7 @@ import { translate } from '@/lib/i18n/translations';
 import {
   commodityLabel,
   pickText,
+  splitByproducts,
   splitHeadline,
   type Showcase,
 } from '@/lib/leads/showcase';
@@ -31,6 +32,8 @@ export default function HeroSpecimen({
   const oblast = pickText(card.oblast, locale);
   const headline = pickText(card.headline, locale);
   const parts = splitHeadline(headline.text);
+  // Large: the main metal only; by-products in a small line under it.
+  const figure = splitByproducts(parts.value);
   const label = commodityLabel(card.commodity, locale, card.commodity_ru);
   const scan = card.images[0];
   const caption = scan ? pickText(scan.caption, locale) : null;
@@ -47,7 +50,7 @@ export default function HeroSpecimen({
   return (
     <figure
       data-hero="specimen"
-      className="m-0 border border-brand-line/60 bg-[#22333b]/90 p-5 backdrop-blur-sm sm:p-6"
+      className="m-0 border border-brand-line/60 bg-brand-deep/90 p-5 backdrop-blur-sm sm:p-6"
     >
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
         <span className="bg-brand-pill px-2 py-0.5 font-semibold tracking-wide text-brand-pill-ink">
@@ -62,9 +65,14 @@ export default function HeroSpecimen({
         {parts.type ? (
           <>
             <span className="block text-xs text-brand-muted">{parts.type}</span>
-            <span className="block font-serif font-light text-[26px] leading-tight tabular-nums sm:text-[32px]">
-              {parts.value}
+            <span className="block font-serif text-[26px] leading-tight tabular-nums sm:text-[32px]">
+              {figure.main}
             </span>
+            {figure.rest && (
+              <span className="mt-1 block text-sm tabular-nums text-brand-muted">
+                {figure.rest}
+              </span>
+            )}
           </>
         ) : (
           <span className="block font-serif text-2xl leading-snug">

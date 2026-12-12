@@ -552,53 +552,118 @@ body {
     --brand-muted: theme('colors.brand.chalk / 78%');
     --brand-line: theme('colors.brand.chalk / 45%');
   }
+  /* «Глубина» scene (ЗАДАЧИ 12.12): the cut block fills the right of the
+     hero; the left stays the render's own deep ground for the headline. */
   .home-hero-media,
-  .home-hero-video,
   .home-hero-scrim {
     position: absolute;
     inset: 0;
   }
-  .home-hero-video {
+  .home-hero-scene {
+    position: absolute;
+    top: 0;
+    right: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 62% 50%;
   }
-  /* Left and bottom darkening keep the headline, figures and the specimen card
-     readable over any frame of the loop. */
+  @media (min-width: 1024px) {
+    .home-hero-scene {
+      width: 76%;
+    }
+  }
+  /* The render melts into the deep ground: from the left on desk, from the
+     bottom on phone (kit .qn-fade-h / .qn-fade-v). */
   .home-hero-scrim {
     background:
       linear-gradient(
         90deg,
-        theme('colors.brand.deep / 86%') 0%,
-        theme('colors.brand.deep / 50%') 48%,
-        theme('colors.brand.deep / 35%') 100%
+        theme('colors.brand.deep') 0%,
+        theme('colors.brand.deep') 24%,
+        theme('colors.brand.deep / 0%') 52%
       ),
-      linear-gradient(0deg, theme('colors.brand.deep / 90%') 0%, theme('colors.brand.deep / 0%') 42%),
-      linear-gradient(180deg, theme('colors.brand.deep / 65%') 0%, theme('colors.brand.deep / 0%') 22%);
+      linear-gradient(
+        0deg,
+        theme('colors.brand.deep / 85%') 0%,
+        theme('colors.brand.deep / 0%') 30%
+      ),
+      linear-gradient(
+        180deg,
+        theme('colors.brand.deep / 55%') 0%,
+        theme('colors.brand.deep / 0%') 18%
+      );
   }
   .home-hero-credit {
     position: absolute;
     z-index: 1;
     right: 20px;
-    bottom: 12px;
+    top: 104px;
     font-size: 11px;
     color: theme('colors.brand.chalk / 60%');
   }
+  /* Phone: the 9:16 scene stands at its own size at the top (block in the
+     top half), the text starts where the block ends, on the render's ground. */
   @media (max-width: 767px) {
+    .home-hero-scene {
+      height: auto;
+      object-fit: fill;
+      mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    }
     .home-hero-scrim {
-      background:
-        linear-gradient(
-          0deg,
-          theme('colors.brand.deep / 94%') 0%,
-          theme('colors.brand.deep / 70%') 55%,
-          theme('colors.brand.deep / 20%') 85%
-        ),
-        linear-gradient(180deg, theme('colors.brand.deep / 65%') 0%, theme('colors.brand.deep / 0%') 24%);
+      background: linear-gradient(
+        180deg,
+        theme('colors.brand.deep / 55%') 0%,
+        theme('colors.brand.deep / 0%') 14%
+      );
+    }
+    .home-hero-credit {
+      top: 84px;
+    }
+  }
+  /* Signature motion: the depth line draws itself once, from the left. */
+  .qn-depth-draw {
+    transform-origin: left center;
+    animation: qn-depth-draw 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both;
+  }
+  @keyframes qn-depth-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .home-hero-video {
-      display: none;
+    .qn-depth-draw {
+      animation: none;
+    }
+  }
+  /* Band under the hero: live figures left, the featured card right, lifted
+     onto the hero's lower edge on desk so the cut block stays in view. */
+  .home-hero-band {
+    position: relative;
+    z-index: 2;
+    padding: 28px 0 8px;
+  }
+  .home-hero-band-grid {
+    display: grid;
+    gap: 32px;
+  }
+  @media (min-width: 1024px) {
+    .home-hero-band {
+      padding-top: 0;
+    }
+    .home-hero-band-grid {
+      grid-template-columns: minmax(0, 1fr) 440px;
+      gap: 56px;
+      align-items: start;
+    }
+    .home-hero-band-grid .home-hero-stats {
+      margin-top: 36px;
+    }
+    .home-hero-specimen-card {
+      margin-top: -150px;
     }
   }
   .home-hero-body {
@@ -610,6 +675,11 @@ body {
     gap: 40px;
     padding-top: 128px;
     padding-bottom: 44px;
+  }
+  @media (max-width: 767px) {
+    .home-hero-body {
+      padding-top: 112vw;
+    }
   }
   .home-hero-grid {
     display: grid;
@@ -635,7 +705,7 @@ body {
   }
   .home-hero-stats {
     display: grid;
-    border-top: 1px solid theme('colors.brand.chalk / 22%');
+    border-top: 1px solid var(--brand-hair, theme('colors.brand.chalk / 22%'));
   }
   .home-hero-stats > div {
     min-width: 0;
@@ -643,7 +713,7 @@ body {
   }
   .home-hero-stats > div + div {
     padding-left: 18px;
-    border-left: 1px solid theme('colors.brand.chalk / 22%');
+    border-left: 1px solid var(--brand-hair, theme('colors.brand.chalk / 22%'));
   }
   .home-hero a:focus-visible {
     outline: 2px solid theme('colors.brand.chalk');
@@ -818,4 +888,51 @@ html[lang='zh-CN'] p {
 }
 :lang(zh) :is(p, li, label, dd, td) {
   text-wrap: pretty;
+}
+
+/* «Глубина» site set (ЗАДАЧИ 12.12): card frame, core-stroke seam, map inset. */
+@layer components {
+  /* Card frame: the kit card (.qn-card) at web scale — one radius, hairline. */
+  .qn-frame {
+    border: 1px solid var(--brand-hair);
+    border-radius: 18px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  /* Signature 03 as a full-width joint: strata left to right, mint notch. */
+  .qn-core.qn-seam {
+    display: block;
+    width: 100%;
+    height: 4px;
+    border-radius: 0;
+  }
+  /* BRAND ornament card-frame.svg: four mint corners around a cover. */
+  .qn-cover-frame {
+    position: absolute;
+    inset: 8px;
+    z-index: 1;
+    pointer-events: none;
+    background: url('/brand/v2/site/ornaments/card-frame.svg') center / 100%
+      100% no-repeat;
+    opacity: 0.7;
+  }
+  .photo-chip.photo-chip-end {
+    left: auto;
+    right: 12px;
+  }
+  /* The approximate zone on the oblast outline, inset over a metal cover
+     (bottom left: the kit covers keep the block centre-right). */
+  .qn-card-map {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 1;
+    width: 30%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid theme('colors.brand.chalk / 35%');
+    border-radius: 10px;
+    overflow: hidden;
+    background: theme('colors.brand.deep / 82%');
+    backdrop-filter: blur(6px);
+  }
 }

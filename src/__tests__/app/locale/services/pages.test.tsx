@@ -1,5 +1,6 @@
 /** @jest-environment node */
 import React from 'react';
+import { SECTION_ART } from '@/lib/brand/art';
 import { translate } from '@/lib/i18n/translations';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ServicesPage from '@/app/[locale]/services/page';
@@ -46,12 +47,10 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain('"@type":"BreadcrumbList"');
     // Erlan 11.12: the header carries a Nano Banana 3 illustration with the
     // visible «Иллюстрация» label; no old Higgsfield scene photos.
-    expect(html).toContain(
-      encodeURIComponent('/brand/photo/nb3/scene-drill-rig.webp')
-    );
+    expect(html).toContain(encodeURIComponent(SECTION_ART.services));
     expect(html).toContain(translate(locale, 'homeV2.illustration'));
     expect(html).not.toContain('page-hero-plain');
-    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+    expect(html).not.toMatch(/brand%2Fphoto%2F/);
     expect(html).not.toContain('/brand/archive-to-field-960.webp');
     expect(html).not.toMatch(
       /Идёт набор|поставщик|Найдите эксперта|type="search"/i

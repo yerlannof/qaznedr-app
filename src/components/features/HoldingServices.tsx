@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import KitIcon from '@/components/brand/KitIcon';
 import { translate } from '@/lib/i18n/translations';
 import { SERVICE_TOPICS, type ServiceTopic } from '@/lib/services/topics';
 import { breadcrumbJsonLd } from '@/lib/seo/article-jsonld';
@@ -15,6 +16,13 @@ const detailPath: Partial<Record<ServiceTopic, ServicePath>> = {
   geology: '/services/geological',
 };
 
+/** Kit icons of the four services (sprite ids without «qn-»). */
+const SERVICE_ICON: Record<(typeof SERVICE_TOPICS)[number], string> = {
+  licensing: 'ui-rights',
+  geology: 'ui-layers',
+  'due-diligence': 'ui-report',
+  analytics: 'ui-chart',
+};
 export function ServiceSchemas({
   locale,
   path,
@@ -106,9 +114,10 @@ export default function HoldingServices({
           className="grid scroll-mt-24 gap-5 py-8 md:grid-cols-2 md:gap-12 lg:py-12"
         >
           <div>
-            <p className="text-xs font-semibold tabular-nums text-brand-muted">
-              {String(SERVICE_TOPICS.indexOf(topic) + 1).padStart(2, '0')}
-            </p>
+            {/* The four services are not a sequence: each carries its kit icon. */}
+            <span className="inline-flex size-12 items-center justify-center rounded-full border border-brand-hair text-brand-accent">
+              <KitIcon name={SERVICE_ICON[topic]} className="size-6" />
+            </span>
             <h2 className="mt-3 font-serif text-3xl leading-tight text-brand-ink">
               {t(`holdingServices.${topic}.title`)}
             </h2>

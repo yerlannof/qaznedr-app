@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ShieldCheck, ShieldQuestion } from 'lucide-react';
 import { translate } from '@/lib/i18n/translations';
+import KitIcon from '@/components/brand/KitIcon';
+import CoreStroke from '@/components/brand/CoreStroke';
 import type { Locale } from '@/lib/seo/site';
 
 export interface GridFigure {
@@ -14,6 +16,8 @@ export interface GridCardProps {
   code: string;
   href: string;
   media: React.ReactNode;
+  /** `cube`: a 4:3 window for a metal cube of the BRAND set (whole cube in view). */
+  mediaRatio?: 'wide' | 'cube';
   /** ISO date the QAZNEDR team verified the object, or null. */
   verifiedOn: string | null;
   /** Replaces the verification label, e.g. «Партнёр найден». */
@@ -23,8 +27,14 @@ export interface GridCardProps {
   titleLang?: string;
   where: string;
   whereLang?: string;
-  /** Commodity line; `gold` marks the swatch with the accent colour. */
-  commodity: { label: string; gold: boolean; lang?: string };
+  /** Commodity line; `gold` marks the swatch with the accent colour; `icon`
+   * (kit sprite id, e.g. metal-au) replaces the swatch with the metal icon. */
+  commodity: {
+    label: string;
+    gold: boolean;
+    lang?: string;
+    icon?: string | null;
+  };
   figures: GridFigure[];
   /** Short caveat lines that must travel with the figures. */
   notes?: {
@@ -43,8 +53,12 @@ export default function CatalogGridCard(p: GridCardProps) {
   const Heading = p.headingLevel ?? 'h2';
   const verified = Boolean(p.verifiedOn);
   return (
-    <article className="group relative flex flex-col bg-brand-surface">
-      <div className="photo-tile relative aspect-[16/10] overflow-hidden bg-brand-bg">
+    <article className="qn-frame group relative flex flex-col bg-brand-surface">
+      <div
+        className={`photo-tile relative overflow-hidden bg-brand-bg ${
+          p.mediaRatio === 'cube' ? 'aspect-[4/3]' : 'aspect-[16/10]'
+        }`}
+      >
         {p.media}
         <span
           title={t(
@@ -81,6 +95,8 @@ export default function CatalogGridCard(p: GridCardProps) {
           {p.code}
         </span>
       </div>
+      {/* v2 signature 03: the core stroke is the joint of the card */}
+      <CoreStroke variant="seam" />
       <div className="flex flex-1 flex-col gap-3 px-5 pb-5 pt-5">
         <p className="text-[13px] leading-snug text-brand-muted">
           {p.kindLabel}
@@ -101,12 +117,19 @@ export default function CatalogGridCard(p: GridCardProps) {
           {p.where}
         </p>
         <p lang={p.commodity.lang} className="flex items-center gap-2 text-sm">
-          <span
-            aria-hidden
-            className={`size-4 shrink-0 rounded-full border border-brand-line ${
-              p.commodity.gold ? 'bg-brand-accent' : 'bg-brand-bg'
-            }`}
-          />
+          {p.commodity.icon ? (
+            <KitIcon
+              name={p.commodity.icon}
+              className="size-5 text-brand-accent"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className={`size-4 shrink-0 rounded-full border border-brand-line ${
+                p.commodity.gold ? 'bg-brand-accent' : 'bg-brand-bg'
+              }`}
+            />
+          )}
           {p.commodity.label}
         </p>
         {p.figures.length > 0 && (
@@ -128,7 +151,7 @@ export default function CatalogGridCard(p: GridCardProps) {
                     {f.label}
                   </dt>
                 )}
-                <dd className="font-serif text-[26px] leading-tight">
+                <dd className="hyphens-auto font-serif text-[26px] leading-tight [overflow-wrap:anywhere]">
                   {f.value}
                 </dd>
               </div>

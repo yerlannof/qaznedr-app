@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import ClosingCta from '@/components/features/ClosingCta';
 import { GUIDE } from '@/lib/insights/registry';
+import { SECTION_ART } from '@/lib/brand/art';
 
 it('keeps the guide slug in the closing contact link', () => {
   const { container } = render(
@@ -35,7 +36,7 @@ it('draws the brand closing band over the NB3 steppe illustration, labelled (Erl
   const img = container.querySelector('img');
   expect(img).not.toBeNull();
   expect(img!.getAttribute('src')).toContain(
-    encodeURIComponent('/brand/photo/nb3/scene-steppe')
+    encodeURIComponent(SECTION_ART.closing)
   );
   expect(img).toHaveAttribute('alt', '');
   expect(container.querySelector('section')).not.toHaveClass(

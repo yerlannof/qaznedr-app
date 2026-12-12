@@ -7,6 +7,19 @@ import { MINERAL_HUBS, hubMineralName } from '@/lib/leads/minerals';
 import { leadMineralName } from '@/lib/seo/lead-metadata';
 import type { Locale } from '@/lib/seo/site';
 import { SPECIMENS, type SpecimenKey } from '@/lib/brand/photos';
+import KitIcon from '@/components/brand/KitIcon';
+import CoreStroke from '@/components/brand/CoreStroke';
+
+/** Kit metal icons for the home mineral tiles (hub slug → sprite id). */
+const MINERAL_ICON: Record<string, string> = {
+  gold: 'metal-au',
+  copper: 'metal-cu',
+  'lead-zinc': 'metal-pbzn',
+  tungsten: 'metal-w',
+  molybdenum: 'metal-mo',
+  iron: 'metal-fe',
+  coal: 'metal-coal',
+};
 import type { ReportFragment } from '@/lib/leads/home';
 import { commodityLabel, pickText } from '@/lib/leads/showcase';
 
@@ -82,7 +95,7 @@ export default function HomeMinerals({
                 href={item.href}
                 prefetch={false}
                 data-mineral={item.key}
-                className="group flex h-full min-h-[112px] flex-col justify-between border border-brand-line/60 transition-colors hover:border-brand-chalk"
+                className="qn-frame group flex h-full min-h-[112px] flex-col justify-between transition-colors hover:border-brand-ink"
               >
                 {SPECIMENS[item.key as SpecimenKey] && (
                   <span className="relative block aspect-[4/3] overflow-hidden">
@@ -93,17 +106,29 @@ export default function HomeMinerals({
                       sizes="(min-width: 1024px) 170px, (min-width: 640px) 30vw, 45vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute bottom-1.5 left-1.5 bg-brand-slate/80 px-1.5 py-0.5 text-[10px] leading-none text-brand-chalk/85">
+                    <span aria-hidden className="qn-cover-frame" />
+                    <span className="absolute bottom-1.5 left-1.5 z-[2] bg-brand-slate/80 px-1.5 py-0.5 text-[10px] leading-none text-brand-chalk/85">
                       {t('homeV2.illustration')}
                     </span>
                   </span>
                 )}
+                {SPECIMENS[item.key as SpecimenKey] && (
+                  <CoreStroke variant="seam" />
+                )}
                 <span className="flex flex-1 flex-col justify-between p-4">
-                  <span className="flex items-baseline justify-between gap-2">
+                  <span className="flex items-center justify-between gap-2">
                     <span className="font-serif text-xl">{item.name}</span>
-                    <span className="text-xs text-brand-muted">
-                      {item.symbol}
-                    </span>
+                    {MINERAL_ICON[item.key] ? (
+                      <KitIcon
+                        name={MINERAL_ICON[item.key]}
+                        className="size-6 text-brand-accent"
+                        title={item.symbol}
+                      />
+                    ) : (
+                      <span className="text-xs text-brand-muted">
+                        {item.symbol}
+                      </span>
+                    )}
                   </span>
                   <span className="mt-4 flex items-center justify-between gap-2 text-sm">
                     <span className="text-brand-muted">

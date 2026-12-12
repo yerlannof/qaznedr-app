@@ -4,6 +4,7 @@ import EquipmentCatalog, {
 } from '@/components/equipment/catalog/EquipmentCatalog';
 import type { PublicEquipmentListing } from '@/lib/equipment-listings/catalog-repository';
 import { safeTrack } from '@/lib/analytics/events';
+import { HEADERS } from '@/lib/brand/photos';
 
 jest.mock('@/lib/analytics/events', () => ({ safeTrack: jest.fn() }));
 beforeEach(() => jest.clearAllMocks());
@@ -159,7 +160,7 @@ it('counts clicks on the "we will post it for you" WhatsApp links', () => {
   });
 });
 
-it('shows only the NB3 illustrations, never the old Higgsfield scenes', () => {
+it('shows only the «Глубина» section art, never the old photo scenes', () => {
   const props = {
     locale: 'ru' as const,
     covers: {},
@@ -182,17 +183,16 @@ it('shows only the NB3 illustrations, never the old Higgsfield scenes', () => {
     />
   );
   const html = empty.container.innerHTML + full.container.innerHTML;
-  for (const name of [
-    'tools',
-    'lab',
-    'crew',
-    'drill-rig',
-    'field-camp',
-    'steppe',
+  // «Глубина» (12.12): the tiles and bands take the section art slots.
+  for (const src of [
+    HEADERS.services,
+    HEADERS.tools,
+    HEADERS.lab,
+    HEADERS.crew,
+    HEADERS.contact,
+    HEADERS.steppe,
   ]) {
-    expect(html).toContain(
-      encodeURIComponent(`/brand/photo/nb3/scene-${name}`)
-    );
+    expect(html).toContain(encodeURIComponent(src));
   }
-  expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+  expect(html).not.toMatch(/brand%2Fphoto%2F/);
 });

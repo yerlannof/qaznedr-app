@@ -1,19 +1,22 @@
+import { COVER_ART, SECTION_ART } from './art';
+
 // Generated illustration photos. They show the look of a commodity or of our
 // work, never an actual area: every use carries the «Иллюстрация» label and no
 // caption may tie a photo to a card's place.
-// SPECIMENS and HEADERS: Nano Banana 3 via OpenRouter, 2026-12-11 (Erlan's
-// word: illustrations again, documentary, not glossy); prompts and cost in the
-// geobase, data/research/site_ai_images_2026-12-11/log.jsonl.
-// SCENES: Higgsfield, 2026-10-20.
+// Until 12.12 SPECIMENS and HEADERS were Nano Banana 3 photos (2026-12-11,
+// files still under /brand/photo/nb3); SCENES: Higgsfield, 2026-10-20.
 
+// «Глубина» (ЗАДАЧИ 12.12): the commodity pictures are the kit metal covers,
+// the section headers the kit cut-block grounds — both from ./art, where the
+// BRAND site set replaces them. Keys stay, so every page follows.
 export const SPECIMENS = {
-  gold: '/brand/photo/nb3/specimen-gold.webp',
-  copper: '/brand/photo/nb3/specimen-copper.webp',
-  coal: '/brand/photo/nb3/specimen-coal.webp',
-  'lead-zinc': '/brand/photo/nb3/specimen-lead-zinc.webp',
-  tungsten: '/brand/photo/nb3/specimen-tungsten.webp',
-  molybdenum: '/brand/photo/nb3/specimen-molybdenum.webp',
-  iron: '/brand/photo/nb3/specimen-iron.webp',
+  gold: COVER_ART.gold,
+  copper: COVER_ART.copper,
+  coal: COVER_ART.coal,
+  'lead-zinc': COVER_ART['lead-zinc'],
+  tungsten: COVER_ART.tungsten,
+  molybdenum: COVER_ART.molybdenum,
+  iron: COVER_ART.iron,
 } as const;
 
 export type SpecimenKey = keyof typeof SPECIMENS;
@@ -40,17 +43,17 @@ export function specimenFor(commodity: readonly string[]): SpecimenKey | null {
 
 /** Section headers (Nano Banana 3, 2026-12-11). */
 export const HEADERS = {
-  catalog: '/brand/photo/nb3/scene-trench.webp',
-  about: '/brand/photo/nb3/scene-map-desk.webp',
-  services: '/brand/photo/nb3/scene-drill-rig.webp',
-  contact: '/brand/photo/nb3/scene-field-camp.webp',
-  insights: '/brand/photo/nb3/scene-core-store.webp',
-  equipment: '/brand/photo/nb3/scene-machinery.webp',
-  steppe: '/brand/photo/nb3/scene-steppe.webp',
-  // Equipment catalogue: section tiles and bands (NB3, 2026-12-11).
-  tools: '/brand/photo/nb3/scene-tools.webp',
-  lab: '/brand/photo/nb3/scene-lab.webp',
-  crew: '/brand/photo/nb3/scene-crew.webp',
+  catalog: SECTION_ART.catalog,
+  about: SECTION_ART.about,
+  services: SECTION_ART.services,
+  contact: SECTION_ART.contact,
+  insights: SECTION_ART.insights,
+  equipment: SECTION_ART.equipment,
+  steppe: SECTION_ART.closing,
+  // Equipment catalogue: section tiles and bands.
+  tools: SECTION_ART.cube,
+  lab: SECTION_ART.core,
+  crew: SECTION_ART.team,
 } as const;
 
 export const SCENES = {

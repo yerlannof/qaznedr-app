@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import Link from 'next/link';
 import PageHero from '@/components/home/PageHero';
-import { SCENES, SPECIMENS, type SpecimenKey } from '@/lib/brand/photos';
+import { SPECIMENS, type SpecimenKey } from '@/lib/brand/photos';
+import { SECTION_ART } from '@/lib/brand/art';
 import { notFound } from 'next/navigation';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
@@ -101,7 +102,7 @@ export default async function MineralPage({ params }: Props) {
       <PageHero
         locale={locale}
         compact
-        src={SPECIMENS[mineral as SpecimenKey] ?? SCENES.coreStill}
+        src={SPECIMENS[mineral as SpecimenKey] ?? SECTION_ART.core}
         title={title}
         lede={t('leadsCatalog.valueProp2')}
         label={t('homeV2.illustration')}

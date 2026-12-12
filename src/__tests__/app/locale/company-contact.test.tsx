@@ -4,6 +4,7 @@ import About from '@/app/[locale]/about/page';
 import Contact from '@/app/[locale]/contact/page';
 import { translate } from '@/lib/i18n/translations';
 import { GUIDE } from '@/lib/insights/registry';
+import { SECTION_ART } from '@/lib/brand/art';
 jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
 jest.mock('@/lib/config/contacts', () => ({
@@ -134,11 +135,9 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     );
     // Erlan 11.12: the header carries a Nano Banana 3 illustration with the
     // visible «Иллюстрация» label; no old Higgsfield scene photos.
-    expect(html).toContain(
-      encodeURIComponent('/brand/photo/nb3/scene-field-camp.webp')
-    );
+    expect(html).toContain(encodeURIComponent(SECTION_ART.contact));
     expect(html).toContain(translate(locale, 'homeV2.illustration'));
     expect(html).not.toContain('page-hero-plain');
-    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3)/);
+    expect(html).not.toMatch(/brand%2Fphoto%2F/);
   }
 );

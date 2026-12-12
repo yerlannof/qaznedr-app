@@ -4,6 +4,14 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import Home from '@/app/[locale]/page';
 import { translate } from '@/lib/i18n/translations';
 import { showcaseMediaUrl } from '@/lib/media/showcase-url';
+import { HERO_ART, SECTION_ART } from '@/lib/brand/art';
+
+/** The hero with the band under its edge (live figures and featured card). */
+function heroOf(html: string) {
+  const start = html.indexOf('class="home-hero"');
+  const band = html.indexOf('class="home-hero-band"', start);
+  return html.slice(start, html.indexOf('<section', band));
+}
 jest.mock('@/lib/leads/home', () => ({
   loadHomeSnapshot: jest
     .fn()
@@ -45,26 +53,23 @@ it.each(['ru', 'kz', 'en', 'zh'])(
     expect(html).toContain(`/${locale}/contact`);
     expect(html).toContain('7');
     expect(html).not.toMatch(/>31<|>9</);
-    // Erlan 11.12 (via ЗАДАЧИ): the aerial loop is back under the headline when
-    // one enters the home page, labelled as an illustration; the featured card
-    // stays beside it.
-    expect(html).toContain('<video');
-    expect(html).toContain('/brand/photo/hero-ridges.mp4');
-    const hero = html.slice(
-      html.indexOf('class="home-hero"'),
-      html.indexOf('</section>', html.indexOf('class="home-hero"'))
-    );
+    // «Глубина» (ЗАДАЧИ 12.12): the hero is the BRAND cut-block scene, 16:9 on
+    // desk and 9:16 on phone, labelled as an illustration; no video loop.
+    expect(html).not.toContain('<video');
+    expect(html).toContain(HERO_ART.wide);
+    expect(html).toContain(HERO_ART.tall);
+    const hero = heroOf(html);
     expect(hero).toContain(`>${translate(locale, 'homeV2.illustration')}<`);
-    // Erlan 11.12: Nano Banana 3 illustrations with the «Иллюстрация» label on
-    // the metal tiles and the team and closing bands (no empty dark bands);
-    // no old Higgsfield scenes besides the hero loop and its still.
-    expect(html).not.toMatch(/\/brand\/photo\/(?!nb3\/|hero-ridges)/);
-    expect(html).not.toMatch(/brand%2Fphoto%2F(?!nb3|hero-ridges)/);
-    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/specimen-'));
+    // Erlan 11.12, kept by «Глубина»: illustrations with the «Иллюстрация»
+    // label on the metal tiles and the team and closing bands (no empty dark
+    // bands); no old photo of /brand/photo is left on the home page.
+    expect(html).not.toMatch(/\/brand\/photo\//);
+    expect(html).not.toMatch(/brand%2Fphoto%2F/);
+    expect(html).toContain(encodeURIComponent('/brand/v2/site/metals/'));
     expect(html).toContain(`>${translate(locale, 'homeV2.illustration')}<`);
     expect(html).not.toContain('photo-band-plain');
-    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/scene-crew'));
-    expect(html).toContain(encodeURIComponent('/brand/photo/nb3/scene-steppe'));
+    expect(html).toContain(encodeURIComponent(SECTION_ART.team));
+    expect(html).toContain(encodeURIComponent(SECTION_ART.closing));
     // Step 4: real photographs of published offers, linked to their pages,
     // with the sellers' credit — the same files the offer pages show.
     const field = html.slice(html.indexOf('data-section="field-photos"'));
@@ -105,8 +110,7 @@ it('puts the first featured card in the hero and links metals into the catalogue
   const html = renderToStaticMarkup(
     await Home({ params: Promise.resolve({ locale: 'ru' }) })
   );
-  const heroStart = html.indexOf('class="home-hero"');
-  const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
+  const hero = heroOf(html);
   expect(hero).toContain('data-hero="specimen"');
   expect(hero).toContain(card.card_id);
   // The crop is linked through our domain, not supabase.co (CN/RU buyers).
@@ -148,10 +152,9 @@ it('a featured card without a scan: no image and no promise of a scan in the her
   const html = renderToStaticMarkup(
     await Home({ params: Promise.resolve({ locale: 'ru' }) })
   );
-  const heroStart = html.indexOf('class="home-hero"');
-  const hero = html.slice(heroStart, html.indexOf('</section>', heroStart));
+  const hero = heroOf(html);
   expect(hero).toContain('data-hero="specimen"');
-  // The loop's still is the hero's only picture; the specimen itself has none.
+  // The scene is the hero's only picture; the specimen itself has none.
   const specimen = hero.slice(hero.indexOf('data-hero="specimen"'));
   expect(specimen).not.toContain('<img');
   expect(hero).toContain('<svg');

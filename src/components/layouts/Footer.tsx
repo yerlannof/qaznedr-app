@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import CoreStroke from '@/components/brand/CoreStroke';
 import { INSTAGRAM_URL } from '@/lib/seo/site';
 import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -78,7 +79,9 @@ export default function Footer({
   ];
 
   return (
-    <footer className="border-t border-brand-line bg-brand-surface pb-20 text-brand-ink md:pb-0">
+    <footer className="bg-brand-surface pb-20 text-brand-ink md:pb-0">
+      {/* v2 signature 03: the core stroke runs along the top of the footer */}
+      <CoreStroke variant="seam" />
       <div className="brand-container py-12 lg:py-16">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">

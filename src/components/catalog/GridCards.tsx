@@ -5,6 +5,7 @@ import ZoneMap from '@/components/showcase/ZoneMap';
 import { verifiedOn } from '@/lib/catalog/verified';
 import { regionLabel } from '@/lib/data/filter-config';
 import { SPECIMENS, specimenFor } from '@/lib/brand/photos';
+import { coverFor, metalIcon } from '@/lib/brand/art';
 import { translate } from '@/lib/i18n/translations';
 import {
   commodityLabel,
@@ -177,24 +178,46 @@ export function ShowcaseGridCard({
     ? [pickText(card.featured.fact, locale)]
     : facts.items.slice(0, 1).map((text) => ({ text, lang: facts.lang }));
   const label = commodityLabel(card.commodity, locale, card.commodity_ru);
-  const specimen = photo ? specimenFor(card.commodity) : null;
+  // «Глубина» (ЗАДАЧИ 12.12): every showcase card wears its metal's cube
+  // (BRAND site set, 18 metals); without one the zone map stays the picture.
+  const cover = coverFor(card.commodity);
   return (
     <CatalogGridCard
       locale={locale}
       headingLevel={headingLevel}
       code={card.card_id}
       href={`/${locale}/leads/${card.card_id}`}
+      mediaRatio={cover ? 'cube' : 'wide'}
       media={
-        specimen ? (
+        cover ? (
           <>
             <Image
-              src={SPECIMENS[specimen]}
+              src={cover}
               alt=""
               fill
-              sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
               className="object-cover"
             />
-            <span className="photo-chip">{t('homeV2.illustration')}</span>
+            <span aria-hidden className="qn-cover-frame" />
+            <span
+              className={photo ? 'photo-chip' : 'photo-chip photo-chip-end'}
+            >
+              {t('homeV2.illustration')}
+            </span>
+            {!photo && (
+              // The cover shows the metal, never the place: the place stays
+              // the approximate zone on the oblast outline, inset.
+              <span className="qn-card-map">
+                <ZoneMap
+                  zones={[card.zone]}
+                  highlight={showcaseRegionId(card.oblast.ru)}
+                  view="region"
+                  regions={sharedRegions ? 'shared' : 'inline'}
+                  label={t('showcase.cardMapLabel', { oblast: oblast.text })}
+                  className="h-full w-full"
+                />
+              </span>
+            )}
           </>
         ) : (
           <ZoneMap
@@ -211,7 +234,11 @@ export function ShowcaseGridCard({
       kindLabel={t('catalog.kinds.find')}
       title={`${label} — ${oblast.text}`}
       where={t('catalogGrid.zoneApprox')}
-      commodity={{ label, gold: card.commodity.includes('Au') }}
+      commodity={{
+        label,
+        gold: card.commodity.includes('Au'),
+        icon: metalIcon(card.commodity),
+      }}
       figures={[
         parts.type
           ? { label: parts.type, value: parts.value, lang: headline.lang }

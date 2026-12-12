@@ -184,7 +184,7 @@ export default function LeadFilters({
       >
         <Fields prefix="desktop" />
       </form>
-      <div className="lg:hidden">
+      <div data-float-avoid="" className="lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button

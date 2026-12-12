@@ -59,40 +59,81 @@ export function useHideOnScrollDown(): boolean {
 }
 
 /**
- * A page may show its own contact buttons (the home hero: «Смотреть участки» +
- * «Обсудить участок»), marked `data-inline-contact`. While any of them is on
- * screen the floating button would only lie over them (phone frame 12.12), so
- * it steps aside and comes back once they scroll away. Re-checked per path:
- * the bar outlives client-side navigation.
+ * Height of the screen strip the floating button covers (button 48 px + its
+ * 20 px padding + a little air), measured on the live phone frames 12.12.
  */
-export function useInlineContactInView(pathname: string): boolean {
+export const FLOAT_ZONE_PX = 76;
+
+/**
+ * True while any element matching `selector` intersects the viewport, or only
+ * its bottom `zonePx` strip when given. Re-armed per path (the bar outlives
+ * client-side navigation) and on resize (the strip follows the screen height).
+ */
+function useMarkedInView(
+  pathname: string,
+  selector: string,
+  zonePx?: number
+): boolean {
   const [inView, setInView] = useState(false);
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    if (zonePx === undefined) return;
+    const onResize = () => setHeight(window.innerHeight);
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [zonePx]);
   useEffect(() => {
     setInView(false);
     if (typeof IntersectionObserver === 'undefined') return;
-    const targets = Array.from(
-      document.querySelectorAll('[data-inline-contact]')
-    );
+    if (zonePx !== undefined && !height) return;
+    const targets = Array.from(document.querySelectorAll(selector));
     if (!targets.length) return;
     const visible = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) visible.add(e.target);
-        else visible.delete(e.target);
-      }
-      setInView(visible.size > 0);
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        setInView(visible.size > 0);
+      },
+      zonePx === undefined
+        ? undefined
+        : { rootMargin: `-${Math.max(height - zonePx, 0)}px 0px 0px 0px` }
+    );
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, selector, zonePx, height]);
   return inView;
+}
+
+/**
+ * A page may show its own contact buttons (the home hero: «Смотреть участки» +
+ * «Обсудить участок»), marked `data-inline-contact`. While any of them is on
+ * screen the floating button would only lie over them (phone frame 12.12), so
+ * it steps aside and comes back once they scroll away.
+ */
+export function useInlineContactInView(pathname: string): boolean {
+  return useMarkedInView(pathname, '[data-inline-contact]');
+}
+
+/**
+ * Controls the button must not cover (catalogue kind tabs, the filters
+ * toggle), marked `data-float-avoid`. They carry no contact of their own, so
+ * the button steps aside only while one of them is in the strip it covers;
+ * where that happens depends on the phone's height, a fixed gap would not do.
+ */
+export function useFloatZoneCovered(pathname: string): boolean {
+  return useMarkedInView(pathname, '[data-float-avoid]', FLOAT_ZONE_PX);
 }
 
 function ContactAction({ locale, href }: { locale: string; href: string }) {
   const pathname = usePathname() || '/';
   const scrolledAway = useHideOnScrollDown();
   const inlineInView = useInlineContactInView(pathname);
-  const hidden = scrolledAway || inlineInView;
+  const zoneCovered = useFloatZoneCovered(pathname);
+  const hidden = scrolledAway || inlineInView || zoneCovered;
   return (
     <div
       data-hidden={hidden ? 'true' : undefined}

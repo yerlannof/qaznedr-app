@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import MobileTabBar from '@/components/layouts/MobileTabBar';
+import MobileTabBar, { FLOAT_ZONE_PX } from '@/components/layouts/MobileTabBar';
 import { GUIDE } from '@/lib/insights/registry';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -293,6 +293,70 @@ describe('MobileTabBar', () => {
       expect(screen.getByRole('link').parentElement).not.toHaveAttribute(
         'data-hidden'
       );
+    });
+  });
+  describe('does not lie over catalogue controls at the bottom of the screen', () => {
+    let fire: (hit: boolean) => void = () => {};
+    let observed: Element[] = [];
+    let margins: (string | undefined)[] = [];
+    beforeEach(() => {
+      observed = [];
+      margins = [];
+      Object.defineProperty(window, 'innerHeight', {
+        value: 844,
+        configurable: true,
+      });
+      (global.IntersectionObserver as unknown as jest.Mock).mockImplementation(
+        (
+          cb: IntersectionObserverCallback,
+          opts?: IntersectionObserverInit
+        ) => ({
+          observe: (el: Element) => {
+            if (!el.hasAttribute('data-float-avoid')) return;
+            observed.push(el);
+            margins.push(opts?.rootMargin);
+            fire = (hit) =>
+              act(() =>
+                cb(
+                  observed.map(
+                    (target) =>
+                      ({
+                        target,
+                        isIntersecting: hit,
+                      }) as IntersectionObserverEntry
+                  ),
+                  {} as IntersectionObserver
+                )
+              );
+          },
+          unobserve: jest.fn(),
+          disconnect: jest.fn(),
+        })
+      );
+      setPath('/ru/leads');
+      render(
+        <>
+          <nav data-float-avoid="">tabs</nav>
+          <MobileTabBar />
+        </>
+      );
+    });
+    const wrapper = () => screen.getByRole('link').parentElement!;
+
+    it('watches only the strip of the screen the button covers', () => {
+      expect(observed).toHaveLength(1);
+      expect(margins[0]).toBe(`-${844 - FLOAT_ZONE_PX}px 0px 0px 0px`);
+    });
+
+    it('steps aside while a marked control is in that strip (catalogue tabs 12.12)', () => {
+      fire(true);
+      expect(wrapper()).toHaveAttribute('data-hidden', 'true');
+    });
+
+    it('comes back once the control leaves the strip', () => {
+      fire(true);
+      fire(false);
+      expect(wrapper()).not.toHaveAttribute('data-hidden');
     });
   });
 });

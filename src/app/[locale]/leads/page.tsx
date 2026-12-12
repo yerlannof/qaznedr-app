@@ -349,6 +349,7 @@ export default async function LeadsCatalogPage({
       <div className="min-h-screen bg-brand-bg text-brand-ink">
         <div className="brand-container pb-16 pt-8 lg:pt-10">
           <nav
+            data-float-avoid=""
             aria-label={t('listingsFilters.mineral')}
             className="mt-6 flex flex-wrap gap-x-6 gap-y-2"
           >
@@ -366,6 +367,7 @@ export default async function LeadsCatalogPage({
 
           {kinds.length > 1 && (
             <nav
+              data-float-avoid=""
               aria-label={t('catalog.kindLabel')}
               className="mt-8 grid max-w-full auto-cols-fr grid-flow-col overflow-x-auto border border-brand-line sm:flex sm:w-max"
             >

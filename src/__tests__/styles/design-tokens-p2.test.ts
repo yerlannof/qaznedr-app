@@ -28,9 +28,12 @@ describe('design audit P2 — focus ring, reduced motion, checkboxes, button con
     }
   });
 
-  it('writes the accent button in deep ink (5.2:1), not slate (4.3:1)', () => {
+  // Style v2 «Глубина» (12.12): the button is the kit's pill, its text the
+  // kit's pill ink — 13.9:1 on the dark pill, 6.3:1 on the light one.
+  it('writes the accent button in the kit pill ink, not slate (4.3:1)', () => {
     const rule = css.match(/\.brand-button\s*\{[^}]*\}/)?.[0] ?? '';
-    expect(rule).toContain('text-brand-deep');
+    expect(rule).toContain('bg-brand-pill');
+    expect(rule).toContain('text-brand-pill-ink');
     expect(rule).not.toContain('text-brand-slate');
   });
 

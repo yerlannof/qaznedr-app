@@ -4,7 +4,7 @@
 //   SITE — the BRAND site set (docs/brand/v2_site_depth in the geobase, 12.12):
 //          heroes, metal cubes, section grounds, ornaments;
 //   KIT  — the v2 kit renders (docs/brand/v2_kit), for the slots the set does
-//          not cover (contact, closing band, team, equipment tiles).
+//          not cover (equipment tiles, core/cube/steps grounds).
 // Every use keeps «Иллюстрация», and no caption ties a picture to a card's place.
 
 const KIT = '/brand/v2';
@@ -31,9 +31,9 @@ export const SECTION_ART = {
   services: `${SITE}/sections/services.webp`,
   insights: `${SITE}/sections/guides.webp`,
   equipment: `${SITE}/sections/tech.webp`,
-  contact: `${KIT}/bg/wide_contact.webp`,
-  closing: `${KIT}/bg/wide_deal.webp`,
-  team: `${KIT}/bg/block_fault.webp`,
+  contact: `${SITE}/sections/contact.webp`,
+  closing: `${SITE}/sections/deal.webp`,
+  team: `${SITE}/sections/team.webp`,
   core: `${KIT}/bg/core_tray.webp`,
   cube: `${KIT}/bg/cube_cut.webp`,
   steps: `${KIT}/bg/glass_steps.webp`,

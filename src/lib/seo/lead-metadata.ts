@@ -60,6 +60,8 @@ const MINERALS: Record<string, Record<Locale, string>> = {
   // Niobium and tantalum (rare metals) — filter and table showed raw «Nb», «Ta» (09.12).
   NB: { ru: 'Ниобий', kz: 'Ниобий', en: 'Niobium', zh: '铌' },
   TA: { ru: 'Тантал', kz: 'Тантал', en: 'Tantalum', zh: '钽' },
+  // Germanium (chemical symbol) from the brown-coal germanium showcase card (13.12).
+  GE: { ru: 'Германий', kz: 'Германий', en: 'Germanium', zh: '锗' },
 };
 
 // Region spellings used by the leads export that differ from filter-config.

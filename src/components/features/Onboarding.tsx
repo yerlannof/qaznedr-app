@@ -107,7 +107,7 @@ export default function Onboarding() {
 
             <div className="flex flex-col items-center text-center">
               <div className="w-20 h-20 bg-white/20 backdrop-blur rounded-2xl flex items-center justify-center mb-4">
-                <CurrentIcon className="w-10 h-10 text-white" />
+                <CurrentIcon className="w-10 h-10 text-brand-pill-ink" />
               </div>
               <h2 className="text-2xl font-bold mb-2">
                 {onboardingSteps[currentStep].title}

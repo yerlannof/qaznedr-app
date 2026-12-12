@@ -73,7 +73,7 @@ export default function ClosingCta({
           className={
             isBrand
               ? 'font-serif text-3xl lg:text-4xl font-light tracking-tight text-brand-ink'
-              : 'font-serif text-3xl lg:text-4xl font-light tracking-tight text-white'
+              : 'font-serif text-3xl lg:text-4xl font-light tracking-tight text-brand-chalk'
           }
         >
           {t('insights.ctaTitle')}
@@ -104,7 +104,7 @@ export default function ClosingCta({
             className={
               isBrand
                 ? 'brand-button-secondary brand-focus'
-                : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-white text-sm font-semibold hover:bg-white/5 transition-colors duration-150'
+                : 'inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-brand-chalk text-sm font-semibold hover:bg-white/5 transition-colors duration-150'
             }
           >
             {t('insights.ctaContact')}

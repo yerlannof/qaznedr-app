@@ -25,8 +25,8 @@ export default function LeadsHomeHero({ locale }: { locale: string }) {
   return (
     <section className="pt-12 lg:pt-16 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="rounded-3xl border border-gold/30 bg-gradient-to-br from-[rgba(200,162,75,0.08)] via-transparent to-transparent p-8 lg:p-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(200,162,75,0.15)] text-gold-dark dark:text-gold-light text-xs font-semibold mb-5">
+        <div className="rounded-3xl border border-brand-hair bg-gradient-to-br from-brand-accent-tint via-transparent to-transparent p-8 lg:p-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-accent-tint text-brand-accent text-xs font-semibold mb-5">
             <ShieldCheck className="w-3.5 h-3.5" />
             {t('leadsHero.eyebrow')}
           </div>
@@ -46,7 +46,7 @@ export default function LeadsHomeHero({ locale }: { locale: string }) {
             </Link>
             <Link
               href={`/${locale}/leads?free=1`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-gold/40 text-gold-dark dark:text-gold-light text-sm font-semibold hover:bg-[rgba(200,162,75,0.06)] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-brand-line text-brand-accent text-sm font-semibold hover:bg-brand-accent-tint transition-colors"
             >
               <MapPin className="w-4 h-4" />
               {t('leadsHero.ctaFree')}

@@ -57,7 +57,7 @@ export default function ListingsResults({
           <button
             onClick={() => setViewMode('list')}
             aria-pressed={viewMode === 'list'}
-            className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+            className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-focus ${
               viewMode === 'list'
                 ? 'bg-brand-pill text-brand-pill-ink shadow-sm'
                 : 'text-brand-muted hover:text-brand-ink'
@@ -69,7 +69,7 @@ export default function ListingsResults({
           <button
             onClick={() => setViewMode('map')}
             aria-pressed={viewMode === 'map'}
-            className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+            className={`px-3 min-h-[40px] text-sm font-medium rounded-md transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-focus ${
               viewMode === 'map'
                 ? 'bg-brand-pill text-brand-pill-ink shadow-sm'
                 : 'text-brand-muted hover:text-brand-ink'

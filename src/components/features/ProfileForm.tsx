@@ -497,10 +497,10 @@ export default function ProfileForm() {
         <button
           type="submit"
           disabled={isSaving}
-          className={`px-6 py-2.5 rounded-lg font-medium text-white transition-all ${
+          className={`px-6 py-2.5 rounded-lg font-medium transition-all ${
             isSaving
-              ? 'bg-brand-line cursor-not-allowed'
-              : 'bg-brand-pill hover:opacity-90 hover:shadow-md cursor-pointer'
+              ? 'bg-brand-hair text-brand-muted cursor-not-allowed'
+              : 'bg-brand-pill text-brand-pill-ink hover:opacity-90 hover:shadow-md cursor-pointer'
           }`}
         >
           {isSaving

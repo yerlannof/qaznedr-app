@@ -32,7 +32,7 @@ export function UnifiedListingCard({ listing }: UnifiedListingCardProps) {
 
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
-      <div className="relative aspect-[4/3] bg-muted">
+      <div className="relative aspect-[4/3] bg-brand-hair">
         <Image
           src={listing.image}
           alt={listing.title}
@@ -45,10 +45,10 @@ export function UnifiedListingCard({ listing }: UnifiedListingCardProps) {
           priority={false}
         />
         {isImageLoading && (
-          <div className="absolute inset-0 animate-pulse bg-muted" />
+          <div className="absolute inset-0 animate-pulse bg-brand-hair" />
         )}
         {listing.verified && (
-          <Badge className="absolute top-2 left-2 bg-primary/90 backdrop-blur-sm">
+          <Badge className="absolute top-2 left-2 bg-brand-pill text-brand-pill-ink backdrop-blur-sm">
             Verified
           </Badge>
         )}
@@ -78,12 +78,12 @@ export function UnifiedListingCard({ listing }: UnifiedListingCardProps) {
       </CardHeader>
 
       <CardContent>
-        <p className="text-muted-foreground text-sm line-clamp-2 mb-3">
+        <p className="text-brand-muted text-sm line-clamp-2 mb-3">
           {listing.description}
         </p>
         <div className="flex items-center gap-4 text-sm">
           <div className="flex items-center gap-1">
-            <MapPin className="h-4 w-4 text-muted-foreground" />
+            <MapPin className="h-4 w-4 text-brand-muted" />
             <span>{listing.location}</span>
           </div>
           <div className="flex items-center gap-1">

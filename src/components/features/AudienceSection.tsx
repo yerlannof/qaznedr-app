@@ -32,8 +32,8 @@ export default function AudienceSection({ locale }: { locale: string }) {
       <div className="max-w-7xl mx-auto">
         <div className="max-w-2xl mb-12">
           <div className="inline-flex items-center gap-2 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            <span className="text-[11px] uppercase tracking-[0.22em] text-gold-dark dark:text-gold-light">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
+            <span className="text-[11px] uppercase tracking-[0.22em] text-brand-accent">
               {t('audience.eyebrow')}
             </span>
           </div>
@@ -50,16 +50,16 @@ export default function AudienceSection({ locale }: { locale: string }) {
             <Link
               key={key}
               href={href}
-              className="group relative rounded-2xl border border-brand-hair bg-brand-surface p-7 transition-all hover:border-gold/50 hover:shadow-[0_8px_30px_rgba(200,162,75,0.12)] dark:hover:shadow-[0_8px_30px_rgba(200,162,75,0.18)]"
+              className="group relative rounded-2xl border border-brand-hair bg-brand-surface p-7 transition-all hover:border-brand-line hover:shadow-medium"
             >
               {/* corner arrow */}
-              <ArrowUpRight className="absolute top-6 right-6 w-4 h-4 text-brand-line transition-all group-hover:text-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="absolute top-6 right-6 w-4 h-4 text-brand-line transition-all group-hover:text-brand-accent group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
 
-              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[rgba(200,162,75,0.10)] text-gold-dark dark:text-gold-light mb-5">
+              <div className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-brand-accent-tint text-brand-accent mb-5">
                 <Icon className="w-5 h-5" />
               </div>
 
-              <div className="text-[11px] uppercase tracking-[0.18em] text-gold-dark dark:text-gold-light mb-2">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-brand-accent mb-2">
                 {t(`audience.${key}.tag`)}
               </div>
               <h3 className="font-serif text-2xl lg:text-[28px] text-brand-ink leading-tight mb-3">
@@ -69,7 +69,7 @@ export default function AudienceSection({ locale }: { locale: string }) {
                 {t(`audience.${key}.desc`)}
               </p>
 
-              <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink group-hover:text-gold-dark dark:group-hover:text-gold-light transition-colors">
+              <div className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink group-hover:text-brand-accent transition-colors">
                 {t(`audience.${key}.cta`)}
                 <span className="transition-transform group-hover:translate-x-1">
                   →

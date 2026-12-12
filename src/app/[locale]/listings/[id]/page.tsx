@@ -435,7 +435,7 @@ export default function DepositDetailPage() {
               <div className="sticky top-20 space-y-4">
                 {/* Price card */}
                 <div className="border border-brand-hair rounded-xl p-6 bg-brand-surface shadow-sm">
-                  <div className="font-serif text-3xl text-gold-dark dark:text-gold-light tabular-nums mb-1">
+                  <div className="font-serif text-3xl text-brand-accent tabular-nums mb-1">
                     {formatPrice(deposit.price)}
                   </div>
                   {deposit.price && (

@@ -29,7 +29,7 @@ export default function EquipmentRentalPage() {
       {/* Header */}
       <div className="bg-brand-surface border-b border-brand-hair mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <p className="text-xs font-medium uppercase tracking-wider text-gold-dark dark:text-gold-light">
+          <p className="text-xs font-medium uppercase tracking-wider text-brand-accent">
             Услуги
           </p>
           <h1 className="mt-3 font-serif font-light tracking-tight text-4xl lg:text-5xl text-brand-ink">
@@ -46,7 +46,7 @@ export default function EquipmentRentalPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="border border-brand-hair rounded-xl bg-brand-bg p-10 lg:p-16 text-center">
           <Truck className="w-10 h-10 text-brand-line mx-auto" />
-          <p className="mt-6 text-xs font-medium uppercase tracking-wider text-gold-dark dark:text-gold-light">
+          <p className="mt-6 text-xs font-medium uppercase tracking-wider text-brand-accent">
             Идёт набор поставщиков
           </p>
           <h2 className="mt-3 font-serif font-light tracking-tight text-2xl lg:text-3xl text-brand-ink">

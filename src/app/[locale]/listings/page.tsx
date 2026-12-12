@@ -85,7 +85,7 @@ export default async function ListingsPage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex justify-between items-start">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-[rgba(200,162,75,0.12)] text-gold-dark dark:text-gold-light text-xs font-semibold uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 px-3 py-1 mb-3 rounded-full bg-brand-accent-tint text-brand-accent text-xs font-semibold uppercase tracking-wider">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {t('navigation.listings')}
               </div>

@@ -65,7 +65,7 @@ export class ErrorBoundary extends Component<Props, State> {
           <div className="text-center max-w-md mx-auto p-6">
             <div className="mb-4">
               <svg
-                className="mx-auto h-12 w-12 text-muted-foreground"
+                className="mx-auto h-12 w-12 text-brand-muted"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -78,18 +78,18 @@ export class ErrorBoundary extends Component<Props, State> {
                 />
               </svg>
             </div>
-            <h2 className="text-lg font-medium text-foreground mb-2">
+            <h2 className="text-lg font-medium text-brand-ink mb-2">
               {this.props.translations?.somethingWentWrong ||
                 'Что-то пошло не так'}
             </h2>
-            <p className="text-sm text-muted-foreground mb-4">
+            <p className="text-sm text-brand-muted mb-4">
               {this.props.translations?.pageLoadError ||
                 'Произошла ошибка при загрузке этой части страницы. Мы уже уведомлены о проблеме.'}
             </p>
             <div className="space-y-2">
               <button
                 onClick={() => window.location.reload()}
-                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-brand-pill-ink bg-brand-pill hover:opacity-90 transition-colors"
               >
                 {this.props.translations?.reloadPage ||
                   'Перезагрузить страницу'}
@@ -103,7 +103,7 @@ export class ErrorBoundary extends Component<Props, State> {
                       errorInfo: undefined,
                     })
                   }
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="text-sm text-brand-muted hover:text-brand-ink transition-colors"
                 >
                   {this.props.translations?.tryAgain || 'Попробовать снова'}
                 </button>
@@ -112,12 +112,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
             {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="mt-6 text-left">
-                <summary className="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground">
+                <summary className="cursor-pointer text-sm font-medium text-brand-muted hover:text-brand-ink">
                   {this.props.translations?.errorDetails ||
                     'Детали ошибки (только в разработке)'}
                 </summary>
-                <div className="mt-2 p-3 bg-muted rounded-md">
-                  <pre className="text-xs text-muted-foreground whitespace-pre-wrap">
+                <div className="mt-2 p-3 bg-brand-hair rounded-md">
+                  <pre className="text-xs text-brand-muted whitespace-pre-wrap">
                     {this.state.error.message}
                     {'\n\n'}
                     {this.state.error.stack}
@@ -170,10 +170,10 @@ export function AsyncErrorBoundary({
         fallback || (
           <div className="min-h-[200px] flex items-center justify-center">
             <div className="text-center">
-              <h3 className="text-lg font-medium text-foreground mb-2">
+              <h3 className="text-lg font-medium text-brand-ink mb-2">
                 Ошибка загрузки
               </h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-brand-muted">
                 Не удалось загрузить данные. Попробуйте обновить страницу.
               </p>
             </div>

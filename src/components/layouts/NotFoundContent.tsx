@@ -19,9 +19,12 @@ export default function NotFoundContent() {
             className="flex items-center justify-center mb-8"
             aria-hidden="true"
           >
-            <span className="h-px w-10 bg-gold/40" />
-            <Compass className="mx-3 h-5 w-5 text-gold" strokeWidth={1.5} />
-            <span className="h-px w-10 bg-gold/40" />
+            <span className="h-px w-10 bg-brand-line" />
+            <Compass
+              className="mx-3 h-5 w-5 text-brand-accent"
+              strokeWidth={1.5}
+            />
+            <span className="h-px w-10 bg-brand-line" />
           </div>
 
           {/* Faint oversized 404 */}
@@ -57,7 +60,7 @@ export default function NotFoundContent() {
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-8">
             <Link
               href={`/${locale}/contact`}
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-gold-dark"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent transition-colors hover:text-brand-ink"
             >
               {t('notFound.contact')}
               <ArrowRight
@@ -67,7 +70,7 @@ export default function NotFoundContent() {
             </Link>
             <Link
               href={`/${locale}/leads`}
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-gold transition-colors hover:text-gold-dark"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent transition-colors hover:text-brand-ink"
             >
               {t('notFound.leads')}
               <ArrowRight

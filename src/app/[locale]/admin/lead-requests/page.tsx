@@ -206,7 +206,7 @@ export default function AdminLeadRequestsPage() {
                       <>
                         <button
                           onClick={() => grant(r)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded bg-gold text-white hover:bg-gold-dark"
+                          className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded bg-brand-pill text-brand-pill-ink hover:opacity-90"
                         >
                           <KeyRound className="w-3.5 h-3.5" /> Выдать доступ
                         </button>

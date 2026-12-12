@@ -37,16 +37,16 @@ export default function BaseListingCard({
   const href = `/${locale}/listings/${deposit.id}`;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-brand-hair bg-brand-surface shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-medium dark:hover:border-gold/50">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-brand-hair bg-brand-surface shadow-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-line hover:shadow-medium dark:hover:border-brand-line">
       <Link
         href={href}
-        className="flex flex-1 flex-col rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50"
+        className="flex flex-1 flex-col rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-focus"
       >
         {/* Header medallion */}
         <div className="relative flex h-44 items-center justify-center overflow-hidden bg-brand-bg">
           <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-surface shadow-subtle transition-transform duration-200 group-hover:scale-105">
             <MineralIcon
-              className="h-10 w-10 text-gold-dark dark:text-gold-light"
+              className="h-10 w-10 text-brand-accent"
               aria-hidden="true"
             />
           </div>
@@ -73,7 +73,7 @@ export default function BaseListingCard({
             <span className="text-xs font-medium uppercase tracking-wider text-brand-muted">
               {typeLabel}
             </span>
-            <span className="inline-flex items-center rounded-full border border-[rgba(200,162,75,0.25)] bg-[rgba(200,162,75,0.12)] px-2 py-0.5 text-xs font-medium text-gold-dark dark:text-gold-light">
+            <span className="inline-flex items-center rounded-full border border-brand-hair bg-brand-accent-tint px-2 py-0.5 text-xs font-medium text-brand-accent">
               {deposit.mineral}
             </span>
           </div>
@@ -89,7 +89,7 @@ export default function BaseListingCard({
           )}
 
           <div className="mt-auto flex items-baseline justify-between border-t border-brand-hair pt-3">
-            <span className="font-serif text-2xl tabular-nums text-gold-dark dark:text-gold-light">
+            <span className="font-serif text-2xl tabular-nums text-brand-accent">
               {formatPrice(deposit.price)}
             </span>
             <span className="text-xs text-brand-muted">

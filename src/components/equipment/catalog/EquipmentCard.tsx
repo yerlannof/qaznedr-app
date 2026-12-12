@@ -52,7 +52,7 @@ export default function EquipmentCard({
     >
       {request ? (
         <div className="flex aspect-[4/3] flex-col justify-between bg-brand-deep p-5 text-brand-chalk">
-          <span className="self-start bg-brand-accent px-2.5 py-1 text-xs font-medium text-brand-slate">
+          <span className="self-start bg-brand-pill px-2.5 py-1 text-xs font-medium text-brand-pill-ink">
             {tag}
           </span>
           <p className="text-[15px] text-brand-chalk/80">

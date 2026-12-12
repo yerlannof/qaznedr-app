@@ -727,7 +727,7 @@ export function EquipmentIntake({
   const buttonClass =
     'inline-flex min-h-12 items-center justify-center gap-2.5 border border-brand-line px-5 text-[15px] font-medium text-brand-ink transition-colors hover:border-brand-ink disabled:opacity-50';
   const primaryClass =
-    'inline-flex min-h-12 items-center justify-center gap-2.5 bg-brand-accent px-6 text-[15px] font-medium text-brand-slate transition-colors hover:bg-brand-accent-hi disabled:opacity-50';
+    'inline-flex min-h-12 items-center justify-center gap-2.5 bg-brand-pill px-6 text-[15px] font-medium text-brand-pill-ink transition-colors hover:opacity-90 disabled:opacity-50';
   const labelClass = 'block text-[13px] font-medium text-brand-ink';
   const factRow =
     'grid grid-cols-[minmax(120px,40%)_1fr] gap-3 border-b border-brand-hair py-3 text-[15px]';
@@ -1268,7 +1268,7 @@ export function EquipmentIntake({
             >
               <span
                 aria-hidden
-                className="grid h-14 w-14 place-items-center rounded-full bg-brand-accent text-brand-deep"
+                className="grid h-14 w-14 place-items-center rounded-full bg-brand-pill text-brand-pill-ink"
               >
                 <Check size={28} strokeWidth={2} />
               </span>

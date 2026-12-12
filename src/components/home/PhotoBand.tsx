@@ -22,6 +22,7 @@ export default function PhotoBand({
 }) {
   return (
     <section
+      data-theme="dark"
       className={`photo-band ${src ? '' : 'photo-band-plain'} ${className}`}
       aria-labelledby={labelledBy}
     >

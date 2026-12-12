@@ -52,7 +52,7 @@
 }
 .heading,
 .title {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--qn-font);
   font-weight: 400;
   letter-spacing: -0.025em;
 }

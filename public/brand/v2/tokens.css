@@ -1,0 +1,113 @@
+/* QazNedr · фирменный стиль v2 «Глубина» · акцент МЯТА — ЕДИНЫЙ ИСТОЧНИК ТОКЕНОВ
+   Кнопка Ерлана 11.12 ~20:4x: «v2 везде», акцент мята. Канон: docs/brand/BRAND_V2.md.
+   Берут: САЙТ, ПЛАТФОРМА, сборщики дек. Значения здесь не дублировать у себя: импортировать файл или генерировать из него.
+   Шрифты: только локальные (fonts/), сеть не нужна. url() считаются от этого файла.
+   Тема: тёмная по умолчанию; светлая — класс .light (или [data-theme="light"]) на любом контейнере. */
+
+/* ---------- Шрифты ---------- */
+/* Manrope variable 200–800 (OFL, fonts/OFL-manrope.txt): latin, latin-ext, cyrillic, cyrillic-ext */
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-cyrillic.woff2) format('woff2');
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/manrope-cyrillic-ext.woff2) format('woff2');
+  unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+/* Казахский: Ә Ғ Қ Ң Ұ — Manrope (статические 400–700, подмножество). ОТДЕЛЬНОЕ семейство: с именем Manrope статический вес 600
+   перехватывал подбор, и весь текст 600 уходил в запасной шрифт (замер 11.12) */
+@font-face{font-family:'QN KZ';font-weight:400;font-display:swap;src:url(fonts/kz-manrope-400.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04B0-04B1,U+04D8-04D9}
+@font-face{font-family:'QN KZ';font-weight:500;font-display:swap;src:url(fonts/kz-manrope-500.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04B0-04B1,U+04D8-04D9}
+@font-face{font-family:'QN KZ';font-weight:600;font-display:swap;src:url(fonts/kz-manrope-600.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04B0-04B1,U+04D8-04D9}
+@font-face{font-family:'QN KZ';font-weight:700 800;font-display:swap;src:url(fonts/kz-manrope-700.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04B0-04B1,U+04D8-04D9}
+/* Казахский: Ө Ү Һ — в Manrope их НЕТ (замер 11.12) → Noto Sans (OFL, fonts/OFL-noto.txt), подмножество 6 знаков */
+@font-face{font-family:'QN KZ fallback';font-weight:200 549;font-display:swap;src:url(fonts/kz-noto-fallback-regular.woff) format('woff');unicode-range:U+04AE-04AF,U+04BA-04BB,U+04E8-04E9}
+@font-face{font-family:'QN KZ fallback';font-weight:550 900;font-display:swap;src:url(fonts/kz-noto-fallback-bold.woff) format('woff');unicode-range:U+04AE-04AF,U+04BA-04BB,U+04E8-04E9}
+
+/* ---------- Токены ---------- */
+:root, .dark, [data-theme="dark"]{
+  /* фон */
+  --qn-bg0:#0E2228;            /* глубина, подвал */
+  --qn-bg1:#16323A;            /* фон экрана */
+  --qn-bg2:#1E3E47;            /* карточки, поверхности */
+  --qn-glass:rgba(255,255,255,.06);
+  --qn-glass-border:rgba(255,255,255,.14);
+  /* текст (контраст к bg1) */
+  --qn-ink:#F1F5F3;            /* 12,3 */
+  --qn-ink2:#B4C7C3;           /* 7,7  второй текст */
+  --qn-ink3:#8AA39F;           /* ≈5   подсказки, плейсхолдеры */
+  --qn-line:rgba(241,245,243,.24);
+  /* акцент — МЯТА */
+  --qn-accent:#9FE3C4;         /* 9,2  надзаголовки, номера шагов, линии, ссылки */
+  --qn-pill:#D5F3E2;           /* кнопка-пилюля */
+  --qn-pill-ink:#0E2228;       /* 13,9 текст на пилюле */
+  --qn-focus:#9FE3C4;
+  /* фон картинки растворяется в этот цвет */
+  --qn-fade:22,50,58;          /* rgb(var(--qn-fade)) = bg1 */
+}
+.light, [data-theme="light"]{
+  --qn-bg0:#E7EEEA; --qn-bg1:#F2F5F3; --qn-bg2:#FFFFFF;
+  --qn-glass:rgba(14,34,40,.04); --qn-glass-border:rgba(14,34,40,.12);
+  --qn-ink:#10252B;            /* 14,5 */
+  --qn-ink2:#465C5B;           /* 7,1 */
+  --qn-ink3:#5E7371;           /* ≈4,9 */
+  --qn-line:rgba(16,37,43,.18);
+  --qn-accent:#1E6B5C;         /* 6,3 к белому */
+  --qn-pill:#1E6B5C; --qn-pill-ink:#FFFFFF;
+  --qn-focus:#1E6B5C;
+  --qn-fade:242,245,243;
+}
+:root{
+  /* металлы — ТОЛЬКО фишки-точки, не фон. Карта: цвет точки = стадия доказанности (свой канон), не эти цвета */
+  --qn-au:#D9B45A; --qn-cu:#D09A6E; --qn-zn:#9DB4C8; --qn-pb:#8E97A6;
+  /* пласты — ТОЛЬКО для подписи (керн-штрих), сверху вниз; взяты со среза фонов NB3 (БРЕНД 11.12, docs/brand/BRAND_V2_SIGNATURE.md) */
+  --qn-s1:#9BAF92; --qn-s2:#D6C29B; --qn-s3:#B88A5A; --qn-s4:#7A5E48; --qn-s5:#3B4B4D;
+  /* шрифт */
+  --qn-font:Manrope,'QN KZ','QN KZ fallback','Noto Sans','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --qn-mono:'IBM Plex Mono',ui-monospace,monospace;
+  /* формы */
+  --qn-r-pill:999px; --qn-r-card:30px; --qn-r-field:16px;
+  /* шкала: экран 9:16 (1080×1920) */
+  --qn-m-pad:88px; --qn-m-top:96px; --qn-m-foot:120px;
+  --qn-m-h1:104px; --qn-m-h2:84px; --qn-m-hero-num:200px; --qn-m-kicker:32px; --qn-m-lead:38px; --qn-m-body:32px; --qn-m-cap:24px;
+  /* шкала: экран 16:9 (1440×810) */
+  --qn-w-pad:72px; --qn-w-nav-top:40px;
+  --qn-w-h1:60px; --qn-w-h2:44px; --qn-w-kicker:20px; --qn-w-lead:21px; --qn-w-body:17px; --qn-w-cap:13px; --qn-w-btn:18px;
+}
+
+/* ---------- Элементы ---------- */
+.qn{font-family:var(--qn-font);color:var(--qn-ink);background:var(--qn-bg1);-webkit-font-smoothing:antialiased}
+.qn-num{font-variant-numeric:tabular-nums lining-nums}
+.qn-h{font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.qn-kicker{font-weight:600;color:var(--qn-accent)}
+.qn-caps{font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--qn-ink2)}
+.qn-lead{font-weight:500;line-height:1.45;color:var(--qn-ink2)}
+.qn-pill{display:inline-flex;align-items:center;justify-content:center;gap:.7em;background:var(--qn-pill);color:var(--qn-pill-ink);
+  font-weight:700;border-radius:var(--qn-r-pill);padding:.95em 1.6em;border:0;text-decoration:none}
+.qn-pill:focus-visible,.qn-link:focus-visible{outline:3px solid var(--qn-focus);outline-offset:3px}
+.qn-chip{display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--qn-glass-border);background:var(--qn-glass);
+  border-radius:var(--qn-r-pill);padding:.5em .9em;font-weight:600;color:var(--qn-ink)}
+.qn-chip i{width:.85em;height:.85em;border-radius:50%;display:inline-block}
+.qn-card{background:var(--qn-bg2);border:1px solid var(--qn-glass-border);border-radius:var(--qn-r-card);overflow:hidden}
+.qn-glass{background:var(--qn-glass);border:1px solid var(--qn-glass-border);border-radius:28px;backdrop-filter:blur(18px)}
+.qn-link{color:var(--qn-accent);font-weight:700;text-decoration:none}
+/* «вопрос →» внизу экрана — переход к следующему */
+.qn-next{display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--qn-line);padding-top:1.1em;font-weight:700}
+/* метка ИИ-картинки — ОБЯЗАТЕЛЬНА на каждой сгенерированной (как у САЙТА) */
+.qn-illu{position:absolute;font-weight:600;letter-spacing:.02em;font-size:max(12px,.95em);color:rgba(241,245,243,.82);
+  background:rgba(14,34,40,.55);border:1px solid rgba(241,245,243,.18);padding:.45em .8em;border-radius:var(--qn-r-pill);backdrop-filter:blur(6px)}
+/* метка документа — кропы, сканы, карты из отчётов (их НЕ стилизуем) */
+.qn-doc{display:inline-flex;gap:.4em;font-weight:600;font-size:.9em;color:var(--qn-ink);background:var(--qn-glass);
+  border:1px solid var(--qn-glass-border);border-radius:var(--qn-r-pill);padding:.4em .8em}
+/* картинка растворяется в фоне: вертикально (9:16) и горизонтально (16:9) */
+.qn-fade-v{background:linear-gradient(180deg,rgba(var(--qn-fade),0) 0%,rgb(var(--qn-fade)) 30%)}
+.qn-fade-h{background:linear-gradient(90deg,rgb(var(--qn-fade)) 0%,rgb(var(--qn-fade)) 40%,rgba(var(--qn-fade),0) 66%)}
+/* ---------- Подпись (фирменная нотка, docs/brand/BRAND_V2_SIGNATURE.md) ---------- */
+/* линия глубины: одна мятная линия на кадр — продолжает линию со среза картинки в вёрстку */
+.qn-depth{height:2px;background:var(--qn-accent);box-shadow:0 0 14px rgba(159,227,196,.55);border:0}
+/* керн-штрих: пласты сверху вниз, мятная риска = линия глубины между 4-м и 5-м пластом */
+.qn-core{display:inline-block;width:6em;height:.42em;border-radius:.21em;background:linear-gradient(90deg,
+  var(--qn-s1) 0 18%,var(--qn-s2) 18% 38%,var(--qn-s3) 38% 56%,var(--qn-s4) 56% 72%,var(--qn-accent) 72% 76%,var(--qn-s5) 76% 100%)}
+.qn-core.v{width:.42em;height:6em;background:linear-gradient(180deg,
+  var(--qn-s1) 0 18%,var(--qn-s2) 18% 38%,var(--qn-s3) 38% 56%,var(--qn-s4) 56% 72%,var(--qn-accent) 72% 76%,var(--qn-s5) 76% 100%)}
+@media (prefers-reduced-motion:reduce){.qn *{transition:none!important;animation:none!important}}

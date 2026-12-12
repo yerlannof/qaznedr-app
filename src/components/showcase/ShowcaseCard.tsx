@@ -59,7 +59,7 @@ export default function ShowcaseCard({
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline gap-3 text-sm">
-          <span className="bg-brand-accent px-2 py-0.5 font-semibold tracking-wide text-brand-slate">
+          <span className="bg-brand-pill px-2 py-0.5 font-semibold tracking-wide text-brand-pill-ink">
             {code}
           </span>
           <Heading className="font-semibold">

@@ -113,6 +113,7 @@ export default function Navigation({
     <nav
       aria-label={t('common.menu')}
       data-clear={clear || undefined}
+      data-theme={clear ? 'dark' : undefined}
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         clear
           ? 'nav-clear border-transparent bg-transparent text-brand-chalk'

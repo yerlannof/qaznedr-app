@@ -33,6 +33,7 @@ export default function PageHero({
 }) {
   return (
     <header
+      data-theme="dark"
       className={`photo-band page-hero ${compact ? 'page-hero-compact' : ''} ${src ? '' : 'page-hero-plain'}`}
     >
       {src && (
@@ -51,11 +52,13 @@ export default function PageHero({
       )}
       <div className="relative z-[1] brand-container flex min-h-[inherit] flex-col justify-end pt-32 pb-12 lg:pb-16">
         {eyebrow && (
-          <p className="holding-eyebrow text-brand-chalk/75">{eyebrow}</p>
+          <p className="holding-eyebrow">{eyebrow}</p>
         )}
-        <h1 className="font-serif font-light mt-4 max-w-[20ch] text-[40px] sm:text-[52px] lg:text-[72px] leading-[1.02] tracking-[-0.03em]">
+        <h1 className="font-serif mt-4 max-w-[20ch] text-[40px] sm:text-[52px] lg:text-[72px] leading-[1.02] tracking-[-0.03em]">
           {keepWords(title, locale)}
         </h1>
+        {/* v2 signature 01: the one mint depth line, between H1 and lead */}
+        <hr aria-hidden="true" className="qn-depth mt-7 w-full max-w-[420px]" />
         {lede && (
           <p className="mt-6 max-w-[58ch] text-base lg:text-lg leading-relaxed text-brand-chalk/85">
             {lede}

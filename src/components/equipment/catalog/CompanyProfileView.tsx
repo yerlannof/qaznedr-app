@@ -29,7 +29,7 @@ export default function CompanyProfileView({
   return (
     <>
       {/* Dark band under the transparent header (design 21). */}
-      <header className="photo-band">
+      <header className="photo-band" data-theme="dark">
         <div className="brand-container grid gap-3.5 pb-12 pt-[120px]">
           <Link
             href={`/${locale}/equipment`}

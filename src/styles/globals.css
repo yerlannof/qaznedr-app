@@ -370,27 +370,29 @@ body {
   }
 }
 
-/* Holding system: A3 logo + D2 slate/chalk, copper accent and Geologica
-   (owner redesign 2026-10-20). Legacy routes migrate in sessions 5–6. */
+/* Style v2 «Глубина» (docs/brand/BRAND_V2.md, 12.12): the brand kit's
+   /brand/v2/tokens.css (linked in the locale layout) is the only source of
+   colour; the holding variables below are aliases of its --qn-* tokens.
+   They are declared again on every scope that switches the kit theme
+   (.light/.dark on <html>, [data-theme] on a section) so they resolve to
+   that scope's values. Status colours are not in the kit and stay. */
+:root,
+.light,
+.dark,
+[data-theme] {
+  --brand-bg: var(--qn-bg1);
+  --brand-surface: var(--qn-bg2);
+  --brand-ink: var(--qn-ink);
+  --brand-muted: var(--qn-ink2);
+  --brand-line: var(--qn-ink3);
+  --brand-hair: var(--qn-line);
+}
 :root {
-  --brand-bg: #e9ece6;
-  --brand-surface: #f4f5f0;
-  --brand-ink: #253740;
-  --brand-muted: #51616a;
-  --brand-line: #64747a;
-  /* Marketplace 21: hairlines and listing status colours. */
-  --brand-hair: rgb(37 55 64 / 0.16);
   --brand-ok: #3f6b55;
   --brand-warn: #8f5f24;
   --brand-bad: #a2412f;
 }
 .dark {
-  --brand-bg: #253740;
-  --brand-surface: #30434c;
-  --brand-ink: #e9ece6;
-  --brand-muted: #cad2ca;
-  --brand-line: #8fa19e;
-  --brand-hair: rgb(233 236 230 / 0.16);
   --brand-ok: #8cc0a3;
   --brand-warn: #e0b07a;
   --brand-bad: #e59a88;
@@ -405,19 +407,19 @@ body {
   }
   .brand-button,
   .brand-button-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-[15px] font-medium rounded-none border transition-colors duration-200;
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 px-6 py-3 text-[15px] font-bold rounded-full border transition-colors duration-200;
   }
   .brand-button {
-    /* deep ink on accent: 5.2:1 (slate was 4.3:1, design audit P2) */
-    @apply bg-brand-accent text-brand-deep border-transparent hover:bg-brand-accent-hi;
+    /* v2 pill: --qn-pill / --qn-pill-ink, 13.9:1 dark, 6.3:1 light */
+    @apply bg-brand-pill text-brand-pill-ink border-transparent hover:opacity-90;
   }
   .brand-button-secondary {
     @apply bg-transparent text-brand-ink border-brand-line hover:border-brand-ink;
   }
   .brand-button:focus-visible,
   .brand-button-secondary:focus-visible {
-    outline: 2px solid var(--brand-ink);
-    outline-offset: 4px;
+    outline: 3px solid var(--qn-focus);
+    outline-offset: 3px;
   }
   .holding-home {
     @apply bg-brand-bg text-brand-ink;
@@ -426,11 +428,12 @@ body {
     @apply py-16 md:py-24 lg:py-32;
   }
   .holding-title {
-    @apply font-serif font-light text-[34px] md:text-[46px] lg:text-[60px] leading-[1.04] tracking-[-0.025em];
+    @apply font-serif text-[34px] md:text-[46px] lg:text-[60px] leading-[1.04] tracking-[-0.025em];
     text-wrap: balance;
   }
+  /* v2 kicker: 600 in mint (BRAND_V2 п.3) */
   .holding-eyebrow {
-    @apply block text-xs font-medium uppercase tracking-[0.16em] text-brand-muted;
+    @apply block text-xs font-semibold uppercase tracking-[0.16em] text-brand-accent;
   }
   .holding-lead {
     @apply text-base lg:text-lg leading-relaxed text-brand-muted;
@@ -441,10 +444,10 @@ body {
   }
   .holding-dark {
     @apply bg-brand-slate text-brand-chalk;
-    --brand-ink: #e9ece6;
-    --brand-muted: #cad2ca;
-    --brand-surface: #30434c;
-    --brand-line: #8fa19e;
+    --brand-ink: theme('colors.brand.chalk');
+    --brand-muted: theme('colors.brand.chalk / 78%');
+    --brand-surface: theme('colors.brand.chalk / 8%');
+    --brand-line: theme('colors.brand.chalk / 45%');
   }
   .brand-hero-chalk {
     position: relative;
@@ -524,17 +527,17 @@ body {
 
   /* Header over the home hero: chalk text until the page scrolls. */
   .nav-clear {
-    --brand-ink: #e9ece6;
-    --brand-muted: rgb(233 236 230 / 0.78);
-    --brand-line: rgb(233 236 230 / 0.45);
+    --brand-ink: theme('colors.brand.chalk');
+    --brand-muted: theme('colors.brand.chalk / 78%');
+    --brand-line: theme('colors.brand.chalk / 45%');
   }
   .nav-clear .brand-button {
     background: transparent;
-    color: #e9ece6;
-    border-color: rgb(233 236 230 / 0.45);
+    color: theme('colors.brand.chalk');
+    border-color: theme('colors.brand.chalk / 45%');
   }
   .nav-clear .brand-button:hover {
-    border-color: #e9ece6;
+    border-color: theme('colors.brand.chalk');
   }
 
   /* Home hero: headline + one real card (design audit 10.12 п.5). */
@@ -543,11 +546,11 @@ body {
     display: flex;
     min-height: min(760px, 100svh);
     overflow: hidden;
-    background: #1b2930;
-    color: #e9ece6;
-    --brand-ink: #e9ece6;
-    --brand-muted: #cad2ca;
-    --brand-line: #8fa19e;
+    background: theme('colors.brand.deep');
+    color: theme('colors.brand.chalk');
+    --brand-ink: theme('colors.brand.chalk');
+    --brand-muted: theme('colors.brand.chalk / 78%');
+    --brand-line: theme('colors.brand.chalk / 45%');
   }
   .home-hero-media,
   .home-hero-video,
@@ -566,12 +569,12 @@ body {
     background:
       linear-gradient(
         90deg,
-        rgb(20 31 37 / 0.86) 0%,
-        rgb(20 31 37 / 0.5) 48%,
-        rgb(20 31 37 / 0.35) 100%
+        theme('colors.brand.deep / 86%') 0%,
+        theme('colors.brand.deep / 50%') 48%,
+        theme('colors.brand.deep / 35%') 100%
       ),
-      linear-gradient(0deg, rgb(20 31 37 / 0.9) 0%, rgb(20 31 37 / 0) 42%),
-      linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 22%);
+      linear-gradient(0deg, theme('colors.brand.deep / 90%') 0%, theme('colors.brand.deep / 0%') 42%),
+      linear-gradient(180deg, theme('colors.brand.deep / 65%') 0%, theme('colors.brand.deep / 0%') 22%);
   }
   .home-hero-credit {
     position: absolute;
@@ -579,18 +582,18 @@ body {
     right: 20px;
     bottom: 12px;
     font-size: 11px;
-    color: rgb(233 236 230 / 0.6);
+    color: theme('colors.brand.chalk / 60%');
   }
   @media (max-width: 767px) {
     .home-hero-scrim {
       background:
         linear-gradient(
           0deg,
-          rgb(20 31 37 / 0.94) 0%,
-          rgb(20 31 37 / 0.7) 55%,
-          rgb(20 31 37 / 0.2) 85%
+          theme('colors.brand.deep / 94%') 0%,
+          theme('colors.brand.deep / 70%') 55%,
+          theme('colors.brand.deep / 20%') 85%
         ),
-        linear-gradient(180deg, rgb(20 31 37 / 0.65) 0%, rgb(20 31 37 / 0) 24%);
+        linear-gradient(180deg, theme('colors.brand.deep / 65%') 0%, theme('colors.brand.deep / 0%') 24%);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -620,19 +623,19 @@ body {
     }
   }
   .home-hero-eyebrow {
-    color: rgb(233 236 230 / 0.75);
+    color: var(--qn-accent);
   }
   .home-hero-ghost {
-    color: #e9ece6;
-    border-color: rgb(233 236 230 / 0.45);
+    color: theme('colors.brand.chalk');
+    border-color: theme('colors.brand.chalk / 45%');
   }
   .home-hero-ghost:hover {
-    border-color: #e9ece6;
-    background: rgb(233 236 230 / 0.06);
+    border-color: theme('colors.brand.chalk');
+    background: theme('colors.brand.chalk / 6%');
   }
   .home-hero-stats {
     display: grid;
-    border-top: 1px solid rgb(233 236 230 / 0.22);
+    border-top: 1px solid theme('colors.brand.chalk / 22%');
   }
   .home-hero-stats > div {
     min-width: 0;
@@ -640,17 +643,17 @@ body {
   }
   .home-hero-stats > div + div {
     padding-left: 18px;
-    border-left: 1px solid rgb(233 236 230 / 0.22);
+    border-left: 1px solid theme('colors.brand.chalk / 22%');
   }
   .home-hero a:focus-visible {
-    outline: 2px solid #e9ece6;
+    outline: 2px solid theme('colors.brand.chalk');
     outline-offset: 4px;
   }
   /* Photo-led blocks: image tiles zoom slowly on hover, no frames. */
   .photo-tile {
     position: relative;
     overflow: hidden;
-    background: #1b2930;
+    background: theme('colors.brand.deep');
   }
   .photo-tile img {
     transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -667,20 +670,20 @@ body {
     padding: 5px 8px;
     font-size: 11px;
     line-height: 1;
-    background: rgb(20 31 37 / 0.6);
-    color: #e9ece6;
+    background: theme('colors.brand.deep / 60%');
+    color: theme('colors.brand.chalk');
   }
 
   .photo-band {
     position: relative;
     overflow: hidden;
-    background: #1b2930;
-    color: #e9ece6;
-    --brand-ink: #e9ece6;
-    --brand-muted: #cad2ca;
-    --brand-surface: #30434c;
-    --brand-line: #8fa19e;
-    --brand-hair: rgb(233 236 230 / 0.16);
+    background: theme('colors.brand.deep');
+    color: theme('colors.brand.chalk');
+    --brand-ink: theme('colors.brand.chalk');
+    --brand-muted: theme('colors.brand.chalk / 78%');
+    --brand-surface: theme('colors.brand.chalk / 8%');
+    --brand-line: theme('colors.brand.chalk / 45%');
+    --brand-hair: theme('colors.brand.chalk / 16%');
   }
   .page-hero {
     min-height: 560px;
@@ -706,22 +709,22 @@ body {
     inset: 0;
     background: linear-gradient(
       90deg,
-      rgb(20 31 37 / 0.88) 0%,
-      rgb(20 31 37 / 0.5) 55%,
-      rgb(20 31 37 / 0.15) 100%
+      theme('colors.brand.deep / 88%') 0%,
+      theme('colors.brand.deep / 50%') 55%,
+      theme('colors.brand.deep / 15%') 100%
     );
   }
   @media (max-width: 767px) {
     .photo-band-scrim {
       background: linear-gradient(
         0deg,
-        rgb(20 31 37 / 0.9) 0%,
-        rgb(20 31 37 / 0.55) 100%
+        theme('colors.brand.deep / 90%') 0%,
+        theme('colors.brand.deep / 55%') 100%
       );
     }
   }
   .photo-band a:focus-visible {
-    outline: 2px solid #e9ece6;
+    outline: 2px solid theme('colors.brand.chalk');
     outline-offset: 4px;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -772,19 +775,21 @@ body {
   }
 }
 @layer base {
-  /* Geologica carries both UI and headings; headings are light and tight. */
+  /* v2: Manrope everywhere, headings 800 and tight (BRAND_V2 п.3). */
   .font-serif {
-    font-weight: 350;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 }
-/* Chinese: Latin digits keep Geologica, characters use the system CJK sans.
+/* Outranks font-light/font-normal utilities left on old headings. */
+html .font-serif {
+  font-weight: 800;
+}
+/* Chinese: Latin digits keep Manrope, characters use the system CJK sans
+   (the kit's --qn-font ends in Noto Sans CJK SC / PingFang / YaHei).
    No tracking, no caps, roomier lines (zh audit §3). */
 html[lang='zh-CN'] body,
 html[lang='zh-CN'] .font-serif {
-  font-family:
-    var(--font-inter), 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
-    'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  font-family: var(--qn-font);
   letter-spacing: normal;
 }
 html[lang='zh-CN'] .font-serif {

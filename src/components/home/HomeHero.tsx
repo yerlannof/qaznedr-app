@@ -47,7 +47,11 @@ export default function HomeHero({
       : []),
   ];
   return (
-    <section className="home-hero" aria-labelledby="home-hero-title">
+    <section
+      className="home-hero"
+      data-theme="dark"
+      aria-labelledby="home-hero-title"
+    >
       <div className="home-hero-media" aria-hidden="true">
         <Image
           src="/brand/photo/hero-ridges.webp"
@@ -82,7 +86,7 @@ export default function HomeHero({
             </p>
             <h1
               id="home-hero-title"
-              className="font-serif font-light mt-5 text-[44px] sm:text-[60px] lg:text-[88px] leading-[1.0] tracking-[-0.03em]"
+              className="font-serif mt-5 text-[44px] sm:text-[60px] lg:text-[88px] leading-[1.0] tracking-[-0.03em]"
             >
               {keepWords(
                 [
@@ -93,6 +97,8 @@ export default function HomeHero({
                 locale
               )}
             </h1>
+            {/* v2 signature 01: the one mint depth line, between H1 and lead */}
+            <hr aria-hidden="true" className="qn-depth mt-7 w-full max-w-[420px]" />
             <p className="mt-6 max-w-[46ch] text-base lg:text-[19px] leading-relaxed text-brand-chalk/85">
               {t('footer.company.description')}
             </p>

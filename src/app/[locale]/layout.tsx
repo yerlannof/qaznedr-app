@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from 'sonner';
@@ -72,22 +71,6 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-// Geologica (OFL), variable 300–600, subset: Latin, Cyrillic incl. Kazakh, ₸.
-// Both legacy variable names point at it: --font-inter (UI) and
-// --font-fraunces (headings) are compatibility aliases.
-const inter = localFont({
-  src: '../../../public/brand/fonts/Geologica-var.woff2',
-  variable: '--font-inter',
-  weight: '300 600',
-  display: 'swap',
-});
-const fraunces = localFont({
-  src: '../../../public/brand/fonts/Geologica-var.woff2',
-  variable: '--font-fraunces',
-  weight: '300 600',
-  display: 'swap',
-});
-
 export default async function LocaleLayout({
   children,
   params,
@@ -109,13 +92,31 @@ export default async function LocaleLayout({
     <html lang={lang} suppressHydrationWarning>
       <head>
         <meta httpEquiv="content-language" content={lang} />
+        {/* Style v2 «Глубина»: the brand kit's tokens.css is the single
+            source of colours, Manrope and the signature classes; its url()
+            are relative to /brand/v2/ (docs/brand/BRAND_V2.md п.6). */}
+        <link rel="stylesheet" href="/brand/v2/tokens.css" />
+        <link
+          rel="preload"
+          href="/brand/v2/fonts/manrope-cyrillic.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/brand/v2/fonts/manrope-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
       </head>
       <body
-        className={`${inter.variable} ${fraunces.variable} ${inter.className} antialiased bg-brand-bg text-brand-ink`}
+        className="font-sans antialiased bg-brand-bg text-brand-ink"
       >
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-brand-accent focus:text-brand-deep focus:px-4 focus:py-2"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-brand-pill focus:text-brand-pill-ink focus:px-4 focus:py-2"
         >
           {t('common.skipToContent')}
         </a>

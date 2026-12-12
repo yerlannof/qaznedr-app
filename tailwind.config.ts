@@ -1,4 +1,23 @@
 import type { Config } from 'tailwindcss';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Style v2 «Глубина» (docs/brand/BRAND_V2.md п.6). The brand kit's
+// public/brand/v2/tokens.css is the only source of colour: theme-aware
+// colours are var(--qn-*), and the few fixed ones (chalk text and deep
+// panels over photos and video, which stay dark in both themes) are read
+// from its dark block at build time, so no hex is copied here.
+const tokensCss = readFileSync(
+  join(process.cwd(), 'public/brand/v2/tokens.css'),
+  'utf8'
+);
+const darkBlock =
+  tokensCss.match(/:root,\s*\.dark,\s*\[data-theme="dark"\]\s*\{([^}]*)\}/)?.[1] ?? '';
+function darkToken(name: string): string {
+  const m = darkBlock.match(new RegExp(`--qn-${name}:\\s*(#[0-9A-Fa-f]{6})`));
+  if (!m) throw new Error(`tokens.css: no dark --qn-${name}`);
+  return m[1];
+}
 
 const config: Config = {
   darkMode: 'class',
@@ -18,11 +37,13 @@ const config: Config = {
           ink: 'var(--brand-ink)',
           muted: 'var(--brand-muted)',
           line: 'var(--brand-line)',
-          accent: '#C98A5A',
-          'accent-hi': '#D9A075',
-          deep: '#1B2930',
-          slate: '#253740',
-          chalk: '#E9ECE6',
+          accent: 'var(--qn-accent)',
+          'accent-hi': 'var(--qn-pill)',
+          pill: 'var(--qn-pill)',
+          'pill-ink': 'var(--qn-pill-ink)',
+          deep: darkToken('bg0'),
+          slate: darkToken('bg1'),
+          chalk: darkToken('ink'),
           hair: 'var(--brand-hair)',
           ok: 'var(--brand-ok)',
           warn: 'var(--brand-warn)',
@@ -45,8 +66,9 @@ const config: Config = {
         'dark-border': '#262626',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-fraunces)', 'Georgia', 'serif'],
+        // v2: Manrope for everything, headings 800; no antiqua (BRAND_V2 п.3).
+        sans: ['var(--qn-font)'],
+        serif: ['var(--qn-font)'],
       },
       boxShadow: {
         subtle: '0 1px 2px rgba(0,0,0,0.04)',

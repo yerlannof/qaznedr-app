@@ -96,7 +96,7 @@ export default function MarketplaceSignIn({
           <div role="status" className="grid gap-3.5">
             <span
               aria-hidden
-              className="grid size-11 place-items-center rounded-full bg-brand-accent text-brand-slate"
+              className="grid size-11 place-items-center rounded-full bg-brand-pill text-brand-pill-ink"
             >
               <Mail className="size-[22px]" strokeWidth={1.6} />
             </span>

@@ -55,6 +55,7 @@ export default function HomeMinerals({
   ].filter((item) => item.count === null || item.count > 0);
   return (
     <section
+      data-theme="dark"
       className="holding-section holding-dark pt-12 md:pt-16"
       aria-labelledby="home-minerals"
     >

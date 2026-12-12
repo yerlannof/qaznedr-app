@@ -60,7 +60,7 @@ export default function OfferCard({
     >
       <div className="min-w-0">
         <p className="flex flex-wrap items-center gap-3 text-sm">
-          <span className="bg-brand-accent px-2 py-0.5 font-semibold tracking-wide text-brand-slate">
+          <span className="bg-brand-pill px-2 py-0.5 font-semibold tracking-wide text-brand-pill-ink">
             {code}
           </span>
           <span

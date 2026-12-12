@@ -54,7 +54,7 @@ export default function CatalogGridCard(p: GridCardProps) {
             p.statusLabel
               ? 'bg-brand-ink text-brand-bg'
               : verified
-                ? 'bg-brand-accent text-brand-slate'
+                ? 'bg-brand-pill text-brand-pill-ink'
                 : 'border border-dashed border-brand-line bg-brand-surface text-brand-muted'
           }`}
         >

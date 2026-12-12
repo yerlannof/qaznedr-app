@@ -1,3 +1,4 @@
+import type { HeroMotionSpec } from '@/components/home/HeroMotion';
 // «Глубина» art slots (ЗАДАЧИ 12.12): every picture of the site comes from one
 // of these slots, so a new BRAND picture replaces a path here and nowhere else.
 // Two sources, both generated illustrations of the genre, never of a place:
@@ -23,6 +24,22 @@ export const HERO_ART = {
   wide: HERO_OPTIONS.a,
   tall: `${SITE}/hero/hero_phone_a.webp`,
 } as const;
+
+/**
+ * Slow 3D turn of the hero block over the still (ЗАДАЧИ 12.12, БРЕНД spin of
+ * hero a: 8 s seamless loop, first frame ≈ the still). Desk/tablet only: the
+ * loop is 16:9, the phone keeps its 9:16 still. null = the still everywhere.
+ */
+export const HERO_MOTION: HeroMotionSpec | null = {
+  kind: 'video',
+  wide: {
+    sources: [
+      { src: `${SITE}/hero/hero_a_spin_1920.webm`, type: 'video/webm' },
+      { src: `${SITE}/hero/hero_a_spin_1920.mp4`, type: 'video/mp4' },
+    ],
+    poster: HERO_ART.wide,
+  },
+};
 
 /** Section grounds: subject on the right, deep space on the left for the text. */
 export const SECTION_ART = {

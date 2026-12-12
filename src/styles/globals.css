@@ -573,6 +573,18 @@ body {
       width: 76%;
     }
   }
+  /* The slow turn lies over the still and fades in only once it plays. Its
+     bottom 2px are clipped (under the mask / scrim, unseen) so it is never
+     larger than the still: otherwise Chrome takes the late video as the LCP
+     (phone 412×823: 301 764 > 301 584 px², LCP 2.3 → 3.5 s, замер 12.12). */
+  .home-hero-motion {
+    opacity: 0;
+    transition: opacity 900ms ease;
+    clip-path: inset(0 0 2px 0);
+  }
+  .home-hero-motion[data-playing='true'] {
+    opacity: 1;
+  }
   /* The render melts into the deep ground: from the left on desk, from the
      bottom on phone (kit .qn-fade-h / .qn-fade-v). */
   .home-hero-scrim {

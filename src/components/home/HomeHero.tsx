@@ -1,7 +1,8 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { HERO_ART } from '@/lib/brand/art';
+import { HERO_ART, HERO_MOTION } from '@/lib/brand/art';
+import HeroMotion from '@/components/home/HeroMotion';
 import { keepWords } from '@/lib/i18n/keep-words';
 import Link from 'next/link';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
@@ -67,6 +68,7 @@ export default function HomeHero({
             className="home-hero-scene"
           />
         </picture>
+        <HeroMotion motion={HERO_MOTION} />
         <div className="home-hero-scrim" aria-hidden="true" />
         <div className="brand-container home-hero-body">
           <div className="home-hero-grid">

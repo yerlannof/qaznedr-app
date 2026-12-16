@@ -19,21 +19,15 @@
   "background": {
     "service_worker": "background.js"
   },
-  "permissions": [
-    "storage"
-  ],
-  "host_permissions": [
-    "https://qaznedr.kz/api/ext/*"
-  ],
+  "permissions": ["storage"],
+  "host_permissions": ["https://qaznedr.kz/api/ext/*"],
   "content_scripts": [
     {
       "matches": [
         "https://minerals.e-qazyna.kz/*/contracts-map*",
         "https://minerals-u.e-qazyna.kz/*/contracts-map*"
       ],
-      "exclude_matches": [
-        "https://*.e-qazyna.kz/*/u/*"
-      ],
+      "exclude_matches": ["https://*.e-qazyna.kz/*/u/*"],
       "js": [
         "block-code.js",
         "panel.js",
@@ -49,12 +43,8 @@
         "https://minerals.e-qazyna.kz/*/contracts-map*",
         "https://minerals-u.e-qazyna.kz/*/contracts-map*"
       ],
-      "exclude_matches": [
-        "https://*.e-qazyna.kz/*/u/*"
-      ],
-      "js": [
-        "map-bridge.js"
-      ],
+      "exclude_matches": ["https://*.e-qazyna.kz/*/u/*"],
+      "js": ["map-bridge.js"],
       "run_at": "document_idle",
       "world": "MAIN"
     }

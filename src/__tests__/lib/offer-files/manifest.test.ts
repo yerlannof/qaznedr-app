@@ -38,6 +38,8 @@ describe('offer-files manifest helpers', () => {
   it('rejects a broken manifest', () => {
     expect(parseManifest('{')).toBeNull();
     expect(parseManifest('{"docs":{}}')).toBeNull();
-    expect(parseManifest('{"docs":{},"keys":{"search":"a","muhtar":"b"}}')).not.toBeNull();
+    expect(
+      parseManifest('{"docs":{},"keys":{"search":"a","muhtar":"b"}}')
+    ).not.toBeNull();
   });
 });

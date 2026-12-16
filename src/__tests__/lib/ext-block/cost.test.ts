@@ -1,18 +1,24 @@
 /** @jest-environment node */
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { calc, minSpend, feeYear } = require('../../../../extension/qaznedr-block/cost.js');
+const {
+  calc,
+  minSpend,
+  feeYear,
+} = require('../../../../extension/qaznedr-block/cost.js');
 
 // Reference numbers: LICENSE_MONEY.md of 06.10.2026 (license_money.py, research repo), MRP 2026 = 4 325.
 describe('licence cost calculator', () => {
   test('money on account at filing = year-1 minimum spend (art. 192 p.2)', () => {
-    expect([1, 3, 8, 15, 20, 25].map((n) => calc(n).account)).toEqual([1200, 1800, 2300, 2900, 3500, 4100]);
+    expect([1, 3, 8, 15, 20, 25].map((n) => calc(n).account)).toEqual([
+      1200, 1800, 2300, 2900, 3500, 4100,
+    ]);
   });
   test('liquidation security 720 MRP per block, bonus 100', () => {
     expect(calc(15).security).toBe(10800);
     expect(calc(1).bonus).toBe(100);
   });
   test('six-year totals match the reference table (million tenge)', () => {
-    const mln = (mrp: number) => Math.round(mrp * 4325 / 1e4) / 100;
+    const mln = (mrp: number) => Math.round((mrp * 4325) / 1e4) / 100;
     expect(mln(calc(15).spend6)).toBe(94.72);
     expect(mln(calc(15).fee6)).toBe(7.98);
     expect(mln(calc(20).total6)).toBe(125.25);

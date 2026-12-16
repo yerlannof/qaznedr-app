@@ -153,8 +153,23 @@ export function splitHeadline(text: string): { type: string; value: string } {
 /** Metal codes whose names may open a by-product part (no coal, stone, tuff,
  * graphite or phosphorite: those are not by-product metals). */
 const BYPRODUCT_METALS = [
-  'AU', 'AG', 'CU', 'ZN', 'PB', 'MO', 'W', 'SN', 'NI', 'CO', 'SB', 'BI', 'BE',
-  'FE', 'MN', 'CR', 'U',
+  'AU',
+  'AG',
+  'CU',
+  'ZN',
+  'PB',
+  'MO',
+  'W',
+  'SN',
+  'NI',
+  'CO',
+  'SB',
+  'BI',
+  'BE',
+  'FE',
+  'MN',
+  'CR',
+  'U',
 ];
 const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -188,7 +203,8 @@ export function splitByproducts(
     'u'
   );
   const later = pieces.filter((_, i) => i % 2 === 0).slice(1);
-  if (!later.every((part) => metal.test(part.trim().toLowerCase()))) return whole;
+  if (!later.every((part) => metal.test(part.trim().toLowerCase())))
+    return whole;
   return { main: pieces[0], rest: pieces.slice(2).join('') };
 }
 

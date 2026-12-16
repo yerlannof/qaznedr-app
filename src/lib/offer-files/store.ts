@@ -31,7 +31,10 @@ export async function loadManifest(): Promise<{
   try {
     const res = await fetch(
       `${base}/storage/v1/object/authenticated/${OFFER_BUCKET}/${MANIFEST_PATH}?t=${Date.now()}`,
-      { headers: { Authorization: `Bearer ${key}`, apikey: key }, cache: 'no-store' }
+      {
+        headers: { Authorization: `Bearer ${key}`, apikey: key },
+        cache: 'no-store',
+      }
     );
     if (!res.ok) return null;
     const manifest = parseManifest(await res.text());
@@ -49,7 +52,11 @@ export async function signedUrl(
 ): Promise<string | null> {
   const { data } = await db.storage
     .from(OFFER_BUCKET)
-    .createSignedUrl(file.path, seconds, download ? { download: file.name } : undefined);
+    .createSignedUrl(
+      file.path,
+      seconds,
+      download ? { download: file.name } : undefined
+    );
   return data?.signedUrl ?? null;
 }
 
@@ -100,7 +107,11 @@ export async function redirectToFile(
 ): Promise<Response> {
   if (!file) return notFound();
   const url = await signedUrl(db, file, 300, true);
-  if (!url) return new Response('Unavailable', { status: 503, headers: NOINDEX_HEADERS });
+  if (!url)
+    return new Response('Unavailable', {
+      status: 503,
+      headers: NOINDEX_HEADERS,
+    });
   await recordOpen(db, request, doc, file.version);
   return new Response(null, {
     status: 302,

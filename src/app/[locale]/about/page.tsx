@@ -34,6 +34,11 @@ export async function generateMetadata({
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+// Company mission, word for word (Erlan 16.12.2026; canon docs/brand/BRAND_V2.md §0). Until the KZ/EN/ZH
+// translations are checked, every locale shows the Russian original (lang="ru").
+const MISSION_RU =
+  'Пусть богатства нашей земли служат её людям, а каждое новое открытие делает страну сильнее.';
+
 // English-only "Technology" block (approved 12.11.2026 for the AWS Activate application).
 const TECHNOLOGY_EN = {
   title: 'Technology',
@@ -82,6 +87,16 @@ export default async function AboutPage({
         lede={t('holdingCompany.intro')}
       />
       <div className="bg-brand-bg text-brand-ink">
+        <section
+          id="mission"
+          className="brand-container border-b border-brand-line py-12 lg:py-16"
+        >
+          <blockquote lang="ru" className="max-w-4xl">
+            <p className="font-serif text-2xl leading-snug lg:text-4xl">
+              {MISSION_RU}
+            </p>
+          </blockquote>
+        </section>
         <section className="brand-container py-14 lg:py-24">
           <h2 className="font-serif text-3xl lg:text-4xl">
             {t('holdingCompany.what')}

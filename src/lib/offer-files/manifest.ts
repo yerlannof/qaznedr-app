@@ -40,10 +40,7 @@ export function isPublicDoc(doc: string): doc is PublicDoc {
 }
 
 /** Constant-time key check; empty or short keys never match. */
-export function keyMatches(
-  given: string,
-  expected: string | undefined
-): boolean {
+export function keyMatches(given: string, expected: string | undefined): boolean {
   if (!expected || expected.length < 16) return false;
   const a = Buffer.from(given);
   const b = Buffer.from(expected);
@@ -54,10 +51,7 @@ const BOT_UA =
   /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|vkshare|skype|curl|wget|python|headless/i;
 
 /** Link previews and crawlers do not count as opens. */
-export function countsAsOpen(
-  method: string,
-  userAgent: string | null
-): boolean {
+export function countsAsOpen(method: string, userAgent: string | null): boolean {
   return method === 'GET' && !!userAgent && !BOT_UA.test(userAgent);
 }
 

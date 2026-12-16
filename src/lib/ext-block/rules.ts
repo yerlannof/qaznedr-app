@@ -16,8 +16,7 @@ export const LIMITS = {
   walkSteps: 8, // one-cell steps in one direction in a row → the key is switched off
 } as const;
 
-export const BLOCK_RE =
-  /^([KLMN])-(3[89]|4[0-5])-(\d{1,3})-\(10([abvgde])-5([abvg])-(\d{1,2})\)$/;
+export const BLOCK_RE = /^([KLMN])-(3[89]|4[0-5])-(\d{1,3})-\(10([abvgde])-5([abvg])-(\d{1,2})\)$/;
 const ROW = 'KLMN';
 const L10 = 'abvgde';
 const L5 = 'abvg';
@@ -69,17 +68,14 @@ export function adjacent(a: string, b: string): boolean {
  * Trips on `walkSteps` consecutive one-cell steps in the same direction (a row or a column).
  */
 export function isGridWalk(codes: string[]): boolean {
-  const cells = codes
-    .map(blockMinutes)
-    .filter((c): c is { mx: number; my: number } => !!c);
+  const cells = codes.map(blockMinutes).filter((c): c is { mx: number; my: number } => !!c);
   let run = 0;
   for (let i = 2; i < cells.length; i++) {
     const dx = cells[i].mx - cells[i - 1].mx;
     const dy = cells[i].my - cells[i - 1].my;
     const px = cells[i - 1].mx - cells[i - 2].mx;
     const py = cells[i - 1].my - cells[i - 2].my;
-    const step =
-      Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && (dx !== 0 || dy !== 0);
+    const step = Math.abs(dx) <= 1 && Math.abs(dy) <= 1 && (dx !== 0 || dy !== 0);
     run = step && dx === px && dy === py ? (run || 1) + 1 : 0;
     if (run >= LIMITS.walkSteps) return true;
   }
@@ -89,8 +85,7 @@ export function isGridWalk(codes: string[]): boolean {
 /** Network of a client address: /24 for IPv4, /48 for IPv6. */
 export function networkOf(ip: string): string {
   const v = ip.trim().replace(/^::ffff:/, '');
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v))
-    return v.split('.').slice(0, 3).join('.') + '.0/24';
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(v)) return v.split('.').slice(0, 3).join('.') + '.0/24';
   if (v.includes(':')) {
     const head = v.split('::')[0].split(':').filter(Boolean);
     return (head.slice(0, 3).join(':') || '0') + '::/48';
@@ -111,24 +106,13 @@ export function almatyDay(now = new Date()): string {
 }
 
 /** Salted per day: the stored value cannot be turned back into an address or followed across days. */
-export function hashWithDay(
-  secret: string,
-  kind: string,
-  value: string,
-  day: string
-): string {
-  return createHmac('sha256', secret)
-    .update(`${kind}|${day}|${value}`)
-    .digest('hex')
-    .slice(0, 32);
+export function hashWithDay(secret: string, kind: string, value: string, day: string): string {
+  return createHmac('sha256', secret).update(`${kind}|${day}|${value}`).digest('hex').slice(0, 32);
 }
 
 /** Hash of an install/pilot key (192-bit random, so a plain hash is enough); the data-repo key script computes the same. */
 export function hashKey(value: string): string {
-  return createHash('sha256')
-    .update(`qz-ext-key|${value}`)
-    .digest('hex')
-    .slice(0, 40);
+  return createHash('sha256').update(`qz-ext-key|${value}`).digest('hex').slice(0, 40);
 }
 
 /** Pilot: keys are issued by hand (scripts/site_ext_keys.py in the data repo); self-registration is off. */
@@ -147,16 +131,10 @@ export function decide(
   today: { key: Set<string>; fp: Set<string>; net: Set<string> }
 ): Verdict {
   if (today.key.has(code)) return { ok: true, repeat: true };
-  if (today.key.size >= LIMITS.keyPerDay)
-    return { ok: false, reason: 'key_limit' };
-  if (!today.fp.has(code) && today.fp.size >= LIMITS.fpPerDay)
-    return { ok: false, reason: 'fp_limit' };
-  if (!today.net.has(code) && today.net.size >= LIMITS.netPerDay)
-    return { ok: false, reason: 'net_limit' };
+  if (today.key.size >= LIMITS.keyPerDay) return { ok: false, reason: 'key_limit' };
+  if (!today.fp.has(code) && today.fp.size >= LIMITS.fpPerDay) return { ok: false, reason: 'fp_limit' };
+  if (!today.net.has(code) && today.net.size >= LIMITS.netPerDay) return { ok: false, reason: 'net_limit' };
   return { ok: true, repeat: false };
 }
 
-export const NO_STORE = {
-  'Cache-Control': 'private, no-store',
-  'X-Robots-Tag': 'noindex',
-};
+export const NO_STORE = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' };

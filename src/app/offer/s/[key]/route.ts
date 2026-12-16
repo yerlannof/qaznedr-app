@@ -1,9 +1,5 @@
 import { keyMatches } from '@/lib/offer-files/manifest';
-import {
-  loadManifest,
-  notFound,
-  redirectToFile,
-} from '@/lib/offer-files/store';
+import { loadManifest, notFound, redirectToFile } from '@/lib/offer-files/store';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,12 +10,6 @@ export async function GET(
 ) {
   const { key } = await params;
   const loaded = await loadManifest();
-  if (!loaded || !keyMatches(key, loaded.manifest.keys.search))
-    return notFound();
-  return redirectToFile(
-    request,
-    'search_ru',
-    loaded.manifest.docs.search_ru,
-    loaded.db
-  );
+  if (!loaded || !keyMatches(key, loaded.manifest.keys.search)) return notFound();
+  return redirectToFile(request, 'search_ru', loaded.manifest.docs.search_ru, loaded.db);
 }

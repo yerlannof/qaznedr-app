@@ -1,9 +1,5 @@
 import { isPublicDoc } from '@/lib/offer-files/manifest';
-import {
-  loadManifest,
-  notFound,
-  redirectToFile,
-} from '@/lib/offer-files/store';
+import { loadManifest, notFound, redirectToFile } from '@/lib/offer-files/store';
 
 export const dynamic = 'force-dynamic';
 

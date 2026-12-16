@@ -22,9 +22,7 @@ function env(): { db: SupabaseClient; secret: string } | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
-  const db = createClient(url, key, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
+  const db = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
   return { db, secret: `ext-block|${key}` };
 }
 
@@ -46,29 +44,13 @@ export async function register(request: Request): Promise<Response> {
   if (!FP_RE.test(fp)) return json({ error: 'bad_request' }, 400);
   const day = almatyDay();
   const fpHash = hashWithDay(e.secret, 'fp', fp, 'all');
-  const netDay = hashWithDay(
-    e.secret,
-    'net',
-    networkOf(clientIp(request.headers)),
-    day
-  );
+  const netDay = hashWithDay(e.secret, 'net', networkOf(clientIp(request.headers)), day);
   const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
   const [byNet, byFp] = await Promise.all([
-    e.db
-      .from('ext_installs')
-      .select('key_hash', { count: 'exact', head: true })
-      .eq('net_day', netDay)
-      .gte('created_at', since),
-    e.db
-      .from('ext_installs')
-      .select('key_hash', { count: 'exact', head: true })
-      .eq('fp_hash', fpHash)
-      .gte('created_at', since),
+    e.db.from('ext_installs').select('key_hash', { count: 'exact', head: true }).eq('net_day', netDay).gte('created_at', since),
+    e.db.from('ext_installs').select('key_hash', { count: 'exact', head: true }).eq('fp_hash', fpHash).gte('created_at', since),
   ]);
-  if (
-    (byNet.count ?? 0) >= LIMITS.newKeysPerNetDay ||
-    (byFp.count ?? 0) >= LIMITS.newKeysPerFpDay
-  ) {
+  if ((byNet.count ?? 0) >= LIMITS.newKeysPerNetDay || (byFp.count ?? 0) >= LIMITS.newKeysPerFpDay) {
     return json({ error: 'too_many_installs' }, 429);
   }
   const key = randomBytes(24).toString('base64url');
@@ -79,12 +61,7 @@ export async function register(request: Request): Promise<Response> {
   return json({ key, perDay: LIMITS.keyPerDay });
 }
 
-type ViewRow = {
-  code: string;
-  key_hash: string;
-  fp_hash: string;
-  net_day: string;
-};
+type ViewRow = { code: string; key_hash: string; fp_hash: string; net_day: string };
 
 // «Tap any block» (T-0220, 27.11): for showcase keys only (Erlan 27.11 «Да, только ключам показа»), objects within 5 km of
 // the block with names, report volumes, pages and quotes, plus the volumes of the 1:100 000 sheet. The point itself is never
@@ -92,24 +69,12 @@ type ViewRow = {
 const INFO_KM = 5.75; // the 1′ block's half-diagonal on top of the 5 km ring, as in the public teaser
 const INFO_MAX = 12;
 const VOLS_MAX = 40;
-type InfoObject = {
-  lat: number;
-  lon: number;
-  payload: Record<string, unknown>;
-};
+type InfoObject = { lat: number; lon: number; payload: Record<string, unknown> };
 
-function kmBetween(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number
-): number {
+function kmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const r = Math.PI / 180;
-  const a =
-    Math.sin(((lat2 - lat1) * r) / 2) ** 2 +
-    Math.cos(lat1 * r) *
-      Math.cos(lat2 * r) *
-      Math.sin(((lon2 - lon1) * r) / 2) ** 2;
+  const a = Math.sin(((lat2 - lat1) * r) / 2) ** 2
+    + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin(((lon2 - lon1) * r) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(a));
 }
 
@@ -119,88 +84,45 @@ async function blockReport(db: SupabaseClient, code: string) {
   const lat = 40 + (bm.my + 0.5) / 60;
   const lon = 42 + (bm.mx + 0.5) / 60;
   const [{ data: objs }, { data: sh }, { data: cov }] = await Promise.all([
-    db
-      .from('ext_info_objects')
-      .select('lat, lon, payload')
-      .gte('lat', lat - 0.06)
-      .lte('lat', lat + 0.06)
-      .gte('lon', lon - 0.1)
-      .lte('lon', lon + 0.1)
-      .limit(1000),
-    db
-      .from('ext_info_sheets')
-      .select('payload')
-      .eq('sheet', sheetOf(code))
-      .maybeSingle(),
+    db.from('ext_info_objects').select('lat, lon, payload')
+      .gte('lat', lat - 0.06).lte('lat', lat + 0.06).gte('lon', lon - 0.1).lte('lon', lon + 0.1).limit(1000),
+    db.from('ext_info_sheets').select('payload').eq('sheet', sheetOf(code)).maybeSingle(),
     // coverage light (p.3): «изученность по нашей базе»; a block row wins over its sheet row
-    db
-      .from('ext_coverage')
-      .select('code, level, light, why_ru, why_zh, order_n, page')
-      .in('code', [code, sheetOf(code)]),
+    db.from('ext_coverage').select('code, level, light, why_ru, why_zh, order_n, page').in('code', [code, sheetOf(code)]),
   ]);
-  type Cov = {
-    code: string;
-    level: string;
-    light: string;
-    why_ru: string;
-    why_zh: string;
-    order_n: number;
-    page: string;
-  };
+  type Cov = { code: string; level: string; light: string; why_ru: string; why_zh: string; order_n: number; page: string };
   const covRows = (cov ?? []) as Cov[];
-  const light =
-    covRows.find((r) => r.code === code) ??
-    covRows.find((r) => r.code === sheetOf(code)) ??
-    null;
+  const light = covRows.find((r) => r.code === code) ?? covRows.find((r) => r.code === sheetOf(code)) ?? null;
   const near = ((objs ?? []) as InfoObject[])
     .map((o) => ({ km: kmBetween(lat, lon, o.lat, o.lon), ...o.payload }))
     .filter((o) => o.km <= INFO_KM)
     .sort((a, b) => a.km - b.km);
-  const vols =
-    (sh as { payload?: { vols?: unknown[] } } | null)?.payload?.vols ?? [];
+  const vols = ((sh as { payload?: { vols?: unknown[] } } | null)?.payload?.vols ?? []);
   return {
-    objects: near
-      .slice(0, INFO_MAX)
-      .map((o) => ({ ...o, km: Math.round(o.km * 10) / 10 })),
+    objects: near.slice(0, INFO_MAX).map((o) => ({ ...o, km: Math.round(o.km * 10) / 10 })),
     objectsMore: Math.max(0, near.length - INFO_MAX),
     vols: vols.slice(0, VOLS_MAX),
     volsMore: Math.max(0, vols.length - VOLS_MAX),
     light: light
-      ? {
-          light: light.light,
-          level: light.level,
-          why: light.why_ru,
-          whyZh: light.why_zh,
-          orderN: light.order_n,
-          page: light.page,
-        }
+      ? { light: light.light, level: light.level, why: light.why_ru, whyZh: light.why_zh, orderN: light.order_n, page: light.page }
       : null,
   };
 }
 
 /** GET /api/ext/block/<code> with x-qz-key and x-qz-fp. */
-export async function blockInfo(
-  request: Request,
-  rawCode: string
-): Promise<Response> {
+export async function blockInfo(request: Request, rawCode: string): Promise<Response> {
   const e = env();
   if (!e) return json({ error: 'unavailable' }, 503);
   const code = decodeURIComponent(rawCode).trim();
   if (!isBlockCode(code)) return json({ error: 'bad_code' }, 400);
   const key = request.headers.get('x-qz-key') ?? '';
   const fp = request.headers.get('x-qz-fp') ?? '';
-  if (!KEY_RE.test(key) || !FP_RE.test(fp))
-    return json({ error: 'no_key' }, 401);
+  if (!KEY_RE.test(key) || !FP_RE.test(fp)) return json({ error: 'no_key' }, 401);
 
   const keyHash = hashKey(key);
   const fpHash = hashWithDay(e.secret, 'fp', fp, 'all');
   const day = almatyDay();
-  const netDay = hashWithDay(
-    e.secret,
-    'net',
-    networkOf(clientIp(request.headers)),
-    day
-  );
+  const netDay = hashWithDay(e.secret, 'net', networkOf(clientIp(request.headers)), day);
 
   const { data: inst } = await e.db
     .from('ext_installs')
@@ -224,38 +146,16 @@ export async function blockInfo(
     net: new Set(rows.filter((r) => r.net_day === netDay).map((r) => r.code)),
   };
   // Testers (nolimit, set by hand: Erlan 24.11 for Mukhtar) skip the daily limits and the grid-walk watchdog.
-  const verdict = inst.nolimit
-    ? { ok: true as const, repeat: today.key.has(code) }
-    : decide(code, today);
+  const verdict = inst.nolimit ? { ok: true as const, repeat: today.key.has(code) } : decide(code, today);
   if (!verdict.ok) {
-    return json(
-      {
-        error: 'limit',
-        reason: verdict.reason,
-        perDay: LIMITS.keyPerDay,
-        left: 0,
-      },
-      429
-    );
+    return json({ error: 'limit', reason: verdict.reason, perDay: LIMITS.keyPerDay, left: 0 }, 429);
   }
 
   const [{ data: t }, { data: s }, { data: sc }, info] = await Promise.all([
-    e.db
-      .from('ext_block_teaser')
-      .select('n, metals, more, stage, prec')
-      .eq('code', code)
-      .maybeSingle(),
-    e.db
-      .from('ext_sheet_reports')
-      .select('reports, volumes, volumes_wide')
-      .eq('sheet', sheetOf(code))
-      .maybeSingle(),
+    e.db.from('ext_block_teaser').select('n, metals, more, stage, prec').eq('code', code).maybeSingle(),
+    e.db.from('ext_sheet_reports').select('reports, volumes, volumes_wide').eq('sheet', sheetOf(code)).maybeSingle(),
     inst.showcase
-      ? e.db
-          .from('ext_showcase')
-          .select('payload')
-          .eq('code', code)
-          .maybeSingle()
+      ? e.db.from('ext_showcase').select('payload').eq('code', code).maybeSingle()
       : Promise.resolve({ data: null }),
     inst.showcase ? blockReport(e.db, code) : Promise.resolve(null),
   ]);
@@ -263,20 +163,12 @@ export async function blockInfo(
   let used = today.key.size;
   if (!verdict.repeat) {
     used += 1;
-    await e.db.from('ext_views').insert({
-      key_hash: keyHash,
-      fp_hash: fpHash,
-      net_day: netDay,
-      code,
-      found: !!t,
-      day,
-    });
+    await e.db
+      .from('ext_views')
+      .insert({ key_hash: keyHash, fp_hash: fpHash, net_day: netDay, code, found: !!t, day });
     const keyCodes = [...today.key, code];
     if (!inst.nolimit && isGridWalk(keyCodes)) {
-      await e.db
-        .from('ext_installs')
-        .update({ blocked: 'grid_walk' })
-        .eq('key_hash', keyHash);
+      await e.db.from('ext_installs').update({ blocked: 'grid_walk' }).eq('key_hash', keyHash);
     }
   }
   return json({
@@ -310,53 +202,27 @@ async function showcaseInstall(request: Request) {
   const key = request.headers.get('x-qz-key') ?? '';
   if (!KEY_RE.test(key)) return { error: json({ error: 'no_key' }, 401) };
   const keyHash = hashKey(key);
-  const { data: inst } = await e.db
-    .from('ext_installs')
-    .select('blocked, showcase')
-    .eq('key_hash', keyHash)
-    .maybeSingle();
-  if (!inst || inst.blocked || !inst.showcase)
-    return { error: json({ error: 'no_showcase' }, 403) };
+  const { data: inst } = await e.db.from('ext_installs').select('blocked, showcase').eq('key_hash', keyHash).maybeSingle();
+  if (!inst || inst.blocked || !inst.showcase) return { error: json({ error: 'no_showcase' }, 403) };
   return { e, keyHash };
 }
 
-async function showcasePayload(
-  e: { db: SupabaseClient },
-  code: string
-): Promise<ShowcasePayload | null> {
-  const { data } = await e.db
-    .from('ext_showcase')
-    .select('payload')
-    .eq('code', code)
-    .maybeSingle();
-  return (data as { payload?: ShowcasePayload } | null)?.payload ?? null;
+async function showcasePayload(e: { db: SupabaseClient }, code: string): Promise<ShowcasePayload | null> {
+  const { data } = await e.db.from('ext_showcase').select('payload').eq('code', code).maybeSingle();
+  return ((data as { payload?: ShowcasePayload } | null)?.payload ?? null);
 }
 
 /** GET /api/ext/showcase/<code>/<map> — the overlay picture, streamed from the private bucket. */
-export async function showcaseMap(
-  request: Request,
-  rawCode: string,
-  mapId: string
-): Promise<Response> {
+export async function showcaseMap(request: Request, rawCode: string, mapId: string): Promise<Response> {
   const s = await showcaseInstall(request);
   if ('error' in s) return s.error as Response;
   const code = decodeURIComponent(rawCode).trim();
-  if (!isBlockCode(code) || !/^[a-z0-9_]{3,40}$/.test(mapId))
-    return json({ error: 'bad_code' }, 400);
+  if (!isBlockCode(code) || !/^[a-z0-9_]{3,40}$/.test(mapId)) return json({ error: 'bad_code' }, 400);
   const p = await showcasePayload(s.e, code);
-  if (!p?.maps?.some((m) => m.id === mapId))
-    return json({ error: 'not_found' }, 404);
-  const { data, error } = await s.e.db.storage
-    .from('ext-showcase')
-    .download(`${mapId}.jpg`);
+  if (!p?.maps?.some((m) => m.id === mapId)) return json({ error: 'not_found' }, 404);
+  const { data, error } = await s.e.db.storage.from('ext-showcase').download(`${mapId}.jpg`);
   if (error || !data) return json({ error: 'unavailable' }, 503);
-  return new Response(data, {
-    headers: {
-      'Content-Type': 'image/jpeg',
-      'Cache-Control': 'private, max-age=600',
-      'X-Robots-Tag': 'noindex',
-    },
-  });
+  return new Response(data, { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'private, max-age=600', 'X-Robots-Tag': 'noindex' } });
 }
 
 export const CHAT_PER_DAY = 20;
@@ -373,40 +239,30 @@ export async function chatAsk(request: Request): Promise<Response> {
   }
   const code = String(body.code ?? '').trim();
   const q = String(body.q ?? '').trim();
-  if (!isBlockCode(code) || q.length < 3 || q.length > 600)
-    return json({ error: 'bad_request' }, 400);
-  if (!(await showcasePayload(s.e, code)))
-    return json({ error: 'not_found' }, 404);
+  if (!isBlockCode(code) || q.length < 3 || q.length > 600) return json({ error: 'bad_request' }, 400);
+  if (!(await showcasePayload(s.e, code))) return json({ error: 'not_found' }, 404);
   const day = almatyDay();
   const { count } = await s.e.db
     .from('ext_chat')
     .select('id', { count: 'exact', head: true })
     .eq('key_hash', s.keyHash)
     .eq('day', day);
-  if ((count ?? 0) >= CHAT_PER_DAY)
-    return json({ error: 'limit', perDay: CHAT_PER_DAY }, 429);
+  if ((count ?? 0) >= CHAT_PER_DAY) return json({ error: 'limit', perDay: CHAT_PER_DAY }, 429);
   const { data, error } = await s.e.db
     .from('ext_chat')
     .insert({ key_hash: s.keyHash, code, q, day })
     .select('id')
     .single();
   if (error || !data) return json({ error: 'unavailable' }, 503);
-  return json({
-    id: (data as { id: number }).id,
-    left: CHAT_PER_DAY - (count ?? 0) - 1,
-  });
+  return json({ id: (data as { id: number }).id, left: CHAT_PER_DAY - (count ?? 0) - 1 });
 }
 
 /** GET /api/ext/chat/<id> — status and answer of the caller's own question. */
-export async function chatGet(
-  request: Request,
-  rawId: string
-): Promise<Response> {
+export async function chatGet(request: Request, rawId: string): Promise<Response> {
   const s = await showcaseInstall(request);
   if ('error' in s) return s.error as Response;
   const id = Number(rawId);
-  if (!Number.isSafeInteger(id) || id <= 0)
-    return json({ error: 'bad_request' }, 400);
+  if (!Number.isSafeInteger(id) || id <= 0) return json({ error: 'bad_request' }, 400);
   const { data } = await s.e.db
     .from('ext_chat')
     .select('status, answer, sources')

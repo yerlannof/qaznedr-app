@@ -11,8 +11,7 @@ export const dynamic = 'force-dynamic';
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const mb = (bytes: number) =>
-  `${(bytes / 1048576).toFixed(1).replace('.', ',')} МБ`;
+const mb = (bytes: number) => `${(bytes / 1048576).toFixed(1).replace('.', ',')} МБ`;
 
 /** Unlisted page for the partner: one bookmark, always the current files. */
 export async function GET(
@@ -21,16 +20,13 @@ export async function GET(
 ) {
   const { key } = await params;
   const loaded = await loadManifest();
-  if (!loaded || !keyMatches(key, loaded.manifest.keys.muhtar))
-    return notFound();
+  if (!loaded || !keyMatches(key, loaded.manifest.keys.muhtar)) return notFound();
   const { db, manifest } = loaded;
   const origin = new URL(request.url).origin;
   const counts = await openCounts(db);
   const seen = (doc: string) => {
     const c = counts[doc];
-    return c
-      ? `открыли ${c.total} раз, за неделю ${c.week}`
-      : 'ещё не открывали';
+    return c ? `открыли ${c.total} раз, за неделю ${c.week}` : 'ещё не открывали';
   };
 
   const when = new Date(manifest.published_at).toLocaleString('ru-RU', {
@@ -42,11 +38,7 @@ export async function GET(
   });
 
   const rows: string[] = [];
-  const titles = {
-    ru: 'Основной список, русский',
-    en: 'Основной список, английский',
-    zh: 'Основной список, китайский',
-  } as const;
+  const titles = { ru: 'Основной список, русский', en: 'Основной список, английский', zh: 'Основной список, китайский' } as const;
   for (const doc of ['ru', 'en', 'zh'] as const) {
     const f = manifest.docs[doc];
     if (!f) continue;
@@ -72,15 +64,8 @@ export async function GET(
     const files = set?.files ?? [];
     if (!files.length) return '';
     const [view, dl] = await Promise.all([
-      bucket.createSignedUrls(
-        files.map((f) => f.path),
-        3600
-      ),
-      Promise.all(
-        files.map((f) =>
-          bucket.createSignedUrl(f.path, 3600, { download: f.name })
-        )
-      ),
+      bucket.createSignedUrls(files.map((f) => f.path), 3600),
+      Promise.all(files.map((f) => bucket.createSignedUrl(f.path, 3600, { download: f.name }))),
     ]);
     const cards = files.map((f, i) => {
       const src = view.data?.[i]?.signedUrl;
@@ -99,24 +84,9 @@ export async function GET(
     `<video controls playsinline preload="metadata" src="${src}"></video>`;
   const gallery = (
     await Promise.all([
-      section(
-        manifest.status,
-        'Картинки для статусов',
-        'Нажмите «Скачать» под картинкой.',
-        picture
-      ),
-      section(
-        manifest.stories,
-        'Сторис',
-        'По одной позиции в день: «Скачать» под картинкой.',
-        picture
-      ),
-      section(
-        manifest.reels,
-        'Рилсы',
-        'Видео 12 секунд: «Скачать» под роликом.',
-        video
-      ),
+      section(manifest.status, 'Картинки для статусов', 'Нажмите «Скачать» под картинкой.', picture),
+      section(manifest.stories, 'Сторис', 'По одной позиции в день: «Скачать» под картинкой.', picture),
+      section(manifest.reels, 'Рилсы', 'Видео 12 секунд: «Скачать» под роликом.', video),
     ])
   ).join('');
 

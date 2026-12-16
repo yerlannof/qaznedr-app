@@ -51,7 +51,9 @@ export default function PageHero({
         </>
       )}
       <div className="relative z-[1] brand-container flex min-h-[inherit] flex-col justify-end pt-32 pb-12 lg:pb-16">
-        {eyebrow && <p className="holding-eyebrow">{eyebrow}</p>}
+        {eyebrow && (
+          <p className="holding-eyebrow">{eyebrow}</p>
+        )}
         <h1 className="font-serif mt-4 max-w-[20ch] text-[40px] sm:text-[52px] lg:text-[72px] leading-[1.02] tracking-[-0.03em]">
           {keepWords(title, locale)}
         </h1>

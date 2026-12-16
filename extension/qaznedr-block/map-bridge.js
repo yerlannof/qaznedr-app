@@ -4,11 +4,7 @@
 (function () {
   if (window.top !== window || window.__qzBridge) return;
   window.__qzBridge = true;
-  const isMap = (o) =>
-    o &&
-    typeof o === 'object' &&
-    typeof o.getView === 'function' &&
-    typeof o.getPixelFromCoordinate === 'function';
+  const isMap = (o) => o && typeof o === 'object' && typeof o.getView === 'function' && typeof o.getPixelFromCoordinate === 'function';
 
   function findMap() {
     let el = document.querySelector('.ol-viewport');
@@ -22,8 +18,7 @@
         }
         for (let h = f.memoizedState, i = 0; h && i < 40; h = h.next, i++) {
           const s = h.memoizedState;
-          const c =
-            s && typeof s === 'object' && 'current' in s ? s.current : s;
+          const c = s && typeof s === 'object' && 'current' in s ? s.current : s;
           if (isMap(c)) return c;
         }
       }
@@ -31,30 +26,15 @@
     return null;
   }
 
-  let map = null,
-    queued = false;
+  let map = null, queued = false;
   function post() {
     queued = false;
     const v = map.getView();
     const vp = map.getViewport().getBoundingClientRect();
-    window.postMessage(
-      {
-        source: 'qz-bridge',
-        proj: v.getProjection().getCode(),
-        center: v.getCenter(),
-        res: v.getResolution(),
-        rot: v.getRotation(),
-        rect: [vp.left, vp.top, vp.width, vp.height],
-      },
-      location.origin
-    );
+    window.postMessage({ source: 'qz-bridge', proj: v.getProjection().getCode(), center: v.getCenter(),
+      res: v.getResolution(), rot: v.getRotation(), rect: [vp.left, vp.top, vp.width, vp.height] }, location.origin);
   }
-  function schedule() {
-    if (!queued && map) {
-      queued = true;
-      requestAnimationFrame(post);
-    }
-  }
+  function schedule() { if (!queued && map) { queued = true; requestAnimationFrame(post); } }
 
   let tries = 0;
   const timer = setInterval(() => {

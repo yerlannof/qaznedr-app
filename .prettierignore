@@ -37,3 +37,6 @@ docs/visibility/answers/
 # Search-engine verification responses must remain byte-for-byte unchanged
 public/google7ca6a576b317c57a.html
 public/yandex_2b5c93c79c8e4f21.html
+
+# Brand kit: tailwind.config.ts reads its dark block as text (regex wants [data-theme="dark"])
+public/brand/v2/tokens.css

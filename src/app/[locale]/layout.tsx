@@ -111,9 +111,7 @@ export default async function LocaleLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body
-        className="font-sans antialiased bg-brand-bg text-brand-ink"
-      >
+      <body className="font-sans antialiased bg-brand-bg text-brand-ink">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:bg-brand-pill focus:text-brand-pill-ink focus:px-4 focus:py-2"

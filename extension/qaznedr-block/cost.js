@@ -10,12 +10,24 @@
   const MRP = 4325;
   const MAX = 200;
   // art. 192 p.2: [years from, to] → [1 block, 2–5, 6–10, each block over 10]
-  const SPEND = [[1, 3, 1200, 1800, 2300, 120], [4, 6, 1200, 2300, 3500, 180], [7, 8, 1800, 3500, 5800, 230],
-    [9, 10, 2300, 5800, 8000, 350], [11, 99, 3500, 8000, 11500, 460]];
+  const SPEND = [
+    [1, 3, 1200, 1800, 2300, 120],
+    [4, 6, 1200, 2300, 3500, 180],
+    [7, 8, 1800, 3500, 5800, 230],
+    [9, 10, 2300, 5800, 8000, 350],
+    [11, 99, 3500, 8000, 11500, 460],
+  ];
 
   function minSpend(year, n) {
     for (const [a, b, one, two5, six10, extra] of SPEND) {
-      if (year >= a && year <= b) return n === 1 ? one : n <= 5 ? two5 : n <= 10 ? six10 : six10 + extra * (n - 10);
+      if (year >= a && year <= b)
+        return n === 1
+          ? one
+          : n <= 5
+            ? two5
+            : n <= 10
+              ? six10
+              : six10 + extra * (n - 10);
     }
     throw new RangeError('year ' + year);
   }
@@ -31,37 +43,59 @@
   /** Block fee for licence year `y`, month by month (rate / 12 × blocks), in MRP. */
   function feeYear(y, n) {
     let s = 0;
-    for (let m = (y - 1) * 12 + 1; m <= y * 12; m++) s += feeRate(m, n) * n / 12;
+    for (let m = (y - 1) * 12 + 1; m <= y * 12; m++)
+      s += (feeRate(m, n) * n) / 12;
     return Math.round(s * 100) / 100;
   }
 
   function calc(n) {
     n = Math.max(1, Math.min(MAX, Math.floor(Number(n) || 1)));
     const years = [];
-    for (let y = 1; y <= 6; y++) years.push({ y, spend: minSpend(y, n), fee: feeYear(y, n) });
+    for (let y = 1; y <= 6; y++)
+      years.push({ y, spend: minSpend(y, n), fee: feeYear(y, n) });
     const spend6 = years.reduce((a, r) => a + r.spend, 0);
     const fee6 = years.reduce((a, r) => a + r.fee, 0);
     const keep = n >= 10 ? n - Math.ceil(n * 0.4) : n; // art. 193 p.3 applies from 10 blocks
     return {
-      n, mrp: MRP,
-      account: minSpend(1, n), security: 720 * n, bonus: 100,
-      years, spend6, fee6, total6: spend6 + fee6 + 100,
-      ext: { keep, giveUp: n - keep, spend7: minSpend(7, keep), security: 1170 * keep },
+      n,
+      mrp: MRP,
+      account: minSpend(1, n),
+      security: 720 * n,
+      bonus: 100,
+      years,
+      spend6,
+      fee6,
+      total6: spend6 + fee6 + 100,
+      ext: {
+        keep,
+        giveUp: n - keep,
+        spend7: minSpend(7, keep),
+        security: 1170 * keep,
+      },
     };
   }
 
-  const tg = (mrp) => (mrp * MRP / 1e6).toFixed(2).replace('.', ',') + ' млн ₸';
-  const num = (x) => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const tg = (mrp) =>
+    ((mrp * MRP) / 1e6).toFixed(2).replace('.', ',') + ' млн ₸';
+  const num = (x) =>
+    String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 
   const st = { n: 1 };
 
   function html() {
     const c = calc(st.n);
-    const row = (name, mrp, law) => `<div class="cr"><span>${name}<i>${law}</i></span><b>${tg(mrp)}<i>${num(mrp)} МРП</i></b></div>`;
-    const yrs = c.years.map((r) => `<tr><td>${r.y}</td><td>${tg(r.spend)}</td><td>${tg(r.fee)}</td></tr>`).join('');
-    const ext = c.n >= 10
-      ? `Продление после 6 лет (до 5 лет): отдать не меньше 40 % блоков — останется ${c.ext.keep} из ${c.n}; мин. расходы в 7-й год ${tg(c.ext.spend7)}, обеспечение ${tg(c.ext.security)} (1 170 МРП за блок). <i>ст. 193 п.3</i>`
-      : 'Продление после 6 лет (до 5 лет); при 10 блоках и больше надо отдать не меньше 40 %. <i>ст. 193 п.3</i>';
+    const row = (name, mrp, law) =>
+      `<div class="cr"><span>${name}<i>${law}</i></span><b>${tg(mrp)}<i>${num(mrp)} МРП</i></b></div>`;
+    const yrs = c.years
+      .map(
+        (r) =>
+          `<tr><td>${r.y}</td><td>${tg(r.spend)}</td><td>${tg(r.fee)}</td></tr>`
+      )
+      .join('');
+    const ext =
+      c.n >= 10
+        ? `Продление после 6 лет (до 5 лет): отдать не меньше 40 % блоков — останется ${c.ext.keep} из ${c.n}; мин. расходы в 7-й год ${tg(c.ext.spend7)}, обеспечение ${tg(c.ext.security)} (1 170 МРП за блок). <i>ст. 193 п.3</i>`
+        : 'Продление после 6 лет (до 5 лет); при 10 блоках и больше надо отдать не меньше 40 %. <i>ст. 193 п.3</i>';
     return `<div class="cs"><div class="sct">СКОЛЬКО СТОИТ · лицензия на разведку ТПИ</div>
       <div class="cn"><span>Блоков в одной заявке</span><button class="qz-m" aria-label="меньше">−</button><input class="qz-n" type="number" min="1" max="${MAX}" value="${c.n}"><button class="qz-p" aria-label="больше">+</button></div>
       <div class="l">До выдачи, разово</div>
@@ -90,7 +124,9 @@
     box.querySelector('.qz-p').addEventListener('click', () => set(st.n + 1));
     const inp = box.querySelector('.qz-n');
     inp.addEventListener('change', () => set(inp.value));
-    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') set(inp.value); });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') set(inp.value);
+    });
   }
 
   const CSS = `

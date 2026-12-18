@@ -59,6 +59,11 @@ alter table public.report_orders add column if not exists postcheck_ok boolean;
 alter table public.report_orders add column if not exists inputs_sha256 text
   check (inputs_sha256 is null or inputs_sha256 ~ '^[0-9a-f]{64}$');
 alter table public.report_orders add column if not exists reused_from uuid references public.report_orders (id);
+-- Бесплатный повтор проверяется ДО резерва (ЗАДАЧИ 18.12: клиент с нулём на счету тоже получает положенную справку):
+-- repeat_of — прежняя справка-кандидат; credits_held=false — резерва нет. Если при сборке данные блока изменились —
+-- очередь ставит резерв сама (credits_hold по цене credits_reserved), нет кредитов → stop.
+alter table public.report_orders add column if not exists repeat_of uuid references public.report_orders (id);
+alter table public.report_orders add column if not exists credits_held boolean not null default true;
 
 -- Настройки очереди (одна строка): флаг ручной проверки, счётчик чистых, числа ЗАДАЧ 18.12 — настройками, не кодом.
 create table if not exists public.report_review_settings (
@@ -165,14 +170,36 @@ drop trigger if exists report_orders_created_event on public.report_orders;
 create trigger report_orders_created_event after insert on public.report_orders
   for each row execute function public.report_orders_created_event();
 
+-- Прежняя справка, которую этот клиент может получить бесплатно: тот же набор блоков (порядок не важен), выдана
+-- не раньше repeat_free_days, выборочная проверка не «не чисто», сама не повтор, отпечаток входа есть. null — нет такой.
+create or replace function public.report_repeat_candidate(p_user uuid, p_block_codes text[])
+returns uuid
+language sql stable security definer set search_path = public, pg_temp as $$
+  select r.id from public.report_orders r, public.report_review_settings s
+   where s.id and s.repeat_free_days > 0
+     and r.user_id = p_user and r.status in ('ready', 'opened') and r.reused_from is null
+     and r.inputs_sha256 is not null and r.postcheck_ok is not false
+     and r.ready_at > now() - make_interval(days => s.repeat_free_days)
+     and (select array_agg(distinct x order by x) from unnest(r.block_codes) x)
+       = (select array_agg(distinct x order by x) from unnest(p_block_codes) x)
+   order by r.ready_at desc limit 1
+$$;
+
 -- Строка заказа — из report_order_create САЙТА (резерв кредитов и заказ в одной транзакции; цену считает база).
 -- Неверный код блока → исключение → вся транзакция САЙТА (и резерв) откатывается.
-create or replace function public.report_order_new(p_id uuid, p_user uuid, p_block_codes text[], p_credits integer)
+-- p_repeat_of (из report_repeat_candidate) — заказ без резерва; p_credits — цена, если данные блока окажутся новыми.
+-- p_idem — ключ клиента: idem_key = 'order:'||p_idem (у бесплатного заказа строки резерва нет, повтор нажатия ловит он).
+drop function if exists public.report_order_new(uuid, uuid, text[], integer);
+create or replace function public.report_order_new(p_id uuid, p_user uuid, p_block_codes text[], p_credits integer,
+                                                   p_repeat_of uuid default null, p_idem text default null)
 returns void
 language plpgsql security definer set search_path = public, pg_temp as $$
 begin
-  insert into public.report_orders (id, user_id, block_codes, credits_reserved, idem_key)
-  values (p_id, p_user, p_block_codes, p_credits, p_id::text);
+  if p_repeat_of is not null and p_repeat_of is distinct from public.report_repeat_candidate(p_user, p_block_codes) then
+    raise exception 'report_order_new: % не годится как бесплатный повтор', p_repeat_of using errcode = '22023';
+  end if;
+  insert into public.report_orders (id, user_id, block_codes, credits_reserved, idem_key, repeat_of, credits_held)
+  values (p_id, p_user, p_block_codes, p_credits, coalesce('order:' || p_idem, p_id::text), p_repeat_of, p_repeat_of is null);
 end $$;
 
 -- Разрешённые переходы.
@@ -197,6 +224,7 @@ declare
   prev public.report_orders%rowtype;
   auto_ok boolean := false;
   repeat_of uuid;
+  h jsonb;
 begin
   if p_actor is null or length(p_actor) = 0 or length(p_actor) > 80 then
     raise exception 'report_order_step: actor обязателен' using errcode = '22023';
@@ -226,13 +254,35 @@ begin
     if p ? 'inputs_sha256' and coalesce(p->>'inputs_sha256', '') !~ '^[0-9a-f]{64}$' then
       raise exception 'report_order_step: inputs_sha256 не sha256' using errcode = '22023';
     end if;
+    -- заказ без резерва (бесплатный повтор): данные те же → та же справка; изменились → резерв сейчас, нет кредитов → stop
+    if not o.credits_held then
+      select * into prev from public.report_orders where id = o.repeat_of;
+      if found and prev.status in ('ready', 'opened') and prev.postcheck_ok is not false
+         and p->>'inputs_sha256' is not null and prev.inputs_sha256 = p->>'inputs_sha256' then
+        repeat_of := prev.id;
+      else
+        h := public.credits_hold(o.user_id, 'block_brief', 'order', o.id::text, o.credits_reserved,
+                                 'order-late:' || o.id::text, 'conveyor');
+        if coalesce((h->>'ok')::boolean, false) then
+          update public.report_orders set credits_held = true where id = p_order;
+          p := p || jsonb_build_object('late_hold', o.credits_reserved);
+        else
+          update public.report_orders set status = 'stop', updated_at = now(), error = 'no_credits_after_update',
+            inputs_sha256 = p->>'inputs_sha256', gate_summary = p->'gate_summary'
+          where id = p_order;
+          insert into public.report_order_events (order_id, from_status, to_status, actor, note)
+          values (p_order, p_from, 'stop', p_actor, jsonb_build_object('error', 'no_credits_after_update', 'hold', h));
+          return 'no_credits';
+        end if;
+      end if;
+    end if;
     update public.report_orders set status = 'review', review_at = now(), updated_at = now(),
       build_sha256 = p->>'build_sha256', file_key = p->>'file_key', gate_summary = p->'gate_summary',
       inputs_sha256 = p->>'inputs_sha256'
     where id = p_order;
     select * into st from public.report_review_settings where id for update;
-    -- повтор: та же справка тому же клиенту, если набор блоков и отпечаток входа те же и срок не вышел
-    if p->>'inputs_sha256' is not null and st.repeat_free_days > 0 then
+    -- повтор у оплаченного заказа (кандидат появился после резерва): та же справка, резерв назад
+    if repeat_of is null and o.credits_held and p->>'inputs_sha256' is not null and st.repeat_free_days > 0 then
       select r.id into repeat_of from public.report_orders r
        where r.user_id = o.user_id and r.id <> o.id and r.status in ('ready', 'opened') and r.reused_from is null
          and r.inputs_sha256 = p->>'inputs_sha256'
@@ -274,7 +324,9 @@ begin
         approval_ref = 'repeat: ' || prev.id::text || ' (' || coalesce(prev.approval_ref, '') || ')',
         reused_from = prev.id, file_key = prev.file_key, build_sha256 = prev.build_sha256
       where id = p_order;
-      perform public.credits_release(p_order, 'repeat_free');     -- та же справка — бесплатно
+      if o.credits_held then
+        perform public.credits_release(p_order, 'repeat_free');   -- та же справка — бесплатно
+      end if;
     elsif p_actor = 'auto' then
       if st.manual_review then
         raise exception 'report_order_step: автовыдача при включённой ручной проверке' using errcode = '22023';
@@ -301,6 +353,9 @@ begin
       values (p_actor, case when (p->>'clean')::boolean then 'clean' else 'not_clean' end, st.manual_review, st.clean_streak, p_order);
     end if;
     if p_actor <> 'repeat' then
+      if not o.credits_held then
+        raise exception 'report_order_step: выдача без резерва' using errcode = '22023';
+      end if;
       perform public.credits_capture(p_order);
     end if;
   elsif p_to = 'opened' then
@@ -320,7 +375,9 @@ begin
       insert into public.report_review_settings_events (actor, what, manual_review, clean_streak, order_id)
       values (p_actor, 'rejected', st.manual_review, st.clean_streak, p_order);
     end if;
-    perform public.credits_release(p_order, p_to);
+    if o.credits_held then
+      perform public.credits_release(p_order, p_to);
+    end if;
   end if;
 
   insert into public.report_order_events (order_id, from_status, to_status, actor, note)
@@ -521,7 +578,8 @@ revoke all on function public.report_order_step(uuid, text, text, text, jsonb),
                        public.report_order_take(text, integer),
                        public.report_order_expire(interval, interval, integer),
                        public.report_order_open(uuid, uuid),
-                       public.report_order_new(uuid, uuid, text[], integer),
+                       public.report_order_new(uuid, uuid, text[], integer, uuid, text),
+                       public.report_repeat_candidate(uuid, text[]),
                        public.report_review_set(boolean, text, text),
                        public.report_settings_set(text, text, interval, interval, integer, numeric, integer),
                        public.report_order_postcheck(uuid, boolean, text, text) from public, anon, authenticated;
@@ -530,7 +588,9 @@ grant execute on function public.report_order_take(text, integer) to service_rol
 grant execute on function public.report_order_expire(interval, interval, integer) to service_role;
 grant execute on function public.report_order_open(uuid, uuid) to service_role;
 -- report_order_new — только владельцу (зовёт report_order_create САЙТА, SECURITY DEFINER): без резерва заказ не создать.
-revoke all on function public.report_order_new(uuid, uuid, text[], integer) from service_role;
+revoke all on function public.report_order_new(uuid, uuid, text[], integer, uuid, text) from service_role;
+-- кандидат бесплатного повтора: зовёт report_order_create; service_role — показать в кабинете «повтор бесплатно» до заказа.
+grant execute on function public.report_repeat_candidate(uuid, text[]) to service_role;
 grant execute on function public.report_review_set(boolean, text, text) to service_role;
 grant execute on function public.report_settings_set(text, text, interval, interval, integer, numeric, integer) to service_role;
 grant execute on function public.report_order_postcheck(uuid, boolean, text, text) to service_role;

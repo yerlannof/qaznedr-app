@@ -3,6 +3,7 @@
  * Its token is never stored on the server: only sha256(token) in the encrypted Vercel setting REPORT_WORKER_TOKEN_SHA256.
  * Revoke = change that setting. The worker may move an order only out of 'building' (review | failed | stop) and upload
  * its own files while the order is building; 'ready' stays with a human (approval_ref), not with the worker.
+ * 'hold' = the builder's red stop gate (exit 2): the brief goes to a human, the credits stay on hold (Erlan p.10).
  */
 import { createHash, timingSafeEqual } from 'crypto';
 
@@ -20,7 +21,7 @@ export function workerOk(request: Request): boolean {
 }
 
 export const WORKER_STEPS: Record<string, string[]> = {
-  building: ['review', 'failed', 'stop'],
+  building: ['review', 'hold', 'failed', 'stop'],
 };
 
 export const WORKER_FILES = new Set([

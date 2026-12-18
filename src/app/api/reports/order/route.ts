@@ -65,7 +65,12 @@ export async function POST(request: Request) {
       balance?: number;
       need?: number;
       repeat?: boolean;
+      free_repeat?: boolean;
+      repeat_of?: string;
+      error?: string;
     };
+    if (!r.ok && r.error === 'bad_block_code')
+      return reply({ error: 'bad_blocks' }, 400);
     if (!r.ok)
       return reply(
         { error: 'no_credits', balance: r.balance, need: r.need },
@@ -76,6 +81,8 @@ export async function POST(request: Request) {
       charged: r.charged,
       balance: r.balance,
       repeat: r.repeat,
+      freeRepeat: !!r.free_repeat,
+      repeatOf: r.repeat_of ?? null,
     });
   } catch {
     return reply({ error: 'unavailable' }, 503);

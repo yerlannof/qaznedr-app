@@ -29,6 +29,13 @@ export async function GET() {
     }).catch(() => null); // repeat is a no-op; a failure must not break the page
   }
 
+  // credits v2: plans tick and expired lots burn only under the wallet lock — refresh before reading
+  // (ПРАВКА ПОРЯДОЧКИ 18.12). Before 20261219000300 is applied the function is absent: read as in v1.
+  await db.rpc('credits_refresh', { p_user: user }).then(
+    () => null,
+    () => null
+  );
+  const now = new Date().toISOString();
   const needsPlan = await setting<boolean>(db, 'topup_needs_plan', false);
   const [w, l, p, k, o, s, b] = await Promise.all([
     db
@@ -76,6 +83,7 @@ export async function GET() {
       .eq('user_id', user)
       .gt('left_n', 0)
       .not('expires_at', 'is', null)
+      .gt('expires_at', now)
       .order('expires_at')
       .limit(1),
   ]);

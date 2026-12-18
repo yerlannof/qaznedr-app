@@ -13,7 +13,9 @@ $P -d credits_v2 -f $M/20261219000100_credits_report_orders.sql
 B=00000000-0000-0000-0000-00000000000b
 $P -d credits_v2 -c "select credits_grant('$B', 50, 'adjust', 'admin', 'v1', 'v1-seed', 'admin:test'); select credits_hold('$B', 'geolog_q', 'question', 'qL', 10, 'q:qL', 'site')" >/dev/null
 $P -d credits_v2 -f $M/20261219000200_credits_v2_lots.sql
+$P -d credits_v2 -f $M/20261219000300_credits_v2_refresh.sql
 $P -d credits_v2 -f 20_tests_v2.sql > "${TMPDIR:-/tmp}/credits_v2_tests.log" 2>&1 || true; echo "ok: $(grep -c "NOTICE:  ok" "${TMPDIR:-/tmp}/credits_v2_tests.log")"; grep -A3 ERROR "${TMPDIR:-/tmp}/credits_v2_tests.log" | head -6 || true
+$P -d credits_v2 -f 30_tests_refresh.sql > "${TMPDIR:-/tmp}/credits_v2_refresh.log" 2>&1 || true; echo "refresh ok: $(grep -c "NOTICE:  ok" "${TMPDIR:-/tmp}/credits_v2_refresh.log")"; grep -A3 ERROR "${TMPDIR:-/tmp}/credits_v2_refresh.log" | head -6 || true
 Q="psql -U postgres -q -tA -d credits_v2"
 U=00000000-0000-0000-0000-00000000000b
 $Q -c "select credits_grant('$U', 100, 'adjust', 'admin', 'race', 'race-seed', 'admin:test')" >/dev/null

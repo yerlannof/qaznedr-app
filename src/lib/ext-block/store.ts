@@ -294,12 +294,21 @@ export async function blockInfo(
     }
   }
   if (paid && !credits) {
-    const { data: w } = await e.db
-      .from('credit_wallets')
-      .select('balance')
-      .eq('user_id', inst.user_id)
-      .maybeSingle();
-    credits = { charged: 0, balance: w?.balance ?? 0 };
+    // credits v2: refresh under the wallet lock (burns expired lots, grants a due plan month); absent before v2 → read
+    const { data: fresh, error: noRefresh } = await e.db.rpc(
+      'credits_refresh',
+      { p_user: inst.user_id }
+    );
+    if (!noRefresh && fresh) {
+      credits = { charged: 0, balance: Number(fresh.balance) || 0 };
+    } else {
+      const { data: w } = await e.db
+        .from('credit_wallets')
+        .select('balance')
+        .eq('user_id', inst.user_id)
+        .maybeSingle();
+      credits = { charged: 0, balance: w?.balance ?? 0 };
+    }
   }
   // Plugin v0.3 «Справка по блоку» button: price and the free repeat (CONVEYOR's report_repeat_candidate) before ordering.
   let brief: { cost: number; freeRepeat: boolean } | null = null;

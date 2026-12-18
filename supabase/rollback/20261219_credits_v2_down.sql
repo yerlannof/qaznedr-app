@@ -1,4 +1,4 @@
--- ROLLBACK of credits v2 (SITE 18.12): back to credits v1 exactly. NOT a migration: run by hand only on the word of
+-- ROLLBACK of credits v2 (SITE 18.12; migrations 20261219000200 + 000300): back to credits v1 exactly. NOT a migration: run by hand only on the word of
 -- ПОРЯДОЧЕК/TASKS. Wallets, the ledger and payments stay (balances and history are kept); lost: lot lifetimes
 -- (credits stop burning), plan subscriptions, the settings/packs journal. Refused while a plan bought with real money
 -- (provider other than test) exists. Checked on a throwaway Postgres 16: v1 + v2 + data + this file -> pg_dump -s
@@ -97,6 +97,7 @@ begin
   return g || jsonb_build_object('repeat', false);
 end $$;
 
+drop function if exists public.credits_refresh(uuid);                -- 20261219000300
 drop trigger if exists credit_settings_journal on public.credit_settings;
 drop trigger if exists credit_packs_journal on public.credit_packs;
 drop function if exists public.credit_config_journal_settings();

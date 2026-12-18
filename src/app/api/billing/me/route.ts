@@ -5,7 +5,7 @@ import {
   sessionUserId,
   setting,
 } from '@/lib/billing/credits';
-import { getProvider } from '@/lib/billing/provider';
+import { getProvider, packOnSale } from '@/lib/billing/provider';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,7 +68,9 @@ export async function GET() {
     held: w.data?.held ?? 0,
     expiresAt: w.data?.expires_at ?? null,
     ledger: l.data ?? [],
-    packs: p.data ?? [],
+    packs: (p.data ?? []).filter((x) =>
+      packOnSale(String(x.id), getProvider())
+    ),
     cardPayment: !!getProvider(),
     keys: (k.data ?? []).map((r) => ({
       id: String(r.key_hash).slice(0, 8),

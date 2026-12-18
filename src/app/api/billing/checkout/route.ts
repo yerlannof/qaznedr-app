@@ -1,5 +1,5 @@
 import { billingDb, reply, sessionUserId } from '@/lib/billing/credits';
-import { getProvider } from '@/lib/billing/provider';
+import { getProvider, packOnSale } from '@/lib/billing/provider';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,7 +28,8 @@ export async function POST(request: Request) {
     .select('id, credits, price_kzt, active')
     .eq('id', packId)
     .maybeSingle();
-  if (!pack || !pack.active) return reply({ error: 'no_pack' }, 404);
+  if (!pack || !pack.active || !packOnSale(String(pack.id), provider))
+    return reply({ error: 'no_pack' }, 404);
   if (!pack.price_kzt) return reply({ error: 'no_price' }, 409);
 
   const { data: pay, error } = await db

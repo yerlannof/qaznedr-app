@@ -34,6 +34,18 @@ const PROVIDERS: Record<string, () => PaymentProvider | null> = {
 };
 
 /** The configured provider, or null when card payment is off. The test provider never runs in production. */
+/** Packs with this id prefix exist only for the test provider (the packs table is shared by preview and production). */
+export const TEST_PACK_PREFIX = 'test-';
+
+/** Is this pack on sale under the current provider? Test packs: only with the test provider; real packs: never with it. */
+export function packOnSale(
+  packId: string,
+  provider: PaymentProvider | null
+): boolean {
+  const isTest = packId.startsWith(TEST_PACK_PREFIX);
+  return provider?.name === 'test' ? isTest : !isTest;
+}
+
 export function getProvider(): PaymentProvider | null {
   const name = (process.env.BILLING_PROVIDER ?? '').trim();
   if (!name) return null;

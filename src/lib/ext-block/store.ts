@@ -301,6 +301,25 @@ export async function blockInfo(
       .maybeSingle();
     credits = { charged: 0, balance: w?.balance ?? 0 };
   }
+  // Plugin v0.3 «Справка по блоку» button: price and the free repeat (CONVEYOR's report_repeat_candidate) before ordering.
+  let brief: { cost: number; freeRepeat: boolean } | null = null;
+  if (paid) {
+    const [cs, rep] = await Promise.all([
+      e.db
+        .from('credit_settings')
+        .select('value')
+        .eq('key', 'cost_block_brief')
+        .maybeSingle(),
+      e.db.rpc('report_repeat_candidate', {
+        p_user: inst.user_id,
+        p_block_codes: [code],
+      }),
+    ]);
+    brief = {
+      cost: Number(cs.data?.value ?? 0),
+      freeRepeat: !rep.error && !!rep.data,
+    };
+  }
 
   let used = today.key.size;
   if (!verdict.repeat) {
@@ -337,6 +356,7 @@ export async function blockInfo(
     left: inst.nolimit || paid ? '∞' : Math.max(0, LIMITS.keyPerDay - used),
     unlimited: !!inst.nolimit,
     credits, // account keys only: {charged, balance}; null for anonymous and pilot keys
+    brief, // account keys only: {cost, freeRepeat}; null for anonymous and pilot keys
     showcase: (sc as { payload?: unknown } | null)?.payload ?? null,
     info, // showcase keys only; null for everyone else
   });

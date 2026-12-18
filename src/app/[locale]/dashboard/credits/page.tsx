@@ -10,6 +10,13 @@ import { Loader2, KeyRound, Coins, Copy } from 'lucide-react';
 type Lang = 'ru' | 'kz' | 'en' | 'zh';
 const T: Record<Lang, Record<string, string>> = {
   ru: {
+    orders: 'Мои справки',
+    noOrders:
+      'Справок пока нет. Заказать справку можно в плагине: кнопка «Справка по блоку».',
+    st_ready: 'готова — открыть',
+    st_building: 'собирается',
+    st_closed: 'не собрана, кредиты возвращены',
+    freeRep: 'повтор, бесплатно',
     title: 'Кредиты и ключ плагина',
     balance: 'Баланс',
     held: 'в резерве',
@@ -42,6 +49,13 @@ const T: Record<Lang, Record<string, string>> = {
     tooMany: 'Не больше двух ключей. Отзовите старый.',
   },
   kz: {
+    orders: 'Менің анықтамаларым',
+    noOrders:
+      'Әзірге анықтама жоқ. Анықтаманы плагинде тапсыруға болады: «Блок бойынша анықтама» батырмасы.',
+    st_ready: 'дайын — ашу',
+    st_building: 'жиналуда',
+    st_closed: 'жиналмады, кредиттер қайтарылды',
+    freeRep: 'қайталау, тегін',
     title: 'Кредиттер және плагин кілті',
     balance: 'Баланс',
     held: 'резервте',
@@ -75,6 +89,13 @@ const T: Record<Lang, Record<string, string>> = {
     tooMany: 'Екі кілттен артық емес. Ескісін қайтарып алыңыз.',
   },
   en: {
+    orders: 'My briefs',
+    noOrders:
+      'No briefs yet. You can order one in the plugin: the «Block brief» button.',
+    st_ready: 'ready — open',
+    st_building: 'being built',
+    st_closed: 'not built, credits returned',
+    freeRep: 'repeat, free',
     title: 'Credits and plugin key',
     balance: 'Balance',
     held: 'on hold',
@@ -108,6 +129,12 @@ const T: Record<Lang, Record<string, string>> = {
     tooMany: 'Two keys at most. Revoke an old one.',
   },
   zh: {
+    orders: '我的简报',
+    noOrders: '暂无简报。可在插件中点击「区块简报」订购。',
+    st_ready: '已完成 — 打开',
+    st_building: '生成中',
+    st_closed: '未生成，积分已退回',
+    freeRep: '重复，免费',
     title: '积分与插件密钥',
     balance: '余额',
     held: '冻结',
@@ -155,6 +182,13 @@ type Me = {
   packs: { id: string; credits: number; price_kzt: number | null }[];
   cardPayment: boolean;
   keys: { id: string; createdAt: string }[];
+  orders: {
+    id: string;
+    blocks: string[];
+    status: 'ready' | 'building' | 'closed';
+    createdAt: string;
+    free: boolean;
+  }[];
 };
 
 export default function CreditsPage() {
@@ -304,6 +338,53 @@ export default function CreditsPage() {
                 </div>
               </section>
 
+              <section>
+                <h2 className="text-lg font-semibold text-brand-ink mb-3">
+                  {t.orders}
+                </h2>
+                {me.orders.length === 0 ? (
+                  <p className="text-sm text-brand-muted">{t.noOrders}</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {me.orders.map((o) => (
+                      <li
+                        key={o.id}
+                        className="flex flex-wrap items-baseline gap-x-3 text-sm border-t border-brand-hair pt-2"
+                      >
+                        <span className="font-mono text-brand-ink">
+                          {o.blocks.join(', ')}
+                        </span>
+                        <span className="text-brand-muted">
+                          {fmt(o.createdAt)}
+                        </span>
+                        {o.free && (
+                          <span className="text-brand-muted">
+                            · {t.freeRep}
+                          </span>
+                        )}
+                        <span className="ml-auto">
+                          {o.status === 'ready' ? (
+                            <a
+                              className="underline text-brand-ink"
+                              href={`/api/reports/open?order=${o.id}`}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              {t.st_ready}
+                            </a>
+                          ) : (
+                            <span className="text-brand-muted">
+                              {o.status === 'building'
+                                ? t.st_building
+                                : t.st_closed}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
               <section>
                 <h2 className="text-lg font-semibold text-brand-ink mb-3">
                   {t.keys}

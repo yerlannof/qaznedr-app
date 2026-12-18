@@ -9,7 +9,7 @@ import { getProvider } from '@/lib/billing/provider';
 
 export const dynamic = 'force-dynamic';
 
-/** GET /api/billing/me — the account page: balance, last 50 ledger rows, packs on sale, plugin keys. */
+/** GET /api/billing/me — the account page: balance, last 50 ledger rows, packs on sale, plugin keys, last 30 orders. */
 export async function GET() {
   const user = await sessionUserId();
   if (!user) return reply({ error: 'unauthorized' }, 401);
@@ -29,7 +29,7 @@ export async function GET() {
     }).catch(() => null); // repeat is a no-op; a failure must not break the page
   }
 
-  const [w, l, p, k] = await Promise.all([
+  const [w, l, p, k, o] = await Promise.all([
     db
       .from('credit_wallets')
       .select('balance, held, expires_at')
@@ -54,6 +54,14 @@ export async function GET() {
       .eq('user_id', user)
       .is('blocked', null)
       .order('created_at'),
+    db
+      .from('report_orders')
+      .select(
+        'id, block_codes, status, created_at, ready_at, repeat_of, credits_held'
+      )
+      .eq('user_id', user)
+      .order('created_at', { ascending: false })
+      .limit(30),
   ]);
   return reply({
     balance: w.data?.balance ?? 0,
@@ -65,6 +73,18 @@ export async function GET() {
     keys: (k.data ?? []).map((r) => ({
       id: String(r.key_hash).slice(0, 8),
       createdAt: r.created_at,
+    })),
+    // «Мои справки»: the client sees only its own orders and a coarse status; the file opens via /api/reports/open.
+    orders: (o.data ?? []).map((r) => ({
+      id: r.id,
+      blocks: r.block_codes,
+      status: ['ready', 'opened'].includes(r.status)
+        ? 'ready'
+        : ['failed', 'stop', 'rejected', 'expired'].includes(r.status)
+          ? 'closed'
+          : 'building',
+      createdAt: r.created_at,
+      free: !!r.repeat_of && !r.credits_held,
     })),
   });
 }

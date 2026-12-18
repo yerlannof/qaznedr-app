@@ -1,4 +1,5 @@
 -- Supabase-like stubs for a local test (not part of the site repo)
+create extension if not exists pgcrypto;  -- present on Supabase
 do $r$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; create role authenticated nologin; create role service_role nologin; end if; end $r$;
 create table public.marketplace_accounts (id uuid primary key);
 grant usage on schema public to anon, authenticated, service_role;

@@ -31,6 +31,8 @@ const T: Record<Lang, Record<string, string>> = {
     title: 'Кредиты и ключ плагина',
     balance: 'Баланс',
     held: 'в резерве',
+    bonusOnly:
+      'из них бонусных {n} — только на открытие блоков и вопросы геологу',
     credits: 'кредитов',
     buy: 'Пополнить',
     buyBtn: 'Купить',
@@ -83,6 +85,7 @@ const T: Record<Lang, Record<string, string>> = {
     title: 'Кредиттер және плагин кілті',
     balance: 'Баланс',
     held: 'резервте',
+    bonusOnly: 'оның ішінде бонус {n} — тек блок ашуға және геологқа сұраққа',
     credits: 'кредит',
     buy: 'Толықтыру',
     buyBtn: 'Сатып алу',
@@ -136,6 +139,8 @@ const T: Record<Lang, Record<string, string>> = {
     title: 'Credits and plugin key',
     balance: 'Balance',
     held: 'on hold',
+    bonusOnly:
+      '{n} of them are bonus credits — for block openings and geologist questions only',
     credits: 'credits',
     buy: 'Top up',
     buyBtn: 'Buy',
@@ -188,6 +193,7 @@ const T: Record<Lang, Record<string, string>> = {
     title: '积分与插件密钥',
     balance: '余额',
     held: '冻结',
+    bonusOnly: '其中 {n} 为赠送积分——仅可用于打开区块和咨询地质师',
     credits: '积分',
     buy: '充值',
     buyBtn: '购买',
@@ -251,6 +257,7 @@ type Me = {
   plan: { pack: string; period: string; paidUntil: string } | null;
   burn: { n: number; at: string } | null;
   topupNeedsPlan: boolean;
+  bonusLeft?: number;
   cardPayment: boolean;
   keys: { id: string; createdAt: string }[];
   orders: {
@@ -387,6 +394,11 @@ export default function CreditsPage() {
                   </span>
                 )}
               </section>
+              {!!me.bonusLeft && (
+                <p className="text-sm text-brand-muted -mt-5">
+                  {t.bonusOnly.replace('{n}', String(me.bonusLeft))}
+                </p>
+              )}
               {(me.plan || me.burn) && (
                 <section className="text-sm text-brand-muted -mt-5 space-y-1">
                   {me.plan && (

@@ -6,6 +6,9 @@
 begin;
 
 do $$ begin
+  if to_regclass('public.credit_bonus_claims') is not null then
+    raise exception 'rollback refused: v2.1 is applied — run 20261219_credits_v21_down.sql first';
+  end if;
   if exists (select 1 from public.credit_subscriptions where coalesce(provider, '') <> 'test') then
     raise exception 'rollback refused: plans bought with real money exist';
   end if;

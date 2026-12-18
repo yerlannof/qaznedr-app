@@ -1,7 +1,7 @@
 import {
   billingDb,
+  claimSignupBonus,
   reply,
-  rpcCredit,
   sessionUserId,
   setting,
 } from '@/lib/billing/credits';
@@ -17,17 +17,7 @@ export async function GET() {
   if (!db) return reply({ error: 'unavailable' }, 503);
 
   const bonus = await setting<number>(db, 'signup_bonus', 0);
-  if (bonus > 0) {
-    await rpcCredit(db, 'credits_grant', {
-      p_user: user,
-      p_n: bonus,
-      p_kind: 'bonus',
-      p_ref_type: 'signup',
-      p_ref: user,
-      p_idem: `signup:${user}`,
-      p_actor: 'system',
-    }).catch(() => null); // repeat is a no-op; a failure must not break the page
-  }
+  if (bonus > 0) await claimSignupBonus(db, user, bonus).catch(() => null); // must not break the page
 
   // credits v2: plans tick and expired lots burn only under the wallet lock — refresh before reading
   // (ПРАВКА ПОРЯДОЧКИ 18.12). Before 20261219000300 is applied the function is absent: read as in v1.
@@ -37,7 +27,7 @@ export async function GET() {
   );
   const now = new Date().toISOString();
   const needsPlan = await setting<boolean>(db, 'topup_needs_plan', false);
-  const [w, l, p, k, o, s, b] = await Promise.all([
+  const [w, l, p, k, o, s, b, bl] = await Promise.all([
     db
       .from('credit_wallets')
       .select('balance, held, expires_at')
@@ -86,6 +76,14 @@ export async function GET() {
       .gt('expires_at', now)
       .order('expires_at')
       .limit(1),
+    // v2.1: bonus credits pay only for block openings and geologist questions — show how many of the balance are bonus
+    db
+      .from('credit_lots')
+      .select('left_n')
+      .eq('user_id', user)
+      .eq('source', 'bonus')
+      .gt('left_n', 0)
+      .gt('expires_at', now),
   ]);
   const sub = s.error ? null : s.data;
   const burn = b.error ? null : (b.data?.[0] ?? null);
@@ -108,6 +106,9 @@ export async function GET() {
       ? { pack: sub.pack_id, period: sub.period, paidUntil: sub.paid_until }
       : null,
     burn: burn ? { n: burn.left_n, at: burn.expires_at } : null,
+    bonusLeft: bl.error
+      ? 0
+      : (bl.data ?? []).reduce((t, x) => t + (x.left_n as number), 0),
     topupNeedsPlan: !!needsPlan,
     cardPayment: !!getProvider(),
     keys: (k.data ?? []).map((r) => ({

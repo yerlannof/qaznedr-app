@@ -204,11 +204,14 @@ export async function blockInfo(
 
   const { data: inst } = await e.db
     .from('ext_installs')
-    .select('blocked, showcase, nolimit')
+    .select('blocked, showcase, nolimit, user_id')
     .eq('key_hash', keyHash)
     .maybeSingle();
   if (!inst) return json({ error: 'no_key' }, 401);
   if (inst.blocked) return json({ error: 'blocked' }, 403);
+  // Account keys (issued in the account page, credits v1 18.12) pay in credits instead of the anonymous daily limit.
+  // Pilot keys (nolimit/showcase, no user_id) keep working as before and are never charged.
+  const paid = !!inst.user_id && !inst.nolimit;
 
   const { data: views } = await e.db
     .from('ext_views')
@@ -224,9 +227,10 @@ export async function blockInfo(
     net: new Set(rows.filter((r) => r.net_day === netDay).map((r) => r.code)),
   };
   // Testers (nolimit, set by hand: Erlan 24.11 for Mukhtar) skip the daily limits and the grid-walk watchdog.
-  const verdict = inst.nolimit
-    ? { ok: true as const, repeat: today.key.has(code) }
-    : decide(code, today);
+  const verdict =
+    inst.nolimit || paid
+      ? { ok: true as const, repeat: today.key.has(code) }
+      : decide(code, today);
   if (!verdict.ok) {
     return json(
       {
@@ -260,6 +264,44 @@ export async function blockInfo(
     inst.showcase ? blockReport(e.db, code) : Promise.resolve(null),
   ]);
 
+  // Charge before anything is returned: no credits → no data. Empty block, repeat (today here, 30 days in SQL) and the
+  // daily free opens are not charged.
+  let credits: { charged: number; balance: number } | null = null;
+  if (paid && !verdict.repeat) {
+    const free = Number(
+      (
+        await e.db
+          .from('credit_settings')
+          .select('value')
+          .eq('key', 'account_free_opens_per_day')
+          .maybeSingle()
+      ).data?.value ?? 0
+    );
+    if (today.key.size >= free) {
+      const { data: r, error } = await e.db.rpc('credits_block_open', {
+        p_user: inst.user_id,
+        p_block: code,
+        p_found: !!t,
+        p_actor: 'site',
+      });
+      if (error || !r) return json({ error: 'unavailable' }, 503);
+      if (!r.ok)
+        return json(
+          { error: 'no_credits', balance: r.balance, need: r.need },
+          402
+        );
+      credits = { charged: r.charged, balance: r.balance };
+    }
+  }
+  if (paid && !credits) {
+    const { data: w } = await e.db
+      .from('credit_wallets')
+      .select('balance')
+      .eq('user_id', inst.user_id)
+      .maybeSingle();
+    credits = { charged: 0, balance: w?.balance ?? 0 };
+  }
+
   let used = today.key.size;
   if (!verdict.repeat) {
     used += 1;
@@ -291,9 +333,10 @@ export async function blockInfo(
     sheetReports: s?.reports ?? 0,
     sheetVolumes: s?.volumes ?? 0, // our reports naming this 1:100 000 sheet or its 1:50 000 parts (Erlan 26.11, 'not empty')
     sheetVolumesWide: s?.volumes_wide ?? 0, // reports tied only through the enclosing 1:200 000 sheet
-    perDay: inst.nolimit ? '∞' : LIMITS.keyPerDay,
-    left: inst.nolimit ? '∞' : Math.max(0, LIMITS.keyPerDay - used),
+    perDay: inst.nolimit || paid ? '∞' : LIMITS.keyPerDay,
+    left: inst.nolimit || paid ? '∞' : Math.max(0, LIMITS.keyPerDay - used),
     unlimited: !!inst.nolimit,
+    credits, // account keys only: {charged, balance}; null for anonymous and pilot keys
     showcase: (sc as { payload?: unknown } | null)?.payload ?? null,
     info, // showcase keys only; null for everyone else
   });

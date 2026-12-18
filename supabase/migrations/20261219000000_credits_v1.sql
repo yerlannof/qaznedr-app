@@ -13,6 +13,8 @@
 --                         capture                          d_held -n
 --                         release                          d_balance +n, d_held -n
 -- Open questions of Erlan are settings, not code (TASKS 18.12): credit lifetime, charging a «не нашёл» answer, prices, bonus.
+-- Users: the site signs in with next-auth, not Supabase Auth. session.user.id = public.marketplace_accounts.id (uuid),
+-- so every user_id here references marketplace_accounts. The env admin ('env-admin:…') has no wallet.
 
 create extension if not exists pgcrypto;
 
@@ -32,6 +34,7 @@ insert into public.credit_settings (key, value, note) values
   ('charge_empty_block',       'false', 'block with nothing found: free'),
   ('charge_geolog_not_found',  'false', 'answer «не нашёл в отчётах»: open question to Erlan; false = hold is released'),
   ('signup_bonus',             '0',     'bonus on registration: open question to Erlan'),
+  ('account_free_opens_per_day','0',    'plugin key from the account: new blocks per day before credits are charged (plan: 0)'),
   ('credits_ttl_days',         'null',  'credits burn N days after the last purchase; null = never (open question to Erlan)')
 on conflict (key) do nothing;
 
@@ -51,7 +54,7 @@ create table if not exists public.credit_packs (
 );
 
 create table if not exists public.credit_wallets (
-  user_id    uuid primary key references auth.users(id) on delete restrict,
+  user_id    uuid primary key references public.marketplace_accounts(id) on delete restrict,
   balance    integer not null default 0 check (balance >= 0),
   held       integer not null default 0 check (held >= 0),
   expires_at timestamptz,                             -- set only when credits_ttl_days is not null
@@ -61,7 +64,7 @@ create table if not exists public.credit_wallets (
 create table if not exists public.credit_ledger (
   id            bigserial primary key,
   at            timestamptz not null default now(),
-  user_id       uuid not null references auth.users(id) on delete restrict,
+  user_id       uuid not null references public.marketplace_accounts(id) on delete restrict,
   kind          text not null check (kind in ('bonus','purchase','spend','hold','capture','release','refund','adjust','expire')),
   d_balance     integer not null,
   d_held        integer not null default 0,
@@ -92,7 +95,7 @@ create trigger credit_ledger_no_truncate before truncate on public.credit_ledger
 
 create table if not exists public.payments_credits (
   id             uuid primary key default gen_random_uuid(),
-  user_id        uuid not null references auth.users(id) on delete restrict,
+  user_id        uuid not null references public.marketplace_accounts(id) on delete restrict,
   provider       text not null,                       -- adapter name: test | manual | <card provider, when chosen>
   provider_tx_id text,
   pack_id        text not null references public.credit_packs(id),
@@ -106,7 +109,7 @@ create table if not exists public.payments_credits (
 create index if not exists payments_credits_user on public.payments_credits (user_id, created_at desc);
 
 -- plugin keys issued from the account page (null = old anonymous / pilot keys, they keep the old daily limit)
-alter table public.ext_installs add column if not exists user_id uuid references auth.users(id) on delete restrict;
+alter table public.ext_installs add column if not exists user_id uuid references public.marketplace_accounts(id) on delete restrict;
 create index if not exists ext_installs_user on public.ext_installs (user_id) where user_id is not null;
 
 -- ── internals ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -199,7 +202,7 @@ returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare w credit_wallets; n integer; k integer; days integer; last_at timestamptz;
 begin
-  if p_block is null or p_block !~ '^[A-Za-z0-9._:-]{1,64}$' then raise exception 'credits_block_open: bad block code'; end if;
+  if p_block is null or p_block !~ '^[A-Za-z0-9._:()-]{1,64}$' then raise exception 'credits_block_open: bad block code'; end if;
   w := _credit_wallet_lock(p_user);
   if not p_found and not coalesce((credit_setting('charge_empty_block'))::text::boolean, false) then
     return jsonb_build_object('ok', true, 'charged', 0, 'balance', w.balance, 'free', 'empty');
@@ -359,6 +362,10 @@ alter table public.payments_credits enable row level security;
 revoke all on public.credit_settings, public.credit_packs, public.credit_wallets, public.credit_ledger,
               public.payments_credits from public, anon, authenticated;
 revoke all on sequence public.credit_ledger_id_seq from public, anon, authenticated;
+-- The server (service_role) may read wallets and the ledger, but changes them only through the functions above.
+revoke insert, update, delete, truncate on public.credit_wallets, public.credit_ledger from service_role;
+grant select on public.credit_wallets, public.credit_ledger to service_role;
+revoke all on sequence public.credit_ledger_id_seq from service_role;
 
 do $$
 declare f text;

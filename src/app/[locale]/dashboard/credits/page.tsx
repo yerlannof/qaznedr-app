@@ -1,0 +1,399 @@
+'use client';
+
+import { useCallback, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useSession } from 'next-auth/react';
+import Navigation from '@/components/layouts/Navigation';
+import { useTranslation } from '@/hooks/useTranslation';
+import { Loader2, KeyRound, Coins, Copy } from 'lucide-react';
+
+type Lang = 'ru' | 'kz' | 'en' | 'zh';
+const T: Record<Lang, Record<string, string>> = {
+  ru: {
+    title: 'Кредиты и ключ плагина',
+    balance: 'Баланс',
+    held: 'в резерве',
+    credits: 'кредитов',
+    buy: 'Пополнить',
+    buyBtn: 'Купить',
+    noPrice: 'цена скоро',
+    payOff: 'Оплата картой скоро. Пока — по счёту: напишите нам.',
+    journal: 'Журнал',
+    empty: 'Пока пусто',
+    keys: 'Ключ плагина',
+    newKey: 'Выпустить ключ',
+    revoke: 'Отозвать',
+    keyOnce:
+      'Скопируйте ключ сейчас — больше мы его не покажем. Вставьте его в настройки плагина.',
+    paidOk: 'Оплата получена, кредиты начислены.',
+    paidWait: 'Ждём подтверждение оплаты — обновите страницу через минуту.',
+    k_bonus: 'Бонус',
+    k_purchase: 'Пополнение',
+    k_spend: 'Списание',
+    k_hold: 'Резерв',
+    k_capture: 'Списан резерв',
+    k_release: 'Возврат резерва',
+    k_refund: 'Возврат',
+    k_adjust: 'Поправка',
+    k_expire: 'Сгорание',
+    a_block_open: 'открытие блока',
+    a_block_brief: 'справка по блоку',
+    a_geolog_q: 'вопрос геологу',
+    tooMany: 'Не больше двух ключей. Отзовите старый.',
+  },
+  kz: {
+    title: 'Кредиттер және плагин кілті',
+    balance: 'Баланс',
+    held: 'резервте',
+    credits: 'кредит',
+    buy: 'Толықтыру',
+    buyBtn: 'Сатып алу',
+    noPrice: 'бағасы жақында',
+    payOff: 'Картамен төлеу жақында. Әзірге — шот бойынша: бізге жазыңыз.',
+    journal: 'Журнал',
+    empty: 'Әзірге бос',
+    keys: 'Плагин кілті',
+    newKey: 'Кілт шығару',
+    revoke: 'Қайтарып алу',
+    keyOnce:
+      'Кілтті қазір көшіріңіз — оны қайта көрсетпейміз. Плагин баптауларына қойыңыз.',
+    paidOk: 'Төлем алынды, кредиттер есептелді.',
+    paidWait:
+      'Төлемнің расталуын күтудеміз — бір минуттан кейін бетті жаңартыңыз.',
+    k_bonus: 'Бонус',
+    k_purchase: 'Толықтыру',
+    k_spend: 'Есептен шығару',
+    k_hold: 'Резерв',
+    k_capture: 'Резерв шығарылды',
+    k_release: 'Резерв қайтарылды',
+    k_refund: 'Қайтару',
+    k_adjust: 'Түзету',
+    k_expire: 'Мерзімі өтті',
+    a_block_open: 'блокты ашу',
+    a_block_brief: 'блок бойынша анықтама',
+    a_geolog_q: 'геологқа сұрақ',
+    tooMany: 'Екі кілттен артық емес. Ескісін қайтарып алыңыз.',
+  },
+  en: {
+    title: 'Credits and plugin key',
+    balance: 'Balance',
+    held: 'on hold',
+    credits: 'credits',
+    buy: 'Top up',
+    buyBtn: 'Buy',
+    noPrice: 'price soon',
+    payOff:
+      'Card payment is coming soon. For now, pay by invoice: write to us.',
+    journal: 'History',
+    empty: 'Nothing yet',
+    keys: 'Plugin key',
+    newKey: 'Issue a key',
+    revoke: 'Revoke',
+    keyOnce:
+      'Copy the key now — we will not show it again. Paste it into the plugin settings.',
+    paidOk: 'Payment received, credits added.',
+    paidWait: 'Waiting for the payment confirmation — refresh in a minute.',
+    k_bonus: 'Bonus',
+    k_purchase: 'Top-up',
+    k_spend: 'Charge',
+    k_hold: 'Hold',
+    k_capture: 'Hold charged',
+    k_release: 'Hold released',
+    k_refund: 'Refund',
+    k_adjust: 'Adjustment',
+    k_expire: 'Expired',
+    a_block_open: 'block opened',
+    a_block_brief: 'block brief',
+    a_geolog_q: 'question to the geologist',
+    tooMany: 'Two keys at most. Revoke an old one.',
+  },
+  zh: {
+    title: '积分与插件密钥',
+    balance: '余额',
+    held: '冻结',
+    credits: '积分',
+    buy: '充值',
+    buyBtn: '购买',
+    noPrice: '价格即将公布',
+    payOff: '银行卡支付即将开通。目前可凭发票付款，请联系我们。',
+    journal: '记录',
+    empty: '暂无记录',
+    keys: '插件密钥',
+    newKey: '生成密钥',
+    revoke: '撤销',
+    keyOnce: '请立即复制密钥，之后将不再显示。将其粘贴到插件设置中。',
+    paidOk: '已收到付款，积分已到账。',
+    paidWait: '正在等待付款确认，请一分钟后刷新页面。',
+    k_bonus: '奖励',
+    k_purchase: '充值',
+    k_spend: '扣除',
+    k_hold: '冻结',
+    k_capture: '冻结已扣除',
+    k_release: '冻结已退回',
+    k_refund: '退回',
+    k_adjust: '调整',
+    k_expire: '过期',
+    a_block_open: '打开区块',
+    a_block_brief: '区块简报',
+    a_geolog_q: '咨询地质师',
+    tooMany: '最多两个密钥，请先撤销旧密钥。',
+  },
+};
+
+type Me = {
+  balance: number;
+  held: number;
+  ledger: {
+    id: number;
+    at: string;
+    kind: string;
+    d_balance: number;
+    action: string | null;
+    ref: string | null;
+    balance_after: number;
+  }[];
+  packs: { id: string; credits: number; price_kzt: number | null }[];
+  cardPayment: boolean;
+  keys: { id: string; createdAt: string }[];
+};
+
+export default function CreditsPage() {
+  const { locale } = useTranslation();
+  const lang: Lang = (['ru', 'kz', 'en', 'zh'] as const).includes(
+    locale as Lang
+  )
+    ? (locale as Lang)
+    : 'ru';
+  const t = T[lang];
+  const router = useRouter();
+  const params = useSearchParams();
+  const { status: authStatus } = useSession();
+  const [me, setMe] = useState<Me | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [newKey, setNewKey] = useState('');
+  const [note, setNote] = useState('');
+
+  const load = useCallback(async () => {
+    const r = await fetch('/api/billing/me');
+    if (r.ok) setMe(await r.json());
+  }, []);
+
+  useEffect(() => {
+    if (authStatus === 'unauthenticated') {
+      router.push(`/${locale}/auth/login`);
+      return;
+    }
+    if (authStatus === 'authenticated') load();
+  }, [authStatus, load, locale, router]);
+
+  useEffect(() => {
+    const paid = params.get('paid');
+    if (!paid || !me) return;
+    const hit = me.ledger.some((l) => l.kind === 'purchase' && l.ref === paid);
+    setNote(hit ? t.paidOk : t.paidWait);
+  }, [params, me, t]);
+
+  async function buy(pack: string) {
+    setBusy(true);
+    try {
+      const r = await fetch('/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ pack, locale: lang }),
+      });
+      const b = await r.json();
+      if (r.ok && b.redirectUrl) window.location.href = b.redirectUrl;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function issueKey() {
+    setBusy(true);
+    try {
+      const r = await fetch('/api/billing/keys', { method: 'POST' });
+      const b = await r.json();
+      if (r.ok) setNewKey(b.key);
+      else if (b.error === 'too_many_keys') setNote(t.tooMany);
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function revoke(id: string) {
+    setBusy(true);
+    try {
+      await fetch(`/api/billing/keys?id=${id}`, { method: 'DELETE' });
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const fmt = (iso: string) =>
+    new Date(iso).toLocaleString(
+      lang === 'kz'
+        ? 'kk-KZ'
+        : lang === 'zh'
+          ? 'zh-CN'
+          : lang === 'en'
+            ? 'en-GB'
+            : 'ru-RU'
+    );
+
+  return (
+    <>
+      <Navigation />
+      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          <h1 className="text-2xl font-bold text-brand-ink">{t.title}</h1>
+          {!me ? (
+            <Loader2 className="w-6 h-6 animate-spin text-brand-muted" />
+          ) : (
+            <>
+              {note && (
+                <p className="text-sm text-brand-ink border border-brand-hair rounded-lg px-4 py-3">
+                  {note}
+                </p>
+              )}
+
+              <section className="flex items-baseline gap-3">
+                <Coins className="w-6 h-6 text-brand-muted self-center" />
+                <span className="text-4xl font-bold text-brand-ink tabular-nums">
+                  {me.balance}
+                </span>
+                <span className="text-brand-muted">{t.credits}</span>
+                {me.held > 0 && (
+                  <span className="text-sm text-brand-muted">
+                    · {me.held} {t.held}
+                  </span>
+                )}
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-brand-ink mb-3">
+                  {t.buy}
+                </h2>
+                {!me.cardPayment && (
+                  <p className="text-sm text-brand-muted mb-3">{t.payOff}</p>
+                )}
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {me.packs.map((p) => (
+                    <div
+                      key={p.id}
+                      className="border border-brand-hair rounded-lg p-4"
+                    >
+                      <div className="text-xl font-semibold text-brand-ink tabular-nums">
+                        {p.credits} {t.credits}
+                      </div>
+                      <div className="text-sm text-brand-muted mb-3">
+                        {p.price_kzt
+                          ? `${p.price_kzt.toLocaleString('ru-RU')} ₸`
+                          : t.noPrice}
+                      </div>
+                      <button
+                        disabled={busy || !p.price_kzt || !me.cardPayment}
+                        onClick={() => buy(p.id)}
+                        className="px-4 py-2 text-sm rounded-lg bg-brand-pill text-brand-pill-ink disabled:opacity-40"
+                      >
+                        {t.buyBtn}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-brand-ink mb-3">
+                  {t.keys}
+                </h2>
+                {newKey && (
+                  <div className="border border-brand-hair rounded-lg p-4 mb-3">
+                    <p className="text-sm text-brand-muted mb-2">{t.keyOnce}</p>
+                    <div className="flex items-center gap-2">
+                      <code className="text-sm break-all text-brand-ink">
+                        {newKey}
+                      </code>
+                      <button
+                        onClick={() => navigator.clipboard.writeText(newKey)}
+                        aria-label="copy"
+                      >
+                        <Copy className="w-4 h-4 text-brand-muted" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+                <ul className="space-y-2 mb-3">
+                  {me.keys.map((k) => (
+                    <li key={k.id} className="flex items-center gap-3 text-sm">
+                      <KeyRound className="w-4 h-4 text-brand-muted" />
+                      <span className="text-brand-ink font-mono">{k.id}…</span>
+                      <span className="text-brand-muted">
+                        {fmt(k.createdAt)}
+                      </span>
+                      <button
+                        disabled={busy}
+                        onClick={() => revoke(k.id)}
+                        className="ml-auto text-brand-muted underline"
+                      >
+                        {t.revoke}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  disabled={busy}
+                  onClick={issueKey}
+                  className="px-4 py-2 text-sm rounded-lg border border-brand-hair text-brand-ink disabled:opacity-40"
+                >
+                  {t.newKey}
+                </button>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-brand-ink mb-3">
+                  {t.journal}
+                </h2>
+                {me.ledger.length === 0 ? (
+                  <p className="text-sm text-brand-muted">{t.empty}</p>
+                ) : (
+                  <table className="w-full text-sm">
+                    <tbody>
+                      {me.ledger.map((l) => (
+                        <tr key={l.id} className="border-t border-brand-hair">
+                          <td className="py-2 text-brand-muted whitespace-nowrap">
+                            {fmt(l.at)}
+                          </td>
+                          <td className="py-2 text-brand-ink">
+                            {t[`k_${l.kind}`] ?? l.kind}
+                            {l.action
+                              ? ` · ${t[`a_${l.action}`] ?? l.action}`
+                              : ''}
+                            {l.action === 'block_open' && l.ref
+                              ? ` ${l.ref}`
+                              : ''}
+                          </td>
+                          <td
+                            className={`py-2 text-right tabular-nums ${l.d_balance > 0 ? 'text-brand-ink' : 'text-brand-muted'}`}
+                          >
+                            {l.d_balance > 0
+                              ? `+${l.d_balance}`
+                              : l.d_balance || ''}
+                          </td>
+                          <td className="py-2 text-right tabular-nums text-brand-muted">
+                            {l.balance_after}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </section>
+            </>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}

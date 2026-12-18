@@ -1,5 +1,5 @@
 -- «Справка по блоку» order + credit hold in ONE transaction (contract SITE ↔ CONVEYOR 18.12).
--- Needs CONVEYOR's migration (report_orders, report_order_events, report_order_new) applied first.
+-- Needs CONVEYOR's migration 20261218235900_report_orders.sql (report_orders, report_order_new, report_block_codes_ok) first.
 -- No credits → no order. Price is computed here from credit_settings (cost_block_brief × blocks), never taken from the client.
 -- Repeat with the same p_idem returns the same order id and charges nothing.
 create or replace function public.report_order_create(p_user uuid, p_block_codes text[], p_idem text)
@@ -10,8 +10,8 @@ declare
 begin
   k := coalesce(array_length(p_block_codes, 1), 0);
   if k = 0 or k > 20 then raise exception 'report_order_create: 1..20 blocks, got %', k; end if;
-  if exists (select 1 from unnest(p_block_codes) c where c is null or c !~ '^[A-Za-z0-9._:-]{1,64}$') then
-    raise exception 'report_order_create: bad block code';
+  if not report_block_codes_ok(p_block_codes) then        -- CONVEYOR's strict check, same as app/server/block_card.py
+    return jsonb_build_object('ok', false, 'error', 'bad_block_code');
   end if;
   w := _credit_wallet_lock(p_user);
   select * into prev from credit_ledger where idem_key = 'order:' || p_idem;

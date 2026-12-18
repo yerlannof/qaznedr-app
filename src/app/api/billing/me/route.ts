@@ -1,0 +1,70 @@
+import {
+  billingDb,
+  reply,
+  rpcCredit,
+  sessionUserId,
+  setting,
+} from '@/lib/billing/credits';
+import { getProvider } from '@/lib/billing/provider';
+
+export const dynamic = 'force-dynamic';
+
+/** GET /api/billing/me — the account page: balance, last 50 ledger rows, packs on sale, plugin keys. */
+export async function GET() {
+  const user = await sessionUserId();
+  if (!user) return reply({ error: 'unauthorized' }, 401);
+  const db = billingDb();
+  if (!db) return reply({ error: 'unavailable' }, 503);
+
+  const bonus = await setting<number>(db, 'signup_bonus', 0);
+  if (bonus > 0) {
+    await rpcCredit(db, 'credits_grant', {
+      p_user: user,
+      p_n: bonus,
+      p_kind: 'bonus',
+      p_ref_type: 'signup',
+      p_ref: user,
+      p_idem: `signup:${user}`,
+      p_actor: 'system',
+    }).catch(() => null); // repeat is a no-op; a failure must not break the page
+  }
+
+  const [w, l, p, k] = await Promise.all([
+    db
+      .from('credit_wallets')
+      .select('balance, held, expires_at')
+      .eq('user_id', user)
+      .maybeSingle(),
+    db
+      .from('credit_ledger')
+      .select(
+        'id, at, kind, d_balance, d_held, action, ref_type, ref, balance_after'
+      )
+      .eq('user_id', user)
+      .order('id', { ascending: false })
+      .limit(50),
+    db
+      .from('credit_packs')
+      .select('id, credits, price_kzt')
+      .eq('active', true)
+      .order('sort'),
+    db
+      .from('ext_installs')
+      .select('key_hash, created_at')
+      .eq('user_id', user)
+      .is('blocked', null)
+      .order('created_at'),
+  ]);
+  return reply({
+    balance: w.data?.balance ?? 0,
+    held: w.data?.held ?? 0,
+    expiresAt: w.data?.expires_at ?? null,
+    ledger: l.data ?? [],
+    packs: p.data ?? [],
+    cardPayment: !!getProvider(),
+    keys: (k.data ?? []).map((r) => ({
+      id: String(r.key_hash).slice(0, 8),
+      createdAt: r.created_at,
+    })),
+  });
+}

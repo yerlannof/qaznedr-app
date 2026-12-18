@@ -27,17 +27,29 @@ begin
   perform pg_temp.ok((r->>'balance')::int = 100 and (r2->>'repeat')::boolean, 'refund once, back to 100');
   r := credits_block_open(a, 'M-44-30-1', true);
   perform pg_temp.ok((r->>'charged')::int = 1, 'refunded open is not a free repeat');
+  -- real block code format (with parentheses)
+  r := credits_block_open(a, 'M-44-30-(10e-5b-25)', true);
+  perform pg_temp.ok((r->>'charged')::int = 1, 'real block code with parentheses accepted');
+  r := credits_refund((r->>'ledger_id')::bigint, 'test', 'site');
+  -- server cannot touch wallets or the ledger directly
+  begin update credit_wallets set balance = 1000000 where user_id = a; err := null; exception when others then err := sqlerrm; end;
+  perform pg_temp.ok(err like '%permission denied%', 'service_role cannot update wallet directly');
+  begin insert into credit_ledger (user_id, kind, d_balance, idem_key, balance_after, held_after, actor)
+        values (a, 'bonus', 999, 'x', 0, 0, 'x'); err := null; exception when others then err := sqlerrm; end;
+  perform pg_temp.ok(err like '%permission denied%', 'service_role cannot insert ledger directly');
   -- no credits
   r := credits_block_open(b, 'M-44-30-1', true);
   perform pg_temp.ok(r->>'error' = 'no_credits' and (select count(*) from credit_ledger where user_id = b) = 0, 'no credits: nothing written');
   -- order: create + hold, idempotent
-  o := report_order_create(a, array['M-44-30-1','M-44-30-3'], 'click-1');
+  o := report_order_create(a, array['M-44-30-(10e-5b-25)','M-44-30-(10e-5b-24)'], 'click-1');
   perform pg_temp.ok((o->>'charged')::int = 60 and (o->>'balance')::int = 39, 'order 2 blocks holds 60');
-  r := report_order_create(a, array['M-44-30-1','M-44-30-3'], 'click-1');
+  r := report_order_create(a, array['M-44-30-(10e-5b-25)','M-44-30-(10e-5b-24)'], 'click-1');
   perform pg_temp.ok((r->>'repeat')::boolean and r->>'order_id' = o->>'order_id' and (select count(*) from report_orders) = 1, 'order repeat: same id, one row');
   perform pg_temp.ok((select held from credit_wallets where user_id = a) = 60, 'held 60');
+  r := report_order_create(a, array['M-44-30-1'], 'click-bad');
+  perform pg_temp.ok(r->>'error' = 'bad_block_code' and (select count(*) from report_orders) = 1, 'bad block code: answer, no order');
   -- no credits → no order
-  r := report_order_create(b, array['M-44-30-1'], 'click-b');
+  r := report_order_create(b, array['M-44-30-(10e-5b-25)'], 'click-b');
   perform pg_temp.ok(r->>'error' = 'no_credits' and (select count(*) from report_orders where user_id = b) = 0, 'no credits: no order row');
   -- capture/release are not for service_role
   begin perform credits_capture((o->>'order_id')::uuid); err := null; exception when others then err := sqlerrm; end;
@@ -59,7 +71,7 @@ set role service_role;
 do $$
 declare a uuid := '00000000-0000-0000-0000-00000000000a'; o jsonb; err text; r jsonb;
 begin
-  o := report_order_create(a, array['L-43-1'], 'click-2');
+  o := report_order_create(a, array['L-43-1-(10a-5a-1)'], 'click-2');
   reset role;
   perform credits_release((o->>'order_id')::uuid, 'stop gate'); perform credits_release((o->>'order_id')::uuid, 'stop gate');
   perform pg_temp.ok((select balance from credit_wallets where user_id = a) = 39 and (select held from credit_wallets where user_id = a) = 0, 'release returns 30, once');
@@ -111,7 +123,7 @@ do $$ declare err text; begin
 end $$;
 set role authenticated;
 do $$ declare err text; begin
-  begin perform report_order_create('00000000-0000-0000-0000-00000000000a', array['X'], 'h'); err := null;
+  begin perform report_order_create('00000000-0000-0000-0000-00000000000a', array['M-44-30-(10e-5b-25)'], 'h'); err := null;
   exception when others then err := sqlerrm; end;
   perform pg_temp.ok(err like '%permission denied%', 'authenticated: order closed');
   begin perform count(*) from credit_wallets; err := null; exception when others then err := sqlerrm; end;

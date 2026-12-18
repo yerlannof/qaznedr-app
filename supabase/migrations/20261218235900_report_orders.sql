@@ -54,18 +54,31 @@ alter table public.report_orders add constraint report_orders_status_check check
 alter table public.report_orders add column if not exists review_clean boolean;
 alter table public.report_orders add column if not exists sample_check boolean;
 alter table public.report_orders add column if not exists postcheck_ok boolean;
+-- Повтор (ЗАДАЧИ 18.12, черновик): тот же клиент, тот же набор блоков, данные блока не менялись (отпечаток входа сборщика)
+-- в течение repeat_free_days → та же справка, кредиты назад.
+alter table public.report_orders add column if not exists inputs_sha256 text
+  check (inputs_sha256 is null or inputs_sha256 ~ '^[0-9a-f]{64}$');
+alter table public.report_orders add column if not exists reused_from uuid references public.report_orders (id);
 
--- Флаг ручной проверки и счётчик чистых справок подряд (одна строка).
+-- Настройки очереди (одна строка): флаг ручной проверки, счётчик чистых, числа ЗАДАЧ 18.12 — настройками, не кодом.
 create table if not exists public.report_review_settings (
   id boolean primary key default true check (id),
   manual_review boolean not null default true,
   clean_needed integer not null default 20 check (clean_needed >= 1),
   clean_streak integer not null default 0 check (clean_streak >= 0),
   sample_rate numeric not null default 0.2 check (sample_rate >= 0 and sample_rate <= 1),
+  order_ttl interval not null default interval '24 hours' check (order_ttl >= interval '1 hour'),
+  build_timeout interval not null default interval '15 minutes' check (build_timeout >= interval '1 minute'),
+  max_attempts integer not null default 2 check (max_attempts between 1 and 5),
+  repeat_free_days integer not null default 30 check (repeat_free_days between 0 and 365),
   updated_at timestamptz not null default now(),
   updated_by text not null default 'system',
   decision_ref text
 );
+alter table public.report_review_settings add column if not exists order_ttl interval not null default interval '24 hours';
+alter table public.report_review_settings add column if not exists build_timeout interval not null default interval '15 minutes';
+alter table public.report_review_settings add column if not exists max_attempts integer not null default 2;
+alter table public.report_review_settings add column if not exists repeat_free_days integer not null default 30;
 insert into public.report_review_settings (id) values (true) on conflict (id) do nothing;
 
 create table if not exists public.report_review_settings_events (
@@ -181,7 +194,9 @@ language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   o public.report_orders%rowtype;
   st public.report_review_settings%rowtype;
+  prev public.report_orders%rowtype;
   auto_ok boolean := false;
+  repeat_of uuid;
 begin
   if p_actor is null or length(p_actor) = 0 or length(p_actor) > 80 then
     raise exception 'report_order_step: actor обязателен' using errcode = '22023';
@@ -208,12 +223,27 @@ begin
     if (p->'gate_summary'->>'stop') is distinct from 'false' then
       raise exception 'report_order_step: review при stop≠false в gate_summary' using errcode = '22023';
     end if;
+    if p ? 'inputs_sha256' and coalesce(p->>'inputs_sha256', '') !~ '^[0-9a-f]{64}$' then
+      raise exception 'report_order_step: inputs_sha256 не sha256' using errcode = '22023';
+    end if;
     update public.report_orders set status = 'review', review_at = now(), updated_at = now(),
-      build_sha256 = p->>'build_sha256', file_key = p->>'file_key', gate_summary = p->'gate_summary'
+      build_sha256 = p->>'build_sha256', file_key = p->>'file_key', gate_summary = p->'gate_summary',
+      inputs_sha256 = p->>'inputs_sha256'
     where id = p_order;
-    -- автовыдача: ручная проверка выключена И ни одного гейта с ok≠true; иначе — ждёт человека
     select * into st from public.report_review_settings where id for update;
-    auto_ok := not st.manual_review
+    -- повтор: та же справка тому же клиенту, если набор блоков и отпечаток входа те же и срок не вышел
+    if p->>'inputs_sha256' is not null and st.repeat_free_days > 0 then
+      select r.id into repeat_of from public.report_orders r
+       where r.user_id = o.user_id and r.id <> o.id and r.status in ('ready', 'opened') and r.reused_from is null
+         and r.inputs_sha256 = p->>'inputs_sha256'
+         and r.ready_at > now() - make_interval(days => st.repeat_free_days)
+         and r.postcheck_ok is not false
+         and (select array_agg(x order by x) from unnest(r.block_codes) x)
+           = (select array_agg(x order by x) from unnest(o.block_codes) x)
+       order by r.ready_at desc limit 1;
+    end if;
+    -- автовыдача: ручная проверка выключена И ни одного гейта с ok≠true; иначе — ждёт человека
+    auto_ok := repeat_of is null and not st.manual_review
       and jsonb_typeof(p->'gate_summary'->'gates') = 'array'
       and jsonb_array_length(p->'gate_summary'->'gates') > 0
       and not exists (select 1 from jsonb_array_elements(p->'gate_summary'->'gates') g
@@ -227,14 +257,25 @@ begin
       file_key = coalesce(p->>'file_key', file_key)
     where id = p_order;
   elsif p_to = 'ready' then
-    if coalesce(p->>'approval_ref', '') = '' or (p_actor <> 'auto' and coalesce(p->>'reviewer', '') = '') then
+    if p_actor <> 'repeat' and (coalesce(p->>'approval_ref', '') = '' or (p_actor <> 'auto' and coalesce(p->>'reviewer', '') = '')) then
       raise exception 'report_order_step: ready без approval_ref / reviewer' using errcode = '22023';
     end if;
     if o.build_sha256 is null or o.file_key is null then
       raise exception 'report_order_step: ready без файла' using errcode = '22023';
     end if;
     select * into st from public.report_review_settings where id for update;
-    if p_actor = 'auto' then
+    if p_actor = 'repeat' then
+      select * into prev from public.report_orders where id = (p->>'reused_from')::uuid;
+      if not found or prev.user_id <> o.user_id or prev.status not in ('ready', 'opened')
+         or prev.inputs_sha256 is distinct from o.inputs_sha256 then
+        raise exception 'report_order_step: повтор без годной прежней справки' using errcode = '22023';
+      end if;
+      update public.report_orders set status = 'ready', ready_at = now(), updated_at = now(), reviewer = 'repeat',
+        approval_ref = 'repeat: ' || prev.id::text || ' (' || coalesce(prev.approval_ref, '') || ')',
+        reused_from = prev.id, file_key = prev.file_key, build_sha256 = prev.build_sha256
+      where id = p_order;
+      perform public.credits_release(p_order, 'repeat_free');     -- та же справка — бесплатно
+    elsif p_actor = 'auto' then
       if st.manual_review then
         raise exception 'report_order_step: автовыдача при включённой ручной проверке' using errcode = '22023';
       end if;
@@ -259,7 +300,9 @@ begin
       insert into public.report_review_settings_events (actor, what, manual_review, clean_streak, order_id)
       values (p_actor, case when (p->>'clean')::boolean then 'clean' else 'not_clean' end, st.manual_review, st.clean_streak, p_order);
     end if;
-    perform public.credits_capture(p_order);
+    if p_actor <> 'repeat' then
+      perform public.credits_capture(p_order);
+    end if;
   elsif p_to = 'opened' then
     update public.report_orders set status = 'opened', opened_at = now(), updated_at = now() where id = p_order;
   elsif p_to = 'new' then                           -- возврат в очередь после сбоя забирателя (повтор)
@@ -282,6 +325,10 @@ begin
 
   insert into public.report_order_events (order_id, from_status, to_status, actor, note)
   values (p_order, p_from, p_to, p_actor, nullif(p - 'gate_summary', '{}'::jsonb));
+  if repeat_of is not null then
+    perform public.report_order_step(p_order, 'review', 'ready', 'repeat', jsonb_build_object('reused_from', repeat_of));
+    return 'repeat_ready';
+  end if;
   if auto_ok then
     perform public.report_order_step(p_order, 'review', 'ready', 'auto',
       jsonb_build_object('approval_ref', 'auto: зелёные гейты, ручная проверка выключена (' || coalesce(st.decision_ref, '') || ')'));
@@ -291,14 +338,16 @@ begin
 end $$;
 
 -- Взять один заказ в сборку. Два забирателя не возьмут один заказ (skip locked).
-create or replace function public.report_order_take(p_worker text, p_max_attempts integer default 2)
+create or replace function public.report_order_take(p_worker text, p_max_attempts integer default null)
 returns table (id uuid, block_codes text[], attempts integer)
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   o public.report_orders%rowtype;
+  lim integer;
 begin
+  select coalesce(p_max_attempts, s.max_attempts) into lim from public.report_review_settings s where s.id;
   select * into o from public.report_orders r
-   where r.status = 'new' and r.attempts < p_max_attempts
+   where r.status = 'new' and r.attempts < lim
    order by r.created_at
    for update skip locked
    limit 1;
@@ -314,14 +363,20 @@ begin
 end $$;
 
 -- Сроки: building дольше p_build (упал забиратель) → снова new, если попытки есть, иначе failed;
--- new/building старше p_total → expired. Возвращает число тронутых заказов.
-create or replace function public.report_order_expire(p_build interval, p_total interval, p_max_attempts integer default 2)
+-- new/building/hold/review старше p_total → expired. Без аргументов — числа из report_review_settings. Возвращает число тронутых.
+create or replace function public.report_order_expire(p_build interval default null, p_total interval default null,
+                                                      p_max_attempts integer default null)
 returns integer
 language plpgsql security definer set search_path = public, pg_temp as $$
 declare
   r record;
   n integer := 0;
+  s public.report_review_settings%rowtype;
 begin
+  select * into s from public.report_review_settings where id;
+  p_build := coalesce(p_build, s.build_timeout);
+  p_total := coalesce(p_total, s.order_ttl);
+  p_max_attempts := coalesce(p_max_attempts, s.max_attempts);
   for r in select id, status, attempts, taken_at, created_at from public.report_orders
             where status in ('new', 'building', 'hold', 'review') order by created_at for update skip locked loop
     if r.created_at < now() - p_total then
@@ -369,6 +424,31 @@ begin
   where id returning * into st;
   insert into public.report_review_settings_events (actor, what, manual_review, clean_streak, decision_ref)
   values (p_actor, case when p_manual then 'manual_on' else 'manual_off' end, st.manual_review, st.clean_streak, p_decision_ref);
+  return 'ok';
+end $$;
+
+-- Числа очереди (ЗАДАЧИ). null — оставить как есть. Каждое изменение — строка в журнале с адресом решения.
+create or replace function public.report_settings_set(p_actor text, p_decision_ref text,
+  p_order_ttl interval default null, p_build_timeout interval default null, p_max_attempts integer default null,
+  p_sample_rate numeric default null, p_repeat_free_days integer default null)
+returns text
+language plpgsql security definer set search_path = public, pg_temp as $$
+declare
+  st public.report_review_settings%rowtype;
+begin
+  if coalesce(p_actor, '') = '' or coalesce(p_decision_ref, '') = '' then
+    raise exception 'report_settings_set: actor и адрес решения обязательны' using errcode = '22023';
+  end if;
+  update public.report_review_settings set
+    order_ttl = coalesce(p_order_ttl, order_ttl), build_timeout = coalesce(p_build_timeout, build_timeout),
+    max_attempts = coalesce(p_max_attempts, max_attempts), sample_rate = coalesce(p_sample_rate, sample_rate),
+    repeat_free_days = coalesce(p_repeat_free_days, repeat_free_days),
+    updated_at = now(), updated_by = p_actor
+  where id returning * into st;
+  insert into public.report_review_settings_events (actor, what, manual_review, clean_streak, decision_ref)
+  values (p_actor, 'settings: ttl=' || st.order_ttl || ' build=' || st.build_timeout || ' attempts=' || st.max_attempts
+          || ' sample=' || st.sample_rate || ' repeat_days=' || st.repeat_free_days,
+          st.manual_review, st.clean_streak, p_decision_ref);
   return 'ok';
 end $$;
 
@@ -443,6 +523,7 @@ revoke all on function public.report_order_step(uuid, text, text, text, jsonb),
                        public.report_order_open(uuid, uuid),
                        public.report_order_new(uuid, uuid, text[], integer),
                        public.report_review_set(boolean, text, text),
+                       public.report_settings_set(text, text, interval, interval, integer, numeric, integer),
                        public.report_order_postcheck(uuid, boolean, text, text) from public, anon, authenticated;
 grant execute on function public.report_order_step(uuid, text, text, text, jsonb) to service_role;
 grant execute on function public.report_order_take(text, integer) to service_role;
@@ -451,6 +532,7 @@ grant execute on function public.report_order_open(uuid, uuid) to service_role;
 -- report_order_new — только владельцу (зовёт report_order_create САЙТА, SECURITY DEFINER): без резерва заказ не создать.
 revoke all on function public.report_order_new(uuid, uuid, text[], integer) from service_role;
 grant execute on function public.report_review_set(boolean, text, text) to service_role;
+grant execute on function public.report_settings_set(text, text, interval, interval, integer, numeric, integer) to service_role;
 grant execute on function public.report_order_postcheck(uuid, boolean, text, text) to service_role;
 -- Служебные функции (триггеры, проверки формата) наружу не нужны.
 revoke all on function public.report_append_only(), public.report_orders_no_delete(), public.report_orders_created_event()

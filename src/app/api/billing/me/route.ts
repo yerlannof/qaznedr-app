@@ -57,7 +57,7 @@ export async function GET() {
     db
       .from('report_orders')
       .select(
-        'id, block_codes, status, created_at, ready_at, repeat_of, credits_held'
+        'id, block_codes, status, error, created_at, ready_at, repeat_of, credits_held'
       )
       .eq('user_id', user)
       .order('created_at', { ascending: false })
@@ -80,9 +80,13 @@ export async function GET() {
     orders: (o.data ?? []).map((r) => ({
       id: r.id,
       blocks: r.block_codes,
+      // CONVEYOR 18.12: a free repeat whose block data changed is stopped with no_credits_after_update when the
+      // balance cannot cover the new brief: nothing was charged, the client has to pay and order again.
       status: ['ready', 'opened'].includes(r.status)
         ? 'ready'
-        : ['failed', 'stop', 'rejected', 'expired'].includes(r.status)
+        : r.status === 'stop' && r.error === 'no_credits_after_update'
+          ? 'needs_payment'
+          : ['failed', 'stop', 'rejected', 'expired'].includes(r.status)
           ? 'closed'
           : 'building',
       createdAt: r.created_at,

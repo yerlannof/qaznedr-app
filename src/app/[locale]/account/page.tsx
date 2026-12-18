@@ -25,6 +25,8 @@ const T: Record<Lang, Record<string, string>> = {
     st_ready: 'готова — открыть',
     st_building: 'собирается',
     st_closed: 'не собрана, кредиты возвращены',
+    st_closed_free: 'не собрана, кредиты не списывались',
+    st_pay: 'данные по блоку обновились — нужна оплата, закажите заново',
     freeRep: 'повтор, бесплатно',
     title: 'Кредиты и ключ плагина',
     balance: 'Баланс',
@@ -64,6 +66,8 @@ const T: Record<Lang, Record<string, string>> = {
     st_ready: 'дайын — ашу',
     st_building: 'жиналуда',
     st_closed: 'жиналмады, кредиттер қайтарылды',
+    st_closed_free: 'жиналмады, кредиттер алынбады',
+    st_pay: 'блок деректері жаңарды — төлем қажет, қайта тапсырыс беріңіз',
     freeRep: 'қайталау, тегін',
     title: 'Кредиттер және плагин кілті',
     balance: 'Баланс',
@@ -104,6 +108,8 @@ const T: Record<Lang, Record<string, string>> = {
     st_ready: 'ready — open',
     st_building: 'being built',
     st_closed: 'not built, credits returned',
+    st_closed_free: 'not built, no credits were charged',
+    st_pay: 'block data has been updated — payment needed, please order again',
     freeRep: 'repeat, free',
     title: 'Credits and plugin key',
     balance: 'Balance',
@@ -143,6 +149,8 @@ const T: Record<Lang, Record<string, string>> = {
     st_ready: '已完成 — 打开',
     st_building: '生成中',
     st_closed: '未生成，积分已退回',
+    st_closed_free: '未生成，未扣积分',
+    st_pay: '区块数据已更新——需要付费，请重新下单',
     freeRep: '重复，免费',
     title: '积分与插件密钥',
     balance: '余额',
@@ -194,7 +202,7 @@ type Me = {
   orders: {
     id: string;
     blocks: string[];
-    status: 'ready' | 'building' | 'closed';
+    status: 'ready' | 'building' | 'closed' | 'needs_payment';
     createdAt: string;
     free: boolean;
   }[];
@@ -388,7 +396,11 @@ export default function CreditsPage() {
                             <span className="text-brand-muted">
                               {o.status === 'building'
                                 ? t.st_building
-                                : t.st_closed}
+                                : o.status === 'needs_payment'
+                                  ? t.st_pay
+                                  : o.free
+                                    ? t.st_closed_free
+                                    : t.st_closed}
                             </span>
                           )}
                         </span>

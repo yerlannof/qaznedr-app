@@ -34,6 +34,17 @@ const T: Record<Lang, Record<string, string>> = {
     credits: 'кредитов',
     buy: 'Пополнить',
     buyBtn: 'Купить',
+    plans: 'Тарифы',
+    perMonth: 'в месяц',
+    priceMonth: '/ месяц',
+    priceYear: '/ год, кредиты помесячно',
+    topups: 'Докупить кредиты',
+    topupHint: 'Пакеты докупки — только к действующему тарифу. Живут {d} дней.',
+    burnSoon: 'До {at} нужно потратить: {n}',
+    renew: 'Продлить',
+    planOn: 'Тариф: {n} в месяц, оплачен до {at}',
+    planBurn: 'Кредиты тарифа живут до конца оплаченного месяца.',
+    needsPlan: 'Сначала выберите тариф.',
     noPrice: 'цена скоро',
     payOff: 'Оплата картой скоро. Пока — по счёту: напишите нам.',
     journal: 'Журнал',
@@ -75,6 +86,17 @@ const T: Record<Lang, Record<string, string>> = {
     credits: 'кредит',
     buy: 'Толықтыру',
     buyBtn: 'Сатып алу',
+    plans: 'Тарифтер',
+    perMonth: 'айына',
+    priceMonth: '/ ай',
+    priceYear: '/ жыл, кредиттер ай сайын',
+    topups: 'Кредит сатып алу',
+    topupHint: 'Қосымша пакеттер — тек белсенді тарифке. {d} күн жарамды.',
+    burnSoon: '{at} дейін жұмсау керек: {n}',
+    renew: 'Ұзарту',
+    planOn: 'Тариф: айына {n}, {at} дейін төленген',
+    planBurn: 'Тариф кредиттері төленген айдың соңына дейін жарамды.',
+    needsPlan: 'Алдымен тарифті таңдаңыз.',
     noPrice: 'бағасы жақында',
     payOff: 'Картамен төлеу жақында. Әзірге — шот бойынша: бізге жазыңыз.',
     journal: 'Журнал',
@@ -117,6 +139,17 @@ const T: Record<Lang, Record<string, string>> = {
     credits: 'credits',
     buy: 'Top up',
     buyBtn: 'Buy',
+    plans: 'Plans',
+    perMonth: 'per month',
+    priceMonth: '/ month',
+    priceYear: '/ year, credits monthly',
+    topups: 'Top up credits',
+    topupHint: 'Top-up packs work only with an active plan. Valid {d} days.',
+    burnSoon: 'Use by {at}: {n}',
+    renew: 'Renew',
+    planOn: 'Plan: {n} per month, paid until {at}',
+    planBurn: 'Plan credits are valid until the end of the paid month.',
+    needsPlan: 'Choose a plan first.',
     noPrice: 'price soon',
     payOff:
       'Card payment is coming soon. For now, pay by invoice: write to us.',
@@ -158,6 +191,17 @@ const T: Record<Lang, Record<string, string>> = {
     credits: '积分',
     buy: '充值',
     buyBtn: '购买',
+    plans: '套餐',
+    perMonth: '每月',
+    priceMonth: '/ 月',
+    priceYear: '/ 年，积分按月发放',
+    topups: '加购积分',
+    topupHint: '加购包仅限有效套餐用户使用，有效期 {d} 天。',
+    burnSoon: '{at} 前需使用：{n}',
+    renew: '续订',
+    planOn: '套餐：每月 {n}，已付至 {at}',
+    planBurn: '套餐积分在已付月份结束前有效。',
+    needsPlan: '请先选择套餐。',
     noPrice: '价格即将公布',
     payOff: '银行卡支付即将开通。目前可凭发票付款，请联系我们。',
     journal: '记录',
@@ -196,7 +240,17 @@ type Me = {
     ref: string | null;
     balance_after: number;
   }[];
-  packs: { id: string; credits: number; price_kzt: number | null }[];
+  packs: {
+    id: string;
+    credits: number;
+    price_kzt: number | null;
+    kind: 'pack' | 'plan' | 'test';
+    period: 'month' | 'year' | null;
+    validDays: number | null;
+  }[];
+  plan: { pack: string; period: string; paidUntil: string } | null;
+  burn: { n: number; at: string } | null;
+  topupNeedsPlan: boolean;
   cardPayment: boolean;
   keys: { id: string; createdAt: string }[];
   orders: {
@@ -292,6 +346,16 @@ export default function CreditsPage() {
             ? 'en-GB'
             : 'ru-RU'
     );
+  const day = (iso: string) =>
+    new Date(iso).toLocaleDateString(
+      lang === 'kz'
+        ? 'kk-KZ'
+        : lang === 'zh'
+          ? 'zh-CN'
+          : lang === 'en'
+            ? 'en-GB'
+            : 'ru-RU'
+    );
 
   return (
     <>
@@ -323,6 +387,36 @@ export default function CreditsPage() {
                   </span>
                 )}
               </section>
+              {(me.plan || me.burn) && (
+                <section className="text-sm text-brand-muted -mt-5 space-y-1">
+                  {me.plan && (
+                    <p>
+                      {t.planOn
+                        .replace(
+                          '{n}',
+                          ((n) =>
+                            n == null
+                              ? ''
+                              : `${n} ${lang === 'ru' ? ruPl(n) : t.credits}`)(
+                            me.packs.find((x) => x.id === me.plan?.pack)
+                              ?.credits
+                          )
+                        )
+                        .replace('{at}', day(me.plan.paidUntil))}
+                    </p>
+                  )}
+                  {me.burn && (
+                    <p>
+                      {t.burnSoon
+                        .replace(
+                          '{n}',
+                          `${me.burn.n} ${lang === 'ru' ? ruPl(me.burn.n) : t.credits}`
+                        )
+                        .replace('{at}', day(me.burn.at))}
+                    </p>
+                  )}
+                </section>
+              )}
 
               <section>
                 <h2 className="text-lg font-semibold text-brand-ink mb-3">
@@ -331,30 +425,96 @@ export default function CreditsPage() {
                 {!me.cardPayment && (
                   <p className="text-sm text-brand-muted mb-3">{t.payOff}</p>
                 )}
-                <div className="grid sm:grid-cols-3 gap-3">
-                  {me.packs.map((p) => (
-                    <div
-                      key={p.id}
-                      className="border border-brand-hair rounded-lg p-4"
-                    >
-                      <div className="text-xl font-semibold text-brand-ink tabular-nums">
-                        {p.credits}{' '}
-                        {lang === 'ru' ? ruPl(p.credits) : t.credits}
-                      </div>
-                      <div className="text-sm text-brand-muted mb-3">
-                        {p.price_kzt
-                          ? `${p.price_kzt.toLocaleString('ru-RU')} ₸`
-                          : t.noPrice}
-                      </div>
-                      <button
-                        disabled={busy || !p.price_kzt || !me.cardPayment}
-                        onClick={() => buy(p.id)}
-                        className="px-4 py-2 text-sm rounded-lg bg-brand-pill text-brand-pill-ink disabled:opacity-40"
-                      >
-                        {t.buyBtn}
-                      </button>
+                {me.packs.some((x) => x.kind === 'plan') && (
+                  <>
+                    <h3 className="text-sm font-semibold text-brand-ink mb-2">
+                      {t.plans}
+                    </h3>
+                    <p className="text-sm text-brand-muted mb-3">
+                      {t.planBurn}
+                    </p>
+                    <div className="grid sm:grid-cols-4 gap-3 mb-6">
+                      {me.packs
+                        .filter((x) => x.kind === 'plan')
+                        .map((p) => (
+                          <div
+                            key={p.id}
+                            className={`border rounded-lg p-4 ${me.plan?.pack === p.id ? 'border-brand-ink' : 'border-brand-hair'}`}
+                          >
+                            <div className="text-xl font-semibold text-brand-ink tabular-nums">
+                              {p.credits}
+                            </div>
+                            <div className="text-sm text-brand-muted">
+                              {lang === 'ru' ? ruPl(p.credits) : t.credits}{' '}
+                              {t.perMonth}
+                            </div>
+                            <div className="text-sm text-brand-ink my-3">
+                              {p.price_kzt
+                                ? `${p.price_kzt.toLocaleString('ru-RU')} ₸ ${p.period === 'year' ? t.priceYear : t.priceMonth}`
+                                : t.noPrice}
+                            </div>
+                            <button
+                              disabled={busy || !p.price_kzt || !me.cardPayment}
+                              onClick={() => buy(p.id)}
+                              className="px-4 py-2 text-sm rounded-lg bg-brand-pill text-brand-pill-ink disabled:opacity-40"
+                            >
+                              {me.plan?.pack === p.id ? t.renew : t.buyBtn}
+                            </button>
+                          </div>
+                        ))}
                     </div>
-                  ))}
+                    <h3 className="text-sm font-semibold text-brand-ink mb-2">
+                      {t.topups}
+                    </h3>
+                    {me.topupNeedsPlan && (
+                      <p className="text-sm text-brand-muted mb-3">
+                        {t.topupHint.replace(
+                          '{d}',
+                          String(
+                            me.packs.find((x) => x.kind === 'pack')
+                              ?.validDays ?? 90
+                          )
+                        )}
+                      </p>
+                    )}
+                  </>
+                )}
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {me.packs
+                    .filter((x) => x.kind !== 'plan')
+                    .map((p) => (
+                      <div
+                        key={p.id}
+                        className="border border-brand-hair rounded-lg p-4"
+                      >
+                        <div className="text-xl font-semibold text-brand-ink tabular-nums">
+                          {p.credits}{' '}
+                          {lang === 'ru' ? ruPl(p.credits) : t.credits}
+                        </div>
+                        <div className="text-sm text-brand-muted mb-3">
+                          {p.price_kzt
+                            ? `${p.price_kzt.toLocaleString('ru-RU')} ₸`
+                            : t.noPrice}
+                        </div>
+                        <button
+                          disabled={
+                            busy ||
+                            !p.price_kzt ||
+                            !me.cardPayment ||
+                            (p.kind === 'pack' && me.topupNeedsPlan && !me.plan)
+                          }
+                          title={
+                            p.kind === 'pack' && me.topupNeedsPlan && !me.plan
+                              ? t.needsPlan
+                              : undefined
+                          }
+                          onClick={() => buy(p.id)}
+                          className="px-4 py-2 text-sm rounded-lg bg-brand-pill text-brand-pill-ink disabled:opacity-40"
+                        >
+                          {t.buyBtn}
+                        </button>
+                      </div>
+                    ))}
                 </div>
               </section>
 

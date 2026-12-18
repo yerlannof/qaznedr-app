@@ -1,4 +1,9 @@
-import { billingDb, reply, sessionUserId } from '@/lib/billing/credits';
+import {
+  billingDb,
+  reply,
+  sessionUserId,
+  setting,
+} from '@/lib/billing/credits';
 import { getProvider, packOnSale } from '@/lib/billing/provider';
 
 export const dynamic = 'force-dynamic';
@@ -25,12 +30,25 @@ export async function POST(request: Request) {
   }
   const { data: pack } = await db
     .from('credit_packs')
-    .select('id, credits, price_kzt, active')
+    .select('*') // v2: kind / period; v1: absent
     .eq('id', packId)
     .maybeSingle();
   if (!pack || !pack.active || !packOnSale(String(pack.id), provider))
     return reply({ error: 'no_pack' }, 404);
   if (!pack.price_kzt) return reply({ error: 'no_price' }, 409);
+  // Erlan 18.12: a top-up pack is sold only to a client with an active plan (like Higgsfield).
+  if (
+    pack.kind === 'pack' &&
+    (await setting<boolean>(db, 'topup_needs_plan', false))
+  ) {
+    const { data: sub } = await db
+      .from('credit_subscriptions')
+      .select('id')
+      .eq('user_id', user)
+      .eq('status', 'active')
+      .maybeSingle();
+    if (!sub) return reply({ error: 'needs_plan' }, 409);
+  }
 
   const { data: pay, error } = await db
     .from('payments_credits')
@@ -49,7 +67,10 @@ export async function POST(request: Request) {
   const { redirectUrl } = await provider.createCheckout({
     paymentId: pay.id,
     amountKzt: pack.price_kzt,
-    description: `QAZNEDR: ${pack.credits} credits`,
+    description:
+      pack.kind === 'plan'
+        ? `QAZNEDR: plan ${pack.credits} credits/month, ${pack.period}`
+        : `QAZNEDR: ${pack.credits} credits`,
     successUrl: `${origin}/${locale}/account?paid=${pay.id}`,
     webhookUrl: `${origin}/api/billing/webhook/${provider.name}`,
   });

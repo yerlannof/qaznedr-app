@@ -29,7 +29,8 @@ export async function GET() {
     }).catch(() => null); // repeat is a no-op; a failure must not break the page
   }
 
-  const [w, l, p, k, o] = await Promise.all([
+  const needsPlan = await setting<boolean>(db, 'topup_needs_plan', false);
+  const [w, l, p, k, o, s, b] = await Promise.all([
     db
       .from('credit_wallets')
       .select('balance, held, expires_at')
@@ -45,7 +46,7 @@ export async function GET() {
       .limit(50),
     db
       .from('credit_packs')
-      .select('id, credits, price_kzt')
+      .select('*') // v2 adds kind / period / valid_days; with v1 they are simply absent
       .eq('active', true)
       .order('sort'),
     db
@@ -62,15 +63,44 @@ export async function GET() {
       .eq('user_id', user)
       .order('created_at', { ascending: false })
       .limit(30),
+    // credits v2 tables: absent before v2 is applied → error → treated as «no plan», «nothing burns»
+    db
+      .from('credit_subscriptions')
+      .select('pack_id, period, paid_until')
+      .eq('user_id', user)
+      .eq('status', 'active')
+      .maybeSingle(),
+    db
+      .from('credit_lots')
+      .select('left_n, expires_at')
+      .eq('user_id', user)
+      .gt('left_n', 0)
+      .not('expires_at', 'is', null)
+      .order('expires_at')
+      .limit(1),
   ]);
+  const sub = s.error ? null : s.data;
+  const burn = b.error ? null : (b.data?.[0] ?? null);
   return reply({
     balance: w.data?.balance ?? 0,
     held: w.data?.held ?? 0,
     expiresAt: w.data?.expires_at ?? null,
     ledger: l.data ?? [],
-    packs: (p.data ?? []).filter((x) =>
-      packOnSale(String(x.id), getProvider())
-    ),
+    packs: (p.data ?? [])
+      .filter((x) => packOnSale(String(x.id), getProvider()))
+      .map((x) => ({
+        id: x.id,
+        credits: x.credits,
+        price_kzt: x.price_kzt,
+        kind: x.kind ?? 'pack',
+        period: x.period ?? null,
+        validDays: x.valid_days ?? null,
+      })),
+    plan: sub
+      ? { pack: sub.pack_id, period: sub.period, paidUntil: sub.paid_until }
+      : null,
+    burn: burn ? { n: burn.left_n, at: burn.expires_at } : null,
+    topupNeedsPlan: !!needsPlan,
     cardPayment: !!getProvider(),
     keys: (k.data ?? []).map((r) => ({
       id: String(r.key_hash).slice(0, 8),
@@ -87,8 +117,8 @@ export async function GET() {
         : r.status === 'stop' && r.error === 'no_credits_after_update'
           ? 'needs_payment'
           : ['failed', 'stop', 'rejected', 'expired'].includes(r.status)
-          ? 'closed'
-          : 'building',
+            ? 'closed'
+            : 'building',
       createdAt: r.created_at,
       free: !!r.repeat_of && !r.credits_held,
     })),

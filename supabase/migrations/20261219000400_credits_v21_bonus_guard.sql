@@ -185,8 +185,10 @@ begin
   if found then return jsonb_build_object('ok', true, 'repeat', true, 'outcome', c.outcome); end if;
   -- a bonus given before v2.1 (site's direct grant): record it so its e-mail and device count as used
   if exists (select 1 from credit_ledger where idem_key = 'signup:' || p_user) then
-    insert into credit_bonus_claims (user_id, email_norm, device, ip_hash, outcome)
-    values (p_user, e, nullif(p_device, ''), nullif(p_ip_hash, ''), 'legacy') on conflict do nothing;
+    -- at = when the bonus was given, not this visit: old users on one IP must not look like a farm today
+    insert into credit_bonus_claims (user_id, at, email_norm, device, ip_hash, outcome)
+    values (p_user, (select at from credit_ledger where idem_key = 'signup:' || p_user),
+            e, nullif(p_device, ''), nullif(p_ip_hash, ''), 'legacy') on conflict do nothing;
     return jsonb_build_object('ok', true, 'repeat', true, 'outcome', 'legacy');
   end if;
   n := coalesce((credit_setting('signup_bonus'))::text::int, 0);

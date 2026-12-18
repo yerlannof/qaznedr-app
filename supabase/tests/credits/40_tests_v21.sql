@@ -50,6 +50,32 @@ select credits_signup_bonus('f0000000-0000-0000-0000-000000000010', 'Nine+again@
 reset role;
 select pg_temp.ok((:'b10')::jsonb->>'outcome' = 'email_used', 'legacy e-mail blocks a new account');
 
+-- legacy claims keep the time of the old bonus (ПРАВКА ПОРЯДОЧКИ dfde009df7): (a) 3 legacy older than 24 h on one IP
+-- do not block a newcomer and do not look like a farm; (b) a legacy younger than 24 h counts
+insert into marketplace_accounts select ('f1000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid from generate_series(1, 9) i;
+select credits_grant(('f1000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid, 20, 'bonus', 'signup', 'old' || i,
+                     'signup:f1000000-0000-0000-0000-' || lpad(i::text, 12, '0'), 'system') is not null
+  from generate_series(1, 7) i;
+alter table credit_ledger disable trigger credit_ledger_no_update;          -- test only: the bonus was given 3 days ago
+update credit_ledger set at = now() - interval '3 days'
+ where idem_key in (select 'signup:f1000000-0000-0000-0000-' || lpad(i::text, 12, '0') from generate_series(1, 3) i);
+alter table credit_ledger enable trigger credit_ledger_no_update;
+set role service_role;
+select credits_signup_bonus(('f1000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid, 'old' || i || '@mail.ru', 'OD' || i, 'IOLD')->>'outcome'
+  from generate_series(1, 3) i;
+select credits_signup_bonus('f1000000-0000-0000-0000-000000000008', 'new8@mail.ru', 'ND8', 'IOLD') as l8 \gset
+reset role;
+select pg_temp.ok((select count(*) from credit_bonus_claims where ip_hash = 'IOLD' and outcome = 'legacy' and at < now() - interval '2 days') = 3,
+                  'legacy claims keep the old bonus time');
+select pg_temp.ok((:'l8')::jsonb->>'outcome' = 'granted', '(a) 3 old legacy on one IP: newcomer still granted');
+set role service_role;
+select pg_temp.ok(not exists (select 1 from credits_farm_watch(24, 3) where grp = 'ip' and grp_key = 'IOLD'), '(a) sensor quiet on old legacy');
+select credits_signup_bonus(('f1000000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid, 'young' || i || '@mail.ru', 'YD' || i, 'IYNG')->>'outcome'
+  from generate_series(4, 6) i;
+select credits_signup_bonus('f1000000-0000-0000-0000-000000000009', 'new9@mail.ru', 'ND9', 'IYNG') as l9 \gset
+reset role;
+select pg_temp.ok((:'l9')::jsonb->>'outcome' = 'ip_limit', '(b) 3 fresh legacy on one IP: count toward the limit');
+
 -- bonus pays only for block_open / geolog_q
 do $$ declare u uuid := pg_temp.u(1); r jsonb; begin
   -- (release returns void)

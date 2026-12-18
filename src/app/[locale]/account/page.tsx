@@ -8,6 +8,15 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { Loader2, KeyRound, Coins, Copy } from 'lucide-react';
 
 type Lang = 'ru' | 'kz' | 'en' | 'zh';
+const ruPl = (n: number) => {
+  const a = n % 10;
+  const b = n % 100;
+  return a === 1 && b !== 11
+    ? 'кредит'
+    : a >= 2 && a <= 4 && (b < 12 || b > 14)
+      ? 'кредита'
+      : 'кредитов';
+};
 const T: Record<Lang, Record<string, string>> = {
   ru: {
     orders: 'Мои справки',
@@ -279,7 +288,7 @@ export default function CreditsPage() {
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
+      <div className="min-h-screen bg-brand-surface pt-16 lg:pt-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
           <h1 className="text-2xl font-bold text-brand-ink">{t.title}</h1>
           {!me ? (
@@ -297,7 +306,9 @@ export default function CreditsPage() {
                 <span className="text-4xl font-bold text-brand-ink tabular-nums">
                   {me.balance}
                 </span>
-                <span className="text-brand-muted">{t.credits}</span>
+                <span className="text-brand-muted">
+                  {lang === 'ru' ? ruPl(me.balance) : t.credits}
+                </span>
                 {me.held > 0 && (
                   <span className="text-sm text-brand-muted">
                     · {me.held} {t.held}
@@ -319,7 +330,8 @@ export default function CreditsPage() {
                       className="border border-brand-hair rounded-lg p-4"
                     >
                       <div className="text-xl font-semibold text-brand-ink tabular-nums">
-                        {p.credits} {t.credits}
+                        {p.credits}{' '}
+                        {lang === 'ru' ? ruPl(p.credits) : t.credits}
                       </div>
                       <div className="text-sm text-brand-muted mb-3">
                         {p.price_kzt
@@ -474,7 +486,7 @@ export default function CreditsPage() {
             </>
           )}
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     paymentId: pay.id,
     amountKzt: pack.price_kzt,
     description: `QAZNEDR: ${pack.credits} credits`,
-    successUrl: `${origin}/${locale}/dashboard/credits?paid=${pay.id}`,
+    successUrl: `${origin}/${locale}/account?paid=${pay.id}`,
     webhookUrl: `${origin}/api/billing/webhook/${provider.name}`,
   });
   return reply({ redirectUrl });

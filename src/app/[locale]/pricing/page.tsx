@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Navigation from '@/components/layouts/Navigation';
 import Footer from '@/components/layouts/Footer';
-import { loadCatalog, type CatalogPack } from '@/lib/billing/catalog';
+import { loadCatalog } from '@/lib/billing/catalog';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { HREFLANG, toLocale, type Locale } from '@/lib/seo/site';
 
@@ -11,6 +11,7 @@ export const revalidate = 300;
 
 const T: Record<Locale, Record<string, string>> = {
   ru: {
+    yearLine: 'за год {p} ₸ (−{d} %)',
     seoTitle: 'Плагин и справки по блокам — цены',
     seoDesc:
       'Кредиты: открыть блок в плагине, справка по блоку, вопрос цифровому геологу. Тарифы помесячно.',
@@ -56,6 +57,7 @@ const T: Record<Locale, Record<string, string>> = {
     cta: 'Войти и получить ключ плагина',
   },
   kz: {
+    yearLine: 'жылына {p} ₸ (−{d} %)',
     seoTitle: 'Плагин және блок бойынша анықтамалар — бағалар',
     seoDesc:
       'Кредиттер: плагинде блокты ашу, блок бойынша анықтама, цифрлық геологқа сұрақ. Айлық тарифтер.',
@@ -100,6 +102,7 @@ const T: Record<Locale, Record<string, string>> = {
     cta: 'Кіру және плагин кілтін алу',
   },
   en: {
+    yearLine: '{p} ₸ per year (−{d} %)',
     seoTitle: 'Plugin and block briefs — pricing',
     seoDesc:
       'Credits: open a block in the plugin, a block brief, a question to the digital geologist. Monthly plans.',
@@ -145,6 +148,7 @@ const T: Record<Locale, Record<string, string>> = {
     cta: 'Sign in and get a plugin key',
   },
   zh: {
+    yearLine: '按年 {p} ₸（−{d} %）',
     seoTitle: '插件与区块简报 — 价格',
     seoDesc: '积分：在插件中打开区块、区块简报、向数字地质师提问。按月套餐。',
     eyebrow: '插件与简报',
@@ -236,26 +240,46 @@ export default async function PricingPage({
       ].filter((r) => r.n > 0)
     : [];
 
-  const planCard = (p: CatalogPack) => (
-    <div key={p.id} className="border border-brand-hair rounded-lg p-5">
-      <div className="font-serif text-3xl text-brand-ink tabular-nums">
-        {p.credits}
-      </div>
-      <div className="text-sm text-brand-muted">
-        {credits(t, p.credits, ru).replace(/^\d+\s*/, '')} {t.perMonth}
-      </div>
-      <div className="mt-4 text-base text-brand-ink tabular-nums">
-        {p.priceKzt
-          ? `${money(p.priceKzt)} ${p.period === 'year' ? t.year : t.month}`
-          : t.noPrice}
-      </div>
-      {p.priceKzt && p.period === 'year' ? (
-        <div className="text-xs text-brand-muted tabular-nums">
-          {t.yearEq.replace('{p}', money(Math.round(p.priceKzt / 12)))}
+  // One card per volume: the monthly price, and the year price on its own line (Erlan 18.12: year −20 %).
+  const volumes = [...new Set(c.plans.map((p) => p.credits))];
+  const planCard = (credits_: number) => {
+    const m = c.plans.find(
+      (p) => p.credits === credits_ && p.period === 'month'
+    );
+    const y = c.plans.find(
+      (p) => p.credits === credits_ && p.period === 'year'
+    );
+    const off =
+      m?.priceKzt && y?.priceKzt
+        ? Math.round((1 - y.priceKzt / (m.priceKzt * 12)) * 100)
+        : 0;
+    return (
+      <div key={credits_} className="border border-brand-hair rounded-lg p-5">
+        <div className="font-serif text-3xl text-brand-ink tabular-nums">
+          {credits_}
         </div>
-      ) : null}
-    </div>
-  );
+        <div className="text-sm text-brand-muted">
+          {credits(t, credits_, ru).replace(/^\d+\s*/, '')} {t.perMonth}
+        </div>
+        <div className="mt-4 text-base text-brand-ink tabular-nums">
+          {m?.priceKzt
+            ? `${money(m.priceKzt)} ${t.month}`
+            : y?.priceKzt
+              ? t.yearEq.replace('{p}', money(Math.round(y.priceKzt / 12)))
+              : t.noPrice}
+        </div>
+        {y?.priceKzt ? (
+          <div className="text-xs text-brand-muted tabular-nums">
+            {off > 0
+              ? t.yearLine
+                  .replace('{p}', money(y.priceKzt))
+                  .replace('{d}', String(off))
+              : `${money(y.priceKzt)} ${t.year}`}
+          </div>
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -292,7 +316,7 @@ export default async function PricingPage({
             <h2 className="font-serif text-2xl text-brand-ink tracking-tight mb-6">
               {t.whatTitle}
             </h2>
-            <div className="divide-y divide-brand-line">
+            <div data-float-avoid className="divide-y divide-brand-line">
               {costRows.map((r) => (
                 <div
                   key={r.name}
@@ -325,8 +349,11 @@ export default async function PricingPage({
           {c.plans.length > 0 ? (
             <>
               <p className="text-sm text-brand-muted mb-6">{t.plansNote}</p>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {c.plans.map(planCard)}
+              <div
+                data-float-avoid
+                className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3"
+              >
+                {volumes.map(planCard)}
               </div>
             </>
           ) : (

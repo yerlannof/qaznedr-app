@@ -110,7 +110,12 @@ export async function GET() {
       ? 0
       : (bl.data ?? []).reduce((t, x) => t + (x.left_n as number), 0),
     topupNeedsPlan: !!needsPlan,
-    cardPayment: !!getProvider(),
+    // real packs need Erlan's prices_approved; the test provider (preview only) sells test-* packs only
+    cardPayment:
+      !!getProvider() &&
+      (getProvider()?.name === 'test' ||
+        String(await setting<unknown>(db, 'prices_approved', false)) ===
+          'true'),
     keys: (k.data ?? []).map((r) => ({
       id: String(r.key_hash).slice(0, 8),
       createdAt: r.created_at,

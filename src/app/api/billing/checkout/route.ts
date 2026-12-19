@@ -4,7 +4,11 @@ import {
   sessionUserId,
   setting,
 } from '@/lib/billing/credits';
-import { getProvider, packOnSale } from '@/lib/billing/provider';
+import {
+  getProvider,
+  packOnSale,
+  TEST_PACK_PREFIX,
+} from '@/lib/billing/provider';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +40,12 @@ export async function POST(request: Request) {
   if (!pack || !pack.active || !packOnSale(String(pack.id), provider))
     return reply({ error: 'no_pack' }, 404);
   if (!pack.price_kzt) return reply({ error: 'no_price' }, 409);
+  // Prices in tenge are Erlan's word: a real pack is sold only after the row prices_approved = true (test-* packs are exempt).
+  if (
+    !String(pack.id).startsWith(TEST_PACK_PREFIX) &&
+    String(await setting<unknown>(db, 'prices_approved', false)) !== 'true'
+  )
+    return reply({ error: 'prices_not_approved' }, 409);
   // Erlan 18.12: a top-up pack is sold only to a client with an active plan (like Higgsfield).
   if (
     pack.kind === 'pack' &&

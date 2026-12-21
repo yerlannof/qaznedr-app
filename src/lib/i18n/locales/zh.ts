@@ -1538,6 +1538,10 @@ export const zh = {
     poweredBy: '技术提供',
   },
   errors: {
+    unavailableTitle: '页面暂时无法访问',
+    unavailableText:
+      '这是我们网站的临时故障。请稍后再试，或直接联系我们，我们会为您提供帮助。',
+    unavailableWhatsapp: '通过 WhatsApp 联系我们',
     somethingWentWrong: '出现了问题',
     pageLoadError: '加载页面时发生错误。我们已收到通知。',
     reloadPage: '重新加载页面',

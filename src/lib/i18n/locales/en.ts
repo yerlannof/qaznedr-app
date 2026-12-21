@@ -1622,6 +1622,10 @@ export const en = {
     poweredBy: 'Powered by',
   },
   errors: {
+    unavailableTitle: 'This page is temporarily unavailable',
+    unavailableText:
+      'The problem is on our side and it is temporary. Please try again later or message us, and we will help.',
+    unavailableWhatsapp: 'Message us on WhatsApp',
     somethingWentWrong: 'Something went wrong',
     pageLoadError:
       'An error occurred while loading this part of the page. We have been notified of the issue.',

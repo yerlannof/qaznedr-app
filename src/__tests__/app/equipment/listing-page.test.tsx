@@ -144,13 +144,13 @@ describe('missing and withdrawn listings', () => {
     });
   });
 
-  it('does not answer 404 when the database cannot be read', async () => {
+  it('claims neither "withdrawn" nor 404 when the database cannot be read', async () => {
     (getActiveListing as jest.Mock).mockRejectedValue(new Error('down'));
-    await expect(Page(props('ru'))).resolves.toBeTruthy();
-    expect((await generateMetadata(props('ru'))).robots).toEqual({
-      index: false,
-      follow: false,
-    });
+    await expect(Page(props('ru'))).rejects.toThrow('down');
+    await expect(generateMetadata(props('ru'))).rejects.toThrow('down');
+    (getActiveListing as jest.Mock).mockResolvedValue(null);
+    (listingExists as jest.Mock).mockRejectedValue(new Error('down'));
+    await expect(Page(props('ru'))).rejects.toThrow('down');
   });
 });
 

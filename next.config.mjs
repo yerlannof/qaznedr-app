@@ -26,6 +26,8 @@ const nextConfig = {
   // Guides are read from content/ at build time; keep them in the trace in
   // case a page is ever rendered on demand.
   outputFileTracingIncludes: {
+    // Encrypted scan copies for a storage outage (lib/media/shipped-scans).
+    '/media/showcase/**': ['./src/data/scans/*.bin'],
     '/[locale]/opengraph-image': ['./public/brand/fonts/*.ttf'],
     '/[locale]/insights': ['./content/insights/**/*'],
     '/[locale]/insights/[slug]': ['./content/insights/**/*'],

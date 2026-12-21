@@ -63,6 +63,9 @@ function instance(copy: unknown[] = [{ code: 'COPY-1' }]): Mod {
   jest.doMock('@/lib/supabase/server', () => ({
     createPublicClient: () => ({ from: () => makeBuilder() }),
   }));
+  jest.doMock('@/data/scans/index.json', () => ({
+    scans: { 'v1/img/QN-10_1.webp': 'aaaaaaaaaaaa' },
+  }));
   jest.doMock('@/data/leads-copy.json', () => ({ data: pack(copy) }));
   return require('@/lib/leads/published');
 }
@@ -122,12 +125,27 @@ describe('the database does not answer (21.12.2026)', () => {
     expect(rows).toHaveLength(61);
   });
 
-  it('leaves out the scans, which close with the database, and nothing else', async () => {
+  it('keeps only the scans shipped with the build, and everything else', async () => {
     mode = 'error';
-    const showcase = { card_id: 'QN-10', images: [{ url: 'x' }], facts: 1 };
-    const a = instance([{ code: 'QN-10', showcase }, { code: 'AU-1' }]);
+    const store =
+      'https://abc.supabase.co/storage/v1/object/public/showcase/v1/img';
+    const shipped = { url: `${store}/QN-10_1.webp`, v: 'aaaaaaaaaaaa' };
+    const images = [
+      shipped,
+      { url: `${store}/QN-10_1.webp`, v: 'bbbbbbbbbbbb' }, // replaced since
+      { url: `${store}/QN-10_2.webp`, v: 'aaaaaaaaaaaa' }, // not in the copy
+      { url: 'https://example.com/a.webp', v: 'aaaaaaaaaaaa' },
+      null,
+    ];
+    const showcase = { card_id: 'QN-10', images, facts: 1 };
+    const a = instance([
+      { code: 'QN-10', showcase },
+      { code: 'QN-11', showcase: { facts: 2 } },
+      { code: 'AU-1' },
+    ]);
     expect((await a.loadPublishedLeads(T0)).rows).toEqual([
-      { code: 'QN-10', showcase: { ...showcase, images: [] } },
+      { code: 'QN-10', showcase: { ...showcase, images: [shipped] } },
+      { code: 'QN-11', showcase: { facts: 2, images: [] } },
       { code: 'AU-1' },
     ]);
   });

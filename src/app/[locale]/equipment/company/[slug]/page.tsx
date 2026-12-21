@@ -26,7 +26,8 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 
 const load = async (slug: string) => {
   if (!equipmentCatalogEnabled()) return null;
-  return getActiveCompanyBySlug(slug).catch(() => null);
+  // A failed read throws (500, app/[locale]/error): not a missing company.
+  return getActiveCompanyBySlug(slug);
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -59,7 +60,7 @@ export default async function CompanyPage({ params }: Props) {
   const locale = toLocale(raw);
   const company = await load(slug);
   if (!company) notFound();
-  const listings = await activeListingsOfOwner(company.ownerId).catch(() => []);
+  const listings = await activeListingsOfOwner(company.ownerId);
   const ids = listings.map((listing) => listing.id);
   const [covers, markMap] = await Promise.all([
     coverImagesFor(ids).catch(() => ({}) as Record<string, string>),

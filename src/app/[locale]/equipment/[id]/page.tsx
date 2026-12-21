@@ -54,14 +54,12 @@ async function load(
   id: string
 ): Promise<PublicEquipmentListing | 'withdrawn' | null> {
   if (!enabled() || !UUID.test(id)) return null;
-  try {
-    const listing = await getActiveListing(id);
-    if (listing) return listing;
-    return (await listingExists(id)) ? 'withdrawn' : null;
-  } catch {
-    // A failed read does not prove the listing never existed: no 404.
-    return 'withdrawn';
-  }
+  // A failed read throws: it proves neither "withdrawn" nor "never existed".
+  // The visitor gets the "temporarily unavailable" page (app/[locale]/error),
+  // a crawler a 500, which keeps the address in the index.
+  const listing = await getActiveListing(id);
+  if (listing) return listing;
+  return (await listingExists(id)) ? 'withdrawn' : null;
 }
 
 function describe(listing: PublicEquipmentListing, locale: Locale): string {

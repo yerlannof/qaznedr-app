@@ -3,6 +3,7 @@ import { createDecipheriv, createHmac } from 'crypto';
 import { gunzipSync, gzipSync } from 'zlib';
 import { unstable_cache } from 'next/cache';
 import { createPublicClient } from '@/lib/supabase/server';
+import { hasShippedScan } from '@/lib/media/shipped-scans';
 import copyFile from '@/data/leads-copy.json';
 import { TEASER_COLUMNS, type LeadTeaser } from './types';
 
@@ -102,12 +103,22 @@ export function readShippedCopy(
 
 /**
  * The scans are in the storage of the same project and close together with the
- * database (21.12.2026: 85 of 85 failed). A card without a scan is a normal
- * card; an empty frame with a broken picture is not.
+ * database (21.12.2026: 85 of 85 failed). Only those shipped with the build
+ * stay: a card without a scan is a normal card, an empty frame with a broken
+ * picture is not.
  */
-function withoutScans(row: LeadTeaser): LeadTeaser {
+function shippedScansOnly(row: LeadTeaser): LeadTeaser {
   if (!row.showcase || typeof row.showcase !== 'object') return row;
-  return { ...row, showcase: { ...row.showcase, images: [] } };
+  const { images } = row.showcase as { images?: unknown };
+  return {
+    ...row,
+    showcase: {
+      ...row.showcase,
+      images: (Array.isArray(images) ? images : []).filter((img) =>
+        hasShippedScan(String(img?.url), String(img?.v))
+      ),
+    },
+  };
 }
 
 export async function loadPublishedLeads(
@@ -127,7 +138,7 @@ export async function loadPublishedLeads(
     }
   }
   return {
-    rows: (memory?.rows ?? readShippedCopy()).map(withoutScans),
+    rows: (memory?.rows ?? readShippedCopy()).map(shippedScansOnly),
     live: false,
   };
 }

@@ -1630,6 +1630,10 @@ export const ru = {
     poweredBy: 'Работает на',
   },
   errors: {
+    unavailableTitle: 'Страница временно недоступна',
+    unavailableText:
+      'Сбой на нашей стороне, это временно. Попробуйте позже или напишите нам — ответим и поможем.',
+    unavailableWhatsapp: 'Написать в WhatsApp',
     somethingWentWrong: 'Что-то пошло не так',
     pageLoadError:
       'Произошла ошибка при загрузке этой части страницы. Мы уже уведомлены о проблеме.',

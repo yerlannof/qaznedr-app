@@ -24,6 +24,7 @@ import Page, {
   generateMetadata,
 } from '@/app/[locale]/equipment/company/[slug]/page';
 import { getActiveCompanyBySlug } from '@/lib/equipment-listings/companies';
+import { activeListingsOfOwner } from '@/lib/equipment-listings/catalog-repository';
 
 // Made-up company; no real advertiser data.
 const company = {
@@ -66,6 +67,14 @@ it('keeps an unknown company out of the index', async () => {
     follow: false,
   });
   await expect(Page(props('ru'))).rejects.toThrow('404');
+});
+
+it('does not answer 404 or an empty profile when the database cannot be read', async () => {
+  (activeListingsOfOwner as jest.Mock).mockRejectedValueOnce(new Error('down'));
+  await expect(Page(props('ru'))).rejects.toThrow('down');
+  (getActiveCompanyBySlug as jest.Mock).mockRejectedValue(new Error('down'));
+  await expect(Page(props('ru'))).rejects.toThrow('down');
+  await expect(generateMetadata(props('ru'))).rejects.toThrow('down');
 });
 
 it('marks up the company with breadcrumbs to its original URL', async () => {

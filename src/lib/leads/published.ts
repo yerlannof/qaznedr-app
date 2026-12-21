@@ -100,6 +100,16 @@ export function readShippedCopy(
   return JSON.parse(gunzipSync(zipped).toString('utf8')) as LeadTeaser[];
 }
 
+/**
+ * The scans are in the storage of the same project and close together with the
+ * database (21.12.2026: 85 of 85 failed). A card without a scan is a normal
+ * card; an empty frame with a broken picture is not.
+ */
+function withoutScans(row: LeadTeaser): LeadTeaser {
+  if (!row.showcase || typeof row.showcase !== 'object') return row;
+  return { ...row, showcase: { ...row.showcase, images: [] } };
+}
+
 export async function loadPublishedLeads(
   now = Date.now()
 ): Promise<PublishedLeads> {
@@ -116,5 +126,8 @@ export async function loadPublishedLeads(
       console.error('[leads] database unavailable, serving the last copy');
     }
   }
-  return { rows: memory?.rows ?? readShippedCopy(), live: false };
+  return {
+    rows: (memory?.rows ?? readShippedCopy()).map(withoutScans),
+    live: false,
+  };
 }

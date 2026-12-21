@@ -122,6 +122,16 @@ describe('the database does not answer (21.12.2026)', () => {
     expect(rows).toHaveLength(61);
   });
 
+  it('leaves out the scans, which close with the database, and nothing else', async () => {
+    mode = 'error';
+    const showcase = { card_id: 'QN-10', images: [{ url: 'x' }], facts: 1 };
+    const a = instance([{ code: 'QN-10', showcase }, { code: 'AU-1' }]);
+    expect((await a.loadPublishedLeads(T0)).rows).toEqual([
+      { code: 'QN-10', showcase: { ...showcase, images: [] } },
+      { code: 'AU-1' },
+    ]);
+  });
+
   it('asks a failing database at most every 30 seconds and recovers by itself', async () => {
     const a = instance();
     mode = 'error';

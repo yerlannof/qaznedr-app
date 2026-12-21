@@ -103,12 +103,14 @@ const nextConfig = {
       // Next's own Cache-Control stays no-store for browsers; RSC requests
       // (client navigation, prefetch) are not stored at all.
       ...[
-        { source: '/:locale(ru|kz|en|zh)', maxAge: 240 },
-        { source: '/:locale(ru|kz|en|zh)/minerals/:mineral', maxAge: 300 },
+        { source: '/:locale(ru|kz|en|zh)', maxAge: 60 },
+        { source: '/:locale(ru|kz|en|zh)/minerals/:mineral', maxAge: 120 },
         // Design audit п.8: the showcase and its cards came uncached (SSR
-        // 1.8–3.1 s on every visit). No in-memory cache behind them.
-        { source: '/:locale(ru|kz|en|zh)/leads', maxAge: 300 },
-        { source: '/:locale(ru|kz|en|zh)/leads/:code', maxAge: 300 },
+        // 1.8–3.1 s on every visit). The shared list behind all of these
+        // lives up to 3 minutes (lib/leads/published.ts), the home page adds
+        // 1 more: with the CDN time a page stays within the same 5 minutes.
+        { source: '/:locale(ru|kz|en|zh)/leads', maxAge: 120 },
+        { source: '/:locale(ru|kz|en|zh)/leads/:code', maxAge: 120 },
       ].map(({ source, maxAge }) => ({
         source,
         missing: [{ type: 'header', key: 'rsc' }],

@@ -92,14 +92,38 @@ describe('POST /api/inquiries', () => {
     expect(insert).toHaveBeenCalled();
   });
 
-  it('returns 500 when the insert fails', async () => {
-    insert.mockReturnValue({
-      select: () => ({
-        single: async () => ({ data: null, error: { message: 'x' } }),
-      }),
+  describe('the database does not take the inquiry (21.12.2026)', () => {
+    beforeEach(() => {
+      insert.mockReturnValue({
+        select: () => ({
+          single: async () => ({ data: null, error: { message: 'x' } }),
+        }),
+      });
     });
-    expect((await POST(req(valid, '10.0.0.5'))).status).toBe(500);
-    expect(notifyTelegram).not.toHaveBeenCalled();
+
+    it('sends it to Telegram and says "accepted" once delivered', async () => {
+      const res = await POST(req(valid, '10.0.0.5'));
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ success: true });
+      expect(notifyTelegram).toHaveBeenCalledTimes(1);
+      const [text] = (notifyTelegram as jest.Mock).mock.calls[0];
+      expect(text).toContain('НЕТ в списке заявок');
+      expect(text).toContain('Li Wei');
+      expect(text).toContain('liwei_88');
+    });
+
+    it('says "failed" when Telegram did not take it either', async () => {
+      (notifyTelegram as jest.Mock).mockResolvedValueOnce(false);
+      const res = await POST(req(valid, '10.0.0.7'));
+      expect(res.status).toBe(500);
+      expect(await res.json()).toEqual({ success: false, error: 'failed' });
+    });
+
+    it('handles a client that throws the same way', async () => {
+      (createServiceClient as jest.Mock).mockRejectedValue(new Error('down'));
+      expect((await POST(req(valid, '10.0.0.8'))).status).toBe(200);
+      expect(notifyTelegram).toHaveBeenCalledTimes(1);
+    });
   });
 
   it('returns 429 after 5 requests from one IP within 10 minutes', async () => {

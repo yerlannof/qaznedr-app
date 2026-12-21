@@ -1,116 +1,102 @@
 /** @jest-environment node */
 jest.mock('server-only', () => ({}));
-
-const orders: unknown[][] = [];
-const builder: Record<string, unknown> = {};
-for (const m of ['from', 'select', 'eq', 'ilike', 'range']) {
-  builder[m] = () => builder;
-}
-builder.order = (...args: unknown[]) => {
-  orders.push(args);
-  return builder;
-};
-builder.then = (resolve: (v: unknown) => void) =>
-  resolve({ data: [], count: 0, error: null });
-
-// The builder is thenable (awaited for the result), so the client wraps it.
+jest.mock('@/lib/leads/published', () => ({ loadPublishedLeads: jest.fn() }));
 jest.mock('@/lib/supabase/server', () => ({
-  createPublicClient: () => ({ from: () => builder }),
+  createPublicClient: jest.fn(),
+  createServiceClient: jest.fn(),
 }));
 
-import { listPublishedLeads } from '@/lib/leads/public-queries';
+import { createServiceClient } from '@/lib/supabase/server';
+import { loadPublishedLeads } from '@/lib/leads/published';
+import {
+  getPublishedLeadByCode,
+  isWithdrawnShowcase,
+  listCatalogShowcaseLeads,
+  listPublishedLeads,
+} from '@/lib/leads/public-queries';
 
-describe('listPublishedLeads paging', () => {
-  beforeEach(() => {
-    orders.length = 0;
+// In the delivered package order, as the shared list returns them.
+const ROWS = [
+  ['QN-1', 'Au', 'bedrock', 'FREE_COORD_VERIFIED', null, 5],
+  ['QN-2', 'Au+Cu', 'bedrock', null, 7, null],
+  ['QN-3', 'bauxite', 'other', 'OCCUPIED', 7, 5],
+  ['QN-4', null, 'placer', 'free', 9, 9],
+].map(([code, mineral, type, license_status, value, confidence], i) => ({
+  code,
+  mineral,
+  type,
+  license_status,
+  fair_value_max_usd_m: value,
+  confidence,
+  region: i < 2 ? 'A' : 'B',
+  tier: 'GOLD_V1',
+  exclusivity: 'MASS',
+}));
+
+const serve = (rows: unknown[], live = true) =>
+  (loadPublishedLeads as jest.Mock).mockResolvedValue({ rows, live });
+const codes = async (f: Parameters<typeof listPublishedLeads>[0]) =>
+  (await listPublishedLeads(f)).leads.map((l) => l.code);
+
+beforeEach(() => serve(ROWS));
+
+describe('listPublishedLeads', () => {
+  it('keeps the delivered package order by default', async () => {
+    expect(await codes({})).toEqual(['QN-1', 'QN-2', 'QN-3', 'QN-4']);
   });
 
-  it.each(['newest', 'value_desc', 'confidence_desc'] as const)(
-    '%s ends with a unique tiebreaker so OFFSET pages never overlap',
-    async (sort) => {
-      await listPublishedLeads({ sort });
-      expect(orders.at(-1)).toEqual(['code', { ascending: true }]);
-      expect(orders.length).toBeGreaterThanOrEqual(2);
-    }
-  );
-});
-
-describe('listPublishedLeads failures', () => {
-  it('rejects database failures instead of returning a valid empty catalogue', async () => {
-    const original = builder.then;
-    builder.then = (resolve: (v: unknown) => void) =>
-      resolve({
-        data: null,
-        count: null,
-        error: { message: 'private database detail' },
-      });
-    try {
-      await expect(listPublishedLeads()).rejects.toThrow(
-        'Unable to load areas'
-      );
-    } finally {
-      builder.then = original;
-    }
-  });
-  it('keeps a successful empty catalogue valid', async () => {
-    await expect(listPublishedLeads()).resolves.toMatchObject({
-      leads: [],
-      total: 0,
-    });
-  });
-});
-
-describe('mineral and geological type filters', () => {
-  it('selects exact source values for a hub, including multiple metals without substring false positives', async () => {
-    const originalThen = builder.then;
-    const originalSelect = builder.select;
-    const originalEq = builder.eq;
-    let columns = '';
-    const selected = jest.fn(() => builder);
-    const equal = jest.fn(() => builder);
-    builder.in = selected;
-    builder.eq = equal;
-    builder.select = (value: string) => {
-      columns = value;
-      return builder;
-    };
-    builder.then = (resolve: (value: unknown) => void) =>
-      resolve(
-        columns === 'mineral'
-          ? {
-              data: [
-                { mineral: 'Au' },
-                { mineral: 'Au+Cu' },
-                { mineral: 'bauxite' },
-              ],
-              error: null,
-            }
-          : { data: [], count: 0, error: null }
-      );
-    try {
-      await listPublishedLeads({ mineral: 'gold', type: 'bedrock' });
-      expect(selected).toHaveBeenCalledWith('mineral', ['Au', 'Au+Cu']);
-      expect(equal).toHaveBeenCalledWith('type', 'bedrock');
-      expect(equal).not.toHaveBeenCalledWith('mineral', 'gold');
-    } finally {
-      builder.then = originalThen;
-      builder.select = originalSelect;
-      builder.eq = originalEq;
-    }
-  });
-});
-
-describe('showcase order', () => {
-  beforeEach(() => {
-    orders.length = 0;
-  });
-
-  it('shows cards in the delivered package order by default', async () => {
-    await listPublishedLeads();
-    expect(orders[0]).toEqual([
-      'sort_order',
-      { ascending: true, nullsFirst: false },
+  it('sorts highest first, empty last, equal values in package order', async () => {
+    expect(await codes({ sort: 'value_desc' })).toEqual([
+      'QN-4',
+      'QN-2',
+      'QN-3',
+      'QN-1',
     ]);
+    expect(await codes({ sort: 'confidence_desc' })).toEqual([
+      'QN-4',
+      'QN-1',
+      'QN-3',
+      'QN-2',
+    ]);
+    // Sorting never reorders the shared list for the next visitor.
+    expect(await codes({})).toEqual(['QN-1', 'QN-2', 'QN-3', 'QN-4']);
+  });
+
+  it('selects a hub by its metals without substring false positives', async () => {
+    expect(await codes({ mineral: 'gold' })).toEqual(['QN-1', 'QN-2']);
+    expect(await codes({ mineral: 'bauxite' })).toEqual(['QN-3']);
+  });
+
+  it('filters by region, type and free rights', async () => {
+    expect(await codes({ region: 'B' })).toEqual(['QN-3', 'QN-4']);
+    expect(await codes({ type: 'placer' })).toEqual(['QN-4']);
+    expect(await codes({ freeOnly: true })).toEqual(['QN-1', 'QN-4']);
+  });
+
+  it('pages without overlap and counts every match', async () => {
+    const first = await listPublishedLeads({ limit: 3 });
+    const second = await listPublishedLeads({ limit: 3, page: 2 });
+    expect(first).toMatchObject({ total: 4, totalPages: 2, page: 1, limit: 3 });
+    expect([...first.leads, ...second.leads].map((l) => l.code)).toEqual(
+      ROWS.map((r) => r.code)
+    );
+  });
+
+  it('caps the public page at 50 rows', async () => {
+    serve(Array.from({ length: 61 }, (_, i) => ({ code: `QN-${i}` })));
+    const { leads, total } = await listPublishedLeads({ limit: 500 });
+    expect(leads).toHaveLength(50);
+    expect(total).toBe(61);
+    expect(await listCatalogShowcaseLeads()).toHaveLength(61);
+  });
+
+  it('keeps a successful empty catalogue valid and passes failures on', async () => {
+    serve([]);
+    expect(await listPublishedLeads()).toMatchObject({ leads: [], total: 0 });
+    (loadPublishedLeads as jest.Mock).mockRejectedValue(
+      new Error('Unable to load areas')
+    );
+    await expect(listPublishedLeads()).rejects.toThrow('Unable to load areas');
   });
 
   it('ships the showcase card with every public teaser row', () => {
@@ -121,15 +107,40 @@ describe('showcase order', () => {
   });
 });
 
-describe('package order survives every sort', () => {
-  beforeEach(() => {
-    orders.length = 0;
+describe('getPublishedLeadByCode', () => {
+  it('answers null (404) only when the database confirmed the list', async () => {
+    expect(await getPublishedLeadByCode('QN-2')).toMatchObject({
+      code: 'QN-2',
+    });
+    expect(await getPublishedLeadByCode('QN-99')).toBeNull();
   });
-  it.each(['value_desc', 'confidence_desc'] as const)('%s', async (sort) => {
-    await listPublishedLeads({ sort });
-    expect(orders.at(-2)).toEqual([
-      'sort_order',
-      { ascending: true, nullsFirst: false },
-    ]);
+
+  it('serves a known card from the copy and never says "no such card" for others', async () => {
+    serve(ROWS, false);
+    expect(await getPublishedLeadByCode('QN-2')).toMatchObject({
+      code: 'QN-2',
+    });
+    await expect(getPublishedLeadByCode('QN-99')).rejects.toThrow(
+      'Unable to load area'
+    );
+  });
+});
+
+describe('isWithdrawnShowcase', () => {
+  const answer = (value: unknown) => {
+    const b: Record<string, unknown> = {};
+    for (const m of ['from', 'select', 'eq', 'not']) b[m] = () => b;
+    b.maybeSingle = async () => value;
+    (createServiceClient as jest.Mock).mockResolvedValue(b);
+  };
+
+  it('tells withdrawn from never published, and throws when it cannot know', async () => {
+    answer({ data: { code: 'QN-77' }, error: null });
+    expect(await isWithdrawnShowcase('QN-77')).toBe(true);
+    answer({ data: null, error: null });
+    expect(await isWithdrawnShowcase('QN-77')).toBe(false);
+    answer({ data: null, error: { message: 'x' } });
+    await expect(isWithdrawnShowcase('QN-77')).rejects.toThrow();
+    expect(await isWithdrawnShowcase('nope')).toBe(false);
   });
 });

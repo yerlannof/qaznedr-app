@@ -1,7 +1,8 @@
 import 'server-only';
 import { createPublicClient, createServiceClient } from '@/lib/supabase/server';
-import { TEASER_COLUMNS, type LeadTeaser, type LeadType } from './types';
+import type { LeadTeaser, LeadType } from './types';
 import { mineralHub, matchesMineral } from './minerals';
+import { loadPublishedLeads } from './published';
 
 // Leads tables aren't in database.types.ts yet → cast the query builder to any
 // (matches the existing codebase convention). The anon client + RLS guarantees
@@ -28,68 +29,49 @@ export interface LeadListResult {
   totalPages: number;
 }
 
+/** Highest first, empty last; equal values keep the default showcase order. */
+const byValue =
+  (key: 'fair_value_max_usd_m' | 'confidence') =>
+  (a: LeadTeaser, b: LeadTeaser): number => {
+    const x = a[key] ?? -Infinity;
+    const y = b[key] ?? -Infinity;
+    return x === y ? 0 : y - x;
+  };
+
 export async function listPublishedLeads(
   f: LeadListFilters = {}
 ): Promise<LeadListResult> {
-  const supabase = createPublicClient();
   const limit = Math.min(f.limit ?? 24, 50); // hard cap — no bulk dump
   const page = Math.max(f.page ?? 1, 1);
   const offset = (page - 1) * limit;
+  const hub = f.mineral ? mineralHub(f.mineral) : undefined;
+  const type =
+    f.type && ['placer', 'bedrock', 'other'].includes(f.type) ? f.type : null;
 
-  let minerals: string[] | undefined;
-  if (f.mineral && mineralHub(f.mineral)) {
-    const sourceValues = await listPublishedMinerals();
-    minerals = sourceValues.filter((value) =>
-      matchesMineral(value, f.mineral!)
-    );
-    if (!minerals.length)
-      return { leads: [], total: 0, page, limit, totalPages: 0 };
-  }
+  // The shared list already has the default order: showcase cards keep the
+  // delivered package order (gold first); the contract forbids re-sorting by
+  // how impressive a number looks.
+  const rows = (await loadPublishedLeads()).rows.filter(
+    (r) =>
+      (!f.region || r.region === f.region) &&
+      (!f.tier || r.tier === f.tier) &&
+      (!type || r.type === type) &&
+      (!f.mineral ||
+        (hub
+          ? !!r.mineral && matchesMineral(r.mineral, f.mineral)
+          : r.mineral === f.mineral)) &&
+      (!f.exclusivity || r.exclusivity === f.exclusivity) &&
+      (!f.freeOnly || (r.license_status ?? '').toUpperCase().includes('FREE'))
+  );
+  if (f.sort === 'value_desc') rows.sort(byValue('fair_value_max_usd_m'));
+  else if (f.sort === 'confidence_desc') rows.sort(byValue('confidence'));
 
-  let q = (supabase as any)
-    .from('leads')
-    .select(TEASER_COLUMNS, { count: 'exact' })
-    .eq('status', 'PUBLISHED');
-
-  if (f.region) q = q.eq('region', f.region);
-  if (f.tier) q = q.eq('tier', f.tier);
-  if (f.type && ['placer', 'bedrock', 'other'].includes(f.type))
-    q = q.eq('type', f.type);
-  if (minerals) q = q.in('mineral', minerals);
-  else if (f.mineral) q = q.eq('mineral', f.mineral);
-  if (f.exclusivity) q = q.eq('exclusivity', f.exclusivity);
-  if (f.freeOnly) q = q.ilike('license_status', '%FREE%');
-
-  if (!f.sort || f.sort === 'newest')
-    // Showcase cards keep the delivered package order (gold first); the
-    // contract forbids re-sorting by how impressive a number looks.
-    q = q.order('sort_order', { ascending: true, nullsFirst: false });
-  if (f.sort === 'value_desc')
-    q = q.order('fair_value_max_usd_m', {
-      ascending: false,
-      nullsFirst: false,
-    });
-  else if (f.sort === 'confidence_desc')
-    q = q.order('confidence', { ascending: false, nullsFirst: false });
-  else q = q.order('published_at', { ascending: false, nullsFirst: false });
-  if (f.sort === 'value_desc' || f.sort === 'confidence_desc')
-    q = q.order('sort_order', { ascending: true, nullsFirst: false });
-  // Unique tiebreaker: rows with equal sort values keep one order, so OFFSET
-  // pages never overlap or skip (e.g. a batch published at the same time).
-  q = q.order('code', { ascending: true });
-
-  q = q.range(offset, offset + limit - 1);
-
-  const { data, count, error } = await q;
-  if (error) {
-    throw new Error('Unable to load areas');
-  }
   return {
-    leads: (data ?? []) as LeadTeaser[],
-    total: count ?? 0,
+    leads: rows.slice(offset, offset + limit),
+    total: rows.length,
     page,
     limit,
-    totalPages: Math.ceil((count ?? 0) / limit),
+    totalPages: Math.ceil(rows.length / limit),
   };
 }
 
@@ -98,41 +80,24 @@ export async function listPublishedLeads(
  * showcase order. The catalogue filters, counts and orders in memory, so it
  * needs the whole set; the public 50-row cap of listPublishedLeads protects
  * /api/leads and must not silently truncate the page (09.12: 61 published,
- * 50 shown). Pages by 1000 with a unique tiebreaker; any error throws rather
- * than returning a partial catalogue.
+ * 50 shown).
  */
 export async function listCatalogShowcaseLeads(): Promise<LeadTeaser[]> {
-  const supabase = createPublicClient();
-  const rows: LeadTeaser[] = [];
-  const pageSize = 1000;
-  for (let offset = 0; offset < 20000; offset += pageSize) {
-    const { data, error } = await (supabase as any)
-      .from('leads')
-      .select(TEASER_COLUMNS)
-      .eq('status', 'PUBLISHED')
-      .order('sort_order', { ascending: true, nullsFirst: false })
-      .order('published_at', { ascending: false, nullsFirst: false })
-      .order('code', { ascending: true })
-      .range(offset, offset + pageSize - 1);
-    if (error) throw new Error('Unable to load areas');
-    rows.push(...((data ?? []) as LeadTeaser[]));
-    if (!data || data.length < pageSize) return rows;
-  }
-  throw new Error('Unable to load complete catalogue');
+  return [...(await loadPublishedLeads()).rows];
 }
 
+/**
+ * null means "no such published card". While the database is down that is
+ * unknown, so a code missing from the copy throws (a temporary 500): a 404
+ * would tell search engines that the page is gone.
+ */
 export async function getPublishedLeadByCode(
   code: string
 ): Promise<LeadTeaser | null> {
-  const supabase = createPublicClient();
-  const { data, error } = await (supabase as any)
-    .from('leads')
-    .select(TEASER_COLUMNS)
-    .eq('code', code)
-    .eq('status', 'PUBLISHED')
-    .maybeSingle();
-  if (error || !data) return null;
-  return data as LeadTeaser;
+  const { rows, live } = await loadPublishedLeads();
+  const lead = rows.find((r) => r.code === code);
+  if (!lead && !live) throw new Error('Unable to load area');
+  return lead ?? null;
 }
 
 /** Distinct regions present among published leads (for filter dropdown). */
@@ -147,24 +112,6 @@ export async function listLeadRegions(): Promise<string[]> {
     if (r.region) set.add(r.region);
   }
   return Array.from(set).sort();
-}
-
-/** Read only public commodity labels, with stable paging; never truncate a hub. */
-async function listPublishedMinerals(): Promise<string[]> {
-  const supabase = createPublicClient();
-  const values = new Set<string>();
-  for (let offset = 0; offset < 20000; offset += 1000) {
-    const { data, error } = await (supabase as any)
-      .from('leads')
-      .select('mineral')
-      .eq('status', 'PUBLISHED')
-      .order('code', { ascending: true })
-      .range(offset, offset + 999);
-    if (error) throw new Error('Unable to load areas');
-    for (const row of data ?? []) if (row.mineral) values.add(row.mineral);
-    if (!data || data.length < 1000) return Array.from(values);
-  }
-  throw new Error('Unable to load complete mineral list');
 }
 
 /**
@@ -184,5 +131,7 @@ export async function isWithdrawnShowcase(code: string): Promise<boolean> {
     .not('published_at', 'is', null)
     .not('showcase', 'is', null)
     .maybeSingle();
-  return !error && !!data;
+  // Unknown is not "never published": the caller would answer 404.
+  if (error) throw new Error('Unable to load area');
+  return !!data;
 }

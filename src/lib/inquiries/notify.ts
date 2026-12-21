@@ -5,6 +5,10 @@ export const ADMIN_INQUIRIES_URL = 'https://qaznedr.kz/ru/admin/inquiries';
 /** Stored when the visitor left the optional contact empty. */
 export const NO_CONTACT = 'не указан';
 
+/** Opens the message about an inquiry the database refused: its only copy. */
+export const NOT_STORED_NOTE =
+  '⚠️ База сайта недоступна: этой заявки НЕТ в списке заявок. Единственная копия — это сообщение.';
+
 const PHONE_LIKE = /^\+?[\d\s().-]+$/;
 
 /**

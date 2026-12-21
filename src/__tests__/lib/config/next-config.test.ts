@@ -62,15 +62,15 @@ it('keeps optimised images cached and drops placeholder image hosts', () => {
 });
 
 // Pages that render per request but may be kept by Vercel's CDN: at most
-// 5 minutes, never stale, never for RSC requests (a card taken off the
-// showcase leaves within 5 minutes). Design audit п.8 added /leads.
+// 2 minutes on top of the 3-minute shared list, never stale, never for RSC
+// requests (a card taken off the showcase leaves within 5 minutes). Design audit п.8 added /leads.
 const cdnRule = (source: string) =>
   config.headers.find((rule) => rule.source === source);
 it.each([
-  ['/:locale(ru|kz|en|zh)', 240],
-  ['/:locale(ru|kz|en|zh)/minerals/:mineral', 300],
-  ['/:locale(ru|kz|en|zh)/leads', 300],
-  ['/:locale(ru|kz|en|zh)/leads/:code', 300],
+  ['/:locale(ru|kz|en|zh)', 60],
+  ['/:locale(ru|kz|en|zh)/minerals/:mineral', 120],
+  ['/:locale(ru|kz|en|zh)/leads', 120],
+  ['/:locale(ru|kz|en|zh)/leads/:code', 120],
 ])('lets the CDN keep %s for %i s, never stale', (source, maxAge) => {
   const rule = cdnRule(source) as
     | ((typeof config.headers)[number] & { missing?: { key: string }[] })

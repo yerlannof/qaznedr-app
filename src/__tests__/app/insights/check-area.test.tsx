@@ -26,6 +26,9 @@ jest.mock('server-only', () => ({}));
 jest.mock('@/components/layouts/Navigation', () => () => null);
 jest.mock('@/components/layouts/Footer', () => () => null);
 jest.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn }));
+jest.mock('@/lib/leads/published', () => ({
+  loadPublishedLeads: jest.fn(async () => ({ rows: [], live: true })),
+}));
 jest.mock('@/lib/equipment-listings/catalog-repository', () => ({
   listActiveForSitemap: jest.fn(async () => []),
 }));
@@ -202,20 +205,7 @@ it.each(WRITTEN)(
 );
 
 describe('sitemap', () => {
-  const originalFetch = global.fetch;
-  afterEach(() => {
-    global.fetch = originalFetch;
-  });
-
   it('lists the guide in ru and kz with hreflang for those two only', async () => {
-    global.fetch = jest.fn().mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({
-        success: true,
-        data: { leads: [], page: 1, limit: 50, total: 0, totalPages: 0 },
-      }),
-    });
     const entries = (await sitemap()).filter((e) =>
       e.url.endsWith(`/insights/${slug}`)
     );

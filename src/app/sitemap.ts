@@ -19,6 +19,21 @@ import {
 
 export const revalidate = 3600;
 
+/**
+ * A new build has no previous sitemap to keep, so a database outage must not
+ * stop it: the cards are left out until the next hourly run. At run time a
+ * failed read still throws and the last complete sitemap stays.
+ */
+async function orNoneDuringBuild<T>(read: Promise<T[]>): Promise<T[]> {
+  try {
+    return await read;
+  } catch (error) {
+    if (process.env.NEXT_PHASE !== 'phase-production-build') throw error;
+    console.error('[sitemap] equipment cards left out of this build');
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Throw on failed initial generation/revalidation. Returning fewer URLs with
   // 200 would replace a complete cached sitemap with a misleading success.
@@ -101,13 +116,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })),
         // Author-written text is not translated: one URL each, in the
         // original language, and no hreflang (see equipment-seo.ts).
-        ...(await listCompanies('ACTIVE')).map((company) => ({
-          url: companyCanonicalUrl(company.slug),
-          lastModified: new Date(company.updatedAt),
-          changeFrequency: 'weekly' as const,
-          priority: 0.6,
-        })),
-        ...(await listActiveForSitemap()).map((listing) => ({
+        ...(await orNoneDuringBuild(listCompanies('ACTIVE'))).map(
+          (company) => ({
+            url: companyCanonicalUrl(company.slug),
+            lastModified: new Date(company.updatedAt),
+            changeFrequency: 'weekly' as const,
+            priority: 0.6,
+          })
+        ),
+        ...(await orNoneDuringBuild(listActiveForSitemap())).map((listing) => ({
           url: listingCanonicalUrl(listing),
           lastModified: new Date(listing.updatedAt),
           changeFrequency: 'weekly' as const,

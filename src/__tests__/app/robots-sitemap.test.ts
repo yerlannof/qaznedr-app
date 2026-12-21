@@ -1,5 +1,6 @@
 import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
+import { loadPublishedLeads } from '@/lib/leads/published';
 import { listActiveForSitemap } from '@/lib/equipment-listings/catalog-repository';
 
 jest.mock('@/lib/equipment-listings/catalog-repository', () => ({
@@ -16,27 +17,11 @@ jest.mock('next/cache', () => ({
   unstable_cache: (fn: unknown) => fn,
 }));
 
+jest.mock('@/lib/leads/published', () => ({ loadPublishedLeads: jest.fn() }));
+
 type Row = { code: string; mineral: string | null };
-const pageResponse = (
-  page = 1,
-  total = 1,
-  codes: Array<string | Row> = ['AU-508A4C']
-) => ({
-  ok: true,
-  status: 200,
-  json: async () => ({
-    success: true,
-    data: {
-      leads: codes.map((row) =>
-        typeof row === 'string' ? { code: row, mineral: 'Au' } : row
-      ),
-      page,
-      limit: 50,
-      total,
-      totalPages: Math.ceil(total / 50),
-    },
-  }),
-});
+const published = (rows: Row[] = [{ code: 'AU-508A4C', mineral: 'Au' }]) =>
+  (loadPublishedLeads as jest.Mock).mockResolvedValue({ rows, live: true });
 
 describe('robots', () => {
   it('blocks private areas including /ru/dashboard without a trailing slash', () => {
@@ -93,13 +78,9 @@ describe('robots', () => {
 });
 
 describe('sitemap', () => {
-  const originalFetch = global.fetch;
-  afterEach(() => {
-    global.fetch = originalFetch;
-  });
+  beforeEach(() => published());
 
   it('lists public pages and lead teasers for every locale, no legacy routes', async () => {
-    global.fetch = jest.fn().mockResolvedValue(pageResponse());
     const urls = (await sitemap()).map((e) => e.url);
     expect(urls).toContain('https://qaznedr.kz/zh');
     expect(urls).toContain('https://qaznedr.kz/zh/leads/AU-508A4C');
@@ -119,15 +100,12 @@ describe('sitemap', () => {
     );
   });
 
-  it('rejects API failure instead of replacing the sitemap with missing areas', async () => {
-    global.fetch = jest
-      .fn()
-      .mockRejectedValue(new Error('down')) as unknown as typeof fetch;
-    await expect(sitemap()).rejects.toThrow();
+  it('rejects a failed read instead of replacing the sitemap with missing areas', async () => {
+    (loadPublishedLeads as jest.Mock).mockRejectedValue(new Error('down'));
+    await expect(sitemap()).rejects.toThrow('down');
   });
 
   it('gives guides hreflang only for their languages', async () => {
-    global.fetch = jest.fn().mockResolvedValue(pageResponse());
     const entry = (await sitemap()).find(
       (e) =>
         e.url ===
@@ -142,75 +120,25 @@ describe('sitemap', () => {
     ]);
   });
 
-  it('collects every page and caches no individual HTTP response', async () => {
-    global.fetch = jest
-      .fn()
-      .mockResolvedValueOnce(
-        pageResponse(
-          1,
-          51,
-          Array.from({ length: 50 }, (_, i) => `AU-${i}`)
-        )
-      )
-      .mockResolvedValueOnce(pageResponse(2, 51, ['CU-51']));
-    const entries = await sitemap();
-    expect(entries.filter((e) => /\/leads\//.test(e.url))).toHaveLength(204);
-    expect(
-      entries.some((e) => e.url === 'https://qaznedr.kz/zh/leads/CU-51')
-    ).toBe(true);
-    expect(global.fetch).toHaveBeenNthCalledWith(
-      2,
-      'https://qaznedr.kz/api/leads?limit=50&page=2',
-      expect.objectContaining({ cache: 'no-store' })
+  it('lists every published card without asking our own live API', async () => {
+    const originalFetch = global.fetch;
+    global.fetch = jest.fn();
+    published(
+      Array.from({ length: 51 }, (_, i) => ({ code: `AU-${i}`, mineral: 'Au' }))
     );
-  });
-
-  it.each([
-    [
-      'HTTP failure',
-      { ...pageResponse(2, 51, ['AU-50']), ok: false, status: 503 },
-    ],
-    ['API failure', { ok: true, json: async () => ({ success: false }) }],
-    ['empty page', pageResponse(2, 51, [])],
-    ['changed total', pageResponse(2, 52, ['AU-50', 'AU-51'])],
-    ['duplicate code', pageResponse(2, 51, ['AU-0'])],
-    ['wrong page', pageResponse(1, 51, ['AU-50'])],
-    ['invalid code', pageResponse(2, 51, ['../admin'])],
-    [
-      'row without a mineral field',
-      {
-        ok: true,
-        json: async () => ({
-          success: true,
-          data: {
-            leads: [{ code: 'AU-50' }],
-            page: 2,
-            limit: 50,
-            total: 51,
-            totalPages: 2,
-          },
-        }),
-      },
-    ],
-  ])('rejects a partial snapshot after %s on page two', async (_, second) => {
-    global.fetch = jest
-      .fn()
-      .mockResolvedValueOnce(
-        pageResponse(
-          1,
-          51,
-          Array.from({ length: 50 }, (_, i) => `AU-${i}`)
-        )
-      )
-      .mockResolvedValueOnce(second);
-    await expect(sitemap()).rejects.toThrow();
+    try {
+      const entries = await sitemap();
+      expect(entries.filter((e) => /\/leads\//.test(e.url))).toHaveLength(204);
+      expect(global.fetch).not.toHaveBeenCalled();
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 
   it('allows a genuinely empty public catalogue and recovers after an error', async () => {
-    global.fetch = jest
-      .fn()
+    (loadPublishedLeads as jest.Mock)
       .mockRejectedValueOnce(new Error('temporary'))
-      .mockResolvedValueOnce(pageResponse(1, 0, []));
+      .mockResolvedValueOnce({ rows: [], live: true });
     await expect(sitemap()).rejects.toThrow();
     const entries = await sitemap();
     expect(entries.some((e) => e.url === 'https://qaznedr.kz/zh/leads')).toBe(
@@ -220,14 +148,12 @@ describe('sitemap', () => {
   });
 
   it('lists only mineral hubs that have published cards', async () => {
-    global.fetch = jest.fn().mockResolvedValue(
-      pageResponse(1, 4, [
-        { code: 'QN-04', mineral: 'Au+Zn' },
-        { code: 'QN-17', mineral: 'Pb' },
-        { code: 'QN-101', mineral: 'coal' },
-        { code: 'QN-300', mineral: null },
-      ])
-    );
+    published([
+      { code: 'QN-04', mineral: 'Au+Zn' },
+      { code: 'QN-17', mineral: 'Pb' },
+      { code: 'QN-101', mineral: 'coal' },
+      { code: 'QN-300', mineral: null },
+    ]);
     const urls = (await sitemap()).map((e) => e.url);
     for (const locale of ['ru', 'kz', 'en', 'zh']) {
       expect(urls).toContain(`https://qaznedr.kz/${locale}/minerals/gold`);
@@ -241,14 +167,13 @@ describe('sitemap', () => {
   });
 
   it('lists no mineral hub for an empty catalogue', async () => {
-    global.fetch = jest.fn().mockResolvedValue(pageResponse(1, 0, []));
+    published([]);
     const urls = (await sitemap()).map((e) => e.url);
     expect(urls.some((u) => u.includes('/minerals/'))).toBe(false);
     expect(urls).toContain('https://qaznedr.kz/ru/leads');
   });
 
   it('omits invented modification dates but keeps recorded article dates', async () => {
-    global.fetch = jest.fn().mockResolvedValue(pageResponse());
     const entries = await sitemap();
     expect(
       entries.find((e) => e.url === 'https://qaznedr.kz/zh')?.lastModified
@@ -269,7 +194,6 @@ describe('sitemap', () => {
     });
 
     it('stays out of the sitemap until launch', async () => {
-      global.fetch = jest.fn().mockResolvedValue(pageResponse());
       const urls = (await sitemap()).map((e) => e.url);
       expect(urls.some((u) => u.includes('/equipment'))).toBe(false);
       expect(listActiveForSitemap).not.toHaveBeenCalled();
@@ -281,7 +205,6 @@ describe('sitemap', () => {
       (listActiveForSitemap as jest.Mock).mockResolvedValue([
         { id: listingId, updatedAt: '2026-10-16T08:00:00Z' },
       ]);
-      global.fetch = jest.fn().mockResolvedValue(pageResponse());
       const entries = await sitemap();
       const urls = entries.map((e) => e.url);
       expect(urls).toContain('https://qaznedr.kz/kz/equipment');
@@ -303,7 +226,6 @@ describe('sitemap', () => {
           sourceLanguage: 'en',
         },
       ]);
-      global.fetch = jest.fn().mockResolvedValue(pageResponse());
       const entries = (await sitemap()).filter((e) =>
         e.url.includes('/equipment/')
       );
@@ -330,8 +252,18 @@ describe('sitemap', () => {
       process.env.EQUIPMENT_MARKETPLACE_ENABLED = 'true';
       process.env.EQUIPMENT_CATALOG_ENABLED = 'true';
       (listActiveForSitemap as jest.Mock).mockRejectedValue(new Error('down'));
-      global.fetch = jest.fn().mockResolvedValue(pageResponse());
       await expect(sitemap()).rejects.toThrow('down');
+      // Except in a build: it has no previous sitemap to keep.
+      process.env.NEXT_PHASE = 'phase-production-build';
+      jest.spyOn(console, 'error').mockImplementationOnce(() => undefined);
+      try {
+        const urls = (await sitemap()).map((e) => e.url);
+        expect(urls).toContain('https://qaznedr.kz/ru/equipment');
+        expect(urls).toContain('https://qaznedr.kz/ru/leads/AU-508A4C');
+        expect(urls.some((u) => u.includes(listingId))).toBe(false);
+      } finally {
+        delete process.env.NEXT_PHASE;
+      }
     });
   });
 });

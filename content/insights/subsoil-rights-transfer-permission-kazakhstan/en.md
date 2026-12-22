@@ -142,7 +142,7 @@ Under Art. 2 of the Law, one provision takes effect from 1 January 2027: Art. 17
 - Whether the secondary legislation has been updated after 7 September 2026: the regulations on the expert commission, the procedure for considering the pre-emptive right, the notification form under Art. 47.
 - How the new provisions of Art. 44 apply to transactions signed before 7 September 2026, and how control by a passive investor is interpreted: there is no practice yet — check with a lawyer.
 
-## A free area: when a permission will be needed
+## If the licence has yet to be obtained: when a permission will be needed
 
 For the [areas on display on our site](/en/leads?kind=find), the licence is applied for as part of the deal. A transfer permission will be needed if the licence is issued to one company and then the licence, or a stake in its holder, has to pass to another. For an exploration licence, the first-year prohibition also applies. It is therefore better to decide in whose name the licence will be applied for before filing the application. For more, see our guides [how a foreign investor can acquire a subsoil use right](/en/insights/foreign-investor-subsoil-rights-kazakhstan) and [solid minerals exploration licence, step by step](/en/insights/solid-minerals-exploration-licence-kazakhstan).
 

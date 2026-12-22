@@ -19,7 +19,6 @@ import {
 } from '@/lib/seo/lead-metadata';
 import { INSTAGRAM_URL, ORG_ID, ORG_LOGO, type Locale } from '@/lib/seo/site';
 import type { HomeSnapshot } from '@/lib/leads/home';
-import { formatCheckDate } from '@/lib/leads/check-date';
 import { parseShowcase } from '@/lib/leads/showcase';
 import { HEADERS, SPECIMENS } from '@/lib/brand/photos';
 import {
@@ -180,10 +179,6 @@ export default function HomePageContent({
                   </h3>
                   <p className="holding-lead mt-4">
                     {leadSeoText(lead, locale).description}
-                  </p>
-                  <p className="text-sm text-brand-muted mt-4">
-                    {t('leadDetail.verifyDate')}{' '}
-                    {formatCheckDate(lead.last_verified, locale)}
                   </p>
                   <Link
                     href={`/${locale}/leads/${lead.code}`}

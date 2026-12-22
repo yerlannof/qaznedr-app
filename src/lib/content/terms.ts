@@ -39,7 +39,7 @@ const TERMS: Record<Locale, TermsContent> = {
         ],
       },
       {
-        heading: 'Статус участков',
+        heading: 'Права на участки',
         body: [
           'Компания не заявляет права на участки, по которым у неё нет лицензии.',
         ],
@@ -81,7 +81,7 @@ const TERMS: Record<Locale, TermsContent> = {
         ],
       },
       {
-        heading: 'Учаскелердің мәртебесі',
+        heading: 'Учаскелерге құқықтар',
         body: ['Компания лицензиясы жоқ учаскелерге құқық талап етпейді.'],
       },
       {
@@ -121,7 +121,7 @@ const TERMS: Record<Locale, TermsContent> = {
         ],
       },
       {
-        heading: 'Area status',
+        heading: 'Rights to areas',
         body: [
           'The Company does not claim rights to areas for which it has no licence.',
         ],
@@ -161,7 +161,7 @@ const TERMS: Record<Locale, TermsContent> = {
         body: ['矿区信息仅供参考，不构成公开要约。交易条件由单独协议确定。'],
       },
       {
-        heading: '矿区状态',
+        heading: '矿区权利',
         body: ['对于公司未持有许可证的矿区，公司不主张权利。'],
       },
       {

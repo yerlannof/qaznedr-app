@@ -7,7 +7,6 @@ import LeadLockedSection from '@/components/features/LeadLockedSection';
 import ContactChannels from '@/components/features/ContactChannels';
 import InquiryForm from '@/components/features/InquiryForm';
 import { getContactConfig, hasAnyChannel } from '@/lib/config/contacts';
-import { formatCheckDate } from '@/lib/leads/check-date';
 import { toLocale } from '@/lib/seo/site';
 import { leadJsonLd } from '@/lib/seo/lead-jsonld';
 import {
@@ -30,7 +29,6 @@ import {
 import ShowcaseWithdrawn from '@/components/showcase/ShowcaseWithdrawn';
 import { showcaseSeoText } from '@/lib/seo/showcase-seo';
 import ShowcaseDetail from '@/components/showcase/ShowcaseDetail';
-import { isFreeStatus } from '@/lib/leads/types';
 import { getServerTranslation } from '@/lib/i18n/translations';
 import { GUIDE, insightHref } from '@/lib/insights/registry';
 
@@ -119,11 +117,6 @@ export default async function LeadTeaserPage({
       </>
     );
   }
-  const free = isFreeStatus(lead.license_status);
-  const coordVerified =
-    free &&
-    (lead.license_status ?? '').toUpperCase().includes('COORD_VERIFIED');
-  const checkedOn = formatCheckDate(lead.last_verified, locale);
   const region =
     leadRegionName(lead.region, locale) ||
     lead.region ||
@@ -176,16 +169,6 @@ export default async function LeadTeaserPage({
             <p className="mt-5 flex items-center gap-2 text-brand-muted">
               <MapPin aria-hidden className="size-4" />
               {region}
-            </p>
-            <p className="mt-4 text-sm">
-              {free
-                ? coordVerified
-                  ? t('leadDetail.freeVerified')
-                  : t('leadDetail.freeRegistry')
-                : t('leadDetail.statusPending')}
-              <span className="block mt-1 text-brand-muted">
-                {t('leadDetail.verifyDate')} {checkedOn}
-              </span>
             </p>
           </header>
           <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_340px]">
@@ -317,17 +300,7 @@ export default async function LeadTeaserPage({
                 <h2 className={heading}>
                   {t('leadDetail.legalStatusHeading')}
                 </h2>
-                <p className="mt-5 text-sm leading-relaxed">
-                  {free
-                    ? coordVerified
-                      ? t('leadDetail.freeVerified')
-                      : t('leadDetail.freeRegistry')
-                    : t('leadDetail.statusPending')}
-                </p>
-                <p className="mt-2 text-sm text-brand-muted">
-                  {t('leadDetail.verifyDate')} {checkedOn}
-                </p>
-                <p className="mt-6 leading-relaxed text-brand-muted">
+                <p className="mt-5 leading-relaxed text-brand-muted">
                   {t('leadDetail.transferNote')}
                 </p>
                 <Link

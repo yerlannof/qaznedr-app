@@ -115,5 +115,5 @@ it('states in every FAQ that the subsoil belongs to the state', () => {
   expect(FAQ.ru[1].a).toMatch(/^Недра принадлежат государству\./);
   expect(FAQ.kz[1].a).toMatch(/^Жер қойнауы мемлекетке тиесілі\./);
   expect(FAQ.en[1].a).toMatch(/^The subsoil belongs to the state\./);
-  expect(FAQ.zh[1].a).toMatch(/^底土归国家所有。/);
+  expect(FAQ.zh[1].a).toMatch(/^地下资源归国家所有。/);
 });

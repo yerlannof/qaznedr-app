@@ -9,7 +9,7 @@ const CLAIM: Record<string, RegExp> = {
   ru: /свобод|нашей проверк|дат[уае] (проверки|в карточке)|статус/i,
   kz: /(^|[^а-яёәғқңөұүһі])бос([^а-яёәғқңөұүһі]|$)|тексеруіміз|тексеру күн|мәртебе/i,
   en: /\bfree\b|our check|check date|\bstatus\b/i,
-  zh: /空白|未设矿|核查|权属状态/,
+  zh: /空白|未设矿|核查|权属状态|矿区状态/,
 };
 // The FAQ promises the legal status after an NDA; that is not a claim.
 const afterNda = /правовой статус|legal status|құқықтық мәртебе\S*|法律状态/gi;
@@ -43,7 +43,10 @@ describe.each(['ru', 'kz', 'en', 'zh'] as const)('%s', (locale) => {
   });
 
   it('terms make no rights claim', () => {
-    const bodies = termsFor(locale).sections.flatMap((s) => s.body);
+    const bodies = termsFor(locale).sections.flatMap((s) => [
+      s.heading,
+      ...s.body,
+    ]);
     for (const b of bodies) expect(b).not.toMatch(CLAIM[locale]);
   });
 });
@@ -51,5 +54,15 @@ describe.each(['ru', 'kz', 'en', 'zh'] as const)('%s', (locale) => {
 it('llms.txt does not call our areas free', () => {
   expect(readFileSync('public/llms.txt', 'utf8')).not.toMatch(
     /per our check|areas are free/i
+  );
+});
+
+// These pages print the raw registry status when a row has no showcase card.
+it.each([
+  'src/app/[locale]/leads/[code]/page.tsx',
+  'src/components/features/HomePageContent.tsx',
+])('%s prints neither a free status nor a check date', (file) => {
+  expect(readFileSync(file, 'utf8')).not.toMatch(
+    /freeVerified|freeRegistry|statusPending|verifyDate/
   );
 });

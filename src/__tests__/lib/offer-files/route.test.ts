@@ -12,6 +12,7 @@ jest.mock('@/lib/offer-files/store', () => ({
 }));
 
 import { GET } from '@/app/offer/[doc]/route';
+import { GET as getShort } from '@/app/offer/route';
 import { loadManifest } from '@/lib/offer-files/store';
 
 const get = (doc: string) =>
@@ -51,5 +52,14 @@ describe('GET /offer/[doc]', () => {
   it('is a 404 for any other name', async () => {
     (loadManifest as jest.Mock).mockResolvedValue(null);
     expect((await get('de')).status).toBe(404);
+  });
+});
+
+describe('GET /offer', () => {
+  it('leads to the Russian link', () => {
+    const res = getShort();
+    expect(res.status).toBe(302);
+    expect(res.headers.get('location')).toBe('/offer/ru');
+    expect(res.headers.get('x-robots-tag')).toContain('noindex');
   });
 });

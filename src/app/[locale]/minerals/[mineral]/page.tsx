@@ -171,8 +171,8 @@ export default async function MineralPage({ params }: Props) {
           <h2 className="font-serif text-3xl">
             {t('leadDetail.howItWorksHeading')}
           </h2>
-          <ol className="mt-8 grid gap-8 md:grid-cols-2">
-            {[1, 2, 3, 4].map((n) => (
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {[1, 2, 3].map((n) => (
               <li
                 key={n}
                 className="border-t border-brand-line pt-4 leading-relaxed"

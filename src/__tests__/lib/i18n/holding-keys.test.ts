@@ -82,7 +82,7 @@ const HOME_KEYS = [
   'portal.statsRegistryLabel',
   'portal.statsRegionsLabel',
   'portal.statsCaption',
-  ...['verified', 'archive', 'gates', 'discipline'].flatMap((k) => [
+  ...['archive', 'gates', 'discipline'].flatMap((k) => [
     `portal.trust.${k}Title`,
     `portal.trust.${k}Desc`,
   ]),
@@ -103,7 +103,7 @@ const TEASER_KEYS = [
   'leadDetail.freeRegistry',
   'leadDetail.verifyDate',
   'leadDetail.howItWorksHeading',
-  ...[1, 2, 3, 4].map((n) => `leadDetail.howItWorksPoint${n}`),
+  ...[1, 2, 3].map((n) => `leadDetail.howItWorksPoint${n}`),
   'leadDetail.priceCardLabel',
   'leadDetail.priceFallback',
   'leadDetail.includedHeading',

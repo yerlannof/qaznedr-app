@@ -1,0 +1,55 @@
+import { readFileSync } from 'fs';
+import { translate } from '@/lib/i18n/translations';
+import { faqFor } from '@/lib/content/faq';
+import { termsFor } from '@/lib/content/terms';
+
+// The site says nothing about areas being free or about our rights checks:
+// that conversation belongs to the deal (buyer canon, 22.12.2026).
+const CLAIM: Record<string, RegExp> = {
+  ru: /свобод|нашей проверк|дат[уае] (проверки|в карточке)|статус/i,
+  kz: /(^|[^а-яёәғқңөұүһі])бос([^а-яёәғқңөұүһі]|$)|тексеруіміз|тексеру күн|мәртебе/i,
+  en: /\bfree\b|our check|check date|\bstatus\b/i,
+  zh: /空白|未设矿|核查|权属状态/,
+};
+// The FAQ promises the legal status after an NDA; that is not a claim.
+const afterNda = /правовой статус|legal status|құқықтық мәртебе\S*|法律状态/gi;
+const KEYS = [
+  'holdingCompany.areas',
+  'seo.leads.description',
+  'dealSteps.step1Desc',
+  'leadsHero.eyebrow',
+  'leadsHero.subtitle',
+  'catalog.eyebrow',
+  'catalog.lede',
+  'catalog.ledeNoPlots',
+  'leadsCatalog.eyebrow',
+  'leadsCatalog.title',
+  'leadsCatalog.valueProp2',
+  'leadDetail.howItWorksPoint1',
+  'leadDetail.howItWorksPoint2',
+  'leadDetail.howItWorksPoint3',
+];
+
+describe.each(['ru', 'kz', 'en', 'zh'] as const)('%s', (locale) => {
+  it.each(KEYS)('%s makes no rights claim', (key) => {
+    const value = translate(locale, key);
+    expect(value).not.toBe(key);
+    expect(value).not.toMatch(CLAIM[locale]);
+  });
+
+  it('FAQ answers make no rights claim', () => {
+    for (const { a } of faqFor(locale))
+      expect(a.replace(afterNda, '')).not.toMatch(CLAIM[locale]);
+  });
+
+  it('terms make no rights claim', () => {
+    const bodies = termsFor(locale).sections.flatMap((s) => s.body);
+    for (const b of bodies) expect(b).not.toMatch(CLAIM[locale]);
+  });
+});
+
+it('llms.txt does not call our areas free', () => {
+  expect(readFileSync('public/llms.txt', 'utf8')).not.toMatch(
+    /per our check|areas are free/i
+  );
+});

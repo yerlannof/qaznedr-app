@@ -354,8 +354,8 @@ export default function HomePageContent({
         </Link>
       </PhotoBand>
       <section className="holding-section">
-        <div className="brand-container grid md:grid-cols-3 gap-8">
-          {(['verified', 'gates', 'discipline'] as const).map((key) => (
+        <div className="brand-container grid md:grid-cols-2 gap-8">
+          {(['gates', 'discipline'] as const).map((key) => (
             <div key={key} className="border-t border-brand-line pt-6">
               <h2 className="font-serif text-2xl">
                 {t(`portal.trust.${key}Title`)}

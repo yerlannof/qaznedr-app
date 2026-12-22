@@ -302,7 +302,7 @@ export default async function LeadTeaserPage({
                   {t('leadDetail.howItWorksHeading')}
                 </h3>
                 <ol className="mt-6 grid gap-6 sm:grid-cols-2">
-                  {[1, 2, 3, 4].map((n) => (
+                  {[1, 2, 3].map((n) => (
                     <li
                       key={n}
                       className="border-t border-brand-line pt-4 text-sm leading-relaxed"

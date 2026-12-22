@@ -8,11 +8,11 @@ export interface FaqItem {
 const RU: readonly FaqItem[] = [
   {
     q: 'Что делает QAZNEDR HOLDING?',
-    a: 'Готовим сделки по свободным рудным участкам Казахстана: наши геологи изучают участок по фондовым отчётам, мы проверяем его статус, оформляем лицензию под сделку и сопровождаем инвестора. Архивные отчёты мы не продаём — мы продаём экспертизу и сопровождение.',
+    a: 'Готовим сделки по рудным участкам Казахстана: наши геологи изучают участок по фондовым отчётам, мы оформляем лицензию под сделку и сопровождаем инвестора. Архивные отчёты мы не продаём — мы продаём экспертизу и сопровождение.',
   },
   {
     q: 'Кому принадлежат участки на сайте?',
-    a: 'Недра принадлежат государству. По нашей проверке на дату в карточке, лицензии на эти участки нет ни у кого, в том числе у нас: это свободные площади. Лицензию оформляем под конкретную сделку.',
+    a: 'Недра принадлежат государству. Лицензию оформляем под конкретную сделку.',
   },
   {
     q: 'Какие форматы сделки возможны?',
@@ -32,7 +32,7 @@ const RU: readonly FaqItem[] = [
   },
   {
     q: 'Что вы гарантируете?',
-    a: 'Качество нашей экспертизы и то, что статус участка проверен на указанную дату. Мы не гарантируем доходность, результат разведки и решения государственных органов.',
+    a: 'Качество нашей экспертизы. Мы не гарантируем доходность, результат разведки и решения государственных органов.',
   },
   {
     q: 'Как связаться?',
@@ -43,11 +43,11 @@ const RU: readonly FaqItem[] = [
 const KZ: readonly FaqItem[] = [
   {
     q: 'QAZNEDR HOLDING немен айналысады?',
-    a: 'Қазақстандағы кен учаскелері бойынша мәмілелерді дайындаймыз: геологтарымыз учаскені геологиялық қор есептері бойынша зерттейді, біз оның мәртебесін тексереміз, нақты мәмілеге лицензия рәсімдейміз және инвесторға қолдау көрсетеміз. Мұрағат есептерін сатпаймыз — сараптама мен мәмілені сүйемелдеу қызметін ұсынамыз.',
+    a: 'Қазақстандағы кен учаскелері бойынша мәмілелерді дайындаймыз: геологтарымыз учаскені геологиялық қор есептері бойынша зерттейді, біз нақты мәмілеге лицензия рәсімдейміз және инвесторға қолдау көрсетеміз. Мұрағат есептерін сатпаймыз — сараптама мен мәмілені сүйемелдеу қызметін ұсынамыз.',
   },
   {
     q: 'Сайттағы учаскелер кімге тиесілі?',
-    a: 'Жер қойнауы мемлекетке тиесілі. Карточкада көрсетілген күнгі тексеруіміз бойынша, бұл учаскелерге ешкімнің, соның ішінде біздің де лицензиямыз жоқ: бұл бос учаскелер. Лицензия нақты мәміле үшін рәсімделеді.',
+    a: 'Жер қойнауы мемлекетке тиесілі. Лицензия нақты мәміле үшін рәсімделеді.',
   },
   {
     q: 'Мәміленің қандай түрлері болуы мүмкін?',
@@ -67,7 +67,7 @@ const KZ: readonly FaqItem[] = [
   },
   {
     q: 'Сіздер нені кепілдендіресіздер?',
-    a: 'Сараптамамыздың сапасын және учаске мәртебесінің көрсетілген күні тексерілгенін. Табыстылықты, барлау нәтижесін немесе мемлекеттік органдардың шешімдерін кепілдендірмейміз.',
+    a: 'Сараптамамыздың сапасына кепілдік береміз. Табыстылықты, барлау нәтижесін немесе мемлекеттік органдардың шешімдерін кепілдендірмейміз.',
   },
   {
     q: 'Қалай байланысуға болады?',
@@ -78,11 +78,11 @@ const KZ: readonly FaqItem[] = [
 const EN: readonly FaqItem[] = [
   {
     q: 'What does QAZNEDR HOLDING do?',
-    a: 'We prepare deals on free ore areas in Kazakhstan: our geologists study an area using geological fund reports, we check its status, prepare the licensing for the specific deal and support the investor. We do not sell archive reports — we sell expertise and deal support.',
+    a: 'We prepare deals on ore areas in Kazakhstan: our geologists study an area using geological fund reports, we prepare the licensing for the specific deal and support the investor. We do not sell archive reports — we sell expertise and deal support.',
   },
   {
     q: 'Who owns the areas on the site?',
-    a: 'The subsoil belongs to the state. Per our check on the date shown on each card, no one holds a licence for these areas, including us: they are free areas. The licence is applied for under a specific deal.',
+    a: 'The subsoil belongs to the state. The licence is applied for under a specific deal.',
   },
   {
     q: 'What deal formats are possible?',
@@ -102,7 +102,7 @@ const EN: readonly FaqItem[] = [
   },
   {
     q: 'What do you guarantee?',
-    a: "The quality of our expertise and that the area's status was checked on the stated date. We do not guarantee returns, exploration results or decisions of government bodies.",
+    a: 'The quality of our expertise. We do not guarantee returns, exploration results or decisions of government bodies.',
   },
   {
     q: 'How do I get in touch?',
@@ -113,11 +113,11 @@ const EN: readonly FaqItem[] = [
 const ZH: readonly FaqItem[] = [
   {
     q: 'QAZNEDR HOLDING 做什么？',
-    a: '我们为哈萨克斯坦的空白矿区筹备交易：我们的地质师依据地质资料馆藏报告研究矿区，我们核查其状态，围绕具体交易办理许可证申请，并全程协助投资者。我们不出售档案报告，我们提供的是专业评估与交易服务。',
+    a: '我们为哈萨克斯坦的金属矿区筹备交易：我们的地质师依据地质资料馆藏报告研究矿区，我们围绕具体交易办理许可证申请，并全程协助投资者。我们不出售档案报告，我们提供的是专业评估与交易服务。',
   },
   {
     q: '网站上的矿区归谁所有？',
-    a: '底土归国家所有。据我们截至卡片所示日期的核查，这些矿区未设矿业权，包括我们在内，任何人都未持有其许可证。许可证将针对具体交易办理。',
+    a: '底土归国家所有。许可证将针对具体交易办理。',
   },
   {
     q: '可以采用哪些交易形式？',
@@ -137,7 +137,7 @@ const ZH: readonly FaqItem[] = [
   },
   {
     q: '你们保证什么？',
-    a: '我们保证专业评估的质量，并保证矿区状态已于所注明日期核查。我们不保证收益、勘查结果或政府机关的决定。',
+    a: '我们保证专业评估的质量。我们不保证收益、勘查结果或政府机关的决定。',
   },
   {
     q: '如何联系？',

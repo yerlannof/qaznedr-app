@@ -41,7 +41,7 @@ const TERMS: Record<Locale, TermsContent> = {
       {
         heading: 'Статус участков',
         body: [
-          'Свободность участка указана по проверке Компании на дату, указанную в карточке; статус может измениться. Компания не заявляет права на участки, по которым у неё нет лицензии.',
+          'Компания не заявляет права на участки, по которым у неё нет лицензии.',
         ],
       },
       {
@@ -82,9 +82,7 @@ const TERMS: Record<Locale, TermsContent> = {
       },
       {
         heading: 'Учаскелердің мәртебесі',
-        body: [
-          'Учаскенің бос екені карточкада көрсетілген күнгі Компанияның тексеруі бойынша беріледі; мәртебе өзгеруі мүмкін. Компания лицензиясы жоқ учаскелерге құқық талап етпейді.',
-        ],
+        body: ['Компания лицензиясы жоқ учаскелерге құқық талап етпейді.'],
       },
       {
         heading: 'Геологиялық деректер',
@@ -125,7 +123,7 @@ const TERMS: Record<Locale, TermsContent> = {
       {
         heading: 'Area status',
         body: [
-          'An area is shown as free based on the Company’s check on the date stated on its card; its status may change. The Company does not claim rights to areas for which it has no licence.',
+          'The Company does not claim rights to areas for which it has no licence.',
         ],
       },
       {
@@ -164,9 +162,7 @@ const TERMS: Record<Locale, TermsContent> = {
       },
       {
         heading: '矿区状态',
-        body: [
-          '矿区是否空白以公司在卡片所示日期进行的核查为准；状态可能发生变化。对于公司未持有许可证的矿区，公司不主张权利。',
-        ],
+        body: ['对于公司未持有许可证的矿区，公司不主张权利。'],
       },
       {
         heading: '地质数据',

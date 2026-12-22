@@ -689,7 +689,7 @@ export const en = {
     team: 'Our team includes Kazakhstani specialists, including geologists with 50 years of experience.',
     what: 'What we do',
     areas:
-      'Prepared areas. Free per our check on the date shown on the card, with geology studied. The teaser is public; details are shared after an NDA.',
+      'Prepared areas with the geology already studied. The teaser is public; details are shared after an NDA.',
     deal: 'Deal support. A licence in the investor’s name, in the holding’s name for a possible later transfer, a joint venture, or earn-in. The format is discussed at a meeting.',
     geology:
       'Geology and consulting. Our geologists’ expertise, licensing support, and fieldwork.',
@@ -861,7 +861,7 @@ export const en = {
       title:
         'Mineral Areas and Assets for Sale in Kazakhstan: Metals, Quarries',
       description:
-        'Ore areas selected by our geologists, plus quarries and deposits for sale. Filter by commodity, region and stage; figures as of the check date on each card, details after an NDA.',
+        'Ore areas selected by our geologists, plus quarries and deposits for sale. Filter by commodity, region and stage; details after an NDA.',
     },
     services: {
       title: 'Services: Licensing, Exploration, Due Diligence',
@@ -1020,9 +1020,6 @@ export const en = {
     statsCaption:
       'Areas on display are a selected part of the registry. Our geologists maintain the registry from archival geological reports.',
     trust: {
-      verifiedTitle: 'Status with a date',
-      verifiedDesc:
-        'We check availability against the public subsoil-use map; the check date is on each area card.',
       archiveTitle: "Our geologists' work",
       archiveDesc:
         'Our geologists study each area using archival geological reports.',
@@ -1038,7 +1035,7 @@ export const en = {
     title: 'How the deal works',
     step1Title: 'Choose an area',
     step1Desc:
-      'Each card shows the metal, region, geology and status as of the check date. Send us the area code on WeChat or WhatsApp.',
+      'Each card shows the metal, region and geology. Send us the area code on WeChat or WhatsApp.',
     step2Title: 'Meet and sign an NDA',
     step2Desc:
       "Once the confidentiality agreement is signed, we share the name, coordinates and our geologists' assessment.",
@@ -1074,10 +1071,10 @@ export const en = {
     },
   },
   leadsHero: {
-    eyebrow: 'Areas on display · status per our check',
+    eyebrow: 'Areas on display',
     title: 'Areas selected by our geologists',
     subtitle:
-      'Free per our check on the date on each card. If an area interests you, we take on licensing it for your project and support the deal. Name, coordinates and materials follow a meeting and an NDA.',
+      'If an area interests you, we take on licensing it for your project and support the deal. Name, coordinates and materials follow a meeting and an NDA.',
     ctaBrowse: 'All areas',
     ctaFree: 'Free only',
     freshHeading: 'New areas',
@@ -1105,7 +1102,7 @@ export const en = {
     },
   },
   catalog: {
-    eyebrow: 'Showcase · status and figures as of the check date on each card',
+    eyebrow: 'Showcase · ore areas, quarries and deposits',
     title: 'Mineral areas and assets in Kazakhstan',
     lede: 'Areas selected by our geologists; artisanal mining licences whose holders are looking for a partner; operating quarries and deposits offered by their owners. Name, coordinates and documents follow an NDA unless the card says otherwise.',
     ledeNoPlots:
@@ -1476,10 +1473,8 @@ export const en = {
     filters: 'Filters',
   },
   leadsCatalog: {
-    eyebrow: 'Areas on display · status per our check',
-    title: 'Free ore areas',
-    valueProp1:
-      'Free per our check against the subsoil-use map; the check date is on each card.',
+    eyebrow: 'Areas on display',
+    title: 'Ore areas',
     valueProp2:
       'Our geologists studied the geology from archival reports. Name, coordinates and materials — after an NDA.',
     foundCount: 'Found: {count}',
@@ -1558,10 +1553,8 @@ export const en = {
     howItWorksHeading: 'How the deal works',
     howItWorksPoint1: 'Our geologists studied the area from archival reports.',
     howItWorksPoint2:
-      'Status checked against the subsoil-use map as of the date shown.',
-    howItWorksPoint3:
       'At a meeting after an NDA we share the materials and choose the deal format.',
-    howItWorksPoint4:
+    howItWorksPoint3:
       'We apply for the licence for the deal and support you until it is issued.',
     locationHeading: 'Location',
     locationFallback: 'Kazakhstan',

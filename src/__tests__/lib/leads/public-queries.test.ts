@@ -108,21 +108,26 @@ describe('listPublishedLeads', () => {
 });
 
 describe('getPublishedLeadByCode', () => {
-  it('answers null (404) only when the database confirmed the list', async () => {
+  it('answers null (404) for a code that is not published', async () => {
     expect(await getPublishedLeadByCode('QN-2')).toMatchObject({
       code: 'QN-2',
     });
     expect(await getPublishedLeadByCode('QN-99')).toBeNull();
   });
 
-  it('serves a known card from the copy and never says "no such card" for others', async () => {
+  it('decides by the copy while the database is down', async () => {
     serve(ROWS, false);
     expect(await getPublishedLeadByCode('QN-2')).toMatchObject({
       code: 'QN-2',
     });
-    await expect(getPublishedLeadByCode('QN-99')).rejects.toThrow(
-      'Unable to load area'
+    expect(await getPublishedLeadByCode('QN-99')).toBeNull();
+  });
+
+  it('still fails when even the copy cannot be read', async () => {
+    (loadPublishedLeads as jest.Mock).mockRejectedValue(
+      new Error('Unable to load areas')
     );
+    await expect(getPublishedLeadByCode('QN-2')).rejects.toThrow();
   });
 });
 
@@ -134,13 +139,13 @@ describe('isWithdrawnShowcase', () => {
     (createServiceClient as jest.Mock).mockResolvedValue(b);
   };
 
-  it('tells withdrawn from never published, and throws when it cannot know', async () => {
+  it('tells withdrawn from never published, and is false when it cannot know', async () => {
     answer({ data: { code: 'QN-77' }, error: null });
     expect(await isWithdrawnShowcase('QN-77')).toBe(true);
     answer({ data: null, error: null });
     expect(await isWithdrawnShowcase('QN-77')).toBe(false);
     answer({ data: null, error: { message: 'x' } });
-    await expect(isWithdrawnShowcase('QN-77')).rejects.toThrow();
+    expect(await isWithdrawnShowcase('QN-77')).toBe(false);
     expect(await isWithdrawnShowcase('nope')).toBe(false);
   });
 });

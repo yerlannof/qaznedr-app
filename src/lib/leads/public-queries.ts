@@ -87,17 +87,16 @@ export async function listCatalogShowcaseLeads(): Promise<LeadTeaser[]> {
 }
 
 /**
- * null means "no such published card". While the database is down that is
- * unknown, so a code missing from the copy throws (a temporary 500): a 404
- * would tell search engines that the page is gone.
+ * null means "no such published card" and becomes a 404. While the database
+ * is down the copy decides: every release checks it against the published set,
+ * and an old link must not look like a broken site. If the copy itself cannot
+ * be read, loadPublishedLeads throws and the page stays a temporary 500.
  */
 export async function getPublishedLeadByCode(
   code: string
 ): Promise<LeadTeaser | null> {
-  const { rows, live } = await loadPublishedLeads();
-  const lead = rows.find((r) => r.code === code);
-  if (!lead && !live) throw new Error('Unable to load area');
-  return lead ?? null;
+  const { rows } = await loadPublishedLeads();
+  return rows.find((r) => r.code === code) ?? null;
 }
 
 /** Distinct regions present among published leads (for filter dropdown). */
@@ -118,7 +117,8 @@ export async function listLeadRegions(): Promise<string[]> {
  * A showcase card that was live and then withdrawn gets a neutral notice on
  * its old address (geobase contract): no reason, no "occupied". Codes that
  * were never published stay a plain 404. ARCHIVED rows are invisible to anon,
- * so this server-only check reads with the service role.
+ * so this server-only check reads with the service role. While the database
+ * does not answer, the card is a plain 404 too.
  */
 export async function isWithdrawnShowcase(code: string): Promise<boolean> {
   if (!/^QN-\d{2,}$/.test(code)) return false;
@@ -131,7 +131,5 @@ export async function isWithdrawnShowcase(code: string): Promise<boolean> {
     .not('published_at', 'is', null)
     .not('showcase', 'is', null)
     .maybeSingle();
-  // Unknown is not "never published": the caller would answer 404.
-  if (error) throw new Error('Unable to load area');
-  return !!data;
+  return !error && !!data;
 }

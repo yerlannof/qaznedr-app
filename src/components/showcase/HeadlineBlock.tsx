@@ -55,7 +55,7 @@ export default function HeadlineBlock({
         </p>
       )}
       <p
-        className={`font-serif leading-tight mt-1 ${
+        className={`mt-1 hyphens-auto font-serif leading-tight [overflow-wrap:anywhere] ${
           size === 'lg' ? 'text-4xl lg:text-5xl' : 'text-3xl lg:text-4xl'
         }`}
       >

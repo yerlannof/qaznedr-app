@@ -54,6 +54,15 @@ it('gives a coal card the coal disclaimer instead of the metals one', () => {
   ).not.toBeInTheDocument();
 });
 
+// 22.12: «спектрозолотометрическая» pushed the phone page 127 px sideways.
+it('lets a long word in the headline figure break', () => {
+  const { container } = renderDetail();
+  expect(container.querySelector('p.text-4xl')).toHaveClass(
+    'hyphens-auto',
+    '[overflow-wrap:anywhere]'
+  );
+});
+
 it('keeps the caveats next to the number', () => {
   renderDetail();
   for (const fact of fakeShowcase.facts.ru) {

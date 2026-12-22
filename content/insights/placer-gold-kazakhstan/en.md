@@ -67,7 +67,7 @@ Budget for this work from the start, not after the season ends.
 
 ## Where to start
 
-Write down the district, the nearest settlement or coordinates, the placer type you expect and the materials you have: maps, reports, sample results. The [areas page](/en/leads) publishes descriptions of areas selected by our geologists; the status of each area is checked as of the date shown, and publishing a description does not mean that QAZNEDR holds the right to the area. [Describe your task](/en/contact?service=geology) and our geologists will help review the materials and decide on the next verification step. We do not promise a discovery or a licensing outcome in advance.
+Write down the district, the nearest settlement or coordinates, the placer type you expect and the materials you have: maps, reports, sample results. The [areas page](/en/leads) publishes descriptions of areas selected by our geologists; publishing a description does not mean that QAZNEDR holds the right to the area. [Describe your task](/en/contact?service=geology) and our geologists will help review the materials and decide on the next verification step. We do not promise a discovery or a licensing outcome in advance.
 
 This material is for reference only. Check the restrictions on a specific area and the current wording of the rules before applying.
 

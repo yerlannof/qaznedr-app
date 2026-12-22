@@ -107,7 +107,7 @@ On the site and in the cards on the [areas page](/en/leads), we write:
 - P1–P3 are a forecast, not reserves;
 - every figure is labelled by type: average, maximum sample or forecast.
 
-None of the areas on display has yet been estimated under KAZRC or JORC. We label the average grade separately from high-grade outliers (spikes) and heavy-mineral (schlich) samples. The areas on display are free according to our check as of the date shown on the card; they do not belong to the holding, and subsoil use rights are granted by the state. The name, coordinates and materials are shared at a meeting after an NDA is signed.
+None of the areas on display has yet been estimated under KAZRC or JORC. We label the average grade separately from high-grade outliers (spikes) and heavy-mineral (schlich) samples. The areas on display do not belong to the holding, and subsoil use rights are granted by the state. The name, coordinates and materials are shared at a meeting after an NDA is signed.
 
 ## How QAZNEDR HOLDING can help
 

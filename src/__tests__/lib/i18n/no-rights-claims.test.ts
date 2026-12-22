@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { translate } from '@/lib/i18n/translations';
 import { faqFor } from '@/lib/content/faq';
 import { termsFor } from '@/lib/content/terms';
@@ -66,3 +66,26 @@ it.each([
     /freeVerified|freeRegistry|statusPending|verifyDate/
   );
 });
+
+// Articles explain how anyone checks an area; they must not say ours are free.
+const OWN_AREAS: Record<string, RegExp> = {
+  ru: /свободн\S* по нашей проверке|статус каждого участка проверяется/i,
+  kz: /тексеруіміз бойынша бос|мәртебесі көрсетілген күнге тексеріледі/i,
+  en: /free according to our check|status of each area is checked/i,
+  zh: /(经|据)我们核查|经我方截至|每个矿区的状态按所示日期核查/,
+};
+it.each(['ru', 'kz', 'en', 'zh'])(
+  '%s articles do not call our areas free',
+  (locale) => {
+    for (const slug of readdirSync('content/insights')) {
+      const text = readFileSync(
+        `content/insights/${slug}/${locale}.md`,
+        'utf8'
+      );
+      expect({ slug, claim: text.match(OWN_AREAS[locale])?.[0] }).toEqual({
+        slug,
+        claim: undefined,
+      });
+    }
+  }
+);

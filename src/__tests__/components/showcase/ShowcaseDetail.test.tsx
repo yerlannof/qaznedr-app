@@ -272,3 +272,17 @@ describe('hero figure: main metal large, by-products small (ЗАДАЧИ 12.12)'
     expect(container.querySelector('[data-byproducts]')).toBeNull();
   });
 });
+
+it('leaves out the fragments heading when the card has no scan', () => {
+  render(
+    <ShowcaseDetail
+      showcase={{ ...fakeShowcase, images: [] }}
+      locale="ru"
+      contacts={contacts}
+    />
+  );
+  expect(
+    screen.queryByText(translate('ru', 'showcase.scansHeading'))
+  ).not.toBeInTheDocument();
+  expect(screen.getByText(fakeShowcase.source!.ru)).toBeInTheDocument();
+});

@@ -147,25 +147,29 @@ export default function ShowcaseDetail({
               ))}
             </ul>
           )}
-          <h2 className={`${h2} mt-10`}>{t('showcase.scansHeading')}</h2>
-          <div className="mt-5 grid gap-6">
-            {card.images.map((img) => {
-              const caption = pickText(img.caption, locale);
-              return (
-                <ScanFigure
-                  key={img.url}
-                  url={img.url}
-                  v={img.v}
-                  width={img.width}
-                  height={img.height}
-                  caption={caption.text}
-                  captionLang={caption.lang}
-                  openLabel={t('showcase.openScan')}
-                  docLabel={t('showcase.scanDocLabel')}
-                />
-              );
-            })}
-          </div>
+          {card.images.length > 0 && (
+            <>
+              <h2 className={`${h2} mt-10`}>{t('showcase.scansHeading')}</h2>
+              <div className="mt-5 grid gap-6">
+                {card.images.map((img) => {
+                  const caption = pickText(img.caption, locale);
+                  return (
+                    <ScanFigure
+                      key={img.url}
+                      url={img.url}
+                      v={img.v}
+                      width={img.width}
+                      height={img.height}
+                      caption={caption.text}
+                      captionLang={caption.lang}
+                      openLabel={t('showcase.openScan')}
+                      docLabel={t('showcase.scanDocLabel')}
+                    />
+                  );
+                })}
+              </div>
+            </>
+          )}
           {source && (
             <p lang={source.lang} className="mt-4 text-sm text-brand-muted">
               {source.text}

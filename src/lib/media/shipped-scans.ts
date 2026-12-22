@@ -13,6 +13,11 @@ import { SHOWCASE_MEDIA_PREFIX, showcaseMediaUrl } from './showcase-url';
 // script site_leads_copy.py, under the content hash (`v`) the card carries.
 const scans: Record<string, string> = index.scans;
 
+/** Whether the build lists this object path, under any content hash. */
+export function isShippedPath(objectPath: string): boolean {
+  return Object.hasOwn(scans, objectPath);
+}
+
 /** Whether the build has this very file (same path, same content hash). */
 export function hasShippedScan(url: string, v: string): boolean {
   const local = showcaseMediaUrl(url);

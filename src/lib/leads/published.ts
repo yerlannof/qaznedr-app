@@ -105,7 +105,8 @@ export function readShippedCopy(
  * The scans are in the storage of the same project and close together with the
  * database (21.12.2026: 85 of 85 failed). Only those shipped with the build
  * stay: a card without a scan is a normal card, an empty frame with a broken
- * picture is not.
+ * picture is not. The same holds while the database is up: our media route
+ * serves only the scans of this build.
  */
 function shippedScansOnly(row: LeadTeaser): LeadTeaser {
   if (!row.showcase || typeof row.showcase !== 'object') return row;
@@ -125,13 +126,14 @@ export async function loadPublishedLeads(
   now = Date.now()
 ): Promise<PublishedLeads> {
   const window = Math.floor(now / WINDOW_MS);
-  if (memory?.window === window) return { rows: memory.rows, live: true };
+  if (memory?.window === window)
+    return { rows: memory.rows.map(shippedScansOnly), live: true };
   if (now - failedAt >= RETRY_AFTER_MS) {
     try {
       const rows = await readShared(window);
       memory = { window, rows };
       failedAt = 0;
-      return { rows, live: true };
+      return { rows: rows.map(shippedScansOnly), live: true };
     } catch {
       failedAt = now;
       console.error('[leads] database unavailable, serving the last copy');

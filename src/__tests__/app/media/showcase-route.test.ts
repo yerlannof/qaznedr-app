@@ -49,12 +49,40 @@ it('serves the storage object while the storage answers, not the copy', async ()
   expect(readFile).not.toHaveBeenCalled();
 });
 
-it('keeps 404 for an object the storage does not have: a removed scan stays removed', async () => {
+it('serves the shipped copy of a listed scan the storage does not have', async () => {
   for (const status of [400, 404]) {
     upstream.mockResolvedValue(new Response('', { status }));
-    expect((await get('v1/img/QN-10_1.webp')).status).toBe(404);
+    const res = await get('v1/img/QN-10_1.webp');
+    expect(res.status).toBe(200);
+    expect(Buffer.from(await res.arrayBuffer()).equals(SCAN)).toBe(true);
   }
-  expect(readFile).not.toHaveBeenCalled();
+});
+
+it('answers an uncached 404 when neither the storage nor the build has a listed scan', async () => {
+  for (const status of [400, 404]) {
+    upstream.mockResolvedValue(new Response('', { status }));
+    for (const broken of [
+      () => (readFile as jest.Mock).mockRejectedValue(new Error('ENOENT')),
+      () =>
+        (readFile as jest.Mock).mockResolvedValue(seal(Buffer.from('other'))),
+    ]) {
+      broken();
+      const res = await get('v1/img/QN-10_1.webp');
+      expect(res.status).toBe(404);
+      expect(res.headers.get('cache-control')).toBe('no-store');
+    }
+  }
+});
+
+it('answers 404 for a withdrawn scan the storage still has, without asking it', async () => {
+  upstream.mockImplementation(async () => new Response('withdrawn bytes'));
+  for (const p of ['v1/img/QN-99_1.webp', 'constructor.webp']) {
+    const res = await get(p);
+    expect(res.status).toBe(404);
+    expect(res.headers.get('cache-control')).toBe('no-store');
+    expect(await res.text()).toBe('Not found');
+  }
+  expect(upstream).not.toHaveBeenCalled();
 });
 
 it('serves the shipped copy when the storage is closed or silent', async () => {
@@ -72,12 +100,11 @@ it('serves the shipped copy when the storage is closed or silent', async () => {
 
 it('answers an uncached 502 when there is no readable copy', async () => {
   upstream.mockImplementation(async () => restricted());
-  const fails = async (p = 'v1/img/QN-10_1.webp') => {
-    const res = await get(p);
+  const fails = async () => {
+    const res = await get('v1/img/QN-10_1.webp');
     expect(res.status).toBe(502);
     expect(res.headers.get('cache-control')).toBe('no-store');
   };
-  await fails('v1/img/QN-99_1.webp'); // not shipped
   (readFile as jest.Mock).mockResolvedValue(seal(SCAN, 'other-key'));
   await fails();
   (readFile as jest.Mock).mockResolvedValue(seal(Buffer.from('other scan')));

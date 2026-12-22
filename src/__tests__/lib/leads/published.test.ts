@@ -23,6 +23,7 @@ function pack(rows: unknown[], secret = SECRET): string {
 // A thenable query builder over N published rows that honours .range(),
 // so the test sees exactly what PostgREST paging would return.
 let total = 0;
+let extra: Record<string, unknown> = {};
 let mode: 'ok' | 'error' | 'hang' = 'ok';
 let reads = 0;
 const makeBuilder = () => {
@@ -42,7 +43,7 @@ const makeBuilder = () => {
       return resolve({ data: null, error: { message: 'private detail' } });
     const data = [];
     for (let i = from; i <= Math.min(to, total - 1); i++)
-      data.push({ code: `QN-${i + 1}` });
+      data.push({ code: `QN-${i + 1}`, ...extra });
     resolve({ data, error: null });
   };
   return b;
@@ -73,6 +74,7 @@ function instance(copy: unknown[] = [{ code: 'COPY-1' }]): Mod {
 beforeEach(() => {
   shared = new Map();
   total = 61;
+  extra = {};
   mode = 'ok';
   reads = 0;
   process.env.SUPABASE_SERVICE_ROLE_KEY = SECRET;
@@ -98,6 +100,21 @@ describe('one shared list instead of a read per view', () => {
       61
     );
     expect((await a.loadPublishedLeads(T0 + 3 * MIN)).rows).toHaveLength(60);
+  });
+
+  it('lists no scan the build does not ship, first read or repeated', async () => {
+    const store =
+      'https://abc.supabase.co/storage/v1/object/public/showcase/v1/img';
+    const shipped = { url: `${store}/QN-10_1.webp`, v: 'aaaaaaaaaaaa' };
+    const withdrawn = { url: `${store}/QN-10_2.webp`, v: 'bbbbbbbbbbbb' };
+    total = 1;
+    extra = { showcase: { images: [shipped, withdrawn] } };
+    const a = instance();
+    for (const now of [T0, T0 + 1]) {
+      const { rows, live } = await a.loadPublishedLeads(now);
+      expect(live).toBe(true);
+      expect(rows[0].showcase.images).toEqual([shipped]);
+    }
   });
 
   it('pages past 1000 rows without overlap', async () => {

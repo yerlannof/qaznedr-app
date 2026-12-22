@@ -87,6 +87,26 @@ describe('InquiryForm', () => {
     await screen.findByText('Inquiry sent');
   });
 
+  it('offers the typed text for WhatsApp when sending failed', async () => {
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER = '70000000000';
+    global.fetch = jest.fn().mockResolvedValue({
+      status: 500,
+      json: async () => ({ success: false, error: 'failed' }),
+    }) as unknown as typeof fetch;
+    render(<InquiryForm locale="en" leadCode="AU-508A4C" />);
+    fill();
+    expect(screen.queryByRole('link', { name: /WhatsApp/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Send inquiry' }));
+    const link = await screen.findByRole('link', {
+      name: 'Send this text on WhatsApp',
+    });
+    const text = decodeURIComponent(link.getAttribute('href') ?? '');
+    expect(text).toContain('AU-508A4C');
+    expect(text).toContain('Li Wei');
+    expect(text).toContain('liwei_88');
+    delete process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  });
+
   it('explains rate limiting', async () => {
     global.fetch = jest.fn().mockResolvedValue({
       status: 429,

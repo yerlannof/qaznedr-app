@@ -1,4 +1,6 @@
 /** @jest-environment node */
+import { createDecipheriv, createHmac } from 'crypto';
+import { gunzipSync } from 'zlib';
 import { NextRequest } from 'next/server';
 
 jest.mock('@/lib/supabase/server', () => ({ createServiceClient: jest.fn() }));
@@ -119,11 +121,44 @@ describe('POST /api/inquiries', () => {
       expect(await res.json()).toEqual({ success: false, error: 'failed' });
     });
 
+    it('leaves an encrypted copy in the server log, without personal data', async () => {
+      process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-key';
+      const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+      (notifyTelegram as jest.Mock).mockResolvedValueOnce(false);
+      await POST(req(valid, '10.0.0.10'));
+      const lines = log.mock.calls.map((call) => String(call[0]));
+      log.mockRestore();
+      expect(lines).toHaveLength(1);
+      const [mark, packed] = lines[0].split(' ');
+      expect(mark).toBe('inquiry-not-stored-v1');
+      expect(lines[0]).not.toMatch(/liwei|Li Wei/);
+      const raw = Buffer.from(packed, 'base64');
+      const key = createHmac('sha256', 'test-key').update(mark).digest();
+      const open = createDecipheriv('aes-256-gcm', key, raw.subarray(0, 12));
+      open.setAuthTag(raw.subarray(raw.length - 16));
+      const plain = Buffer.concat([
+        open.update(raw.subarray(12, raw.length - 16)),
+        open.final(),
+      ]);
+      expect(JSON.parse(gunzipSync(plain).toString())).toMatchObject({
+        name: 'Li Wei',
+        contact: 'liwei_88',
+        leadCode: 'AU-508A4C',
+      });
+    });
+
     it('handles a client that throws the same way', async () => {
       (createServiceClient as jest.Mock).mockRejectedValue(new Error('down'));
       expect((await POST(req(valid, '10.0.0.8'))).status).toBe(200);
       expect(notifyTelegram).toHaveBeenCalledTimes(1);
     });
+  });
+
+  it('logs no copy of an inquiry the database took', async () => {
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    await POST(req(valid, '10.0.0.11'));
+    expect(log).not.toHaveBeenCalled();
+    log.mockRestore();
   });
 
   it('returns 429 after 5 requests from one IP within 10 minutes', async () => {

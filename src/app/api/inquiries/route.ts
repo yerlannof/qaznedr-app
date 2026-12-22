@@ -3,6 +3,7 @@ import { createServiceClient } from '@/lib/supabase/server';
 import { inquirySchema, isLikelySpam } from '@/lib/inquiries/schema';
 import { createThrottle } from '@/lib/inquiries/throttle';
 import { notifyTelegramWithRetry } from '@/lib/inquiries/deliver';
+import { logSealedInquiry } from '@/lib/inquiries/sealed-copy';
 import {
   formatInquiryMessage,
   NO_CONTACT,
@@ -75,8 +76,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   if (!id) {
-    // The database did not take it (21.12.2026). Telegram is then the only
-    // copy, so wait for it: "accepted" is said only if it was delivered.
+    // The database did not take it (21.12.2026). Keep an encrypted copy in the
+    // server log first, then wait for Telegram: "accepted" is said only if it
+    // was delivered.
+    logSealedInquiry(input);
     const delivered = await notifyTelegramWithRetry(
       `${NOT_STORED_NOTE}\n\n${formatInquiryMessage(input, 'нет')}`,
       { context: { inquiryId: 'not-stored' } }

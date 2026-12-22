@@ -901,6 +901,7 @@ export const zh = {
     successTitle: '咨询已提交',
     successText: '我们将在一个工作日内与您联系。',
     error: '提交失败，请直接通过微信或 WhatsApp 联系我们。',
+    sendByWhatsapp: '通过 WhatsApp 发送此内容',
     rateLimited: '提交次数过多，请稍后再试或直接联系我们。',
     invalid: '请检查表单内容。',
     optional: '（选填）',

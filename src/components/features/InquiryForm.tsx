@@ -5,6 +5,7 @@ import { safeTrack } from '@/lib/analytics/events';
 import { readAttribution } from '@/lib/analytics/attribution';
 import { CheckCircle2 } from 'lucide-react';
 import { translate } from '@/lib/i18n/client';
+import { getContactConfig, whatsappLink } from '@/lib/config/contacts';
 import {
   INQUIRY_CHANNELS,
   INQUIRY_MESSAGE_MAX,
@@ -72,6 +73,9 @@ export default function InquiryForm({
   const [channel, setChannel] = useState<InquiryChannel>(
     locale === 'zh' ? 'wechat' : 'whatsapp'
   );
+  // What the visitor typed, kept for the messenger link when sending fails.
+  const [unsent, setUnsent] = useState('');
+  const { whatsappNumber } = getContactConfig();
   const [request, setRequest] = useState<InquiryRequest>('info');
   const [role, setRole] = useState<InquiryRole | ''>('');
   const guide = getGuideSlug(guideSlug);
@@ -83,6 +87,17 @@ export default function InquiryForm({
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     setState('sending');
+    setUnsent(
+      [
+        leadCode,
+        leadCode && request === 'nda' ? 'NDA' : null,
+        ...['name', 'company', 'country', 'contact', 'message'].map((field) =>
+          String(form.get(field) ?? '').trim()
+        ),
+      ]
+        .filter(Boolean)
+        .join('\n')
+    );
     try {
       const res = await fetch('/api/inquiries', {
         method: 'POST',
@@ -334,6 +349,16 @@ export default function InquiryForm({
         <p role="alert" className="text-sm text-brand-bad">
           {errorText}
         </p>
+      )}
+      {state === 'error' && whatsappNumber && (
+        <a
+          href={whatsappLink(whatsappNumber, unsent)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="brand-focus inline-flex min-h-11 items-center text-sm font-medium text-brand-ink underline"
+        >
+          {t('inquiry.sendByWhatsapp')}
+        </a>
       )}
       <button
         type="submit"

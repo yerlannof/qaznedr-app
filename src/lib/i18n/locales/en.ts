@@ -963,6 +963,7 @@ export const en = {
     successTitle: 'Inquiry sent',
     successText: 'We will contact you within one business day.',
     error: 'Could not send. Please message us directly.',
+    sendByWhatsapp: 'Send this text on WhatsApp',
     rateLimited: 'Too many inquiries. Please try later or message us directly.',
     invalid: 'Please check the form fields.',
     optional: '(optional)',

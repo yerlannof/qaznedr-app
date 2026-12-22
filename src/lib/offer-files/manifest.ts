@@ -13,6 +13,9 @@ export const MANIFEST_PATH = 'manifest.json';
 export type PublicDoc = 'ru' | 'en' | 'zh';
 export const PUBLIC_DOCS: readonly PublicDoc[] = ['ru', 'en', 'zh'];
 
+/** The list of 19.11.2026: most of its areas have left the showcase since. */
+export const RETIRED_LIST_VERSION = 'v6.7';
+
 export interface OfferFile {
   path: string; // object path in the bucket
   name: string; // download file name, with version

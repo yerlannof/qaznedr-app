@@ -8,26 +8,15 @@ const guides = [
   'subsoil-rights-transfer-permission-kazakhstan',
 ] as const;
 const locales = ['ru', 'kz', 'en', 'zh'] as const;
-const checkedFreeArea = {
-  ru: /свободн[а-я]* по нашей проверке/,
-  kz: /тексеруіміз бойынша бос/,
-  en: /free according to our check/,
-  zh: /核查.*空白/,
-} as const;
-
 it.each(
   guides.flatMap((guide) => locales.map((locale) => [guide, locale] as const))
 )(
-  'links the checked free areas in %s (%s) to the finds facet',
+  'links our selected areas in %s (%s) to the finds facet once',
   (guide, locale) => {
     const markdown = readFileSync(articlePath(guide, locale), 'utf8');
     const contextualLines = markdown
       .split('\n')
-      .filter(
-        (line) =>
-          checkedFreeArea[locale].test(line) &&
-          line.includes(`/${locale}/leads`)
-      );
+      .filter((line) => line.includes(`/${locale}/leads?kind=find`));
 
     expect(contextualLines).toHaveLength(1);
     expect(contextualLines[0]).toMatch(

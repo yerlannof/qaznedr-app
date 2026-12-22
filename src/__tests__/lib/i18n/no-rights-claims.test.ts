@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'fs';
+import { existsSync, readdirSync, readFileSync } from 'fs';
 import { translate } from '@/lib/i18n/translations';
 import { faqFor } from '@/lib/content/faq';
 import { termsFor } from '@/lib/content/terms';
@@ -78,10 +78,9 @@ it.each(['ru', 'kz', 'en', 'zh'])(
   '%s articles do not call our areas free',
   (locale) => {
     for (const slug of readdirSync('content/insights')) {
-      const text = readFileSync(
-        `content/insights/${slug}/${locale}.md`,
-        'utf8'
-      );
+      const file = `content/insights/${slug}/${locale}.md`;
+      if (!existsSync(file)) continue; // not translated
+      const text = readFileSync(file, 'utf8');
       expect({ slug, claim: text.match(OWN_AREAS[locale])?.[0] }).toEqual({
         slug,
         claim: undefined,

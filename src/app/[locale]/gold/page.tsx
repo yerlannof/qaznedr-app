@@ -57,14 +57,18 @@ export default async function GoldPage({
             {t.title}
           </h1>
           <p className="mt-2 text-brand-muted max-w-3xl">{t.lead}</p>
-          <GoldShowcase
-            rows={rows}
-            locale={locale}
-            rightsFresh={fresh}
-            rightsCaption={
-              fresh ? t.rightsAsOf(dmy(date)) : t.rightsStale(dmy(date))
-            }
-          />
+          {rows.length === 0 ? (
+            <p className="mt-6 text-brand-ink">{t.empty}</p>
+          ) : (
+            <GoldShowcase
+              rows={rows}
+              locale={locale}
+              rightsFresh={fresh}
+              rightsCaption={
+                fresh ? t.rightsAsOf(dmy(date)) : t.rightsStale(dmy(date))
+              }
+            />
+          )}
         </div>
       </main>
       <Footer />

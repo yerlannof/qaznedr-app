@@ -1,5 +1,5 @@
-// UI words of the gold showcase. Cards themselves are Russian (APPSALE export); the frame is RU for ru/kz and EN
-// for en/zh (an English frame reads better for Chinese guests than a Russian one).
+// UI words of the gold showcase. Cards themselves are Russian (APPSALE export); the frame is translated.
+// The Kazakh version waits for a native speaker (23.12): /kz keeps the Russian one.
 const RU = {
   title: 'Золото — витрина объектов',
   lead: 'Советские паспорта и отчёты по золоту: регион, тип, главная цифра, права. Название, лист и точка — после покупки.',
@@ -18,7 +18,9 @@ const RU = {
   price: 'Цена',
   rightsAsOf: (d: string) => `права по e-qazyna на ${d}`,
   rightsStale: (d: string) => `права не перепроверялись после ${d}`,
-  empty: 'Сейчас свободных объектов нет.',
+  empty: 'В этом разделе сейчас нет объектов.',
+  goldAreas: 'Смотреть участки с золотом',
+  otherMetals: 'Другие металлы',
   noSquare: 'место уточняется — на карте нет',
   sold: (n: number) => `уже продана: ${n}`,
   clear: 'Сбросить фильтр',
@@ -59,7 +61,9 @@ const EN: Dict = {
   price: 'Price',
   rightsAsOf: (d: string) => `rights per e-qazyna as of ${d}`,
   rightsStale: (d: string) => `rights not rechecked since ${d}`,
-  empty: 'No available objects at the moment.',
+  empty: 'There are no objects in this section at the moment.',
+  goldAreas: 'View gold areas',
+  otherMetals: 'Other metals',
   noSquare: 'location being clarified — not on the map',
   sold: (n: number) => `already sold: ${n}`,
   clear: 'Clear filter',
@@ -82,10 +86,50 @@ const EN: Dict = {
   back: '← Whole showcase',
   preliminary: 'preliminary',
 };
+const ZH: Dict = {
+  title: '黄金项目展示',
+  lead: '苏联时期的金矿档案与报告：地区、类型、主要数据、矿权状况。名称、图幅和点位在购买后提供。',
+  mapTitle: '约 100 公里方格图：每格卡片数量',
+  mapNote: '方格是 1° × 1.4° 的网格单元，并非项目所在位置。购买前不提供点位。',
+  all: '全部',
+  level: '等级',
+  cards: (n: number) => `${n} 张卡片`,
+  code: '编号',
+  region: '地区',
+  type: '类型',
+  main: '主要数据',
+  rights: '矿权',
+  price: '价格',
+  rightsAsOf: (d: string) => `矿权状况依据 e-qazyna，截至 ${d}`,
+  rightsStale: (d: string) => `矿权状况自 ${d} 起未再核查`,
+  empty: '本栏目目前没有项目。',
+  goldAreas: '查看金矿区',
+  otherMetals: '其他矿种',
+  noSquare: '位置核实中，未在图上标出',
+  sold: (n: number) => `已售：${n}`,
+  clear: '清除筛选',
+  inSquare: '所选方格内的卡片',
+  open: '打开',
+  buy: '购买',
+  exclusive: '我要独家',
+  buyHint:
+    '提交申请 → Qaznedr Holding LLP 开具账单 → 付款后，我们在您的账户中开放完整卡片（通常在一个工作日内）。不支持在线付款。',
+  exclusiveHint: '独家：卡片只售给一位买家，成交后从展示中撤下。价格另议。',
+  phone: '电话或 WhatsApp',
+  message: '留言（选填）',
+  send: '提交申请',
+  sent: '申请已收到。我们会与您联系并发送账单。',
+  failed: '发送失败。请重试或直接联系我们。',
+  paidTitle: '完整卡片',
+  paidLocked:
+    '完整卡片（名称、图幅、目录坐标、储量、资料来源、扫描件截图）在付款后开放。',
+  back: '← 返回全部展示',
+  preliminary: '初步',
+};
 
 export type GoldUi = Dict;
 export function goldUi(locale: string): GoldUi {
-  return locale === 'en' || locale === 'zh' ? EN : RU;
+  return locale === 'zh' ? ZH : locale === 'en' ? EN : RU;
 }
 
 /** 2026-11-28 → 28.11.2026 */

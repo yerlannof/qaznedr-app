@@ -7,6 +7,7 @@ import Footer from '@/components/layouts/Footer';
 import GoldShowcase, { type GoldRow } from '@/components/features/GoldShowcase';
 import { listGoldCards, rightsFresh } from '@/lib/gold/cards';
 import { goldUi, dmy } from '@/lib/gold/ui';
+import GoldEmpty from '@/components/features/GoldEmpty';
 
 export const dynamic = 'force-dynamic';
 // Members-only page: never indexed (the open part is for signed-in users, Erlan 19.11).
@@ -56,9 +57,11 @@ export default async function GoldPage({
           <h1 className="text-2xl lg:text-3xl font-bold text-brand-ink">
             {t.title}
           </h1>
-          <p className="mt-2 text-brand-muted max-w-3xl">{t.lead}</p>
+          {rows.length > 0 && (
+            <p className="mt-2 text-brand-muted max-w-3xl">{t.lead}</p>
+          )}
           {rows.length === 0 ? (
-            <p className="mt-6 text-brand-ink">{t.empty}</p>
+            <GoldEmpty locale={locale} />
           ) : (
             <GoldShowcase
               rows={rows}

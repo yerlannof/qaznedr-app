@@ -5,6 +5,7 @@ import { useAuth } from '@/lib/hooks/useAuth';
 import { signIn } from 'next-auth/react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AlertCircle } from 'lucide-react';
+import { loginUi } from '@/lib/auth/login-ui';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -13,6 +14,7 @@ export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
   const { login } = useAuth();
   const { locale } = useTranslation();
+  const ui = loginUi(locale);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +24,8 @@ export default function LoginPage() {
     const result = await login(email, password);
 
     if (!result.success) {
-      setError(result.error || 'Ошибка входа');
+      // result.error is an internal code ("CredentialsSignin"), not words for a guest
+      setError(ui.failed);
     }
 
     setIsLoading(false);
@@ -32,7 +35,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4 bg-brand-bg text-brand-ink">
       <div className="w-full max-w-md border border-brand-line p-8 bg-brand-surface">
         <h1 className="font-serif text-3xl font-light tracking-tight text-center text-brand-ink">
-          Войти
+          {ui.title}
         </h1>
 
         <form className="mt-8 flex flex-col gap-4" onSubmit={handleSubmit}>
@@ -41,7 +44,7 @@ export default function LoginPage() {
               htmlFor="email"
               className="text-xs font-medium uppercase tracking-wider text-brand-muted"
             >
-              Электронная почта
+              {ui.email}
             </label>
             <input
               id="email"
@@ -61,7 +64,7 @@ export default function LoginPage() {
               htmlFor="password"
               className="text-xs font-medium uppercase tracking-wider text-brand-muted"
             >
-              Пароль
+              {ui.password}
             </label>
             <input
               id="password"
@@ -88,7 +91,7 @@ export default function LoginPage() {
             disabled={isLoading}
             className="brand-button w-full mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isLoading ? 'Вход...' : 'Войти'}
+            {isLoading ? ui.busy : ui.submit}
           </button>
         </form>
 
@@ -97,7 +100,9 @@ export default function LoginPage() {
             <div className="w-full border-t border-brand-line" />
           </div>
           <div className="relative flex justify-center text-xs">
-            <span className="bg-brand-surface px-2 text-brand-muted">или</span>
+            <span className="bg-brand-surface px-2 text-brand-muted">
+              {ui.or}
+            </span>
           </div>
         </div>
 
@@ -124,7 +129,7 @@ export default function LoginPage() {
               d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
             />
           </svg>
-          Продолжить с Google
+          {ui.google}
         </button>
       </div>
     </div>

@@ -12,15 +12,16 @@ jest.mock('@/lib/gold/cards', () => ({
   listGoldCards: jest.fn(),
   rightsFresh: () => true,
 }));
-jest.mock(
-  '@/components/features/GoldShowcase',
-  () =>
-    ({ rows, rightsCaption }: { rows: unknown[]; rightsCaption: string }) => (
+jest.mock('@/components/features/GoldShowcase', () => {
+  function GoldShowcase(props: { rows: unknown[]; rightsCaption: string }) {
+    return (
       <div data-testid="showcase">
-        {rows.length} {rightsCaption}
+        {props.rows.length} {props.rightsCaption}
       </div>
-    )
-);
+    );
+  }
+  return GoldShowcase;
+});
 
 const show = async (locale: string) =>
   render(await GoldPage({ params: Promise.resolve({ locale }) }));

@@ -139,19 +139,35 @@ describe('fail-closed showcase rows', () => {
     expect(isShowcaseRow({})).toBe(false);
   });
 
-  it('keeps zone centres out of the public API but leaves legacy rows untouched', () => {
+  it('keeps zone centres, rights and check dates out of the public API', () => {
     const row = {
       code: 'QN-98',
       map_centroid: { lat: 49, lon: 72 },
+      license_status: 'FREE_SHOWCASE_CHECKED',
+      last_verified: '2026-12-16',
       showcase: { ...valid, card_id: 'QN-98' },
     };
     const out = apiTeaser(row);
+    expect(row.showcase.rights.checked_at).toBeTruthy();
+    expect(JSON.stringify(out)).not.toMatch(
+      /license_status|last_verified|rights|checked_at/
+    );
     expect(out.map_centroid).toBeNull();
     expect(out.showcase.zone).toBeUndefined();
     expect(out.showcase.headline).toEqual(valid.headline);
     expect(row.showcase.zone).toBeDefined();
-    const legacy = { code: 'AU-1', map_centroid: null, showcase: null };
-    expect(apiTeaser(legacy)).toBe(legacy);
+    const legacy = {
+      code: 'AU-1',
+      map_centroid: null,
+      license_status: 'FREE',
+      last_verified: '2026-05-14',
+      showcase: null,
+    };
+    expect(apiTeaser(legacy)).toEqual({
+      code: 'AU-1',
+      map_centroid: null,
+      showcase: null,
+    });
   });
 });
 

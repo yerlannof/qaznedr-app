@@ -251,25 +251,30 @@ export function isShowcaseRow(row: { showcase?: unknown }): boolean {
   return row.showcase !== null && row.showcase !== undefined;
 }
 
+type PublicTeaser<T> = Omit<T, 'license_status' | 'last_verified'>;
+
 /**
  * Public API shape: the circle centre is drawn on the page but is not handed
  * to agents as plain coordinates they could quote as the object location.
- * Legacy tier/exclusivity codes (internal jargon such as "TIER2_BOMB") and the
- * bare license_status code are dropped too: the card carries its own rights
- * text with the check date and caveat (or no rights text at all).
+ * Legacy tier/exclusivity codes (internal jargon such as "TIER2_BOMB") are
+ * blanked. Rights and our check dates leave no trace in any row (buyer canon,
+ * 22.12.2026).
  */
 export function apiTeaser<
   T extends { showcase?: unknown; map_centroid?: unknown },
->(row: T): T {
-  if (!isShowcaseRow(row)) return row;
+>(row: T): PublicTeaser<T> {
+  const rest: Record<string, unknown> = { ...row };
+  delete rest.license_status;
+  delete rest.last_verified;
+  if (!isShowcaseRow(row)) return rest as PublicTeaser<T>;
   const card = { ...(row.showcase as Record<string, unknown>) };
   delete card.zone;
+  delete card.rights;
   return {
-    ...row,
+    ...rest,
     map_centroid: null,
     tier: null,
     exclusivity: null,
-    license_status: null,
     showcase: card,
-  };
+  } as unknown as PublicTeaser<T>;
 }

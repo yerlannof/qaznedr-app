@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import type { LeadType } from '@/lib/leads/types';
+import type { LeadTeaser, LeadType } from '@/lib/leads/types';
 import { withRateLimit } from '@/lib/middleware/rate-limiting';
 import {
   listPublishedLeads,
@@ -12,9 +12,12 @@ export const dynamic = 'force-dynamic';
 // Simple in-process TTL cache. Leads data is near-static; this avoids hitting
 // Supabase on every request within a serverless instance's lifetime.
 const TTL_MS = 60_000;
-const responseCache = new Map<string, { ts: number; value: LeadListResult }>();
+type PublicPage = Omit<LeadListResult, 'leads'> & {
+  leads: ReturnType<typeof apiTeaser<LeadTeaser>>[];
+};
+const responseCache = new Map<string, { ts: number; value: PublicPage }>();
 
-function getCachedResponse(key: string): LeadListResult | null {
+function getCachedResponse(key: string): PublicPage | null {
   const entry = responseCache.get(key);
   if (!entry) return null;
   if (Date.now() - entry.ts > TTL_MS) {
@@ -46,7 +49,6 @@ async function handler(req: NextRequest): Promise<NextResponse> {
         : undefined,
       mineral: p.get('mineral') || undefined,
       exclusivity: p.get('exclusivity') || undefined,
-      freeOnly: p.get('free') === '1',
       sort:
         (p.get('sort') as 'newest' | 'value_desc' | 'confidence_desc') ||
         'newest',
@@ -59,9 +61,9 @@ async function handler(req: NextRequest): Promise<NextResponse> {
       { status: 503, headers: { 'Cache-Control': 'no-store' } }
     );
   }
-  result = { ...result, leads: result.leads.map(apiTeaser) };
-  responseCache.set(cacheKey, { ts: Date.now(), value: result });
-  return NextResponse.json({ success: true, data: result });
+  const data: PublicPage = { ...result, leads: result.leads.map(apiTeaser) };
+  responseCache.set(cacheKey, { ts: Date.now(), value: data });
+  return NextResponse.json({ success: true, data });
 }
 
 export const GET = withRateLimit(handler, 'search');

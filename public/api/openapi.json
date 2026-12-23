@@ -3,7 +3,7 @@
   "info": {
     "title": "QAZNEDR HOLDING public areas API",
     "version": "2.0.0",
-    "description": "Read-only access to published area teasers. We present areas selected by our geologists based on their review of geological materials. Availability is per the company check on the stated date; the holding does not claim ownership. Names, exact coordinates and detailed materials are not provided by these operations. Discuss an area through https://qaznedr.kz/en/contact."
+    "description": "Read-only access to published area teasers. We present areas selected by our geologists based on their review of geological materials. The holding does not claim ownership. Names, exact coordinates and detailed materials are not provided by these operations. Discuss an area through https://qaznedr.kz/en/contact."
   },
   "servers": [
     {
@@ -55,15 +55,6 @@
               "type": "string"
             },
             "description": "Exact source exclusivity value."
-          },
-          {
-            "name": "free",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": ["1"]
-            },
-            "description": "When 1, filters source license_status values containing FREE (case-insensitive). Always interpret the returned status with its check date."
           },
           {
             "name": "sort",
@@ -221,17 +212,6 @@
               "type": "string"
             },
             "description": "Original category labels, not a cross-standard conversion. P1–P3 are forecast resources, not reserves. Confirm the assessment standard and currency of the source materials."
-          },
-          "license_status": {
-            "type": "string",
-            "nullable": true,
-            "description": "Status per the company check on last_verified, not a current guarantee or ownership claim."
-          },
-          "last_verified": {
-            "type": "string",
-            "nullable": true,
-            "description": "Source check date in ISO YYYY-MM-DD format, or null when unavailable. Do not infer a current check when absent.",
-            "format": "date"
           },
           "status": {
             "type": "string",

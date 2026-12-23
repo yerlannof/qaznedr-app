@@ -67,10 +67,9 @@ describe('listPublishedLeads', () => {
     expect(await codes({ mineral: 'bauxite' })).toEqual(['QN-3']);
   });
 
-  it('filters by region, type and free rights', async () => {
+  it('filters by region and type', async () => {
     expect(await codes({ region: 'B' })).toEqual(['QN-3', 'QN-4']);
     expect(await codes({ type: 'placer' })).toEqual(['QN-4']);
-    expect(await codes({ freeOnly: true })).toEqual(['QN-1', 'QN-4']);
   });
 
   it('pages without overlap and counts every match', async () => {

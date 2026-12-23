@@ -57,6 +57,15 @@ it('llms.txt does not call our areas free', () => {
   );
 });
 
+it.each(['public/.well-known/ai-plugin.json', 'public/api/openapi.json'])(
+  '%s says nothing about rights checks',
+  (file) => {
+    expect(readFileSync(file, 'utf8')).not.toMatch(
+      /company('s own)? check|no active subsoil|check date|availability is/i
+    );
+  }
+);
+
 // These pages print the raw registry status when a row has no showcase card.
 it.each([
   'src/app/[locale]/leads/[code]/page.tsx',

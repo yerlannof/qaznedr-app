@@ -83,10 +83,9 @@ it('does not hand showcase circle centres to API clients as coordinates', async 
   expect(body.data.leads[0].map_centroid).toBeNull();
   expect(body.data.leads[0].showcase.zone).toBeUndefined();
   expect(JSON.stringify(body)).not.toMatch(/center_lat|center_lon/);
-  // Legacy jargon and a bare "FREE" code must not be quoted by agents; the
-  // card carries its own rights text with the check date.
+  // Legacy jargon and rights codes must not be quoted by agents.
   expect(body.data.leads[0].tier).toBeNull();
   expect(body.data.leads[0].exclusivity).toBeNull();
-  expect(body.data.leads[0].license_status).toBeNull();
+  expect(body.data.leads[0]).not.toHaveProperty('license_status');
   expect(JSON.stringify(body)).not.toMatch(/BOMB|FREE_/);
 });

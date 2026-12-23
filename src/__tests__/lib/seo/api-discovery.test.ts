@@ -79,7 +79,6 @@ describe('public API discovery contract', () => {
         'type',
         'mineral',
         'exclusivity',
-        'free',
         'sort',
         'page',
         'limit',
@@ -96,7 +95,6 @@ describe('public API discovery contract', () => {
       'bedrock',
       'other',
     ]);
-    expect(parameter('free').schema.enum).toEqual(['1']);
     expect(parameter('sort').schema.enum).toEqual([
       'newest',
       'value_desc',
@@ -121,25 +119,22 @@ describe('public API discovery contract', () => {
     }
   });
 
-  it('documents public teaser fields only, including source date and categories', () => {
+  it('documents public teaser fields only and says nothing about rights', () => {
     const properties = api.components.schemas.AreaTeaser.properties;
     expect(Object.keys(properties)).toEqual(
       expect.arrayContaining([
         'code',
         'mineral',
         'region',
-        'license_status',
-        'last_verified',
         'reserve_categories',
       ])
     );
     for (const field of Object.keys(properties)) {
       expect(TEASER_COLUMNS.split(',')).toContain(field);
     }
-    expect(properties.last_verified).toMatchObject({
-      nullable: true,
-      format: 'date',
-    });
+    expect(JSON.stringify(api)).not.toMatch(
+      /license_status|last_verified|availability|company check|\bfree\b/i
+    );
     expect(properties.reserve_categories).toMatchObject({
       type: 'array',
       nullable: true,

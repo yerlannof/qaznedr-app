@@ -14,7 +14,6 @@ export interface LeadListFilters {
   type?: LeadType;
   mineral?: string;
   exclusivity?: string;
-  freeOnly?: boolean;
   available?: boolean; // exclude SOLD
   sort?: 'newest' | 'value_desc' | 'confidence_desc';
   page?: number;
@@ -60,8 +59,7 @@ export async function listPublishedLeads(
         (hub
           ? !!r.mineral && matchesMineral(r.mineral, f.mineral)
           : r.mineral === f.mineral)) &&
-      (!f.exclusivity || r.exclusivity === f.exclusivity) &&
-      (!f.freeOnly || (r.license_status ?? '').toUpperCase().includes('FREE'))
+      (!f.exclusivity || r.exclusivity === f.exclusivity)
   );
   if (f.sort === 'value_desc') rows.sort(byValue('fair_value_max_usd_m'));
   else if (f.sort === 'confidence_desc') rows.sort(byValue('confidence'));

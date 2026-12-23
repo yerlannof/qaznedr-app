@@ -88,7 +88,7 @@ const EN: Dict = {
 };
 const ZH: Dict = {
   title: '黄金项目展示',
-  lead: '苏联时期的金矿档案与报告：地区、类型、主要数据、矿权状况。名称、图幅和点位在购买后提供。',
+  lead: '苏联时期的金矿档案与报告：地区、类型、主要数据、矿业权状况。名称、图幅和点位在购买后提供。',
   mapTitle: '约 100 公里方格图：每格卡片数量',
   mapNote: '方格是 1° × 1.4° 的网格单元，并非项目所在位置。购买前不提供点位。',
   all: '全部',
@@ -98,10 +98,10 @@ const ZH: Dict = {
   region: '地区',
   type: '类型',
   main: '主要数据',
-  rights: '矿权',
+  rights: '矿业权',
   price: '价格',
-  rightsAsOf: (d: string) => `矿权状况依据 e-qazyna，截至 ${d}`,
-  rightsStale: (d: string) => `矿权状况自 ${d} 起未再核查`,
+  rightsAsOf: (d: string) => `矿业权状况依据 e-qazyna，截至 ${d}`,
+  rightsStale: (d: string) => `矿业权状况自 ${d} 起未再核查`,
   empty: '本栏目目前没有项目。',
   goldAreas: '查看金矿区',
   otherMetals: '其他矿种',
@@ -111,7 +111,7 @@ const ZH: Dict = {
   inSquare: '所选方格内的卡片',
   open: '打开',
   buy: '购买',
-  exclusive: '我要独家',
+  exclusive: '申请独家购买',
   buyHint:
     '提交申请 → Qaznedr Holding LLP 开具账单 → 付款后，我们在您的账户中开放完整卡片（通常在一个工作日内）。不支持在线付款。',
   exclusiveHint: '独家：卡片只售给一位买家，成交后从展示中撤下。价格另议。',
@@ -124,7 +124,7 @@ const ZH: Dict = {
   paidLocked:
     '完整卡片（名称、图幅、目录坐标、储量、资料来源、扫描件截图）在付款后开放。',
   back: '← 返回全部展示',
-  preliminary: '初步',
+  preliminary: '初步数据',
 };
 
 export type GoldUi = Dict;

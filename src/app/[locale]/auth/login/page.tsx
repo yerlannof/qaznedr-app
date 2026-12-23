@@ -1,10 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import { useAuth } from '@/lib/hooks/useAuth';
 import { signIn } from 'next-auth/react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AlertCircle } from 'lucide-react';
+import BrandLogo from '@/components/brand/BrandLogo';
 import { loginUi } from '@/lib/auth/login-ui';
 import { signedInPath } from '@/lib/auth/return-path';
 
@@ -37,7 +39,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 bg-brand-bg text-brand-ink">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-brand-bg text-brand-ink">
+      <Link
+        href={`/${locale}`}
+        className="brand-focus mb-6 inline-flex min-h-11 items-center"
+        aria-label="QAZNEDR HOLDING"
+      >
+        <BrandLogo className="w-40" />
+      </Link>
       <div className="w-full max-w-md border border-brand-line p-8 bg-brand-surface">
         <h1 className="font-serif text-3xl font-light tracking-tight text-center text-brand-ink">
           {ui.title}

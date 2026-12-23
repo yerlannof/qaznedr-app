@@ -42,13 +42,21 @@ describe('lead SEO text', () => {
     );
   });
 
-  it('uses the free-area description only for FREE statuses', () => {
+  it('describes geology and says nothing about rights, whatever the status', () => {
+    for (const locale of ['ru', 'kz', 'en', 'zh'] as const) {
+      const texts = ['FREE_CONFIRMED', 'PENDING', null].map(
+        (license_status) =>
+          leadSeoText({ ...lead, license_status }, locale).description
+      );
+      expect(new Set(texts).size).toBe(1);
+      expect(texts[0]).toContain(lead.code);
+      expect(texts[0]).not.toMatch(
+        /свобод|проверк|\bfree\b|our check|лицензиядан|тексеру|未设|核查/i
+      );
+    }
     expect(leadSeoText(lead, 'ru').description).toMatch(
-      /свободен от лицензий/i
+      /Геология изучена нашими геологами/
     );
-    expect(
-      leadSeoText({ ...lead, license_status: 'PENDING' }, 'ru').description
-    ).toMatch(/Геология изучена нашими геологами/);
   });
 
   it('handles compound and annotated commodity values from the registry', () => {
@@ -102,27 +110,10 @@ describe('lead SEO text', () => {
   });
 });
 
-describe('lead description check date', () => {
-  it('states the check date for a free lead', () => {
-    const { description } = leadSeoText(
-      {
-        code: 'AU-4',
-        mineral: 'Au',
-        region: 'Жамбылская',
-        license_status: 'FREE_CONFIRMED',
-        last_verified: null,
-      },
-      'ru'
-    );
-    expect(description).toContain('по нашей проверке на 05.2026');
-    expect(description).not.toMatch(/портфел/i);
-  });
-
-  it('never claims ownership for a non-free lead', () => {
-    const { description } = leadSeoText(
-      { code: 'AU-9', mineral: 'Au', region: null, license_status: 'PENDING' },
-      'en'
-    );
-    expect(description).not.toMatch(/portfolio/i);
-  });
+it('never claims ownership', () => {
+  const { description } = leadSeoText(
+    { code: 'AU-9', mineral: 'Au', region: null, license_status: 'PENDING' },
+    'en'
+  );
+  expect(description).not.toMatch(/portfolio/i);
 });

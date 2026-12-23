@@ -927,8 +927,6 @@ export const kz = {
     },
     lead: {
       title: '{mineral} — {code} учаскесі, {where}',
-      descriptionFree:
-        'Учаске: {mineral}, {where}. Біздің тексеруімізше ({checked}) лицензиядан бос; геологиясы мұрағаттық есептер бойынша зерттелген, лицензияны мәміле үшін рәсімдейміз. Код {code}.',
       descriptionOther:
         '{mineral}, {where}. Геологиясын геологтарымыз мұрағаттық есептер бойынша зерттеді. Код {code}.',
       where: '{region}, Қазақстан',
@@ -1360,7 +1358,7 @@ export const kz = {
     seoDescriptionNoRights: '{headline}. {oblast}. Карточка {code}.',
   },
   leadCard: {
-    badge: { sold: 'САТЫЛДЫ', free: 'БОС' },
+    badge: { sold: 'САТЫЛДЫ' },
     types: { placer: 'Шашыранды', bedrock: 'Қазба орны', other: 'Объект' },
     titleFallback: 'Алтын · {region}',
     regionFallback: 'Қазақстан',

@@ -910,8 +910,6 @@ export const en = {
     },
     lead: {
       title: '{mineral} Exploration Area {code}, {where}',
-      descriptionFree:
-        'Area: {mineral}, {where}. Free of licences per our check as of {checked}; geology studied from archival reports, and the licence can be arranged for the deal. Code {code}.',
       descriptionOther:
         '{mineral}, {where}. Geology studied by our geologists from archival reports. Code {code}.',
       where: '{region}, Kazakhstan',
@@ -1337,7 +1335,7 @@ export const en = {
     seoDescriptionNoRights: '{headline}. {oblast}. Card {code}.',
   },
   leadCard: {
-    badge: { sold: 'SOLD', free: 'FREE' },
+    badge: { sold: 'SOLD' },
     types: { placer: 'Placer', bedrock: 'Bedrock', other: 'Object' },
     titleFallback: 'Gold · {region}',
     regionFallback: 'Kazakhstan',

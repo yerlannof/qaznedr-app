@@ -914,8 +914,6 @@ export const ru = {
     },
     lead: {
       title: '{mineral} — участок {code}, {where}',
-      descriptionFree:
-        'Участок: {mineral}, {where}. Свободен от лицензий по нашей проверке на {checked}; геология изучена по архивным отчётам, лицензию оформим под сделку. Код {code}.',
       descriptionOther:
         '{mineral}, {where}. Геология изучена нашими геологами по архивным отчётам. Код {code}.',
       where: '{region} область, Казахстан',
@@ -1341,7 +1339,7 @@ export const ru = {
     seoDescriptionNoRights: '{headline}. {oblast}. Карточка {code}.',
   },
   leadCard: {
-    badge: { sold: 'ПРОДАНО', free: 'СВОБОДЕН' },
+    badge: { sold: 'ПРОДАНО' },
     types: { placer: 'Россыпь', bedrock: 'Коренное', other: 'Объект' },
     titleFallback: 'Золото · {region}',
     regionFallback: 'Казахстан',

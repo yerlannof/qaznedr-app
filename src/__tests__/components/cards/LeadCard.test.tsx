@@ -28,16 +28,39 @@ const lead = {
   sold_count: 0,
 } as LeadTeaser;
 
-it('shows localized SEO title, code, geology and check date without recasting source grade', () => {
+it('shows localized SEO title, code, and geology without recasting source grade', () => {
   render(<LeadCard lead={lead} locale="en" />);
   expect(screen.getByRole('heading', { level: 2 }).textContent).toMatch(
     /Copper.*CU-42/
   );
   expect(screen.getByText('Karagandy')).toBeInTheDocument();
   expect(screen.getByText('Bedrock')).toBeInTheDocument();
-  expect(screen.getByText('14 May 2026')).toBeInTheDocument();
   expect(screen.getByText('1.2% Cu')).toBeInTheDocument();
   expect(screen.getByText('локальная проба')).toHaveAttribute('lang', 'ru');
   expect(screen.queryByText('Русское название')).not.toBeInTheDocument();
   expect(screen.queryByText(/P1/)).not.toBeInTheDocument();
+});
+
+// Buyer canon 22.12.2026: a card says nothing about rights or our checks.
+it.each(['ru', 'kz', 'en', 'zh'])(
+  'says nothing about rights or a check date (%s)',
+  (locale) => {
+    for (const license_status of ['FREE', 'OCCUPIED', null]) {
+      const { container, unmount } = render(
+        <LeadCard
+          lead={{ ...lead, license_status } as LeadTeaser}
+          locale={locale}
+        />
+      );
+      expect(container.textContent).not.toMatch(
+        /свобод|статус|\bfree\b|\bstatus\b|мәртебе|未设|状态|БОС|2026/i
+      );
+      unmount();
+    }
+  }
+);
+
+it('still marks a sold area', () => {
+  render(<LeadCard lead={{ ...lead, status: 'SOLD' }} locale="en" />);
+  expect(screen.getByText('SOLD')).toBeInTheDocument();
 });

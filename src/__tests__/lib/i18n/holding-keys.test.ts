@@ -19,7 +19,6 @@ const SEO_PAGES = [
 const SEO_KEYS = [
   ...SEO_PAGES.flatMap((p) => [`seo.${p}.title`, `seo.${p}.description`]),
   'seo.lead.title',
-  'seo.lead.descriptionFree',
   'seo.lead.descriptionOther',
   'seo.lead.where',
   'seo.lead.notFound',

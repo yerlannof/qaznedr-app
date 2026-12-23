@@ -2,13 +2,12 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, Gem } from 'lucide-react';
-import { type LeadTeaser, isFreeStatus } from '@/lib/leads/types';
+import type { LeadTeaser } from '@/lib/leads/types';
 import {
   leadMineralName,
   leadRegionName,
   leadSeoText,
 } from '@/lib/seo/lead-metadata';
-import { formatCheckDate } from '@/lib/leads/check-date';
 import { toLocale } from '@/lib/seo/site';
 import { translate } from '@/lib/i18n/client';
 
@@ -22,7 +21,6 @@ export default function LeadCard({
 }) {
   const loc = toLocale(locale);
   const t = (key: string) => translate(loc, key);
-  const free = isFreeStatus(lead.license_status);
   const region = leadRegionName(lead.region, loc) || lead.region;
   const mineral = leadMineralName(lead.mineral, loc);
   const typeKey = ['placer', 'bedrock', 'other'].includes(lead.type)
@@ -77,14 +75,7 @@ export default function LeadCard({
       )}
       <div className="mt-auto flex flex-wrap items-end justify-between gap-3 border-t border-brand-line pt-5 text-sm">
         <p className="text-brand-muted">
-          {lead.status === 'SOLD'
-            ? t('leadCard.badge.sold')
-            : free
-              ? t('leadCard.badge.free')
-              : t('leadDetail.statusPending')}
-          <span className="block">
-            {formatCheckDate(lead.last_verified, loc)}
-          </span>
+          {lead.status === 'SOLD' && t('leadCard.badge.sold')}
         </p>
         <Link
           href={`/${locale}/leads/${lead.code}`}

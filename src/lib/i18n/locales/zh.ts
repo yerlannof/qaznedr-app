@@ -852,8 +852,6 @@ export const zh = {
     },
     lead: {
       title: '哈萨克斯坦{where}{mineral}矿区 {code}',
-      descriptionFree:
-        '哈萨克斯坦{where}{mineral}矿区。据我们截至{checked}的核查，未设矿业权（空白区）；地质情况已依据地质档案报告研究，许可证将根据交易办理。项目编号 {code}。',
       descriptionOther:
         '哈萨克斯坦{where}{mineral}矿区，地质情况由我们的地质师依据地质档案报告研究。项目编号 {code}。',
       where: '{region}',
@@ -1260,7 +1258,7 @@ export const zh = {
     seoDescriptionNoRights: '{headline}。{oblast}。卡片编号 {code}。',
   },
   leadCard: {
-    badge: { sold: '已成交', free: '未设矿业权' },
+    badge: { sold: '已成交' },
     types: { placer: '砂矿', bedrock: '原生矿', other: '项目' },
     titleFallback: '黄金 · {region}',
     regionFallback: '哈萨克斯坦',

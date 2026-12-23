@@ -1,6 +1,5 @@
 import { REGIONS } from '@/lib/data/filter-config';
 import { translate } from '@/lib/i18n/translations';
-import { formatCheckDate } from '@/lib/leads/check-date';
 import type { Locale } from './site';
 
 export interface LeadSeoInput {
@@ -120,18 +119,12 @@ export function leadSeoText(
     mineral,
     where,
     code: lead.code,
-    checked: formatCheckDate(lead.last_verified, locale),
   };
-  const free = (lead.license_status ?? '').startsWith('FREE');
   const clean = (s: string) => s.replace(/\s+/g, ' ').trim();
   return {
     title: clean(translate(locale, 'seo.lead.title', params)),
     description: clean(
-      translate(
-        locale,
-        free ? 'seo.lead.descriptionFree' : 'seo.lead.descriptionOther',
-        params
-      )
+      translate(locale, 'seo.lead.descriptionOther', params)
     ).slice(0, 200),
   };
 }

@@ -16,10 +16,10 @@ describe('lead JSON-LD', () => {
     expect(json).not.toMatch(/Offer|InStock|SoldOut|Product|priceCurrency/);
   });
 
-  it('reuses the dated SEO description', () => {
-    expect(leadJsonLd(lead, 'ru').place.description).toContain(
-      'по нашей проверке на 05.2026'
-    );
+  it('reuses the SEO description, which says nothing about rights', () => {
+    const { description } = leadJsonLd(lead, 'ru').place;
+    expect(description).toContain('Геология изучена нашими геологами');
+    expect(description).not.toMatch(/свобод|проверк/i);
   });
 
   it('names the breadcrumb in the page language', () => {

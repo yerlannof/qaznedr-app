@@ -6,7 +6,8 @@ jest.mock('@/lib/leads/private-access', () => ({
 }));
 
 import { renderGoldMd, dropRightsRow, cropUrl } from '@/lib/gold/markdown';
-import { rightsFresh } from '@/lib/gold/cards';
+import { listGoldCards, rightsFresh } from '@/lib/gold/cards';
+import { createServiceClient } from '@/lib/supabase/server';
 
 const OPEN = [
   '| | |',
@@ -76,5 +77,26 @@ describe('rights caption lifetime', () => {
       false
     );
     expect(rightsFresh('', new Date())).toBe(false);
+  });
+});
+
+describe('listGoldCards', () => {
+  const answer = (result: { data: unknown; error: unknown }) => {
+    const query: Record<string, jest.Mock> = {};
+    for (const m of ['from', 'select', 'eq', 'order']) {
+      query[m] = jest.fn(() => query);
+    }
+    query.limit = jest.fn().mockResolvedValue(result);
+    (createServiceClient as jest.Mock).mockResolvedValue(query);
+  };
+
+  it('throws when the database read fails', async () => {
+    answer({ data: null, error: { message: 'timeout' } });
+    await expect(listGoldCards()).rejects.toThrow('gold cards: read failed');
+  });
+
+  it('returns an empty list when there are no cards', async () => {
+    answer({ data: [], error: null });
+    await expect(listGoldCards()).resolves.toEqual([]);
   });
 });

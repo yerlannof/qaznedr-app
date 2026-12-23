@@ -82,7 +82,7 @@ async function soldCounts(
 /** The showcase list (status MEMBERS only: an exclusive deal moves a card to SOLD and off the list). */
 export async function listGoldCards(): Promise<GoldOpen[]> {
   const svc: any = await createServiceClient();
-  const { data } = await svc
+  const { data, error } = await svc
     .from('leads')
     .select(COLS)
     .eq('tier', 'GOLD_V1')
@@ -90,6 +90,8 @@ export async function listGoldCards(): Promise<GoldOpen[]> {
     .order('level', { ascending: false })
     .order('code', { ascending: true })
     .limit(1000);
+  // A failed read is not an empty showcase: the page would claim there are no objects.
+  if (error) throw new Error('gold cards: read failed');
   const rows = data ?? [];
   const sold = await soldCounts(
     svc,

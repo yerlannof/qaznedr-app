@@ -3,6 +3,7 @@
 import { useSession, signIn, signOut } from 'next-auth/react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useCallback } from 'react';
+import { signedInPath } from '@/lib/auth/return-path';
 
 export function useAuth() {
   const { data: session, status, update } = useSession();
@@ -19,7 +20,7 @@ export function useAuth() {
   const locale = getCurrentLocale();
 
   const login = useCallback(
-    async (email: string, password: string) => {
+    async (email: string, password: string, callbackUrl?: string | null) => {
       try {
         const result = await signIn('credentials', {
           email,
@@ -31,7 +32,7 @@ export function useAuth() {
           throw new Error(result.error);
         }
 
-        router.push(`/${locale}/admin`);
+        router.push(signedInPath(locale, callbackUrl));
         return { success: true };
       } catch (error) {
         return {

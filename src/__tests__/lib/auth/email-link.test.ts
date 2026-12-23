@@ -55,6 +55,7 @@ describe('safeCallbackPath', () => {
     ['https://evil.example/x', '/kz/equipment/my'],
     ['//evil.example/x', '/kz/equipment/my'],
     ['/\\evil.example', '/kz/equipment/my'],
+    ['/.//evil.example/x', '/kz/equipment/my'],
     [undefined, '/kz/equipment/my'],
     ['/' + 'a'.repeat(600), '/kz/equipment/my'],
   ])('%s -> %s', (raw, expected) => {

@@ -2,6 +2,7 @@ import 'server-only';
 import { createHash, randomBytes } from 'crypto';
 import { z } from 'zod';
 import { isEnvAdminEmail } from '@/lib/auth/env-admin';
+import { safeReturnPath } from '@/lib/auth/return-path';
 import type { MarketplaceIdentity } from '@/lib/auth/marketplace-identity';
 import { renderEmailLayout } from '@/lib/email/layout';
 import { emailDeliveryConfigured, sendEmail } from '@/lib/email/resend';
@@ -35,16 +36,7 @@ const sha256 = (value: string) =>
 /** Same-site relative path only; anything else falls back to the cabinet. */
 export function safeCallbackPath(locale: string, raw: unknown): string {
   const fallback = `/${toLocale(locale)}/equipment/my`;
-  if (typeof raw !== 'string' || raw.length > 512) return fallback;
-  if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\'))
-    return fallback;
-  try {
-    const parsed = new URL(raw, SITE_URL);
-    if (parsed.origin !== SITE_URL) return fallback;
-    return `${parsed.pathname}${parsed.search}`;
-  } catch {
-    return fallback;
-  }
+  return safeReturnPath(raw) ?? fallback;
 }
 
 export function renderSignInEmail(locale: string, link: string) {

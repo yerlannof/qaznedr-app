@@ -6,6 +6,11 @@ import { signIn } from 'next-auth/react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { AlertCircle } from 'lucide-react';
 import { loginUi } from '@/lib/auth/login-ui';
+import { signedInPath } from '@/lib/auth/return-path';
+
+/** The page the guest was sent here from. */
+const cameFrom = () =>
+  new URLSearchParams(window.location.search).get('callbackUrl');
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -21,7 +26,7 @@ export default function LoginPage() {
     setError('');
     setIsLoading(true);
 
-    const result = await login(email, password);
+    const result = await login(email, password, cameFrom());
 
     if (!result.success) {
       // result.error is an internal code ("CredentialsSignin"), not words for a guest
@@ -108,7 +113,9 @@ export default function LoginPage() {
 
         <button
           type="button"
-          onClick={() => signIn('google', { callbackUrl: `/${locale}/admin` })}
+          onClick={() =>
+            signIn('google', { callbackUrl: signedInPath(locale, cameFrom()) })
+          }
           className="brand-button-secondary w-full"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">

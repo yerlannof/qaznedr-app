@@ -21,14 +21,25 @@ import { useAuth } from '@/lib/hooks/useAuth';
 describe('useAuth.login', () => {
   beforeEach(() => push.mockClear());
 
-  // The only accounts left are the owner/admins; /dashboard is a hidden
-  // route that 308s to the portfolio, so login must land on the admin.
-  it('sends the owner to the admin panel in the current locale', async () => {
+  // /auth/done picks the page on the server; /dashboard is a hidden route.
+  it('hands over to /auth/done in the current locale', async () => {
     const { result } = renderHook(() => useAuth());
     await act(async () => {
       await result.current.login('owner@qaznedr.kz', 'secret');
     });
-    expect(push).toHaveBeenCalledWith('/zh/admin');
+    expect(push).toHaveBeenCalledWith('/zh/auth/done');
     expect(hiddenRouteRedirect(push.mock.calls[0][0])).toBeNull();
+  });
+
+  it.each([
+    ['/zh/gold', '/zh/auth/done?next=%2Fzh%2Fgold'],
+    ['https://evil.example/zh/gold', '/zh/auth/done'],
+    ['//evil.example', '/zh/auth/done'],
+  ])('comes from %s, goes to %s', async (from, to) => {
+    const { result } = renderHook(() => useAuth());
+    await act(async () => {
+      await result.current.login('owner@qaznedr.kz', 'secret', from);
+    });
+    expect(push).toHaveBeenCalledWith(to);
   });
 });

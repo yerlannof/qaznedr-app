@@ -98,8 +98,6 @@ const HOME_KEYS = [
 
 const TEASER_KEYS = [
   'leadDetail.valueNote',
-  'leadDetail.freeVerified',
-  'leadDetail.freeRegistry',
   'leadDetail.verifyDate',
   'leadDetail.howItWorksHeading',
   ...[1, 2, 3].map((n) => `leadDetail.howItWorksPoint${n}`),

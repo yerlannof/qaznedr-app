@@ -86,8 +86,3 @@ export const EXCLUSIVITY_LABELS: Record<LeadExclusivity, string> = {
   MASS: 'Массовый доступ',
   EXCLUSIVE: 'Эксклюзив (один покупатель)',
 };
-
-/** FREE-ish license statuses get the gold "СВОБОДЕН" badge. */
-export function isFreeStatus(s: string | null): boolean {
-  return !!s && /free/i.test(s) && !/occup/i.test(s);
-}

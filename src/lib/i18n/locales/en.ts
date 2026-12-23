@@ -1074,7 +1074,6 @@ export const en = {
     subtitle:
       'If an area interests you, we take on licensing it for your project and support the deal. Name, coordinates and materials follow a meeting and an NDA.',
     ctaBrowse: 'All areas',
-    ctaFree: 'Free only',
     freshHeading: 'New areas',
     freshAll: 'All areas',
   },
@@ -1487,7 +1486,6 @@ export const en = {
     sortNewest: 'Newest first',
     sortValueDesc: 'Higher value',
     sortConfidenceDesc: 'More reliable',
-    freeOnly: 'Free only',
     apply: 'Apply',
     reset: 'Reset',
     emptyTitle: "Didn't find a suitable plot?",
@@ -1530,7 +1528,6 @@ export const en = {
     includedHeading: 'At a meeting after an NDA we discuss:',
     breadcrumbLeads: 'Areas',
     badgeSold: 'SOLD',
-    badgeFree: 'FREE',
     typeFallback: 'Object',
     valueEvidenceHeading: 'What backs the value',
     gradeAu: 'Grade',
@@ -1542,11 +1539,6 @@ export const en = {
     valueNote:
       'Figures come from archival geological reports; each shows its type: average, maximum sample or forecast.',
     legalStatusHeading: 'Legal status',
-    freeVerified:
-      'Free per our check — by coordinates against the subsoil-use map',
-    freeRegistry:
-      'Free per our check — against the subsoil-use registry; we re-check by coordinates before a deal',
-    statusPending: 'Status being clarified',
     verifyDate: 'Check date:',
     howItWorksHeading: 'How the deal works',
     howItWorksPoint1: 'Our geologists studied the area from archival reports.',

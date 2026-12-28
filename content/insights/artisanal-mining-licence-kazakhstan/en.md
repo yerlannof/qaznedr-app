@@ -1,11 +1,23 @@
 ---
-title: Artisanal mining in Kazakhstan: licence and rules
-description: Who may obtain an artisanal mining licence in Kazakhstan, how to check an area and apply through the EPN, and the documents, restrictions and 2026 changes.
+title: Artisanal mining licence in Kazakhstan: how to get it and what changed on 28 December 2026
+description: How to get an artisanal mining licence in Kazakhstan: who may apply, how to check an area, filing through the EPN, timing, payments and the new review rules from 28 December 2026.
 ---
 
-Artisanal mining is a separate regime for extracting precious metals and stones from placer and technogenic deposits. A Kazakhstan citizen may obtain this licence. First check the area and the intended work method: finding gold on a map does not give anyone the right to mine it.
+Found a gold-bearing stream on the map? You cannot start panning yet: first you need a permitted area and a licence. Below is the whole path in order, from checking the place to the first working day.
 
-This guide reflects rules checked on 29 September 2026. It is general information; restrictions for a particular area require a separate check.
+**In brief**
+
+| Question | Answer |
+| --- | --- |
+| Who can get it | A citizen of Kazakhstan, one licence per person |
+| What may be mined | Precious metals and stones from placers and old dumps; hard-rock ore is not allowed |
+| For how long | Three years, with one extension for another three years |
+| What area | From 500 m² to 5 hectares, only within a territory designated by the regional akimat |
+| Where to file | Electronically, through the Unified Subsoil Use Platform (EPN) |
+| How long the review takes | Seven working days, but the clock is stopped if the documents contain errors |
+| What the service costs | Free; the bonus, the remediation security and reclamation are paid for separately |
+
+The rules were checked on 28 December 2026. This is general information: check the restrictions for your own area separately.
 
 ## Is an artisanal mining licence right for you?
 
@@ -53,7 +65,7 @@ Check the permitted method before selecting machinery. The general possibility o
 
 ## 3. Prepare the application and documents
 
-The current Rules No. 339 provide for filing through the Unified Subsoil Use Platform (EPN). The service is provided by the regional local executive body.
+Rules No. 339 provide for filing through the Unified Subsoil Use Platform (EPN). The service is provided by the regional local executive body.
 
 Prepare:
 
@@ -63,13 +75,23 @@ Prepare:
 - the necessary consents from right holders;
 - an artisanal mining plan if machinery is planned in the first licence year.
 
-Annex 3 to the Rules specifies the electronic document format and signing of consents through the EPN; some information comes from state systems. At the same time, Article 265(4)–(5) of the Code requires notarisation of attached copies and applications and documents in Kazakh and Russian. The electronic format does not itself remove these requirements. Before filing, ask the service provider how to meet them in the EPN for your document package.
+Annex 3 to the Rules specifies the electronic document format; the consents must be signed, and you should ask the akimat how to sign them, through the EPN or otherwise. Some information comes from state systems. At the same time, Article 265(4)–(5) of the Code requires notarisation of attached copies and applications and documents in Kazakh and Russian. The electronic format does not itself remove these requirements. Before filing, ask the service provider how to meet them in the EPN for your document package.
 
 The official starting point is [EPN government services](https://minerals.e-qazyna.kz/ru/minerals/gosuslugi). Select the artisanal mining licence service and check its current service page.
 
 ## 4. Await the decision and meet the conditions before work
 
-The Rules set a service period of seven working days. Applications for overlapping areas are reviewed in order; an earlier application may affect your route and timing. Seven days is therefore not a promise that an area will be granted in every case.
+The Rules set a service period of seven working days.
+
+From 28 December 2026 a new procedure applies when there are errors. If the application or documents contain an inaccuracy, or the package is incomplete, the review is suspended. You have three working days to correct it.
+
+- **Corrected in time.** The filing date remains the day of your first submission, and the review period continues.
+- **Not corrected in time.** The application and documents will not be accepted.
+- **The time of the pause** does not count towards the seven working days.
+
+So keep an eye on your EPN account after filing: a missed notice may cost you the application.
+
+Applications for overlapping areas are reviewed in order; an earlier application may affect your route and timing. Seven days is therefore not a promise that an area will be granted in every case.
 
 The government service is free, but other costs remain. The Code provides for a signature bonus, security for remediation of work impacts and reclamation duties. The regional executive body sets the security amount per hectare; check the final amount for the particular area and year. Amounts in tenge at the 2026 MCI are in the guide [on licence costs](/en/insights/subsoil-licence-costs-kazakhstan).
 
@@ -77,9 +99,11 @@ Before work starts, meet the applicable conditions, including remediation securi
 
 ## What changed in 2026?
 
-Order No. 103 of 17 March 2026 updated the procedure: applications are filed and registered through the EPN, status appears in the user's account, and prescribed consents are processed electronically. The procedural changes did not remove the Code's restrictions on the activity.
+**From 28 December.** Order No. 523 of 19 October 2026 introduced the suspension of review and three working days to correct documents. No hearing is held with the applicant before a refusal. The Order was published on 28 October and enters into force 60 calendar days after the day of publication; by our count, that is 28 December 2026. The Rules also say that applications are accepted "through a digital waiting list"; ask the service provider how it works in practice.
 
-The official act record gives 19 March 2026 as the publication date. The Order enters into force 60 calendar days after first official publication; counting from that date gives 19 May 2026. This guide uses the updated Rules No. 339 as of its check date.
+**From 19 May.** Order No. 103 of 17 March 2026 updated the procedure: applications are filed and registered through the EPN, status appears in the user's account, and prescribed consents are processed electronically. The procedural changes did not remove the Code's restrictions on the activity.
+
+The official act record gives 19 March 2026 as the publication date. The Order enters into force 60 calendar days after first official publication; counting from that date gives 19 May 2026.
 
 ## Frequently asked questions
 
@@ -99,4 +123,5 @@ If you need help reviewing geological materials or preparing the process, [descr
 
 - [Code on Subsoil and Subsoil Use](https://adilet.zan.kz/rus/docs/K1700000125): Articles 40, 263–274 and 276.
 - [Application and review Rules, Order No. 339](https://adilet.zan.kz/rus/docs/V1800016985): paragraphs 4–12 and Annex 3.
+- [Order No. 523 of 19 October 2026 (in Russian)](https://adilet.zan.kz/rus/docs/V2600040214) and [official publication record](https://old.adilet.zan.kz/rus/docs/V2600040214/info).
 - [Order No. 103 of 17 March 2026](https://adilet.zan.kz/rus/docs/V2600038172) and [official publication record](https://old.adilet.zan.kz/rus/docs/V2600038172/info).

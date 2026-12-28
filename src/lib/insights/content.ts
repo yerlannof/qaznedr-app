@@ -312,7 +312,7 @@ export function parseArticle(
  * promises but that is missing throws, so the build fails instead of
  * shipping an index without the guide. */
 export function getArticle(slug: string, locale: Locale): Article | null {
-  const entry = findInsight(slug, locale);
+  const entry = findInsight(slug);
   if (!entry || !entry.locales.includes(locale)) return null;
   return parseArticle(
     readFileSync(articlePath(slug, locale), 'utf8'),

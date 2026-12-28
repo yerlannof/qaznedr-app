@@ -1,13 +1,26 @@
 ---
 title: Can you sell a subsoil licence in Kazakhstan?
-description: When a subsoil use right can be transferred in Kazakhstan, which licences cannot be transferred, when permission is needed and how a company share sale differs.
+description: When a subsoil use right can be transferred in Kazakhstan, which licences cannot be, when permission is needed, how a share sale differs and what changed on 28 December 2026.
 ---
 
-In some cases, yes, but legally this is a transfer of a subsoil use right. Permission may be required. The transfer itself is recorded by re-issuing a licence or, for a contract, amending the contract. Selling a stake in a company is a different transaction with its own conditions. Whether a deal is possible depends on the licence type, its term and what exactly is being transferred.
+Have you been offered a licence, or do you want to sell your own? Sometimes this is possible, but the law calls it a transfer of a subsoil use right. State permission is often required, and after the transaction the licence is re-issued. Selling a stake in a company is a different transaction with its own conditions.
+
+**In brief**
+
+| Question | Answer |
+| --- | --- |
+| Can an exploration licence be transferred | Yes, but not in the first year of its term and, as a rule, with permission |
+| Can a mining licence be transferred | Yes, as a rule with permission |
+| Can an artisanal mining licence be transferred | No |
+| Who applies for the permission | The buyer, through the Unified Subsoil Use Platform (EPN) |
+| How long it takes | Up to one month; up to three for large deposits and strategic areas |
+| If the documents contain an error | From 28 December 2026 the review is suspended, with three working days to correct it |
+| How long the permission is valid | One year |
+| What the service costs | Free |
 
 First check the document and the subject of the offer: the right itself, an interest in the right or a stake in a company. The phrase “deposit for sale” can conceal very different arrangements.
 
-This guide reflects rules checked on 29 September 2026 and does not replace a specialist's review of your case.
+The application review procedure was checked on 28 December 2026, the other rules on 29 September 2026. This guide does not replace a specialist's review of your case.
 
 ## Quick check
 
@@ -97,7 +110,19 @@ Originals or notarised copies of supporting documents in Kazakh and Russian are 
 | Notification of the acquisition of stakes and shares                | no later than 1 month                                                | Art. 42(2)  |
 | Notification of a change of control over the subsoil user           | 30 calendar days                                                     | Art. 47(1)  |
 
-A request for additional documents suspends the time limits until they are submitted (Art. 45(6)). If the area includes a large solid minerals deposit, is strategic, or the transaction affects national security, the documents are sent to the national security authorities within 5 working days. If within 10 working days they report that the transaction affects national security interests, the review is suspended until compliance is confirmed (Art. 45(7)). The Code treats as large, for example, gold deposits with resources above 250 t and copper deposits with resources above 5 million t (Art. 14(3)).
+### If an error is found in the application
+
+The completeness of the documents is checked within five working days. From 28 December 2026 a new procedure applies (para. 8 of Rules No. 516). If the application or documents contain an error, or the package is incomplete, the review is suspended. You have three working days to correct it.
+
+- **Corrected in time.** The date of acceptance remains the day of your first submission, and the review period continues.
+- **Not corrected in time.** The application and documents will not be accepted.
+- **The time of the pause** does not count towards the overall period. The pause begins on the day the ministry sent the notice, not the day you opened it (para. 7-1 of the Rules).
+
+This matters especially for a transaction with a foreign company: three days may not be enough for a notarised translation into Kazakh and Russian. Prepare it before filing. The application status and the result appear in your EPN account; check it every working day. No hearing is held with the applicant before a refusal (para. 15 of the Rules).
+
+### Additional requests and the security review
+
+This is a separate case, and it existed before. A request for additional documents suspends the time limits until they are submitted (Art. 45(6)). If the area includes a large solid minerals deposit, is strategic, or the transaction affects national security, the documents are sent to the national security authorities within 5 working days. If within 10 working days they report that the transaction affects national security interests, the review is suspended until compliance is confirmed (Art. 45(7)). The Code treats as large, for example, gold deposits with resources above 250 t and copper deposits with resources above 5 million t (Art. 14(3)).
 
 For the purposes of Art. 47, control means, in particular, more than 25% of the participation interest, votes or distributable net income, or the right to determine decisions under an agreement (Art. 47(5)).
 
@@ -119,6 +144,18 @@ The permission names the acquirer and the maximum size of the interest being tra
 - If a breach of Art. 44(1) has resulted in a threat to national security, the solid minerals exploration or mining licence is revoked (Art. 200(1)(1), Art. 221(3)(1)).
 
 Law No. 337-VIII contains no transitional provisions on transactions made before 7 September 2026. Which version of Art. 44(4) applies to such transactions is a question for a lawyer.
+
+## What changed on 28 December 2026 (Order No. 523)
+
+The Order of 19 October 2026 updated the Rules under which permission for a transfer is issued:
+
+- if there is an error or the package is incomplete, the review is suspended, with three working days to correct it;
+- if it is not corrected in time, the application will not be accepted;
+- no hearing is held with the applicant before a refusal;
+- a refusal to an investor listed in the register of investors must first be agreed with the Prosecutor General's Office;
+- applications are accepted "through a digital waiting list"; ask the ministry how it works in practice.
+
+The Order was published on 28 October 2026 and enters into force 60 calendar days after the day of publication. By our count, that is 28 December 2026. The Order does not change the prohibitions, the exemptions or the 25% threshold: they are set by the Code.
 
 ## What changed on 7 September 2026 (Law No. 337-VIII)
 
@@ -153,10 +190,11 @@ For the [areas on display on our site](/en/leads?kind=find), the licence is appl
 3. Calculate the buyer's resulting stake and the chain of control up to the ultimate owners; check the exemptions in Art. 44(2).
 4. Check whether the area is strategic (Art. 43) and whether it is a large deposit (Art. 14): this determines the review period, the national security review and the pre-emptive right.
 5. Check encumbrances and consents: a pledge (written consent of the pledgee), co-holders of the right, administrative prohibitions on the area (Art. 40(3) and (4)).
-6. Allow 1–3 months in the timeline for the review, plus additional requests; the permission is valid for 1 year.
-7. Together with a lawyer, set out in the agreement a condition that the permission be granted before closing, and the consequences of a refusal.
-8. After closing: re-issue of the licence and notifications under Art. 42 and 47.
-9. If a national company is involved in the transaction, check the terms against Ch. 28-2.
+6. Assemble the full package, with translations, before filing: only three working days are given to correct errors.
+7. Allow 1–3 months in the timeline for the review, plus pauses and additional requests; the permission is valid for 1 year.
+8. Together with a lawyer, set out in the agreement a condition that the permission be granted before closing, and the consequences of a refusal.
+9. After closing: re-issue of the licence and notifications under Art. 42 and 47.
+10. If a national company is involved in the transaction, check the terms against Ch. 28-2.
 
 ## How QAZNEDR HOLDING can help
 
@@ -169,6 +207,8 @@ For the [areas on display on our site](/en/leads?kind=find), the licence is appl
 ## Sources
 
 - [Code of the Republic of Kazakhstan "On Subsoil and Subsoil Use" No. 125-VI of 27 December 2017, current version (in Russian): Art. 14, 40–48, 60, 70, 178, 200, 221, 221-6 – 221-9](https://adilet.zan.kz/rus/docs/K1700000125)
+- [Rules for issuing permission to transfer a subsoil use right, Order No. 516 of 14 July 2023 (as amended on 19 October 2026), paras. 4, 5, 7-1, 8, 15, Annex 2 (in Russian)](https://adilet.zan.kz/rus/docs/V2300033094)
+- [Order No. 523 of 19 October 2026, item 5 of the list of amendments and Annex 6 (in Russian)](https://adilet.zan.kz/rus/docs/V2600040214) and [official publication record](https://old.adilet.zan.kz/rus/docs/V2600040214/info)
 - [Law of the Republic of Kazakhstan No. 337-VIII of 7 July 2026 on amendments to the Code "On Subsoil and Subsoil Use", Art. 1(5)–(9), (15), (44), (55) and Art. 2 (in Russian)](https://adilet.zan.kz/rus/docs/Z2600000337)
 - [Law of the Republic of Kazakhstan No. 337-VIII of 7 July 2026, status "in force from 7 September 2026, 1 January 2027", Paragraph information system (in Russian)](https://prg.kz/Document/?doc_id=34672755)
 - [Code of the Republic of Kazakhstan "On Subsoil and Subsoil Use" No. 125-VI, unofficial English translation, version before 7 September 2026 (predates the 2026 amendments): Art. 44(2)(5) and 44(4)](https://adilet.zan.kz/eng/docs/K1700000125)

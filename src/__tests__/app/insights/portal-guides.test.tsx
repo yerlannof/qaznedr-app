@@ -15,12 +15,17 @@ const slugs = [
   'artisanal-mining-licence-kazakhstan',
   'pugfn-subsoil-fund-program-kazakhstan',
 ];
+// The artisanal guide covers Order No. 523, in force from 28.12.2026.
+const reviewed: Record<string, string> = {
+  [slugs[0]]: '2026-12-28',
+  [slugs[1]]: '2026-09-29',
+};
 it.each(slugs)(
   '%s has an explicit legal review date and four published languages',
   (slug) => {
     expect(findInsight(slug)).toMatchObject({
       legal: true,
-      lawAsOf: '2026-09-29',
+      lawAsOf: reviewed[slug],
     });
     expect(findInsight(slug)?.locales.slice().sort()).toEqual([
       'en',
@@ -68,11 +73,7 @@ it.each(['ru', 'kz', 'en', 'zh'] as const)(
           expect.objectContaining({
             '@type': 'Article',
             headline: article.title,
-            // Only the Russian artisanal guide covers Order No. 523 so far.
-            dateModified:
-              locale === 'ru' && slug === slugs[0]
-                ? '2026-12-28'
-                : '2026-09-29',
+            dateModified: reviewed[slug],
           }),
         ])
       );

@@ -16,6 +16,10 @@ export interface InsightEntry {
   /** ISO date the cited rules were last checked against the current law
    * (the legal note's "as of"). Required when `legal` is true. */
   lawAsOf?: string;
+  /** Dates of a language edited apart from the others. */
+  byLocale?: Partial<
+    Record<Locale, Partial<Pick<InsightEntry, 'updated' | 'lawAsOf'>>>
+  >;
   /** Languages with a content/insights/<slug>/<locale>.md file. */
   locales: readonly Locale[];
 }
@@ -64,6 +68,7 @@ export const INSIGHTS: readonly InsightEntry[] = [
     updated: '2026-09-26',
     legal: true,
     lawAsOf: '2026-09-26',
+    byLocale: { ru: { updated: '2026-12-28' } },
     locales: WRITTEN,
   },
   {
@@ -81,6 +86,7 @@ export const INSIGHTS: readonly InsightEntry[] = [
     updated: '2026-09-29',
     legal: true,
     lawAsOf: '2026-09-29',
+    byLocale: { ru: { updated: '2026-12-28' } },
     locales: WRITTEN,
   },
   {
@@ -138,6 +144,7 @@ export const INSIGHTS: readonly InsightEntry[] = [
     updated: '2026-09-29',
     legal: true,
     lawAsOf: '2026-09-29',
+    byLocale: { ru: { updated: '2026-12-28', lawAsOf: '2026-12-28' } },
     locales: WRITTEN,
   },
   {
@@ -219,8 +226,14 @@ export const INSIGHTS: readonly InsightEntry[] = [
 /** Where a reader lands when the article has no version in their language. */
 export const INSIGHT_FALLBACK_LOCALE: Locale = 'ru';
 
-export function findInsight(slug: string): InsightEntry | undefined {
-  return INSIGHTS.find((entry) => entry.slug === slug);
+/** With a locale, the entry carries that language's own dates. */
+export function findInsight(
+  slug: string,
+  locale?: Locale
+): InsightEntry | undefined {
+  const entry = INSIGHTS.find((e) => e.slug === slug);
+  const own = locale && entry?.byLocale?.[locale];
+  return entry && own ? { ...entry, ...own } : entry;
 }
 
 /** Link to a guide in the reader's language, or straight to its fallback

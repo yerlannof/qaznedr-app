@@ -1,4 +1,9 @@
-import { GUIDE, INSIGHTS, insightHref } from '@/lib/insights/registry';
+import {
+  GUIDE,
+  INSIGHTS,
+  findInsight,
+  insightHref,
+} from '@/lib/insights/registry';
 
 describe('insightHref', () => {
   it('registers the gold map guide in all four languages', () => {
@@ -183,3 +188,15 @@ describe.each(INSIGHTS.map((e) => [e.slug, e] as const))(
     });
   }
 );
+
+it("gives a language its own dates without changing the others' dates", () => {
+  const slug = 'solid-minerals-exploration-licence-kazakhstan';
+  expect(findInsight(slug, 'ru')).toMatchObject({
+    updated: '2026-12-28',
+    lawAsOf: '2026-09-26',
+  });
+  for (const locale of ['en', 'zh', 'kz'] as const) {
+    expect(findInsight(slug, locale)?.updated).toBe('2026-09-26');
+  }
+  expect(findInsight(slug)?.updated).toBe('2026-09-26');
+});

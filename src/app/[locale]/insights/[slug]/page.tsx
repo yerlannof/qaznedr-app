@@ -37,7 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = toLocale(raw);
-  const entry = findInsight(slug);
+  const entry = findInsight(slug, locale);
   const article = entry ? getArticle(slug, locale) : null;
   if (!entry || !article) return {};
   return buildPageMetadata({
@@ -58,7 +58,7 @@ export default async function InsightArticlePage({
 }) {
   const { locale: raw, slug } = await params;
   const locale = toLocale(raw);
-  const entry = findInsight(slug);
+  const entry = findInsight(slug, locale);
   const article = entry ? getArticle(slug, locale) : null;
   if (!entry || !article) notFound();
 

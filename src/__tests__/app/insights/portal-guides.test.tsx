@@ -68,7 +68,11 @@ it.each(['ru', 'kz', 'en', 'zh'] as const)(
           expect.objectContaining({
             '@type': 'Article',
             headline: article.title,
-            dateModified: '2026-09-29',
+            // Only the Russian artisanal guide covers Order No. 523 so far.
+            dateModified:
+              locale === 'ru' && slug === slugs[0]
+                ? '2026-12-28'
+                : '2026-09-29',
           }),
         ])
       );
